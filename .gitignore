@@ -1,0 +1,27 @@
+# 大件二进制
+*.ply
+*.blend
+*.blend1
+*.mp4
+*.mov
+*.mkv
+*.exr
+*.npz
+
+# 场景：只忽略数据与产物，保留代码与契约
+scenes/*/data/
+scenes/*/renders/
+scenes/*/ref_views/*.jpg
+scenes/*/work/preview_*.blend
+scenes/*/work/state.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
