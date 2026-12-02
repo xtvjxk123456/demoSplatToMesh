@@ -263,6 +263,32 @@ splat_to_model/
 - **自动化**：90%（上方向与尺度锚点需人确认一次）
 - **skill**：`s2m-intake`
 
+### P2-A2 对齐校正（人工可介入的一等步骤）— `s2m-align`
+
+> 由来：实测 3DGS 模型可能是**倾斜的**，且同一份点云用不同子集做平面判定会命中不同的面
+> （地面 vs 墙面）。所以"自动对齐"不能是一个不可推翻的结论，必须是「候选 + 机检 + 可人工覆盖」。
+
+- **输入**：ply、`work/calibration.json`（草案）
+- **步骤**
+  1. `tools/orient_candidates.py` 生成候选朝向：迭代 RANSAC 的 top-K 平面法向 + 3 个轴对齐
+     方案，去重后每个候选渲一张 **TOP + FRONT** 小图，写 `work/orientation_candidates.json`
+     （候选 id → 旋转矩阵 → 来源平面 → 支持度）。
+  2. **视觉自动选择**：agent 看候选图，按写死的判据挑一个——俯视图应为矩形墙围成的平面图、
+     正视图墙应竖直、地面是底部一条密集带、物体应立在平面上。写入
+     `calibration.up = {rotation, source:"agent-visual", confidence, reasoning,证据图}`。
+  3. **几何自动兜底**：若某候选通过下面全部机检信号且唯一，可直接采用，`source:"geometry"`。
+  4. **人工修正**：`tools/set_up.py --up-vector x,y,z`（或直接改 calibration.json），
+     然后**只重渲三视图确认**，不重跑整条链。`source:"human"`。
+- **机检闸门（必须全过，否则拒收该朝向）**
+  - 至少 1 个强平面满足 `|n·up| > 0.95`（地面/天花），支持度 ≥ 5%
+  - 至少 2 个强平面满足 `|n·up| < 0.2`（墙面）→ 这条能抓住"把墙当成了地面"
+  - 质量重心应位于地面平面上方（抓住上下颠倒 180°）
+  - 缩放后净高 ∈ [2.0, 3.5] m；footprint 短边 ≥ 0.8 × 净高
+- **产物**：`work/orientation_candidates.json`、`calibration.up`（含 source 与证据）
+- **闸门**：上述 4 条全过；`source` 必须明确（geometry / agent-visual / human）
+- **自动化**：80%（视觉选择与人工确认各占一小部分）
+- **skill**：`s2m-align`
+
 ### P2-B 测绘清点 — `s2m-survey`
 
 - **输入**：calibration、点云
