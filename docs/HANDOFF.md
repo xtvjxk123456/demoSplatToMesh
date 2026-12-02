@@ -123,19 +123,29 @@
 ## 5. 新机器上第一步：重建环境
 
 ```powershell
-cd C:\code\splat_to_model
-python tools/bootstrap_env.py --check-only     # 先体检
-python tools/bootstrap_env.py                  # 缺什么补什么（在线）
+cd D:\Code\demoSplatToMesh
+.\.venv\Scripts\python.exe tools\bootstrap_env.py --check-only   # 先体检
+.\.venv\Scripts\python.exe tools\bootstrap_env.py                # 缺什么补什么（在线）
 # 离线机器：先把 wheels 目录拷过来，再
-python tools/bootstrap_env.py --wheels D:\wheels
+.\.venv\Scripts\python.exe tools\bootstrap_env.py --wheels D:\wheels
 ```
 
-预期输出包含：`torch 已满足: 2.4.1+cu124`、`gsplat 已满足: 1.5.3+pt24cu124`、`CUDA: True <显卡名>`。
+`.venv` 不存在时先建（本机用独立 Python 3.10.9，不依赖 PATH 里的 `python`）：
+
+```powershell
+C:\Users\zxq\AppData\Local\Programs\Python\Python310\python.exe -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple numpy scipy pillow numba
+```
+
+预期输出包含：`torch 已满足: 2.7.1+cu128`、`gsplat 已满足: 1.5.3`、
+`CUDA 内核: NVIDIA GeForce RTX 5060 ...`（**看的是"CUDA 内核"这行，不是 `is_available()`**）。
 
 注意：
 - 若新机器 **Blender 路径不同**，改 `AGENTS.md` §3 与 `docs/ENV_NOTES.md` 里记录的路径；
   `tools/*.py` 本身不硬编码 Blender 路径（由命令行调用）。
-- 系统 Python 需要 numpy / scipy / pillow / numba；渲染必须用 conda `s2m310` 的解释器。
+- `.venv` 需要 numpy / scipy / pillow / numba；渲染必须用 conda `s2m310` 的解释器。
+- 显卡是 **Blackwell（sm_120+）** 时，`bootstrap_env.py` 只装 torch cu128 并给出诊断，
+  **不会自动源码编译 gsplat**——这一步照 `docs/ENV_NOTES.md` §2.1 的批处理做一次，再用 `--check-only` 复查。
 
 ---
 
