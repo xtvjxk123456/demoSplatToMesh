@@ -1,0 +1,138 @@
+# 项目背景与约束（Splat-to-Model 半自动管线）
+
+本文件记录**不可违反的约束**和**已经踩过的事实**，避免每次重开都要重新调查。
+阶段规格、闸门阈值、数据 schema 见 `docs/PLAN.md`；环境实测细节见 `docs/ENV_NOTES.md`。
+
+---
+
+## 1. 这个项目要做什么
+
+上游 `hinderling/splat-to-model` 提供的是一篇工程笔记 + 5 个零散工具（约 500 行，互不依赖），
+**没有 agent 编排、没有示例 part 模块、没有匹配机位渲染器**。
+
+本项目把它补成一条**半自动管线**：以磁盘文件为契约，多个 opencode skill 分工，
+把「一个真实房间的 3DGS 模型」变成「可编辑、可渲染、可动画、无穿模的 Blender 场景」。
+
+产出不是"一个能跑的程序"，而是：
+- `scenes/<scene>/parts/*.py` —— 一区一个模块，各自 `build(root, cfg)`
+- `scenes/<scene>/work/*.json` —— 标定、清单、分区、归属、机位等契约
+- `scenes/<scene>/reviews/*.json` —— 可机的 findings
+- `scenes/<scene>/scene.blend` —— 最终可交付场景
+
+---
+
+## 2. 硬性输入约束（最重要，决定了架构）
+
+**运行时唯一可获得的输入：一个 Brush 导出的 3DGS `.ply`。**
+
+没有 `transforms.json`，没有原始照片，没有 COLMAP 稀疏点云。
+
+由此产生的硬性推论，写代码时必须遵守：
+
+1. **不得依赖 `transforms.json` 或原图**。它们可以作为"若存在则更好"的可选增强，
+   但主路径必须能在只有 ply 的情况下跑通。
+2. **参考图只能由 splat 自身渲染得到**。这是 `edge_compare` 参考侧的唯一来源。
+3. **米制尺度未知**。3DGS 是 up-to-scale 的，`scene_config` 里的 `floor_z`、`ceiling_z`、
+   `zone_frames` 必须从几何推定 + **人工确认**，并把来源与不确定度写进 `calibration.json`。
+   不允许假装尺度已知。
+4. **上轴未知**。同一个 ply 文件，上轴判断错就整张图是斜的（实测：同一份数据 Y-up 看成垃圾、
+   Z-up 才恢复平面图）。必须显式声明 `--ply-up`，不允许用默认值蒙。
+5. **细节判读要诚实降级**。上游明确说"新渲染视角会糊、会飘团块，原始拍摄位姿最锐"，
+   而我们恰恰没有原始位姿——这是无法回避的限制，评审时必须把"看不清"记为不确定，不能编。
+
+---
+
+## 3. 环境事实（全部实测，不要重新猜）
+
+| 项 | 事实 |
+|---|---|
+| Blender | **5.2.2 LTS**，`C:\software\blender-5.2.2-windows-x64\blender.exe`，内置 Python 3.13.13 |
+| Blender 的 3DGS 导入 | **没有**。原生导入需要 5.3+ |
+| 陷阱 | 把 3DGS ply 拖进 5.2 **不报错**（返回 `{'FINISHED'}`），但得到 **0 面、0 材质**的空壳；高斯属性只被保留成通用 mesh attribute |
+| GPU | RTX 3060 12GB，CUDA 可用 |
+| 系统 Python | 3.13.12（miniconda base）：numpy 2.4.6、scipy、pillow 13.0.0、numba 0.68.1 |
+| 渲染环境 | conda `s2m310`：Python 3.10.22 + torch 2.4.1+cu124 + gsplat 1.5.3+pt24cu124 |
+| nvcc | **没有**（无 CUDA toolkit）→ gsplat 的源码包无法 JIT 编译 |
+| gsplat 预编译 wheel | 只有 **cp310** → 系统 3.13 装不上，必须用 s2m310 |
+| wheel 真地址 | 在 **GitHub Releases**；`https://docs.gsplat.studio/whl/gsplat/` 只是索引页，直接拼该域名会 404 |
+| Brush CLI | **只能训练，不能离线渲染**（源码写死 `Only training is supported in the CLI`） |
+
+渲染/图像任务必须用对环境的解释器：
+- 出参考图：`C:\Users\net02\AppData\Local\miniconda3\envs\s2m310\python.exe tools/splat_render_gpu.py ...`
+- 图像分析 / 点云切片 / 闸门：系统 `python`
+
+---
+
+## 4. 已确立的技术决定（不要推翻，除非有实测反证）
+
+### 4.1 渲染三层
+
+| 层 | 工具 | 用途 | 保真度 |
+|---|---|---|---|
+| 参考渲染（主） | `tools/splat_render_gpu.py`（gsplat CUDA） | 给 edge_compare 出参考图 | 高 |
+| 粗对齐 | `tools/splat_preview.py`（八面体代理）+ `tools/blender_cam_render.py` | 位置/尺度/朝向目视核对 | 低 |
+| 兜底 | `tools/splat_render.py`（numba CPU） | 无 GPU / 无 wheel 环境 | 中 |
+
+**双渲染器一致性已验证**：同一 `(eye, target, fov, res)` 下，gsplat 渲染与 Blender 代理渲染的
+构图、遮挡关系、色块位置一致。这是 `edge_compare` 成立的前提，**任何改动若破坏它都必须重跑该验证**。
+
+### 4.2 相机与格式约定
+
+- `c2w` 统一用 **OpenGL 相机系**（+X 右、+Y 上、−Z 前），与 Blender 一致。
+- 转 gsplat：`w2c = inverse(c2w @ diag(1,-1,-1,1))`；`viewmats` **必须是 4×4**。
+- **不要传 `backgrounds`** 给 gsplat（形状断言很别扭），渲完用 alpha 自合成：`img + (1-alpha)*bg`。
+- 3DGS ply：`rot_0..3` = **(w,x,y,z)**；`scale_*` 是 **log**（需 exp）；`opacity` 是 **logit**（需 sigmoid）；
+  `f_rest` 按**通道优先**（`f_rest[c*15+j]`）；SH 转色 `0.28209479177387814*dc + 0.5`。
+- 巨型高斯是「整张图糊成雾」的主因（实测 9.2% 的高斯投影半径 >200px）。必须做近裁剪 + 退化剔除。
+
+### 4.3 并行与责任
+
+- **一区 = 一个 `parts/<zone>.py` = 一个 Blender collection = 一个 owner**。
+- `work/ownership.json` 是「谁该负责哪个物体」的唯一权威，审计与修复分派都靠它。
+- skill 之间**不互相调用**，只通过磁盘产物交接；每个 skill 开头先校验上游产物是否存在。
+
+---
+
+## 5. 质量要求（用户明确要求，不是建议）
+
+- **不许偷懒**：每个结论要么有实测数据，要么有可复现的验证步骤。不允许用"看起来差不多"当验收。
+- **不重复造轮子**：优先成熟实现（gsplat / Blender / 上游工具）。自研必须有明确理由，
+  并在文档里标明它是「主路线」还是「兜底」。
+- **闸门必须机检**：能不能过关由脚本判定，人只负责判断"为什么没过"。
+- **评审证据必填**：没有图的 finding 一律降级为 note，防止评审凭空发挥。
+
+---
+
+## 6. Git 规则
+
+入库：`template/`、`tools/`、`.opencode/`、`docs/`、`opencode.json`，
+以及每个场景的 `scene_config.json`、`parts/*.py`、`work/*.json`、`reviews/`（含证据小图）。
+
+出库：`scenes/*/data/`、`scenes/*/renders/`、`*.ply`、`*.blend`、`*.mp4`、
+`ref_views/*.jpg`（可由原图/ply 重生成）、`work/state.json`（机器状态）。
+
+- **不用 Git LFS**。外部资产用 `work/assets.lock.json` 记 sha256 + 字节数 + 产生方式。
+- 提交信息用 Conventional Commits，scope 用阶段 id（`feat(intake):`、`fix(assemble):`、`docs(plan):`）。
+- **测试用 ply 放 `%TEMP%`，绝不入库**（单个 350MB）。
+
+---
+
+## 7. 测试夹具与授权边界
+
+用于开发验证的样本：HuggingFace `Voxel51/gaussian_splatting` 的 `FO_dataset/playroom`
+（官方 3DGS 训练产物，iteration 7000，149 万高斯，353MB）。
+
+- **它不是 Brush 产物**，只是格式一致，用于打通链路；真产物到手后必须复验。
+- 仓库标称 apache-2.0，但底层场景来自 Mip-NeRF 360，**仅限本地测试，不随交付物分发**。
+- 上游 `hinderling/splat-to-model` 未声明许可证，代码只借鉴方法，工具需自己重写（已完成）。
+
+---
+
+## 8. 已知缺口（别当成已完成）
+
+- `tools/splat_preview.py`：上轴仍需人工指定；`drop_large` 应默认开启；半径应改为几何平均。
+- 上游 5 个工具尚未抄入，且需要三处修补：`assemble_scene` 加 `--only`/异常隔离、
+  `bvh_audit` 加 `--json`/owner、`edge_compare` 加 batch。
+- `opencode.json`（builder / reviewer agent 与权限）未建。
+- 无 `transforms.json` 时，原计划的「匹配机位渲染」要改为「自定机位 + 尺度推定」，
+  对应的 `matchcam_render.py` 定位需重新定义。

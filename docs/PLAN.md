@@ -40,16 +40,35 @@
 
 > 这条要写进 `DEPLOY_NOTES.md` 式的说明里：**「Blender ≥5.3」不是本管线的硬要求，只是原始仓库的并排查看要求。**
 
-### 1.2 依赖安装（M0 一次性）
+### 1.2 依赖安装（M0 一次性，已落地）
+
+**两套环境，不是冗余**（原因与踩坑详见 `docs/ENV_NOTES.md`）：
 
 ```bash
-# 系统 Python（跑 edge_compare / refview_pick / gate_check）
-python -m pip install --upgrade pillow scipy
-# 验证
-python -c "import PIL, scipy; print(PIL.__version__, scipy.__version__)"
+# 系统 Python 3.13：图像工具 / 点云切片 / 闸门检查
+python -m pip install --upgrade pillow scipy numba
+
+# 渲染环境（gsplat 预编译 wheel 只有 cp310，系统 3.13 装不上；且无 nvcc 无法 JIT 编译）
+conda create -n s2m310 python=3.10 -y
+& "$env:LOCALAPPDATA\miniconda3\envs\s2m310\python.exe" -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu124
+& "$env:LOCALAPPDATA\miniconda3\envs\s2m310\python.exe" -m pip install "https://github.com/nerfstudio-project/gsplat/releases/download/v1.5.3/gsplat-1.5.3%2Bpt24cu124-cp310-cp310-win_amd64.whl"
 ```
 
 Blender 侧不装包，只用 `bpy` + `mathutils` + 内置 numpy。
+
+### 1.3 渲染路线（已定稿，替代原计划的「自己写光栅化」）
+
+参考图属于「必须有、且必须可信」的一环，路线选择经过实测排除：
+
+| 候选 | 实测结果 | 结论 |
+|---|---|---|
+| Blender 原生导入 | 5.2 无此能力；PLY 导入返回 `FINISHED` 却得到 0 面空壳 | 不可用 |
+| Brush 自带渲染 | CLI 源码写死「only training is supported」 | 不可用 |
+| gsplat PyPI 包 | 源码包，运行时需 nvcc，本机没有 | 不可用 |
+| **gsplat 预编译 wheel + Python 3.10 环境** | 渲出真实场景，149 万高斯/900px 约 5 秒 | **主路线** |
+| 自研 numba 光栅化 | 可用，但需自己保证 EWA/排序/近裁剪正确 | **降级兜底**（无 GPU 环境） |
+
+**双渲染器一致性已验证**：同一 `(eye, target, fov, res)` 下，gsplat 渲染与 Blender 八面体代理渲染的构图、遮挡、色块位置一致 —— 这是 `edge_compare` 能成立的前提，已通过。
 
 ---
 
@@ -436,6 +455,10 @@ run       → state.json（唯一可变的状态指针）
 | 工具 | 运行环境 | 关键点 |
 |---|---|---|
 | `matchcam_render.py` | Blender `-b --python` | `world_from_transforms @ c2w`；`lens/shift` 由 `fl/cx/cy` 推导；分辨率强校验 |
+| `splat_render_gpu.py` | conda `s2m310`（torch+gsplat） | **参考图主路线**；COLMAP 相机约定；`--ply-up` 必须显式；不传 backgrounds，用 alpha 自合成 |
+| `splat_render.py` | 系统 Python（numba） | 无 GPU 时的兜底；含解析自检（投影/单高斯峰值/遮挡顺序） |
+| `blender_cam_render.py` | Blender `-b --python` | 用同一组相机参数在 Blender 里渲代理图，做双渲染器一致性交叉验证 |
+| `splat_preview.py` | Blender `-b --python` | 3DGS ply → 八面体代理 + 俯视正交图，用于粗对齐 |
 | `calib_verify.py` | 系统 Python | 3D→2D 重投影误差；输出 median/p95；**先过这个再谈别的** |
 | `refview_pick.py` | 系统 Python | 夹角/距离/拉普拉斯清晰度/覆盖率四项加权；约束求解 |
 | `batch_edge_compare.py` | 系统 Python | 调 `edge_compare.make_3panel_edge_compare`，汇总成表 |
@@ -589,7 +612,26 @@ findings 引用 `renders/...png`，但 renders 不入库 → PR 里看不到图�
 
 ---
 
-## 12. 待确认
+## 12. 当前进度
+
+| 阶段 | 状态 | 说明 |
+|---|---|---|
+| git 仓库 | ✅ 完成 | `git init -b main`，首个提交 `9ae7ecd` |
+| `.gitignore` / `.gitattributes` | ✅ 完成 | 入库边界已用 `git check-ignore` 实测 |
+| `docs/PLAN.md` | ✅ 完成 | 仓库内权威版本 |
+| `docs/ENV_NOTES.md` | ✅ 完成 | Blender 5.2 限制、双环境、gsplat 坑、ply 约定 |
+| `AGENTS.md` | ✅ 完成 | 硬约束与已确立决定，供后续会话直接读 |
+| 渲染链路（M1 前置） | ✅ 完成 | gsplat 出图 + 双渲染器构图一致性已验证 |
+| `tools/` | 🟡 部分 | 已有 preview / render_gpu / render_cpu / blender_cam_render；缺 matchcam、calib_verify、refview、gate、metrics 等 |
+| 目录骨架 | ⬜ 未开始 | `template/`、`.opencode/skills/`、`scenes/<name>/…` |
+| 上游 5 工具抄入 + 修补 | ⬜ 未开始 | assemble/bvh/edge_compare/ply_tomography/scene_helpers |
+| `opencode.json` + 8 个 skill | ⬜ 未开始 | 依赖前两项 |
+| M2 参考与清点 | ⬜ 未开始 | refview_pick、slab_overlay |
+| M3–M5 | ⬜ 未开始 | 见 §9 |
+
+---
+
+## 13. 待确认
 
 1. **目标场景**是什么（室内工位 / 展厅 / 单件产品）？这决定 inventory 粒度与 zone 数量，也决定 `match ≥85%` 这类阈值是否合理。
 2. `s2m-build` 是否要一次开多个 zone 并行？我建议**先串行 2 个 zone 验证闭环**，再开并行，否则问题会互相掩盖。
