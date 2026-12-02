@@ -50,9 +50,9 @@ SEAMS = {
     },
     "s.stair_opening": {
         "parts": ["stairs", "shell"],
-        "plane": {"point": [0.0, 1.45, CEILING_Z], "normal": [0.0, 0.0, 1.0]},
+        "plane": {"point": [-1.70, 1.20, CEILING_Z], "normal": [0.0, 0.0, 1.0]},
         "tol_mm": 5.0,
-        "note": "楼梯没入楼梯口的交接；天花需在洞口处切掉，不能穿帮",
+        "note": "楼梯向西升高到顶端，在天花西端开口；洞口 x∈[-2.16,-1.20] y∈[0.75,1.72]",
     },
 }
 

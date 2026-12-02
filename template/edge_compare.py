@@ -117,6 +117,11 @@ def run_batch(batch_path, out_dir):
             edge_thresh=float(it.get("thresh", 32.0)))
         dst = os.path.join(out_dir, "%s_edges.jpg" % pid)
         out.save(dst, quality=94)
+        if med_px != med_px:      # NaN：某一侧完全没有检出边
+            rows.append({"id": pid, "status": "no_edges", "match_pct": 0.0,
+                         "median_px": None, "image": dst})
+            print("  %-20s NO EDGES (match=0) -> %s" % (pid, dst))
+            continue
         rows.append({"id": pid, "status": "ok", "match_pct": round(match_pct, 2),
                      "median_px": round(med_px, 3), "image": dst})
         print("  %-20s match=%5.1f%%  med=%.2fpx -> %s" % (pid, match_pct, med_px, dst))
@@ -125,14 +130,17 @@ def run_batch(batch_path, out_dir):
     ok.sort(key=lambda r: (-r["median_px"], r["match_pct"]))
     summary = os.path.join(out_dir, "summary.json")
     with open(summary, "w", encoding="utf-8") as f:
-        json.dump({"poses": rows, "worst_first": [r["id"] for r in ok]}, f,
-                  ensure_ascii=False, indent=2)
+        json.dump({"poses": rows,
+                   "worst_first": [r["id"] for r in ok],
+                   "no_edges": [r["id"] for r in rows if r["status"] == "no_edges"]},
+                  f, ensure_ascii=False, indent=2)
     if ok:
         med = float(np.median([r["median_px"] for r in ok]))
         worst = ok[0]
         print("\n%d/%d ok | median %.2fpx | worst: %s (%.2fpx)"
               % (len(ok), len(rows), med, worst["id"], worst["median_px"]))
-    print("Summary -> %s" % summary)
+    else:
+        print("\n0/%d ok | 没有任何一帧两侧都检出边" % len(rows))
 
 
 def main():

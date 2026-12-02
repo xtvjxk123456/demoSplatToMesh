@@ -1,0 +1,60 @@
+{
+  "lens": "part",
+  "part": "stairs",
+  "generated_at": "2026-12-03T02:34:16",
+  "scope": "梯段（实体踏步）+ 车木栏杆 + 斜扶手 + 端柱。天花挂饰、门、婴儿车、书桌等属其他 part。",
+  "pose_policy": {
+    "used": [
+      "ref_north_stairs",
+      "ref_overview_se",
+      "ref_overview_nw"
+    ],
+    "reason": "只取该 part 在画面中占主导的机位；其余机位不含该 part 的可比轮廓"
+  },
+  "metrics": {
+    "median_edge_px": 20.88,
+    "match_pct": 13.65,
+    "metric_definition": "对 used 机位取中位数，与 gates.json 的 part 阈值同口径",
+    "per_pose": {
+      "ref_north_stairs": {
+        "status": "ok",
+        "match_pct": 13.65,
+        "median_px": 7.071
+      },
+      "ref_overview_se": {
+        "status": "ok",
+        "match_pct": 16.87,
+        "median_px": 20.881
+      },
+      "ref_overview_nw": {
+        "status": "ok",
+        "match_pct": 7.57,
+        "median_px": 63.0
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "f.part.stairs.001",
+      "severity": "flag",
+      "owner_part": "stairs",
+      "summary": "参考图里含大量非 stairs 内容（挂饰/门/婴儿车），单区 match% 天然偏低",
+      "evidence": [
+        "renders/edges/all/ref_north_stairs_edges.jpg"
+      ],
+      "metric": {},
+      "fix_hint": "不在 stairs 内修；P2-F 全场景复测"
+    },
+    {
+      "id": "f.part.stairs.002",
+      "severity": "note",
+      "owner_part": "stairs",
+      "summary": "梯段受西墙限制约 53°（真实住宅楼梯约 37°），是与参考轮廓对齐后的折中；栏杆为等截面方柱，未做车木收腰造型",
+      "evidence": [
+        "renders/parts/all/ref_north_stairs.png"
+      ],
+      "metric": {},
+      "fix_hint": "若后续要求真实比例，需要引入转角/踏步平台（winder），而不是继续压 tread"
+    }
+  ]
+}

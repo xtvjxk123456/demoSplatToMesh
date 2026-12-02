@@ -3,7 +3,7 @@
   "scene": "playroom",
   "note": "审计与修复分派的唯一权威。键 = part id（= parts/<id>.py），值 = 该 part 负责的 Blender 对象名。P2-D 阶段对象名是预期清单，P2-E 建模后必须与此一致。",
   "owners": {
-    "shell": ["Shell_Floor", "Shell_Ceiling"],
+    "shell": ["Shell_Floor", "Shell_Ceiling", "Shell_Wall_South", "Shell_Wall_North", "Shell_Wall_West", "Shell_Wall_East"],
     "stairs": ["Stairs_Flight", "Stairs_Balustrade"],
     "north_wall": ["North_Door", "North_Wainscot", "North_BlackPanels"],
     "south_wall": ["South_Desk", "South_ShelvesKids", "South_Bookcase", "South_Decals"],

@@ -1,0 +1,54 @@
+{
+  "lens": "part",
+  "part": "west_wall",
+  "generated_at": "2026-12-03T02:34:16",
+  "scope": "封闭双门衣柜（含把手）+ 悬挂婴儿车。",
+  "pose_policy": {
+    "used": [
+      "ref_west_corner",
+      "ref_overview_se"
+    ],
+    "reason": "只取该 part 在画面中占主导的机位；其余机位不含该 part 的可比轮廓"
+  },
+  "metrics": {
+    "median_edge_px": 32.0,
+    "match_pct": 16.87,
+    "metric_definition": "对 used 机位取中位数，与 gates.json 的 part 阈值同口径",
+    "per_pose": {
+      "ref_west_corner": {
+        "status": "ok",
+        "match_pct": 12.16,
+        "median_px": 32.0
+      },
+      "ref_overview_se": {
+        "status": "ok",
+        "match_pct": 16.87,
+        "median_px": 20.881
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "f.part.west_wall.001",
+      "severity": "flag",
+      "owner_part": "west_wall",
+      "summary": "已修正：婴儿车原先与衣柜在 y 上重叠（被埋进柜体），bbox 从 y[-1.21,0.19] 改为 [-0.30,0.50]",
+      "evidence": [
+        "renders/edges/all/ref_west_corner_edges.jpg"
+      ],
+      "metric": {},
+      "fix_hint": "已修；inventory 的 west.stroller bbox 与 notes 同步更新（点云聚类把柜内点并了进来）"
+    },
+    {
+      "id": "f.part.west_wall.002",
+      "severity": "note",
+      "owner_part": "west_wall",
+      "summary": "衣柜门缝用两块薄板表达，把手为竖条；参考图里是内凹长把手",
+      "evidence": [
+        "renders/parts/all/ref_west_corner.png"
+      ],
+      "metric": {},
+      "fix_hint": "P2-F 后换成凹槽+金属条"
+    }
+  ]
+}

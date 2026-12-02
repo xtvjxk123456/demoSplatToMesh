@@ -1,0 +1,54 @@
+{
+  "lens": "part",
+  "part": "east_wall",
+  "generated_at": "2026-12-03T02:34:16",
+  "scope": "窗（窗框+卷帘）与窗下低矮带（只建窗台，暖气罩未确认不建）。",
+  "pose_policy": {
+    "used": [
+      "ref_east_window",
+      "ref_overview_nw"
+    ],
+    "reason": "只取该 part 在画面中占主导的机位；其余机位不含该 part 的可比轮廓"
+  },
+  "metrics": {
+    "median_edge_px": 63.0,
+    "match_pct": 7.57,
+    "metric_definition": "对 used 机位取中位数，与 gates.json 的 part 阈值同口径",
+    "per_pose": {
+      "ref_east_window": {
+        "status": "ok",
+        "match_pct": 6.45,
+        "median_px": 55.322
+      },
+      "ref_overview_nw": {
+        "status": "ok",
+        "match_pct": 7.57,
+        "median_px": 63.0
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "f.part.east_wall.001",
+      "severity": "flag",
+      "owner_part": "east_wall",
+      "summary": "窗洞位置（y -0.90~0.15, z 1.15~2.30）是从 ref_east_window 反推的，未做几何验证",
+      "evidence": [
+        "renders/edges/all/ref_east_window_edges.jpg"
+      ],
+      "metric": {},
+      "fix_hint": "P2-F 用 seam s.east_wall 复核窗框与墙面关系；必要时用点云在 x≈1.72 面上做开洞检测"
+    },
+    {
+      "id": "f.part.east_wall.002",
+      "severity": "note",
+      "owner_part": "east_wall",
+      "summary": "卷帘简化为一块平板，参考图里是有褶皱的布面且下沿略卷",
+      "evidence": [
+        "renders/parts/all/ref_east_window.png"
+      ],
+      "metric": {},
+      "fix_hint": "视觉影响小，排在几何修正之后"
+    }
+  ]
+}

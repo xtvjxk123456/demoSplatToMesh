@@ -12,7 +12,7 @@ MATERIALS = {
     # 建筑面
     "paint.wall_matte": dict(color=(0.84, 0.82, 0.78), roughness=0.88, specular=0.30),
     "paint.ceiling_wood": dict(color=(0.52, 0.36, 0.18), roughness=0.62, specular=0.35),
-    "paint.floor_light": dict(color=(0.80, 0.77, 0.72), roughness=0.55, specular=0.40),
+    "paint.floor_light": dict(color=(0.52, 0.48, 0.43), roughness=0.62, specular=0.40),
     # 白色定制件（门、衣柜、层板、护墙板）
     "paint.joinery_satin": dict(color=(0.88, 0.87, 0.84), roughness=0.50, specular=0.45, coat=0.05),
     "paint.joinery_eggshell": dict(color=(0.90, 0.89, 0.86), roughness=0.62, specular=0.35),

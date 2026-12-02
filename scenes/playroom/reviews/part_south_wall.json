@@ -1,0 +1,60 @@
+{
+  "lens": "part",
+  "part": "south_wall",
+  "generated_at": "2026-12-03T02:34:16",
+  "scope": "壁挂书桌（台面+显示器支臂+屏幕）、儿童漂浮层板、开放书架。贴纸不建几何。",
+  "pose_policy": {
+    "used": [
+      "ref_south_desk",
+      "ref_south_shelves",
+      "ref_overview_nw"
+    ],
+    "reason": "只取该 part 在画面中占主导的机位；其余机位不含该 part 的可比轮廓"
+  },
+  "metrics": {
+    "median_edge_px": 58.18,
+    "match_pct": 8.38,
+    "metric_definition": "对 used 机位取中位数，与 gates.json 的 part 阈值同口径",
+    "per_pose": {
+      "ref_south_desk": {
+        "status": "ok",
+        "match_pct": 13.22,
+        "median_px": 34.0
+      },
+      "ref_south_shelves": {
+        "status": "ok",
+        "match_pct": 8.38,
+        "median_px": 58.181
+      },
+      "ref_overview_nw": {
+        "status": "ok",
+        "match_pct": 7.57,
+        "median_px": 63.0
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "f.part.south_wall.001",
+      "severity": "flag",
+      "owner_part": "south_wall",
+      "summary": "层板与书架是盒体代理，没有书/文件夹/桌游盒，参考图里这些占据了大量边缘",
+      "evidence": [
+        "renders/edges/all/ref_south_shelves_edges.jpg"
+      ],
+      "metric": {},
+      "fix_hint": "P2-E 后续用实例化书本（几套尺寸变体）填充，而不是逐本建模"
+    },
+    {
+      "id": "f.part.south_wall.002",
+      "severity": "note",
+      "owner_part": "south_wall",
+      "summary": "书桌台面 z=1.12–1.16 与参考的台面位置基本吻合（边缘中位 34px）",
+      "evidence": [
+        "renders/parts/all/ref_south_desk.png"
+      ],
+      "metric": {},
+      "fix_hint": "无需调整，等 P2-F 全场景复测"
+    }
+  ]
+}

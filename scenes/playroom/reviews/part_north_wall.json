@@ -1,0 +1,60 @@
+{
+  "lens": "part",
+  "part": "north_wall",
+  "generated_at": "2026-12-03T02:34:16",
+  "scope": "主门（门板+门框）与楼梯下护墙板。黑面板 low confidence，暂不建。",
+  "pose_policy": {
+    "used": [
+      "ref_north_door",
+      "ref_north_stairs",
+      "ref_overview_se"
+    ],
+    "reason": "只取该 part 在画面中占主导的机位；其余机位不含该 part 的可比轮廓"
+  },
+  "metrics": {
+    "median_edge_px": 20.88,
+    "match_pct": 13.65,
+    "metric_definition": "对 used 机位取中位数，与 gates.json 的 part 阈值同口径",
+    "per_pose": {
+      "ref_north_door": {
+        "status": "ok",
+        "match_pct": 4.28,
+        "median_px": 38.471
+      },
+      "ref_north_stairs": {
+        "status": "ok",
+        "match_pct": 13.65,
+        "median_px": 7.071
+      },
+      "ref_overview_se": {
+        "status": "ok",
+        "match_pct": 16.87,
+        "median_px": 20.881
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "f.part.north_wall.001",
+      "severity": "flag",
+      "owner_part": "north_wall",
+      "summary": "门为平板代理，缺少六格压花面板、执手与门轴细节",
+      "evidence": [
+        "renders/edges/all/ref_north_door_edges.jpg"
+      ],
+      "metric": {},
+      "fix_hint": "P2-F 后按 ref_north_door 近景补：压花用凹凸贴图，执手用独立小几何"
+    },
+    {
+      "id": "f.part.north_wall.002",
+      "severity": "flag",
+      "owner_part": "north_wall",
+      "summary": "护墙板高度 1.0m 低于参考（参考图里门左侧面板接近 2m）",
+      "evidence": [
+        "renders/parts/all/ref_north_door.png"
+      ],
+      "metric": {},
+      "fix_hint": "把 WAINSCOT_Z 上限从 1.00 提到 ~1.95，并核对与楼梯的遮挡关系"
+    }
+  ]
+}

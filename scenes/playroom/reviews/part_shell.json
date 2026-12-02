@@ -1,0 +1,124 @@
+{
+  "lens": "part",
+  "part": "shell",
+  "generated_at": "2026-12-03T02:19:19",
+  "scope": "只评 shell 负责的地面/天花/四面墙。楼梯、门、书桌、层板、衣柜、窗属于其他 part，参考图里这些物体的边缘在本轮必然无法匹配——这是 P2-E 单区阶段的预期结果，不是 shell 缺陷；全画面判定在 P2-F 拼装后。",
+  "pose_policy": {
+    "used": [
+      "ref_north_door",
+      "ref_north_stairs",
+      "ref_overview_nw",
+      "ref_overview_se",
+      "ref_south_desk",
+      "ref_west_corner"
+    ],
+    "not_applicable": [
+      "ref_east_window",
+      "ref_south_shelves"
+    ],
+    "reason": "这两个机位是正对墙面的窄视角（fov 42/55），画面内只有单一墙面，地板线与天花都在框外，shell 在该机位不产生轮廓；它们留给 south_wall 与 east_wall 评审。"
+  },
+  "metrics": {
+    "median_edge_px": 146.41,
+    "match_pct": 19.5,
+    "metric_definition": "对 used 机位取中位数（每机位 median_px / match_pct 各取中位数），与 gates.json 的 part 阈值同口径",
+    "per_pose": {
+      "ref_east_window": {
+        "status": "no_edges",
+        "match_pct": 0.0,
+        "median_px": null
+      },
+      "ref_north_door": {
+        "status": "ok",
+        "match_pct": 3.2,
+        "median_px": 146.414
+      },
+      "ref_north_stairs": {
+        "status": "ok",
+        "match_pct": 13.51,
+        "median_px": 115.423
+      },
+      "ref_overview_nw": {
+        "status": "ok",
+        "match_pct": 23.06,
+        "median_px": 91.214
+      },
+      "ref_overview_se": {
+        "status": "ok",
+        "match_pct": 14.61,
+        "median_px": 81.744
+      },
+      "ref_south_desk": {
+        "status": "ok",
+        "match_pct": 19.5,
+        "median_px": 462.0
+      },
+      "ref_south_shelves": {
+        "status": "no_edges",
+        "match_pct": 0.0,
+        "median_px": null
+      },
+      "ref_west_corner": {
+        "status": "ok",
+        "match_pct": 22.05,
+        "median_px": 280.014
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "f.part.shell.001",
+      "severity": "flag",
+      "owner_part": "shell",
+      "summary": "单区阶段边缘匹配远低于阈值：参考图里大量边缘属于其他 part 的几何",
+      "evidence": [
+        "renders/edges/shell/ref_north_stairs_edges.jpg",
+        "renders/edges/shell/ref_overview_se_edges.jpg"
+      ],
+      "metric": {
+        "match_pct": 19.5,
+        "median_edge_px": 146.41,
+        "gate_match_min": 85.0,
+        "gate_median_max": 1.5
+      },
+      "fix_hint": "不在 shell 内修；P2-F 拼上其余 5 个 part 后，用同一批 poses.json 复测"
+    },
+    {
+      "id": "f.part.shell.002",
+      "severity": "note",
+      "owner_part": "shell",
+      "summary": "两个墙面特写机位不产生 shell 轮廓（框内只有单一平面）",
+      "evidence": [
+        "renders/edges/shell/ref_south_shelves_edges.jpg",
+        "renders/edges/shell/ref_east_window_edges.jpg"
+      ],
+      "metric": {
+        "poses": [
+          "ref_east_window",
+          "ref_south_shelves"
+        ]
+      },
+      "fix_hint": "不改机位：它们是 south_wall / east_wall 的评审依据；shell 侧按 not_applicable 处理"
+    },
+    {
+      "id": "f.part.shell.003",
+      "severity": "flag",
+      "owner_part": "shell",
+      "summary": "楼梯口矩形是目视估的（x -0.30~0.90, y 0.85~1.72），尚未被几何验证",
+      "evidence": [
+        "renders/parts/shell/ref_north_stairs.png"
+      ],
+      "metric": {
+        "hole_x": [
+          -0.3,
+          0.9
+        ],
+        "hole_y": [
+          0.85,
+          1.72
+        ]
+      },
+      "fix_hint": "P2-E 建 stairs 后用 seam s.stair_opening 复核；若楼梯从洞口穿帮再调 hole"
+    }
+  ]
+}

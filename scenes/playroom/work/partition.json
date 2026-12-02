@@ -8,7 +8,7 @@
       "file": "parts/shell.py",
       "collection": "shell",
       "zone_frame": "shell",
-      "objects": ["shell.floor", "shell.ceiling_upper_floor"]
+      "objects": ["shell.floor", "shell.ceiling_upper_floor", "shell.wall_south", "shell.wall_north", "shell.wall_west", "shell.wall_east"]
     },
     {
       "id": "stairs",

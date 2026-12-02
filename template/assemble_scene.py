@@ -59,6 +59,9 @@ def main():
     parts_dir = cfg["paths"]["parts_dir"]
     if not os.path.isabs(parts_dir):
         parts_dir = os.path.abspath(parts_dir)
+    # part 之间互相 import（seams / materials）需要 parts 目录在 sys.path
+    if parts_dir not in sys.path:
+        sys.path.insert(0, parts_dir)
     only = set(s.strip() for s in args.only.split(",")) if args.only else None
 
     report = {"parts_dir": parts_dir, "only": sorted(only) if only else None,
