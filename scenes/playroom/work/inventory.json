@@ -1,98 +1,105 @@
 {
   "schema": "inventory/1",
   "scene": "playroom",
-  "note": "第一版草稿。bbox 只在点云聚类能支撑时给出，其余为 null 并注明待 P2-C 近景校正；不要把这些 null 当成已量测。机位见 work/poses_survey.json，图在 renders/survey/。",
+  "note": "第二版：依据 19 个米制机位（work/poses_survey.json）+ 点云聚类复核后的命名。bbox 只给有信心复现的粗框，其余 null 并标为待 P2-C 量测；勿把 null 当已量测。",
+  "scene_kind": "楼梯厅（stair landing），上方为上一层木地板，楼梯口开口",
   "zones": [
-    { "id": "shell", "support": { "type": "plane", "z": 0.0 }, "notes": "地板 / 天花 / 四面墙" },
-    { "id": "north", "support": { "type": "wall", "normal": [0, -1, 0] }, "notes": "y≈1.7 一面：楼梯与主门" },
-    { "id": "south", "support": { "type": "wall", "normal": [0, 1, 0] }, "notes": "y≈-1.7 一面：壁挂书桌、层板、墙面贴纸" },
-    { "id": "west", "support": { "type": "wall", "normal": [1, 0, 0] }, "notes": "x≈-2.1 一面：悬挂婴儿车等低位挂件" },
-    { "id": "east", "support": { "type": "wall", "normal": [-1, 0, 0] }, "notes": "x≈1.7 一面：白色柜体下段" }
+    { "id": "shell", "support": { "type": "plane", "z": 0.0 }, "notes": "地板、天花（= 上层木地板底面）、四面墙" },
+    { "id": "north", "support": { "type": "floor", "z": 0.0 }, "notes": "楼梯与主门所在的一面（y≈1.7）" },
+    { "id": "south", "support": { "type": "wall", "normal": [0, 1, 0] }, "notes": "墙挂书桌 + 儿童层板 + 贴纸（y≈-1.7）" },
+    { "id": "west", "support": { "type": "wall", "normal": [1, 0, 0] }, "notes": "封闭衣柜 + 悬挂婴儿车（x≈-2.1）" },
+    { "id": "east", "support": { "type": "wall", "normal": [-1, 0, 0] }, "notes": "窗与窗台（x≈1.7）" }
   ],
   "objects": [
-    { "id": "shell.floor", "zone": "shell", "support": "floor", "kind": "architecture",
-      "bbox_m": [-2.16, -1.68, 0.0, 1.76, 1.77, 0.02], "confidence": "high",
-      "ref_poses": ["survey_c_front", "survey_top_in"],
-      "notes": "地板近乎纯白，渲染时大面积过曝；几何上平坦，见 z p1=-0.01" },
+    { "id": "shell.floor", "zone": "shell", "support": "ground", "kind": "architecture",
+      "bbox_m": [-2.16, -1.68, -0.02, 1.76, 1.77, 0.02], "confidence": "high",
+      "ref_poses": ["survey_c_front", "close_ceiling_edge"],
+      "notes": "浅色地面；在多数机位严重过曝（见 artefact a.floor_bloom），真实颜色不可信" },
 
-    { "id": "shell.ceiling", "zone": "shell", "support": "walls", "kind": "architecture",
-      "bbox_m": [-2.16, -1.68, 2.55, 1.76, 1.77, 2.73], "confidence": "high",
-      "ref_poses": ["survey_b_corner", "survey_d_back"],
-      "notes": "木板条天花（横向板缝可辨）；天花无独立平面被 RANSAC 命中，高度由墙面跨度推定 2.71±0.1m" },
+    { "id": "shell.ceiling_upper_floor", "zone": "shell", "support": "walls", "kind": "architecture",
+      "bbox_m": [-2.16, -1.68, 2.60, 1.76, 1.77, 2.72], "confidence": "high",
+      "ref_poses": ["close_ceiling_edge", "close_ceiling_up"],
+      "notes": "天花是**上一层的木地板底面**，不是装饰天花；约 2.71m。楼梯口处开口。模型必须自己补一层天花几何（见 artefact a.upper_level_visible）" },
 
-    { "id": "north.stairs", "zone": "north", "support": "floor", "kind": "structure",
+    { "id": "north.staircase", "zone": "north", "support": "floor", "kind": "structure",
       "bbox_m": null, "confidence": "high",
-      "ref_poses": ["survey_c_front", "survey_b_corner"],
-      "notes": "木踏步＋白色侧板（closed stringer），向上消失在天花开口；11~12 级。bbox 待 P2-C" },
+      "ref_poses": ["survey_c_front", "close_ceiling_edge"],
+      "notes": "木踏步 + 白色封闭式斜梁侧板，向上没入楼梯口；约 11~12 级。未逐级量测" },
 
-    { "id": "north.stairs_balustrade", "zone": "north", "support": "stairs", "kind": "structure",
+    { "id": "north.balustrade", "zone": "north", "support": "north.staircase", "kind": "structure",
       "bbox_m": null, "confidence": "high",
-      "ref_poses": ["survey_c_front", "survey_b_corner"],
-      "notes": "纺锤形木栏杆 + 方形扶手 + 顶部车木柱；栏杆与踏步关系清晰，适合做机械 pivot 校核" },
+      "ref_poses": ["close_desk", "survey_c_front", "detail_desk"],
+      "notes": "车木纺锤栏杆 + 方形斜扶手 + 粗车木端柱；栏杆等距（适合做机械 pivot 与阵列校核）" },
 
-    { "id": "north.door", "zone": "north", "support": "wall", "kind": "opening",
+    { "id": "north.door_main", "zone": "north", "support": "wall", "kind": "opening",
       "bbox_m": null, "confidence": "high",
-      "ref_poses": ["survey_c_front", "survey_b_corner"],
-      "notes": "白色平板门，六格压花面板，银色执手；门框与墙体齐平" },
+      "ref_poses": ["survey_c_front", "detail_cabinet"],
+      "notes": "白色平板门，六格压花面板，亮银执手；门框与墙齐平，底部有门槛线" },
 
-    { "id": "north.panel_wainscot", "zone": "north", "support": "wall", "kind": "architecture",
+    { "id": "north.wainscot_panels", "zone": "north", "support": "wall", "kind": "architecture",
       "bbox_m": null, "confidence": "medium",
-      "ref_poses": ["survey_c_front"],
-      "notes": "楼梯下方墙面有白色护墙板/门板式分隔，与门同高" },
+      "ref_poses": ["survey_c_front", "detail_cabinet"],
+      "notes": "门左侧与楼梯下方的白色门板式护墙板，与门同高；无把手（非门）" },
 
-    { "id": "south.wall_desk", "zone": "south", "support": "wall", "kind": "furniture",
-      "bbox_m": [-1.30, -1.90, 0.95, 0.10, -1.56, 1.45], "confidence": "medium",
-      "ref_poses": ["survey_d_back", "detail_desk"],
-      "notes": "壁挂折叠书桌，深棕台面＋黑色走线；台面上有白色毛绒玩具。bbox 由南墙聚类粗估" },
+    { "id": "north.wall_panels_black", "zone": "north", "support": "wall", "kind": "unknown",
+      "bbox_m": null, "confidence": "low",
+      "ref_poses": ["detail_cabinet", "close_desk2"],
+      "notes": "两块黑色长条面板（一在门左、一在书桌下方），表面有栅格/文字感。疑似暖气罩或通风格栅，也可能不是这台机器的实物——P2-C 需正面近景再定" },
 
-    { "id": "south.floating_shelves", "zone": "south", "support": "wall", "kind": "furniture",
-      "bbox_m": [-1.51, -1.90, 1.30, 0.79, -1.56, 2.40], "confidence": "medium",
-      "ref_poses": ["survey_d_back"],
-      "notes": "多层白色窄层板，摆满彩色漫画/绘本；层板数量与层高待近景确认" },
+    { "id": "south.desk_wall_mounted", "zone": "south", "support": "wall", "kind": "furniture",
+      "bbox_m": [-0.30, -1.90, 0.95, 1.10, -1.55, 1.50], "confidence": "high",
+      "ref_poses": ["close_desk2", "close_shelves2", "survey_d_back"],
+      "notes": "壁挂电脑桌：棕色台面、显示器支臂、键盘、黑色走线；台面上方墙面贴着黄色儿童画" },
+
+    { "id": "south.shelves_kids", "zone": "south", "support": "wall", "kind": "furniture",
+      "bbox_m": [0.75, -1.90, 1.25, 1.25, -1.60, 2.45], "confidence": "high",
+      "ref_poses": ["close_shelves2", "survey_d_back"],
+      "notes": "白色窄层板 5 层，放彩色绘本（封面朝外）；与 south.bookcase_open 是两处不同收纳，勿合并" },
+
+    { "id": "south.bookcase_open", "zone": "south", "support": "floor", "kind": "furniture",
+      "bbox_m": [-1.35, -1.90, 0.10, -0.15, -1.55, 2.45], "confidence": "high",
+      "ref_poses": ["close_desk", "close_cabinet"],
+      "notes": "开放书架：顶层文件夹/档案盒，下面几层平装书、桌游盒；与西墙衣柜连成 L 形" },
+
+    { "id": "west.wardrobe_closed", "zone": "west", "support": "floor", "kind": "furniture",
+      "bbox_m": [-2.16, -1.90, 0.0, -1.45, -0.35, 2.45], "confidence": "high",
+      "ref_poses": ["close_stroller2", "survey_b_corner"],
+      "notes": "白色双门封闭衣柜，竖向长把手；底部有红色垫板。**此前第一版误记为东墙柜体，已纠正**" },
+
+    { "id": "west.stroller", "zone": "west", "support": "wall", "kind": "prop",
+      "bbox_m": [-2.16, -1.21, 0.35, -1.52, 0.19, 1.01], "confidence": "high",
+      "ref_poses": ["close_ceiling_edge", "survey_b_corner"],
+      "notes": "婴儿车挂在西墙挂钩上（离地悬空）。真实挂件，不要当 floater 删除；正西方向观察会被楼梯下方雾团遮挡，需从东北侧看" },
 
     { "id": "south.wall_decals", "zone": "south", "support": "wall", "kind": "decor",
       "bbox_m": null, "confidence": "high",
-      "ref_poses": ["survey_d_back", "survey_low"],
-      "notes": "星环/火箭/星球贴纸，平面贴花；建模时用 decal 而非几何体" },
+      "ref_poses": ["close_desk2", "survey_low"],
+      "notes": "火箭/行星/宇航员贴纸，平面贴花；用 decal 贴图，不要做独立几何" },
 
-    { "id": "west.stroller", "zone": "west", "support": "wall", "kind": "prop",
-      "bbox_m": [-2.15, -1.21, 0.35, -1.52, 0.19, 1.01], "confidence": "medium",
-      "ref_poses": ["survey_b_corner"],
-      "notes": "婴儿车挂在西墙（离地悬空，靠墙钩）；这是真实挂件，不要当 floater 删掉" },
-
-    { "id": "east.builtin_base", "zone": "east", "support": "floor", "kind": "furniture",
-      "bbox_m": [0.90, -0.76, 0.03, 1.81, 1.70, 0.75], "confidence": "medium",
-      "ref_poses": ["survey_b_corner", "detail_cabinet"],
-      "notes": "白色柜体下段（疑似整墙定制柜的底座），台面高度 ~0.75m；上段是否通顶待确认" },
-
-    { "id": "east.shelf_books", "zone": "east", "support": "east.builtin_base", "kind": "furniture",
+    { "id": "east.window", "zone": "east", "support": "wall", "kind": "opening",
       "bbox_m": null, "confidence": "medium",
-      "ref_poses": ["survey_d_back"],
-      "notes": "开放书架：书、文件夹、桌游盒；与 south.floating_shelves 是两处不同收纳，勿合并" },
-
-    { "id": "deco.ceiling_garland", "zone": "shell", "support": "ceiling", "kind": "decor",
-      "bbox_m": null, "confidence": "low",
-      "ref_poses": ["survey_b_corner", "survey_low"],
-      "notes": "天花挂着彩色纸质字母片/旗串；疑似装饰挂件，但高处细节在 splat 里模糊" },
-
-    { "id": "deco.alphabet_mat", "zone": "shell", "support": "unknown", "kind": "decor",
-      "bbox_m": null, "confidence": "low",
       "ref_poses": ["survey_low"],
-      "notes": "彩色字母泡沫垫出现在画面顶部；无法确认是贴在天花、挂在栏杆上，还是上层空间泄漏。P2-C 必须近景核实后再决定建不建" },
+      "notes": "东墙窗，米色卷帘/帘布半掩；窗下有一条浅色窗台。边框细节在 splat 里偏糊" },
 
-    { "id": "deco.toys_top", "zone": "shell", "support": "unknown", "kind": "prop",
-      "bbox_m": null, "confidence": "low",
-      "ref_poses": ["survey_b_corner", "survey_d_back"],
-      "notes": "天花高度一带的小玩具/玩偶；支撑关系不明（可能放在高位层板或柜顶）" }
+    { "id": "east.sill_low_band", "zone": "east", "support": "wall", "kind": "unknown",
+      "bbox_m": [0.95, -0.70, 0.03, 1.75, 1.65, 0.75], "confidence": "low",
+      "ref_poses": ["close_eastlow", "survey_low"],
+      "notes": "东墙下段一条低矮体（点云聚类 x[0.90,1.81] z[0,0.75]），近景只见普通墙面 + 窗台，未见柜体。疑似窗台/暖气罩 + 过曝，待 P2-C 确认" }
   ],
   "artefacts": [
-    { "id": "a.floater_white_blobs", "kind": "floater", "zone": "shell",
-      "notes": "地板中部一团白色半透明团块，多个视角下位置/形状不一致（survey_c_front / survey_top_in / detail_floor）。**不要建模**；P2-C 近景若确认为实物（如花瓶）再改登记" },
-    { "id": "a.floater_yellow_cloud", "kind": "floater", "zone": "north",
-      "notes": "楼梯上方一大团橙黄色雾状体，形状不成实；疑似训练 floater" },
-    { "id": "a.bloom_floor", "kind": "unknown", "zone": "shell",
-      "notes": "地板在多数机位严重过曝成纯白（尤其近景 detail_floor），是 splat 的高光/曝光产物，不是材质本身；模型材质不要照抄纯白" },
-    { "id": "a.shadow_under_stair", "kind": "shadow", "zone": "north",
-      "notes": "楼梯下方暗部为环境遮蔽，不是几何；勿按其轮廓建模" }
+    { "id": "a.upper_level_visible", "kind": "unknown", "zone": "shell",
+      "notes": "**关键**：透过楼梯口能看到上一层的木地板、彩虹条纹地毯、字母泡沫垫、玩具车、红色懒人沙发。这些**属于上层空间，不是本房间内容**，不得在本场景建模；本场景只需补自己的天花与楼梯口" },
+
+    { "id": "a.floater_yellow_ellipsoid", "kind": "floater", "zone": "north",
+      "notes": "楼梯上方悬空的黄色/橙色椭球团，无支撑、边界光滑、不随视角改变解释（close_ceiling_edge 里看清是独立团块）。确认是训练 floater，勿建模" },
+
+    { "id": "a.floater_white_blob", "kind": "floater", "zone": "south",
+      "notes": "地面中部的白色杯状/花状团块，1.4m 近距离仍糊，而同一帧 2~3m 的婴儿车清晰 → 是重建未收敛，不是景深。勿建模" },
+
+    { "id": "a.floor_bloom", "kind": "unknown", "zone": "shell",
+      "notes": "地板在多数机位过曝成纯白，属 splat 高光/曝光产物；模型材质不要照抄纯白" },
+
+    { "id": "a.ao_under_stairs", "kind": "shadow", "zone": "north",
+      "notes": "楼梯下与踏步间的暗部为环境遮蔽，不是几何" }
   ]
 }
