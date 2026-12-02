@@ -1,0 +1,98 @@
+{
+  "schema": "inventory/1",
+  "scene": "playroom",
+  "note": "第一版草稿。bbox 只在点云聚类能支撑时给出，其余为 null 并注明待 P2-C 近景校正；不要把这些 null 当成已量测。机位见 work/poses_survey.json，图在 renders/survey/。",
+  "zones": [
+    { "id": "shell", "support": { "type": "plane", "z": 0.0 }, "notes": "地板 / 天花 / 四面墙" },
+    { "id": "north", "support": { "type": "wall", "normal": [0, -1, 0] }, "notes": "y≈1.7 一面：楼梯与主门" },
+    { "id": "south", "support": { "type": "wall", "normal": [0, 1, 0] }, "notes": "y≈-1.7 一面：壁挂书桌、层板、墙面贴纸" },
+    { "id": "west", "support": { "type": "wall", "normal": [1, 0, 0] }, "notes": "x≈-2.1 一面：悬挂婴儿车等低位挂件" },
+    { "id": "east", "support": { "type": "wall", "normal": [-1, 0, 0] }, "notes": "x≈1.7 一面：白色柜体下段" }
+  ],
+  "objects": [
+    { "id": "shell.floor", "zone": "shell", "support": "floor", "kind": "architecture",
+      "bbox_m": [-2.16, -1.68, 0.0, 1.76, 1.77, 0.02], "confidence": "high",
+      "ref_poses": ["survey_c_front", "survey_top_in"],
+      "notes": "地板近乎纯白，渲染时大面积过曝；几何上平坦，见 z p1=-0.01" },
+
+    { "id": "shell.ceiling", "zone": "shell", "support": "walls", "kind": "architecture",
+      "bbox_m": [-2.16, -1.68, 2.55, 1.76, 1.77, 2.73], "confidence": "high",
+      "ref_poses": ["survey_b_corner", "survey_d_back"],
+      "notes": "木板条天花（横向板缝可辨）；天花无独立平面被 RANSAC 命中，高度由墙面跨度推定 2.71±0.1m" },
+
+    { "id": "north.stairs", "zone": "north", "support": "floor", "kind": "structure",
+      "bbox_m": null, "confidence": "high",
+      "ref_poses": ["survey_c_front", "survey_b_corner"],
+      "notes": "木踏步＋白色侧板（closed stringer），向上消失在天花开口；11~12 级。bbox 待 P2-C" },
+
+    { "id": "north.stairs_balustrade", "zone": "north", "support": "stairs", "kind": "structure",
+      "bbox_m": null, "confidence": "high",
+      "ref_poses": ["survey_c_front", "survey_b_corner"],
+      "notes": "纺锤形木栏杆 + 方形扶手 + 顶部车木柱；栏杆与踏步关系清晰，适合做机械 pivot 校核" },
+
+    { "id": "north.door", "zone": "north", "support": "wall", "kind": "opening",
+      "bbox_m": null, "confidence": "high",
+      "ref_poses": ["survey_c_front", "survey_b_corner"],
+      "notes": "白色平板门，六格压花面板，银色执手；门框与墙体齐平" },
+
+    { "id": "north.panel_wainscot", "zone": "north", "support": "wall", "kind": "architecture",
+      "bbox_m": null, "confidence": "medium",
+      "ref_poses": ["survey_c_front"],
+      "notes": "楼梯下方墙面有白色护墙板/门板式分隔，与门同高" },
+
+    { "id": "south.wall_desk", "zone": "south", "support": "wall", "kind": "furniture",
+      "bbox_m": [-1.30, -1.90, 0.95, 0.10, -1.56, 1.45], "confidence": "medium",
+      "ref_poses": ["survey_d_back", "detail_desk"],
+      "notes": "壁挂折叠书桌，深棕台面＋黑色走线；台面上有白色毛绒玩具。bbox 由南墙聚类粗估" },
+
+    { "id": "south.floating_shelves", "zone": "south", "support": "wall", "kind": "furniture",
+      "bbox_m": [-1.51, -1.90, 1.30, 0.79, -1.56, 2.40], "confidence": "medium",
+      "ref_poses": ["survey_d_back"],
+      "notes": "多层白色窄层板，摆满彩色漫画/绘本；层板数量与层高待近景确认" },
+
+    { "id": "south.wall_decals", "zone": "south", "support": "wall", "kind": "decor",
+      "bbox_m": null, "confidence": "high",
+      "ref_poses": ["survey_d_back", "survey_low"],
+      "notes": "星环/火箭/星球贴纸，平面贴花；建模时用 decal 而非几何体" },
+
+    { "id": "west.stroller", "zone": "west", "support": "wall", "kind": "prop",
+      "bbox_m": [-2.15, -1.21, 0.35, -1.52, 0.19, 1.01], "confidence": "medium",
+      "ref_poses": ["survey_b_corner"],
+      "notes": "婴儿车挂在西墙（离地悬空，靠墙钩）；这是真实挂件，不要当 floater 删掉" },
+
+    { "id": "east.builtin_base", "zone": "east", "support": "floor", "kind": "furniture",
+      "bbox_m": [0.90, -0.76, 0.03, 1.81, 1.70, 0.75], "confidence": "medium",
+      "ref_poses": ["survey_b_corner", "detail_cabinet"],
+      "notes": "白色柜体下段（疑似整墙定制柜的底座），台面高度 ~0.75m；上段是否通顶待确认" },
+
+    { "id": "east.shelf_books", "zone": "east", "support": "east.builtin_base", "kind": "furniture",
+      "bbox_m": null, "confidence": "medium",
+      "ref_poses": ["survey_d_back"],
+      "notes": "开放书架：书、文件夹、桌游盒；与 south.floating_shelves 是两处不同收纳，勿合并" },
+
+    { "id": "deco.ceiling_garland", "zone": "shell", "support": "ceiling", "kind": "decor",
+      "bbox_m": null, "confidence": "low",
+      "ref_poses": ["survey_b_corner", "survey_low"],
+      "notes": "天花挂着彩色纸质字母片/旗串；疑似装饰挂件，但高处细节在 splat 里模糊" },
+
+    { "id": "deco.alphabet_mat", "zone": "shell", "support": "unknown", "kind": "decor",
+      "bbox_m": null, "confidence": "low",
+      "ref_poses": ["survey_low"],
+      "notes": "彩色字母泡沫垫出现在画面顶部；无法确认是贴在天花、挂在栏杆上，还是上层空间泄漏。P2-C 必须近景核实后再决定建不建" },
+
+    { "id": "deco.toys_top", "zone": "shell", "support": "unknown", "kind": "prop",
+      "bbox_m": null, "confidence": "low",
+      "ref_poses": ["survey_b_corner", "survey_d_back"],
+      "notes": "天花高度一带的小玩具/玩偶；支撑关系不明（可能放在高位层板或柜顶）" }
+  ],
+  "artefacts": [
+    { "id": "a.floater_white_blobs", "kind": "floater", "zone": "shell",
+      "notes": "地板中部一团白色半透明团块，多个视角下位置/形状不一致（survey_c_front / survey_top_in / detail_floor）。**不要建模**；P2-C 近景若确认为实物（如花瓶）再改登记" },
+    { "id": "a.floater_yellow_cloud", "kind": "floater", "zone": "north",
+      "notes": "楼梯上方一大团橙黄色雾状体，形状不成实；疑似训练 floater" },
+    { "id": "a.bloom_floor", "kind": "unknown", "zone": "shell",
+      "notes": "地板在多数机位严重过曝成纯白（尤其近景 detail_floor），是 splat 的高光/曝光产物，不是材质本身；模型材质不要照抄纯白" },
+    { "id": "a.shadow_under_stair", "kind": "shadow", "zone": "north",
+      "notes": "楼梯下方暗部为环境遮蔽，不是几何；勿按其轮廓建模" }
+  ]
+}
