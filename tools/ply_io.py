@@ -126,6 +126,92 @@ def sh_dc_to_rgb(dc):
     return np.clip(SH_C0 * np.asarray(dc, np.float32) + 0.5, 0.0, 1.0)
 
 
+def orientation_candidates(points, max_points=60000, max_planes=8, seed=0,
+                           tol_frac=0.004, include_axes=True):
+    """生成候选朝向：每个强平面法向 → 转到 Z-up 的旋转；另加三个轴对齐方案。
+
+    去重规则：法向夹角 < ~3° 视为同一候选。返回按「平面支持度」降序的列表。
+    """
+    pts = np.asarray(points, np.float32)
+    if len(pts) > max_points:
+        rng = np.random.default_rng(seed)
+        pts = pts[rng.choice(len(pts), max_points, replace=False)]
+
+    diag = float(np.linalg.norm(np.percentile(pts, 99, axis=0) - np.percentile(pts, 1, axis=0)))
+    tol = max(1e-6, tol_frac * diag)
+
+    cands, seen = [], []
+
+    def add(normal, source, frac):
+        v = np.asarray(normal, np.float64)
+        v = v / max(1e-12, np.linalg.norm(v))
+        if any(abs(float(np.dot(v, s))) > 0.9986 for s in seen):   # ~3°
+            return
+        seen.append(v)
+        R = rotation_from_up_vector(v)
+        cands.append({"id": len(cands), "source": source, "normal": [float(t) for t in v],
+                      "support": float(frac),
+                      "rotation": [[float(t) for t in row] for row in R]})
+
+    for pl in _ransac_planes(pts, tol, seed=seed, max_planes=max_planes):
+        add(pl["normal"], "plane", pl["frac"])
+
+    if include_axes:
+        for ax in ([0.0, 0.0, 1.0], [0.0, 1.0, 0.0], [1.0, 0.0, 0.0]):
+            add(ax, "axis", 0.0)
+
+    return cands
+
+
+def check_alignment(points_zup, max_points=60000, seed=0, tol_frac=0.004):
+    """对齐闸门：判断给定点云是否已经处于「Z 向上」的房间坐标系。
+
+    四条信号（任一不过即 fail）：
+      1. 至少 1 个近水平强平面（|nz|>0.95，支持度>=5%）—— 地面/天花
+      2. 至少 2 个近垂直强平面（|nz|<0.2，支持度>=2%）—— 墙面；这条抓「把墙当地面」
+      3. 该水平平面应位于质量底部（上方点占比 >=55%）—— 抓上下颠倒
+      4. 净高/footprint 的合理性需要尺度，单独由 detect_scale 判定
+    """
+    pts = np.asarray(points_zup, np.float32)
+    if len(pts) > max_points:
+        rng = np.random.default_rng(seed)
+        pts = pts[rng.choice(len(pts), max_points, replace=False)]
+
+    diag = float(np.linalg.norm(np.percentile(pts, 99, axis=0) - np.percentile(pts, 1, axis=0)))
+    tol = max(1e-6, tol_frac * diag)
+    planes = _ransac_planes(pts, tol, seed=seed, max_planes=8)
+
+    horiz = [p for p in planes if abs(float(p["normal"][2])) > 0.95 and p["frac"] >= 0.05]
+    vert = [p for p in planes if abs(float(p["normal"][2])) < 0.20 and p["frac"] >= 0.02]
+    h_support = max((p["frac"] for p in horiz), default=0.0)
+
+    above = None
+    if horiz:
+        pl = max(horiz, key=lambda p: p["frac"])
+        nz = float(pl["normal"][2])
+        z_plane = -float(pl["offset"]) / (nz if abs(nz) > 1e-9 else 1.0)
+        above = float((pts[:, 2] > z_plane).mean())
+
+    reasons = []
+    if not horiz:
+        reasons.append("no strong horizontal plane (floor/ceiling)")
+    if len(vert) < 2:
+        reasons.append("fewer than 2 vertical planes (walls) — likely the wall was taken as floor")
+    if above is not None and above < 0.55:
+        reasons.append("mass sits below the horizontal plane — up/down flipped")
+
+    return {
+        "pass": not reasons,
+        "reasons": reasons,
+        "horizontal_planes": len(horiz),
+        "vertical_planes": len(vert),
+        "horizontal_support": float(h_support),
+        "mass_above_floor": above,
+        "planes": [{"normal": [float(v) for v in p["normal"]], "frac": float(p["frac"])}
+                   for p in planes],
+    }
+
+
 def resolve_up_rotation(up="auto", up_vector=None, points=None):
     """统一的上方向解析：返回 (R, label, info)，R 把原始点云旋到 Z-up。
 

@@ -1,0 +1,29 @@
+{
+  "scene_name": "_template",
+  "description": "复制到 scenes/<scene>/scene_config.json 后改路径。只有 ply 的输入形态（见 AGENTS.md §2）。",
+  "paths": {
+    "splat_ply": "scenes/_template/data/splat.ply",
+    "parts_dir": "scenes/_template/parts",
+    "textures_dir": "scenes/_template/textures",
+    "output_blend": "scenes/_template/scene.blend",
+    "renders_dir": "scenes/_template/renders"
+  },
+  "coordinate_system": {
+    "ply_up_axis": "Z",
+    "room_yaw_deg": 0.0,
+    "support_datums_z": { "floor": 0.0, "ceiling": 2.6 },
+    "up_rotation": [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+    "zone_frames": {
+      "room": { "origin": [0, 0, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 }
+    }
+  },
+  "render": {
+    "engine": "CYCLES",
+    "device": "AUTO",
+    "samples_preview": 16,
+    "samples_hero": 64,
+    "resolution": [1080, 1080],
+    "bounces": { "max": 6, "diffuse": 4, "glossy": 3, "transmission": 6, "transparent_max": 16 },
+    "color_management": { "view_transform": "AgX", "look": "AgX - Medium High Contrast", "exposure": 0.0 }
+  }
+}

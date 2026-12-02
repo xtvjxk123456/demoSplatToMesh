@@ -1,0 +1,31 @@
+{
+  "_comment": "闸门阈值。改这里一处即全局生效；gate_check.py --policy 可覆盖。",
+  "alignment": {
+    "require_horizontal_planes_min": 1,
+    "require_vertical_planes_min": 2,
+    "horizontal_support_min": 0.05,
+    "mass_above_floor_min": 0.55
+  },
+  "inventory": {
+    "require_every_object_has_zone": true,
+    "min_objects": 1,
+    "max_low_confidence_ratio": 0.35
+  },
+  "part": {
+    "median_edge_px_max": 1.5,
+    "match_pct_min": 85.0,
+    "block_max": 0
+  },
+  "assemble": {
+    "load_failures_max": 0,
+    "seam_deviation_mm_max": 2.0
+  },
+  "audit": {
+    "block_max": 0,
+    "flag_must_decrease_across_waves": true
+  },
+  "converge": {
+    "max_waves": 6,
+    "no_improve_waves_to_stop": 2
+  }
+}

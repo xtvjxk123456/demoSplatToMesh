@@ -26,6 +26,11 @@ import torch
 
 from gsplat import rasterization
 
+sys_path_tools = os.path.dirname(os.path.abspath(__file__))
+if sys_path_tools not in __import__("sys").path:
+    __import__("sys").path.insert(0, sys_path_tools)
+import ply_io
+
 
 def open_ply_memmap(ply_path):
     types = {"float": "<f4", "float32": "<f4", "double": "<f8", "float64": "<f8",
@@ -57,15 +62,18 @@ def up_matrix(ply_up):
     return np.eye(3, dtype=np.float64)
 
 
-def load_splats(ply_path, ply_up="Y", device="cuda"):
-    """返回 gsplat 需要的 carries: means/quats/scales/opacities/colors(SH, (N,K,3))."""
+def load_splats(ply_path, ply_up="Y", up_vector=None, device="cuda"):
+    """返回 gsplat 需要的 carries。up_vector 优先于 ply_up（支持任意倾斜模型）。"""
     arr = open_ply_memmap(ply_path)
     names = arr.dtype.names or ()
     for k in ("x", "y", "z", "scale_0", "scale_1", "scale_2", "opacity"):
         if k not in names:
             raise ValueError("Not a 3DGS ply, missing %r" % k)
 
-    R_up = up_matrix(ply_up)
+    if up_vector:
+        R_up = ply_io.rotation_from_up_vector([float(v) for v in up_vector.split(",")])
+    else:
+        R_up = up_matrix(ply_up)
     Rq_wxyz = arr["rot_0"], arr["rot_1"], arr["rot_2"], arr["rot_3"] if all(
         k in names for k in ("rot_0", "rot_1", "rot_2", "rot_3")) else None
 
@@ -194,6 +202,7 @@ def parse_args():
     p.add_argument("--res", type=int, default=1024)
     p.add_argument("--scale", type=float, default=1.0)
     p.add_argument("--ply-up", default="Y", choices=["Y", "Z"])
+    p.add_argument("--up-vector", default=None, help="任意上方向 x,y,z（优先级高于 --ply-up）")
     p.add_argument("--bg", default="0,0,0")
     return p.parse_args()
 
@@ -204,7 +213,7 @@ def main():
 
     bg = tuple(float(v) for v in args.bg.split(","))
     print("Loading %s ..." % args.ply)
-    splats = load_splats(args.ply, ply_up=args.ply_up)
+    splats = load_splats(args.ply, ply_up=args.ply_up, up_vector=args.up_vector)
     print("Loaded %d gaussians, SH degree %d" % (splats["count"], int(round(math.sqrt(splats["colors"].shape[1]))) - 1))
 
     if args.cameras:
