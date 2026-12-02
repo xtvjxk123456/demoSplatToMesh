@@ -35,31 +35,27 @@
 3. **米制尺度未知**。3DGS 是 up-to-scale 的，`scene_config` 里的 `floor_z`、`ceiling_z`、
    `zone_frames` 必须从几何推定 + **人工确认**，并把来源与不确定度写进 `calibration.json`。
    不允许假装尺度已知。
-4. **上轴未知**。同一个 ply 文件，上轴判断错就整张图是斜的（实测：同一份数据 Y-up 看成垃圾、
-   Z-up 才恢复平面图）。必须显式声明 `--ply-up`，不允许用默认值蒙。
+4. **上方向未知，而且可能是任意朝向**。3DGS 的世界系来自 COLMAP，是任意朝向的：
+   实测 playroom 的地面法向与坐标轴差 **22.9°**，所以「Y-up / Z-up 二选一」**不够用**，
+   必须支持任意上方向（`--up-vector` / 主导平面法向 → 旋转到 +Z）。
+   工具在判不准时必须**失败并要求人工确认**，不许用默认值蒙。
+   （实测该夹具的 RANSAC 平面判定不稳定：取不同子集时命中的是地面或墙面，因此自动判定
+   仍需人工用正交视图复核。）
 5. **细节判读要诚实降级**。上游明确说"新渲染视角会糊、会飘团块，原始拍摄位姿最锐"，
    而我们恰恰没有原始位姿——这是无法回避的限制，评审时必须把"看不清"记为不确定，不能编。
 
 ---
 
-## 3. 环境事实（全部实测，不要重新猜）
+## 3. 环境事实（会改变行为的部分，完整细节见 `docs/ENV_NOTES.md`）
 
-| 项 | 事实 |
-|---|---|
-| Blender | **5.2.2 LTS**，`C:\software\blender-5.2.2-windows-x64\blender.exe`，内置 Python 3.13.13 |
-| Blender 的 3DGS 导入 | **没有**。原生导入需要 5.3+ |
-| 陷阱 | 把 3DGS ply 拖进 5.2 **不报错**（返回 `{'FINISHED'}`），但得到 **0 面、0 材质**的空壳；高斯属性只被保留成通用 mesh attribute |
-| GPU | RTX 3060 12GB，CUDA 可用 |
-| 系统 Python | 3.13.12（miniconda base）：numpy 2.4.6、scipy、pillow 13.0.0、numba 0.68.1 |
-| 渲染环境 | conda `s2m310`：Python 3.10.22 + torch 2.4.1+cu124 + gsplat 1.5.3+pt24cu124 |
-| nvcc | **没有**（无 CUDA toolkit）→ gsplat 的源码包无法 JIT 编译 |
-| gsplat 预编译 wheel | 只有 **cp310** → 系统 3.13 装不上，必须用 s2m310 |
-| wheel 真地址 | 在 **GitHub Releases**；`https://docs.gsplat.studio/whl/gsplat/` 只是索引页，直接拼该域名会 404 |
-| Brush CLI | **只能训练，不能离线渲染**（源码写死 `Only training is supported in the CLI`） |
-
-渲染/图像任务必须用对环境的解释器：
-- 出参考图：`C:\Users\net02\AppData\Local\miniconda3\envs\s2m310\python.exe tools/splat_render_gpu.py ...`
-- 图像分析 / 点云切片 / 闸门：系统 `python`
+- **Blender 5.2.2**（`C:\software\blender-5.2.2-windows-x64\blender.exe`）**没有 3DGS 导入**；
+  把 3DGS ply 拖进去不报错，但得到 0 面空壳。高保真查看必须走 gsplat。
+- **两套解释器，不能混用**：系统 `python`（3.13）跑图像/切片/闸门；
+  `conda s2m310` 的 `python.exe`（3.10 + torch 2.4.1+cu124 + gsplat 1.5.3+pt24cu124）跑渲染。
+  原因：gsplat 预编译 wheel 只有 cp310，且本机无 nvcc 无法 JIT。
+- **Brush CLI 只能训练，不能离线渲染**。
+- **环境由脚本自动初始化**（`tools/bootstrap_env.py`），支持在线直装与离线 `--wheels DIR`
+  两种模式；skill 调用它，不要求使用者手工照文档敲命令。
 
 ---
 
@@ -130,7 +126,11 @@
 
 ## 8. 已知缺口（别当成已完成）
 
-- `tools/splat_preview.py`：上轴仍需人工指定；`drop_large` 应默认开启；半径应改为几何平均。
+- **上方向与尺度**：已实现「主导平面法向 → 任意旋转」和「地面-天花高度 → 缩放候选」，
+  但实测在该夹具上不可靠：RANSAC 命中地面还是墙面取决于点云子集；且该 ply 的
+  **天花板在 7k iteration 时未被重建**（只找到 1 个平面），所以无法从高度定尺度。
+  → 待解决：多锚点尺度（footprint 宽度、已知物体尺寸）与「候选朝向出图 + 人工选择」模式。
+- `tools/detect_scale.py`：目前只能给候选，`chosen` 必须由人回填；无可信锚点时只告警不给数字。
 - 上游 5 个工具尚未抄入，且需要三处修补：`assemble_scene` 加 `--only`/异常隔离、
   `bvh_audit` 加 `--json`/owner、`edge_compare` 加 batch。
 - `opencode.json`（builder / reviewer agent 与权限）未建。

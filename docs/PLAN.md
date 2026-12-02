@@ -42,19 +42,23 @@
 
 ### 1.2 依赖安装（M0 一次性，已落地）
 
-**两套环境，不是冗余**（原因与踩坑详见 `docs/ENV_NOTES.md`）：
+**两套环境，不是冗余**（原因与踩坑详见 `docs/ENV_NOTES.md`）。**用脚本初始化，不手工敲命令**：
 
 ```bash
-# 系统 Python 3.13：图像工具 / 点云切片 / 闸门检查
-python -m pip install --upgrade pillow scipy numba
-
-# 渲染环境（gsplat 预编译 wheel 只有 cp310，系统 3.13 装不上；且无 nvcc 无法 JIT 编译）
-conda create -n s2m310 python=3.10 -y
-& "$env:LOCALAPPDATA\miniconda3\envs\s2m310\python.exe" -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu124
-& "$env:LOCALAPPDATA\miniconda3\envs\s2m310\python.exe" -m pip install "https://github.com/nerfstudio-project/gsplat/releases/download/v1.5.3/gsplat-1.5.3%2Bpt24cu124-cp310-cp310-win_amd64.whl"
+python tools/bootstrap_env.py                  # 在线：缺什么补什么（幂等）
+python tools/bootstrap_env.py --check-only      # 只体检
+python tools/bootstrap_env.py --wheels D:\wheels  # 离线：只从本地 wheel 目录装
 ```
 
+脚本做的事：
+- 系统 Python 3.13：numpy / scipy / pillow / numba（图像、切片、闸门）
+- conda `s2m310`（Python 3.10）：torch 2.4.1+cu124 + gsplat 1.5.3+pt24cu124（渲染）
+- 结束时校验 `torch.cuda.is_available()`，并打印渲染调用示例
+
 Blender 侧不装包，只用 `bpy` + `mathutils` + 内置 numpy。
+
+> 离线交付形态的结论：**不需要人工准备 conda pack**。bootstrap 支持 `--wheels` 模式，
+> 交付清单里带上 wheels 目录即可；`skill` 负责调用它。
 
 ### 1.3 渲染路线（已定稿，替代原计划的「自己写光栅化」）
 
@@ -245,12 +249,18 @@ splat_to_model/
   1. 校验文件齐全；解析 `transforms.json` 的帧数、`fl_x/fl_y/cx/cy/w/h`，chema 校验。
   2. `ply_tomography.py stats` → 上轴、点数、XYZ 的 p01/p50/p99。
   3. 米制校验：用 p01/p99 反推净尺寸，与标准参照（门高 ~2.0m、桌面 0.75m）或实测比对，误差 >5% 直接 fail（整体缩放错是头号坑）。
-  4. 定 `floor_z`（点云 z 的 p01~p02）、`ceiling_z`（p98~p99）、`room_yaw_deg`（俯视切片拟合墙线）。
-  5. 求 `world_from_transforms`：让 transforms 的世界系对上 Blender Z-up + 已定 yaw。
-  6. 写 `scene_config.json` + `calibration.json`。
+  4. **定上方向**：`tools/detect_scale.py` 用迭代 RANSAC 找主导平面，把法向旋到 +Z（任意旋转，
+     不是轴交换——实测地面法向与坐标轴差 22.9°）。判不准时工具**必须失败**，由人用
+     `splat_preview.py --ortho-views` 出的三视图确认后，用 `--up-vector x,y,z` 指定。
+  5. 定 `floor_z`（地面平面位置）、`ceiling_z`、`room_yaw_deg`（俯视切片拟合墙线）。
+  6. 尺度：先量地面→天花的单位高度，再给 `2.4/2.6/2.8/3.0m` 对应的缩放候选，**人工选定**后回填。
+     若天花未重建（实测 7k iteration 的 ply 只有 1 个平面），改用 footprint 宽度或已知物体尺寸作锚点，
+     并如实记录"尺度来源+不确定度"。
+  7. 求 `world_from_transforms`（若未来提供了 transforms.json；当前纯 ply 场景下退化为标定旋转矩阵）。
+  8. 写 `scene_config.json` + `calibration.json`。
 - **产物**：`scene_config.json`、`work/calibration.json`
-- **闸门**：尺寸误差 <5%；`floor_z ∈ [p01,p02]`；世界变换矩阵可逆且行列式 ≈ +1
-- **自动化**：90%（yaw 需人确认一次）
+- **闸门**：尺寸误差 <5%；`floor_z` 与主导平面吻合；旋转矩阵正交且 det=+1；尺度来源已注明
+- **自动化**：90%（上方向与尺度锚点需人确认一次）
 - **skill**：`s2m-intake`
 
 ### P2-B 测绘清点 — `s2m-survey`
@@ -622,7 +632,8 @@ findings 引用 `renders/...png`，但 renders 不入库 → PR 里看不到图�
 | `docs/ENV_NOTES.md` | ✅ 完成 | Blender 5.2 限制、双环境、gsplat 坑、ply 约定 |
 | `AGENTS.md` | ✅ 完成 | 硬约束与已确立决定，供后续会话直接读 |
 | 渲染链路（M1 前置） | ✅ 完成 | gsplat 出图 + 双渲染器构图一致性已验证 |
-| `tools/` | 🟡 部分 | 已有 preview / render_gpu / render_cpu / blender_cam_render；缺 matchcam、calib_verify、refview、gate、metrics 等 |
+| `tools/` | 🟡 部分 | ply_io / preview / render_gpu / render_cpu / blender_cam_render / detect_scale / bootstrap_env；缺 refview、gate、metrics、matchcam |
+| P2-A 标定 | 🟡 部分 | 上方向（任意旋转）与尺度候选已实现；夹具天花板缺失，尺度仍待人工锚点 |
 | 目录骨架 | ⬜ 未开始 | `template/`、`.opencode/skills/`、`scenes/<name>/…` |
 | 上游 5 工具抄入 + 修补 | ⬜ 未开始 | assemble/bvh/edge_compare/ply_tomography/scene_helpers |
 | `opencode.json` + 8 个 skill | ⬜ 未开始 | 依赖前两项 |
