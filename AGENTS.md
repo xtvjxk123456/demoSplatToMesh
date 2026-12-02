@@ -48,11 +48,13 @@
 
 ## 3. 环境事实（会改变行为的部分，完整细节见 `docs/ENV_NOTES.md`）
 
-- **Blender 5.2.2**（`C:\software\blender-5.2.2-windows-x64\blender.exe`）**没有 3DGS 导入**；
+- **Blender 5.3.0**（`D:\software\blender-5.3.0-windows-x64\blender.exe`）**没有 3DGS 导入**；
   把 3DGS ply 拖进去不报错，但得到 0 面空壳。高保真查看必须走 gsplat。
-- **两套解释器，不能混用**：系统 `python`（3.13）跑图像/切片/闸门；
-  `conda s2m310` 的 `python.exe`（3.10 + torch 2.4.1+cu124 + gsplat 1.5.3+pt24cu124）跑渲染。
-  原因：gsplat 预编译 wheel 只有 cp310，且本机无 nvcc 无法 JIT。
+  （5.3.0 实测仍无 splat 算子/无高斯语义的 `wm.ply_import` 参数，别指望升级 Blender 解决，详见 ENV_NOTES §1。）
+- **两套解释器，不能混用**：项目内 `.venv`（3.10）跑图像/切片/闸门；
+  `conda s2m310` 的 `python.exe`（3.10 + torch 2.7.1+cu128 + gsplat 1.5.3 源码编译）跑渲染。
+  原因：本机 RTX 5060 是 Blackwell（sm_120），cu124 内核跑不了；gsplat 的 Windows 预编译 wheel
+  只到 cu124 且只有 cp310，所以必须 cu128 + 源码编译。
 - **Brush CLI 只能训练，不能离线渲染**。
 - **环境由脚本自动初始化**（`tools/bootstrap_env.py`），支持在线直装与离线 `--wheels DIR`
   两种模式；skill 调用它，不要求使用者手工照文档敲命令。

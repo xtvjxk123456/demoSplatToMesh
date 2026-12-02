@@ -21,6 +21,9 @@ import sys
 
 TORCH_VERSION = "2.4.1"
 TORCH_INDEX = "https://download.pytorch.org/whl/cu124"
+# Blackwell（sm_120+）没有 cu124 内核，必须换 cu128 的 torch；gsplat 则只能源码编译
+TORCH_VERSION_MODERN = "2.7.1"
+TORCH_INDEX_MODERN = "https://download.pytorch.org/whl/cu128"
 GSPLAT_SPEC = "gsplat==1.5.3"
 GSPLAT_WHEEL_URL = ("https://github.com/nerfstudio-project/gsplat/releases/download/v1.5.3/"
                     "gsplat-1.5.3%2Bpt24cu124-cp310-cp310-win_amd64.whl")
@@ -47,8 +50,23 @@ def find_conda():
     exe = shutil.which("conda")
     if exe:
         return exe
-    cand = os.path.join(os.environ.get("LOCALAPPDATA", ""), "miniconda3", "Scripts", "conda.exe")
-    return cand if os.path.exists(cand) else None
+    # 常见安装位置：%LOCALAPPDATA%\miniconda3 与 %USERPROFILE%\miniconda3
+    for base in (os.environ.get("LOCALAPPDATA", ""), os.environ.get("USERPROFILE", "")):
+        cand = os.path.join(base, "miniconda3", "Scripts", "conda.exe")
+        if base and os.path.exists(cand):
+            return cand
+    return None
+
+
+def gpu_compute_major():
+    """首块显卡的 compute capability 主版本号；查不到返回 None。"""
+    ok, out = run(["nvidia-smi", "--query-gpu=compute_cap", "--format=csv,noheader"], quiet=True)
+    if not ok:
+        return None
+    try:
+        return int(float(out.strip().splitlines()[0]))
+    except Exception:
+        return None
 
 
 def env_python(conda, name):
@@ -117,22 +135,34 @@ def ensure_render_env(args, conda):
 
 
 def ensure_render_pkgs(args, py):
-    print("[3/3] 渲染依赖: torch %s+cu124, %s" % (TORCH_VERSION, GSPLAT_SPEC))
+    arch = gpu_compute_major()
+    modern = arch is not None and arch >= 12        # Blackwell: cu124 内核不存在
+    torch_pin = TORCH_VERSION_MODERN if modern else TORCH_VERSION
+    torch_index = TORCH_INDEX_MODERN if modern else TORCH_INDEX
+    print("[3/3] 渲染依赖: torch %s, %s" % (torch_pin, GSPLAT_SPEC))
 
     ok, ver = py_check(py, "import torch;print(torch.__version__)")
-    torch_ok = ok and ver.startswith(TORCH_VERSION)
+    torch_ok = ok and ver.startswith(torch_pin)
     if torch_ok:
         print("  torch 已满足: %s" % ver)
     elif args.check_only:
-        print("  torch 缺失或版本不符: %s" % (ver or "missing"))
+        print("  torch 缺失或版本不符: %s (期望 %s)" % (ver or "missing", torch_pin))
+    elif modern:
+        print("  ! 显卡是 Blackwell (sm_%d.0)，预编译的 cu124 路线不可用，已跳过安装。" % arch)
+        print("    见 docs/ENV_NOTES.md §2.1：装 torch %s+cu128，再用 vcvars64 源码编译 gsplat。"
+              % TORCH_VERSION_MODERN)
+        return False
     else:
-        pip_install(py, ["torch==%s" % TORCH_VERSION], wheels=args.wheels, extra_index=TORCH_INDEX)
+        pip_install(py, ["torch==%s" % torch_pin], wheels=args.wheels, extra_index=torch_index)
 
     ok, ver = py_check(py, "import gsplat;print(gsplat.__version__)")
     if ok and ver.startswith("1.5.3"):
         print("  gsplat 已满足: %s" % ver)
     elif args.check_only:
         print("  gsplat 缺失或版本不符: %s" % (ver or "missing"))
+    elif modern:
+        print("  ! Blackwell 没有可用的 gsplat 预编译 wheel，需源码编译（见 docs/ENV_NOTES.md §2.1）。")
+        return False
     else:
         spec = GSPLAT_WHEEL_URL
         if args.wheels:
@@ -142,10 +172,18 @@ def ensure_render_pkgs(args, py):
     if not args.check_only:
         pip_install(py, ["numpy", "pillow"], wheels=args.wheels)
 
-    ok, out = py_check(py, "import torch,gsplat;print(torch.cuda.is_available(),"
-                           "torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'none')")
-    print("  CUDA: %s" % (out or "无法检查"))
-    return ok and out.startswith("True")
+    # 必须真跑一次 kernel：cu124 在 sm_120 上 torch.cuda.is_available() 仍返回 True，
+    # 直到真正启动内核才报 "no kernel image is available"。
+    ok, out = py_check(py, "import torch;a=torch.randn(256,256,device='cuda');print("
+                           "torch.cuda.get_device_name(0), float((a@a).sum()))")
+    if ok:
+        print("  CUDA 内核: %s" % out)
+    else:
+        print("  CUDA 内核不可用（注意 is_available() 可能是假阳性）")
+        tail = out.strip().splitlines()[-1:] if out.strip() else []
+        if tail:
+            print("  %s" % tail[0])
+    return ok and torch_ok
 
 
 def main():

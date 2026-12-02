@@ -1,8 +1,9 @@
 """3DGS .ply 参考图渲染（gsplat CUDA 光栅化）。
 
 环境要求（见 docs/ENV_NOTES.md）:
-  conda env s2m310 (Python 3.10) + torch 2.4.1+cu124 + gsplat 1.5.3+pt24cu124 (win_amd64 预编译)
-  运行: C:\\Users\\net02\\AppData\\Local\\miniconda3\\envs\\s2m310\\python.exe tools/splat_render_gpu.py ...
+  conda env s2m310 (Python 3.10) + torch 2.7.1+cu128 + gsplat 1.5.3（源码编译，CUDA_ARCH 12.0）
+  运行: C:\\Users\\zxq\\miniconda3\\envs\\s2m310\\python.exe tools/splat_render_gpu.py ...
+  （旧机是 torch 2.4.1+cu124 + 预编译 wheel；本机 RTX 5060 是 sm_120，cu124 内核不可用）
 
 相机约定与 tools/splat_render.py、Blender 一致:
   c2w 为 OpenGL 相机系（+X 右, +Y 上, -Z 前），本工具内部转成 gsplat/COLMAP 的 world-to-camera。
