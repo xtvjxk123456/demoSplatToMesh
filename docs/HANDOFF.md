@@ -55,7 +55,7 @@
 | `tools/splat_render.py` | 无 GPU 兜底（numba CPU），自带 `--selftest` |
 | `tools/splat_preview.py` | 八面体代理进 Blender，粗对齐用；`--up auto` 判不准会**主动失败** |
 | `tools/blender_cam_render.py` | 用同一相机参数在 Blender 渲代理图，做双渲染器一致性验证 |
-| `tools/gate_check.py` | 6 阶段闸门（alignment/inventory/part/assemble/audit/converge） |
+| `tools/gate_check.py` | 7 阶段闸门（alignment/inventory/partition/part/assemble/audit/converge） |
 | `tools/metrics_log.py` | `work/metrics.jsonl` 追加/覆盖，带趋势输出 |
 | `tools/bootstrap_env.py` | 幂等环境初始化（在线 / `--wheels` 离线） |
 | `template/*` | 上游 5 工具（已打补丁）+ `scene_helpers.py` + `gates.json` |

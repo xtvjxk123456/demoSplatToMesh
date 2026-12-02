@@ -1,0 +1,53 @@
+{
+  "schema": "partition/1",
+  "scene": "playroom",
+  "note": "一区 = 一个 parts/<id>.py = 一个 collection = 一个 owner。objects 必须与 work/inventory.json 一一对应（由校验脚本检查无重复、无遗漏）。",
+  "parts": [
+    {
+      "id": "shell",
+      "file": "parts/shell.py",
+      "collection": "shell",
+      "zone_frame": "shell",
+      "objects": ["shell.floor", "shell.ceiling_upper_floor"]
+    },
+    {
+      "id": "stairs",
+      "file": "parts/stairs.py",
+      "collection": "stairs",
+      "zone_frame": "stairs",
+      "objects": ["north.staircase", "north.balustrade"]
+    },
+    {
+      "id": "north_wall",
+      "file": "parts/north_wall.py",
+      "collection": "north_wall",
+      "zone_frame": "north_wall",
+      "objects": ["north.door_main", "north.wainscot_panels", "north.wall_panels_black"]
+    },
+    {
+      "id": "south_wall",
+      "file": "parts/south_wall.py",
+      "collection": "south_wall",
+      "zone_frame": "south_wall",
+      "objects": ["south.desk_wall_mounted", "south.shelves_kids", "south.bookcase_open", "south.wall_decals"]
+    },
+    {
+      "id": "west_wall",
+      "file": "parts/west_wall.py",
+      "collection": "west_wall",
+      "zone_frame": "west_wall",
+      "objects": ["west.wardrobe_closed", "west.stroller"]
+    },
+    {
+      "id": "east_wall",
+      "file": "parts/east_wall.py",
+      "collection": "east_wall",
+      "zone_frame": "east_wall",
+      "objects": ["east.window", "east.sill_low_band"]
+    }
+  ],
+  "open_issues": [
+    "inventory 的 east 分区里只登记了窗与窗下低矮带；参考图 ref_east_window 显示东墙也有火箭/行星贴纸，尚未在 inventory 中单列，P2-E 若需要可另立 decals part。",
+    "north.wall_panels_black（两块黑色面板）与 east.sill_low_band 仍为 low confidence，P2-E 前需近景确认，否则不建模。"
+  ]
+}

@@ -26,6 +26,9 @@ if TEMPLATE_DIR not in sys.path:
 
 import scene_helpers
 
+# parts/ 下的契约模块：被各 part import，但自身不是 part（没有 build）
+HELPER_MODULES = {"seams", "materials"}
+
 
 def load_part_module(path):
     name = os.path.splitext(os.path.basename(path))[0]
@@ -67,6 +70,8 @@ def main():
             if not fname.endswith(".py") or fname.startswith("_"):
                 continue
             part_id = fname[:-3]
+            if part_id in HELPER_MODULES:
+                continue
             if only is not None and part_id not in only:
                 report["skipped"].append(part_id)
                 continue

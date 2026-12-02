@@ -25,7 +25,13 @@
       [0.0, 0.0, 0.0, 1.0]
     ],
     "zone_frames": {
-      "room": { "origin": [0, 0, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 }
+      "room": { "origin": [0, 0, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "shell": { "origin": [0, 0, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "stairs": { "origin": [-0.75, 1.45, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "north_wall": { "origin": [0.8, 1.72, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "south_wall": { "origin": [-0.2, -1.7, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "west_wall": { "origin": [-2.1, -0.6, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "east_wall": { "origin": [1.72, -0.6, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 }
     }
   },
   "render": {

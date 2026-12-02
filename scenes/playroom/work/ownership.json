@@ -1,0 +1,22 @@
+{
+  "schema": "ownership/1",
+  "scene": "playroom",
+  "note": "审计与修复分派的唯一权威。键 = part id（= parts/<id>.py），值 = 该 part 负责的 Blender 对象名。P2-D 阶段对象名是预期清单，P2-E 建模后必须与此一致。",
+  "owners": {
+    "shell": ["Shell_Floor", "Shell_Ceiling"],
+    "stairs": ["Stairs_Flight", "Stairs_Balustrade"],
+    "north_wall": ["North_Door", "North_Wainscot", "North_BlackPanels"],
+    "south_wall": ["South_Desk", "South_ShelvesKids", "South_Bookcase", "South_Decals"],
+    "west_wall": ["West_Wardrobe", "West_Stroller"],
+    "east_wall": ["East_Window", "East_SillBand"]
+  },
+  "unowned_policy": "block",
+  "seams": [
+    { "id": "s.floor_plane", "parts": ["shell", "stairs", "north_wall", "south_wall", "west_wall", "east_wall"], "tol_mm": 2.0 },
+    { "id": "s.south_wall", "parts": ["south_wall", "shell"], "tol_mm": 2.0 },
+    { "id": "s.west_wall", "parts": ["west_wall", "shell"], "tol_mm": 2.0 },
+    { "id": "s.east_wall", "parts": ["east_wall", "shell"], "tol_mm": 2.0 },
+    { "id": "s.north_wall", "parts": ["north_wall", "shell"], "tol_mm": 2.0 },
+    { "id": "s.stair_opening", "parts": ["stairs", "shell"], "tol_mm": 5.0 }
+  ]
+}

@@ -97,6 +97,79 @@ def gate_inventory(scene, pol):
     return not reasons, reasons, metrics
 
 
+def gate_partition(scene, pol):
+    """P2-D 闸门：inventory 每件恰好归属一个 part；seam 两侧 part 都存在；zone_frame 齐备。"""
+    inv = load_json(os.path.join(scene, "work", "inventory.json"))
+    part = load_json(os.path.join(scene, "work", "partition.json"))
+    own = load_json(os.path.join(scene, "work", "ownership.json"))
+    cfg = load_json(os.path.join(scene, "scene_config.json"))
+    reasons = []
+    if not inv:
+        return False, ["work/inventory.json 不存在（P2-B 未完成）"], {}
+    if not part:
+        return False, ["work/partition.json 不存在"], {}
+    if not own:
+        reasons.append("work/ownership.json 不存在")
+    if not cfg:
+        return False, ["scene_config.json 不存在"], {}
+
+    parts = part.get("parts") or []
+    frames = (cfg.get("coordinate_system") or {}).get("zone_frames") or {}
+    inv_ids = [o.get("id") for o in (inv.get("objects") or []) if o.get("id")]
+
+    claimed, part_ids = [], set()
+    for p in parts:
+        pid = p.get("id")
+        part_ids.add(pid)
+        f = os.path.join(scene, p.get("file") or "")
+        if not p.get("file") or not os.path.exists(f):
+            reasons.append("%s 的 file 不存在：%s" % (pid, p.get("file")))
+        if p.get("zone_frame") not in frames:
+            reasons.append("%s 的 zone_frame %r 不在 scene_config.zone_frames" % (pid, p.get("zone_frame")))
+        claimed.extend(p.get("objects") or [])
+
+    for oid in sorted(set(claimed)):
+        if claimed.count(oid) > 1:
+            reasons.append("物件被多个 part 重复认领：%s" % oid)
+    for oid in inv_ids:
+        if oid not in claimed:
+            reasons.append("inventory 物件无人认领：%s" % oid)
+    for oid in claimed:
+        if oid not in inv_ids:
+            reasons.append("partition 里的物件不在 inventory：%s" % oid)
+
+    owners = (own or {}).get("owners") or {}
+    for pid in sorted(part_ids):
+        if pid not in owners:
+            reasons.append("ownership.json 缺少 owner：%s" % pid)
+
+
+    seam_ids = []
+    seam_path = os.path.join(scene, "parts", "seams.py")
+    if os.path.exists(seam_path):
+        ns = {}
+        try:
+            with open(seam_path, "r", encoding="utf-8") as f:
+                exec(compile(f.read(), seam_path, "exec"), ns)
+            seam_ids = list((ns.get("SEAMS") or {}).keys())
+            for sid, s in (ns.get("SEAMS") or {}).items():
+                for pid in (s.get("parts") or []):
+                    if pid not in part_ids:
+                        reasons.append("seam %s 引用了不存在的 part：%s" % (sid, pid))
+        except Exception as e:
+            reasons.append("parts/seams.py 无法执行：%s" % e)
+    else:
+        reasons.append("parts/seams.py 不存在")
+
+    for s in (own or {}).get("seams") or []:
+        if s.get("id") not in seam_ids:
+            reasons.append("ownership 里的 seam %r 未在 parts/seams.py 定义" % s.get("id"))
+
+    metrics = {"parts": len(part_ids), "objects": len(inv_ids),
+               "seams": len(seam_ids), "zone_frames": len(frames)}
+    return not reasons, reasons, metrics
+
+
 def gate_part(scene, pol, part=None):
     reviews = find_part_reviews(os.path.join(scene, "reviews"), part)
     if not reviews:
@@ -182,6 +255,7 @@ def gate_converge(scene, pol):
 GATES = {
     "alignment": lambda s, p, o: gate_alignment(s, p),
     "inventory": lambda s, p, o: gate_inventory(s, p),
+    "partition": lambda s, p, o: gate_partition(s, p),
     "part": lambda s, p, o: gate_part(s, p, o.get("part")),
     "assemble": lambda s, p, o: gate_assemble(s, p),
     "audit": lambda s, p, o: gate_audit(s, p, o.get("lens")),
