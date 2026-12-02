@@ -131,10 +131,13 @@
 - **上方向与尺度**：已实现「主导平面法向 → 任意旋转」和「地面-天花高度 → 缩放候选」，
   但实测在该夹具上不可靠：RANSAC 命中地面还是墙面取决于点云子集；且该 ply 的
   **天花板在 7k iteration 时未被重建**（只找到 1 个平面），所以无法从高度定尺度。
-  → 待解决：多锚点尺度（footprint 宽度、已知物体尺寸）与「候选朝向出图 + 人工选择」模式。
-- `tools/detect_scale.py`：目前只能给候选，`chosen` 必须由人回填；无可信锚点时只告警不给数字。
-- 上游 5 个工具尚未抄入，且需要三处修补：`assemble_scene` 加 `--only`/异常隔离、
-  `bvh_audit` 加 `--json`/owner、`edge_compare` 加 batch。
+  → 已落地：多锚点尺度共识（`detect_scale.py`）+「候选朝向出图 + 机检 + 人工选择」
+  （`orient_candidates.py` / `set_up.py`）。本机对 playroom 复跑：`cand_00` PASS（1 水平 / 6 垂直 / 81% 在平面上方），
+  与旧机结论一致。
+- `tools/detect_scale.py`：`chosen` 仍需人回填（这是设计，不是缺陷）；无可信锚点时只告警不给数字。
+- ~~上游 5 个工具尚未抄入~~ **已完成**（`template/`）：`assemble_scene --only` + 每个 part 的
+  try/except 隔离、`bvh_audit --json`、`edge_compare --batch` 均已打补丁。
+  仅剩 `assemble_scene` 的语义问题：`parts_dir` 缺失会被记成「1 个模块装配失败」，应改为「配置错误」。
 - `opencode.json`（builder / reviewer agent 与权限）未建。
 - 无 `transforms.json` 时，原计划的「匹配机位渲染」要改为「自定机位 + 尺度推定」，
   对应的 `matchcam_render.py` 定位需重新定义。

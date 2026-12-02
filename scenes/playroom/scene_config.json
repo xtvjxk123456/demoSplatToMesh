@@ -1,0 +1,40 @@
+{
+  "scene_name": "playroom",
+  "description": "纯 ply 输入（无 transforms.json / 原图）。标定来源：orient_candidates 的 cand_00（agent-visual 选定，机检 1 水平/6 垂直/81% 质量在平面上方），尺度 0.3384 来自 detect_scale 多锚点共识（wall_height x2 + footprint x1，3 票）。天花板未重建，净高由墙面垂直跨度推定，uncertainty ±0.1m。",
+  "paths": {
+    "splat_ply": "scenes/playroom/data/splat.ply",
+    "parts_dir": "scenes/playroom/parts",
+    "textures_dir": "scenes/playroom/textures",
+    "output_blend": "scenes/playroom/scene.blend",
+    "renders_dir": "scenes/playroom/renders"
+  },
+  "coordinate_system": {
+    "ply_up_axis": "Y",
+    "room_yaw_deg": -1.2,
+    "support_datums_z": { "floor": 0.0, "ceiling": 2.714 },
+    "up_rotation": [
+      [0.999860, -0.014006, 0.009154],
+      [-0.014006, -0.401253, 0.915860],
+      [-0.009154, -0.915860, -0.401393]
+    ],
+    "unit_to_m": 0.3384,
+    "world_from_transforms": [
+      [0.338353, -0.004740, 0.003098, 0.0],
+      [-0.004740, -0.135784, 0.309927, 0.0],
+      [-0.003098, -0.309927, -0.135831, 1.347203],
+      [0.0, 0.0, 0.0, 1.0]
+    ],
+    "zone_frames": {
+      "room": { "origin": [0, 0, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 }
+    }
+  },
+  "render": {
+    "engine": "CYCLES",
+    "device": "AUTO",
+    "samples_preview": 16,
+    "samples_hero": 64,
+    "resolution": [1080, 1080],
+    "bounces": { "max": 6, "diffuse": 4, "glossy": 3, "transmission": 6, "transparent_max": 16 },
+    "color_management": { "view_transform": "AgX", "look": "AgX - Medium High Contrast", "exposure": 0.0 }
+  }
+}

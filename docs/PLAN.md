@@ -244,9 +244,10 @@ splat_to_model/
 
 ### P2-A 入场与标定 — `s2m-intake`
 
-- **输入**：`data/` 三件套 + 原图
+- **输入**：**只有一份 3DGS `.ply`**（项目硬约束：无 `transforms.json`、无原图、无 COLMAP 稀疏点云）
 - **步骤**
-  1. 校验文件齐全；解析 `transforms.json` 的帧数、`fl_x/fl_y/cx/cy/w/h`，chema 校验。
+  1. 校验文件确实是 3DGS 语义（`x/y/z`、`scale_*`、`opacity`、`rot_*`、`f_dc_*`），缺任一直接 fail；
+     记录点数、SH 阶数、SH 系数排布。
   2. `ply_tomography.py stats` → 上轴、点数、XYZ 的 p01/p50/p99。
   3. 米制校验：用 p01/p99 反推净尺寸，与标准参照（门高 ~2.0m、桌面 0.75m）或实测比对，误差 >5% 直接 fail（整体缩放错是头号坑）。
   4. **定上方向**：`tools/detect_scale.py` 用迭代 RANSAC 找主导平面，把法向旋到 +Z（任意旋转，
@@ -256,7 +257,8 @@ splat_to_model/
   6. 尺度：先量地面→天花的单位高度，再给 `2.4/2.6/2.8/3.0m` 对应的缩放候选，**人工选定**后回填。
      若天花未重建（实测 7k iteration 的 ply 只有 1 个平面），改用 footprint 宽度或已知物体尺寸作锚点，
      并如实记录"尺度来源+不确定度"。
-  7. 求 `world_from_transforms`（若未来提供了 transforms.json；当前纯 ply 场景下退化为标定旋转矩阵）。
+  7. **没有** `transforms.json` 可解析：纯 ply 场景下 `world_from_transforms` 退化为
+     `calibration.up.rotation`（ply 世界系 → 米制 Z-up）。
   8. 写 `scene_config.json` + `calibration.json`。
 - **产物**：`scene_config.json`、`work/calibration.json`
 - **闸门**：尺寸误差 <5%；`floor_z` 与主导平面吻合；旋转矩阵正交且 det=+1；尺度来源已注明
@@ -307,21 +309,25 @@ splat_to_model/
 
 这是整个管线的前置依赖，**优先做**，否则后续评审全靠瞎猜。
 
-- **输入**：`transforms.json`、原图、inventory
+> **纯 ply 形态下的改写**：没有 `transforms.json`、没有原图，所以参考图**只能由 splat 自身渲染**。
+> 「匹配机位」没有意义（无原始位姿可匹），改为**自定机位集**：机位一旦写入 `work/poses.json`
+> 就冻结，后续模型渲染与 `edge_compare --batch` 必须用同一批机位。
+
+- **输入**：`calibration.json`、`inventory.json`、`data/splat.ply`
 - **步骤**
-  1. `refview_pick.py`：对每个 object 给每帧打分
-     `score = w1·align(夹角) + w2·1/dist + w3·sharp(拉普拉斯方差) + w4·coverage(bbox 投影面积占比)`
-     约束：至少 1 帧正视（夹角 <15°）、至少 2 个不同方位、至少 3 帧；不足则报 `needs_more_views`。
-  2. 按 bbox 投影裁切，写入 `ref_views/<object_id>/<pose_id>.jpg`，索引写 `ref_views/index.json`。
-  3. `matchcam_render.py`：给定 pose_id + 目标 blend，在 Blender 内建相机并渲图。
-     - `transform_matrix` 是 **c2w / OpenGL 约定**（x 右、y 上、z 后），与 Blender 相机朝向一致，可直接赋 `matrix_world = world_from_transforms @ c2w`；
-     - 内参：`lens_mm = fl_x * sensor_width / width`，`shift_x = (cx - width/2)/width`，`shift_y = -(cy - height/2)/height`（Blender shift 以传感器比例为单位）；
-     - 分辨率必须与 `w/h` 一致，否则一切指标无意义。
-  4. `calib_verify.py`：把若干已知 3D 点（点云里的角点或 part 顶点）按上述相机投影回像素，与参考图中的对应像素比，**median < 1px 且 p95 < 2px 才放行**。
-- **产物**：`ref_views/index.json`、裁切图、`work/camera_map.json`（pose_id → 相机参数）
-- **闸门**：每 object ≥3 帧且 ≥1 正视；投影回归 median <1px
-- **自动化**：85%（挑帧与投影校验全自动，异常靠人看）
+  1. 手写/生成 `work/poses.json`：覆盖每个 zone 的 1 张广角 + 1 张近景，外加 1 张俯视全景；
+     每项含 `id / c2w(OpenGL) / fx,fy,cx,cy / width,height`（缺省由 fov 推导）。
+  2. `splat_render_gpu.py --cameras work/poses.json --out-dir renders/ref --unit-scale <m>`：
+     按米制渲参考图，coverage 过低的机位剔除并补拍。
+  3. 每个 inventory object 至少要在一张参考图里可辨；不可辨的标 `needs_more_views`
+     并在 P2-B 里降置信度。
+  4. `edge_compare --batch`：用同一批机位比「模型渲染 vs splat 参考」，建立基线指标。
+- **产物**：`work/poses.json`、`renders/ref/*.png`、`work/baseline.json`
+- **闸门**：每个 object 至少 1 张可辨参考；机位集冻结后不可随手改（改了必须重跑基线）
+- **自动化**：70%（机位挑选与可辨性判断要人/LLM 看图）
 - **skill**：`s2m-refviews`
+- **暂缓**（需要 `transforms.json` 才能成立，当前形态下不实现）：`refview_pick.py` 的挑帧打分、
+  `matchcam_render.py` 的匹配相机、`calib_verify.py` 的重投影回归。
 
 ### P2-D 分区与契约 — `s2m-partition`
 
@@ -490,14 +496,14 @@ run       → state.json（唯一可变的状态指针）
 
 | 工具 | 运行环境 | 关键点 |
 |---|---|---|
-| `matchcam_render.py` | Blender `-b --python` | `world_from_transforms @ c2w`；`lens/shift` 由 `fl/cx/cy` 推导；分辨率强校验 |
+| `matchcam_render.py` | Blender `-b --python` | **暂缓**：依赖 `transforms.json` 的原始位姿，纯 ply 形态用不上（见 P2-C） |
 | `splat_render_gpu.py` | conda `s2m310`（torch+gsplat） | **参考图主路线**；COLMAP 相机约定；`--ply-up` 必须显式；不传 backgrounds，用 alpha 自合成 |
 | `splat_render.py` | 系统 Python（numba） | 无 GPU 时的兜底；含解析自检（投影/单高斯峰值/遮挡顺序） |
 | `blender_cam_render.py` | Blender `-b --python` | 用同一组相机参数在 Blender 里渲代理图，做双渲染器一致性交叉验证 |
 | `splat_preview.py` | Blender `-b --python` | 3DGS ply → 八面体代理 + 俯视正交图，用于粗对齐 |
-| `calib_verify.py` | 系统 Python | 3D→2D 重投影误差；输出 median/p95；**先过这个再谈别的** |
-| `refview_pick.py` | 系统 Python | 夹角/距离/拉普拉斯清晰度/覆盖率四项加权；约束求解 |
-| `batch_edge_compare.py` | 系统 Python | 调 `edge_compare.make_3panel_edge_compare`，汇总成表 |
+| `calib_verify.py` | 系统 Python | **暂缓**：3D→2D 重投影回归需要原图对应点，纯 ply 形态无参考像素 |
+| `refview_pick.py` | 系统 Python | **暂缓**：挑帧需要原图；改用自定机位集 `work/poses.json` |
+| `batch_edge_compare.py` | 系统 Python | **不需要**：`template/edge_compare.py` 已内建 `--batch` |
 | `seam_check.py` | Blender `-b --python` | 顶点到 seam 平面的有符号距离；分 side A/B 统计 |
 | `slab_overlay.py` | 系统 Python | bbox 投影到 XY 切片，覆盖检测 |
 | `gate_check.py` | 系统 Python | 阈值策略集中在 `gates.yaml`（一处改，全部生效） |

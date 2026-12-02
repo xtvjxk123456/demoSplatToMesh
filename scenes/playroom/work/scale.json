@@ -1,0 +1,124 @@
+{
+  "ply": "D:\\Code\\demoSplatToMesh\\scenes\\playroom\\data\\splat.ply",
+  "up": {
+    "label": "calibration:candidate#0(plane)",
+    "rotation": [
+      [
+        0.9998600044340893,
+        -0.014006040232577613,
+        0.009154363444079841
+      ],
+      [
+        -0.014006040232577613,
+        -0.4012526876868423,
+        0.9158603121989121
+      ],
+      [
+        -0.009154363444079841,
+        -0.9158603121989121,
+        -0.401392683252753
+      ]
+    ]
+  },
+  "floor_z_units": -3.981096029281616,
+  "horizontal_planes": [
+    {
+      "h": 0.048559913162614876,
+      "support": 0.23478053813794747
+    },
+    {
+      "h": 0.2101032866068051,
+      "support": 0.030240495277402968
+    }
+  ],
+  "footprint_units": [
+    11.546162643432616,
+    10.248764953613282,
+    8.019658937454224
+  ],
+  "anchors": [
+    {
+      "kind": "footprint",
+      "assume_m": 3.0,
+      "measured": 10.2488,
+      "scale": 0.2927
+    },
+    {
+      "kind": "wall_height",
+      "assume_m": 2.4,
+      "measured": 8.0088,
+      "scale": 0.2997
+    },
+    {
+      "kind": "wall_height",
+      "assume_m": 2.6,
+      "measured": 8.0088,
+      "scale": 0.3246
+    },
+    {
+      "kind": "footprint",
+      "assume_m": 3.5,
+      "measured": 10.2488,
+      "scale": 0.3415
+    },
+    {
+      "kind": "wall_height",
+      "assume_m": 2.8,
+      "measured": 8.0088,
+      "scale": 0.3496
+    },
+    {
+      "kind": "wall_height",
+      "assume_m": 3.0,
+      "measured": 8.0088,
+      "scale": 0.3746
+    },
+    {
+      "kind": "footprint",
+      "assume_m": 4.0,
+      "measured": 10.2488,
+      "scale": 0.3903
+    },
+    {
+      "kind": "footprint",
+      "assume_m": 4.5,
+      "measured": 10.2488,
+      "scale": 0.4391
+    }
+  ],
+  "clusters": [
+    {
+      "scale": 0.3384,
+      "votes": 3,
+      "kinds": [
+        "wall_height",
+        "footprint",
+        "wall_height"
+      ]
+    },
+    {
+      "scale": 0.3824,
+      "votes": 2,
+      "kinds": [
+        "wall_height",
+        "footprint"
+      ]
+    },
+    {
+      "scale": 0.2962,
+      "votes": 2,
+      "kinds": [
+        "footprint",
+        "wall_height"
+      ]
+    },
+    {
+      "scale": 0.4391,
+      "votes": 1,
+      "kinds": [
+        "footprint"
+      ]
+    }
+  ],
+  "chosen": 0.3384
+}

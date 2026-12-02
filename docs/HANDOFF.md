@@ -66,7 +66,7 @@
 ## 3. 已验证的关键事实（不要重做）
 
 **环境**
-- Blender **5.2.2 LTS**（`C:\software\blender-5.2.2-windows-x64\blender.exe`）**没有 3DGS 导入**。
+- Blender **5.3.0 LTS**（`D:\software\blender-5.3.0-windows-x64\blender.exe`）**没有 3DGS 导入**。
   把 3DGS ply 拖进去**不报错**，但得到 0 面 0 材质的空壳（实测 4 顶点 / 0 面）。原生导入需 5.3+。
 - gsplat 预编译 wheel **只有 cp310**，所以必须 conda Python 3.10；本机**无 nvcc**，源码 JIT 必失败。
 - wheel 真地址在 **GitHub Releases**；`https://docs.gsplat.studio/whl/gsplat/` 只是索引页，直接拼域名会 404。
@@ -106,7 +106,9 @@
 
 ## 4. 测试夹具（本地临时，不在仓库）
 
-- 路径：`C:\Users\net02\AppData\Local\Temp\opencode\playroom_7000.ply`（353.7 MB，149 万高斯）
+- 路径：`scenes/playroom/data/splat.ply`（354 MB，149 万高斯；`.gitignore` 已忽略 `scenes/*/data/`）
+  - 本机来源：手动下载到 `C:\Users\zxq\Downloads\point_cloud.ply` 后复制进场景目录
+  - 旧机路径是 `%TEMP%\opencode\playroom_7000.ply`，**没有随仓库迁移**
 - 来源：HuggingFace `Voxel51/gaussian_splatting` 的 `FO_dataset/playroom/point_cloud/iteration_7000/point_cloud.ply`
 - **它不是 Brush 产物**，只是格式一致的官方 3DGS 输出；真 Brush 模型到手后必须复验。
 - 授权：仓库标 apache-2.0，但底层是 Mip-NeRF 360 场景 → **仅本地测试，不入库、不随交付分发**。
@@ -158,7 +160,7 @@ C:\Users\zxq\AppData\Local\Programs\Python\Python310\python.exe -m venv .venv
 | 3 | inventory 的命名与粒度 | 未开始 | 先按"大件"（书架/书桌/椅/地垫/沙发）出草稿，命名需你确认后才算数 |
 | 4 | 多 zone 是否并行建模 | 未开始 | **先串行 2 个 zone** 验证闭环，再开并行 |
 | 5 | 离线交付的 wheels 目录 | 未准备 | `bootstrap_env.py --wheels` 已支持；交付时把 wheels 与仓库一起带 |
-| 6 | 是否升级 Blender 到 5.3+ | 5.2.2 可用但无原生 3DGS | 不升级也能跑（gsplat 出参考图）；升级只省掉代理预览这一层 |
+| 6 | 是否升级 Blender 到 5.3+ | **已升级到 5.3.0，实测仍无原生 3DGS 导入** | 升级不解决问题（见 ENV_NOTES §1）；参考图继续走 gsplat |
 
 ---
 
@@ -239,7 +241,7 @@ python tools\gate_check.py --scene scenes\playroom --stage alignment
 python tools\bootstrap_env.py [--check-only|--wheels DIR]
 
 # 朝向候选（需要 Blender）
-& "C:\software\blender-5.2.2-windows-x64\blender.exe" -b --python tools\orient_candidates.py -- `
+& "D:\software\blender-5.3.0-windows-x64\blender.exe" -b --python tools\orient_candidates.py -- `
   --ply data\splat.ply --out-dir work\orient --json work\orientation_candidates.json --top-k 4
 
 # 写入选定朝向
@@ -249,16 +251,16 @@ python tools\set_up.py --calib work\calibration.json --candidates work\orientati
 python tools\detect_scale.py --ply data\splat.ply --calib work\calibration.json --out work\scale.json [--choose 0.3384]
 
 # 参考渲染（conda 环境）
-& "$env:LOCALAPPDATA\miniconda3\envs\s2m310\python.exe" tools\splat_render_gpu.py `
+& "$env:USERPROFILE\miniconda3\envs\s2m310\python.exe" tools\splat_render_gpu.py `
   --ply data\splat.ply "--up-vector=<nx,ny,nz>" --out ref.png --eye 0,-4,0.4 --target 0,3,0.4 --fov-deg 65 --res 900
 
 # 粗对齐预览 + 三视图
-& "C:\software\blender-5.2.2-windows-x64\blender.exe" -b --python tools\splat_preview.py -- `
+& "D:\software\blender-5.3.0-windows-x64\blender.exe" -b --python tools\splat_preview.py -- `
   --ply data\splat.ply --out work\preview.blend --up plane --ortho-views renders\survey --report work\preview.json
 
 # 装配 / 审计 / 闸门 / 指标
-& "C:\software\blender-5.2.2-windows-x64\blender.exe" -b --python template\assemble_scene.py -- --config scenes\x\scene_config.json --report work\assemble_report.json
-& "C:\software\blender-5.2.2-windows-x64\blender.exe" -b scenes\x\scene.blend --python template\bvh_audit.py -- --json reviews\audit_geometry.json
+& "D:\software\blender-5.3.0-windows-x64\blender.exe" -b --python template\assemble_scene.py -- --config scenes\x\scene_config.json --report work\assemble_report.json
+& "D:\software\blender-5.3.0-windows-x64\blender.exe" -b scenes\x\scene.blend --python template\bvh_audit.py -- --json reviews\audit_geometry.json
 python tools\gate_check.py --scene scenes\x --stage all
 python tools\metrics_log.py --scene scenes\x --show
 ```

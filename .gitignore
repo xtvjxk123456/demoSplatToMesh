@@ -11,6 +11,7 @@
 # 场景：只忽略数据与产物，保留代码与契约
 scenes/*/data/
 scenes/*/renders/
+scenes/*/work/orient/
 scenes/*/ref_views/*.jpg
 scenes/*/work/preview_*.blend
 scenes/*/work/state.json

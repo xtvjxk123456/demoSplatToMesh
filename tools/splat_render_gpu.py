@@ -14,6 +14,11 @@
     python tools/splat_render_gpu.py --ply data/splat.ply --out ref.png \
         --eye 0,-2.6,1.6 --target 0.4,1.6,1.2 --fov-deg 65 --res 1024
 
+    # 米制 + 地板归零（模型以米建模时必给，否则参考图与模型整体错位）
+    python tools/splat_render_gpu.py --ply data/splat.ply --out ref.png \
+        --up-vector=0.009154,0.915860,0.401393 --unit-scale 0.3384 --floor-units=-3.9811 \
+        --eye 0,-2.2,1.6 --target 0,1.5,1.2 --fov-deg 65 --res 900
+
     # 相机清单批量
     python tools/splat_render_gpu.py --ply data/splat.ply --cameras cameras.json --out-dir renders/ref
 """
@@ -63,8 +68,14 @@ def up_matrix(ply_up):
     return np.eye(3, dtype=np.float64)
 
 
-def load_splats(ply_path, ply_up="Y", up_vector=None, device="cuda"):
-    """返回 gsplat 需要的 carries。up_vector 优先于 ply_up（支持任意倾斜模型）。"""
+def load_splats(ply_path, ply_up="Y", up_vector=None, device="cuda",
+                unit_scale=1.0, floor_units=None):
+    """返回 gsplat 需要的 carries。up_vector 优先于 ply_up（支持任意倾斜模型）。
+
+    unit_scale: ply 单位 → 米，`means` 与 `scales` 同乘（四元数不缩放）。
+    floor_units: 旋转后 ply 单位下的地面 z；给定时把地板平移到 z=0，
+                 使渲染帧与「模型以地板为 0」的约定一致（否则整体差 floor_units*scale）。
+    """
     arr = open_ply_memmap(ply_path)
     names = arr.dtype.names or ()
     for k in ("x", "y", "z", "scale_0", "scale_1", "scale_2", "opacity"):
@@ -80,6 +91,11 @@ def load_splats(ply_path, ply_up="Y", up_vector=None, device="cuda"):
 
     means = np.stack([arr["x"], arr["y"], arr["z"]], axis=1).astype(np.float32) @ R_up.T.astype(np.float32)
     scales = np.stack([np.exp(arr["scale_%d" % i]) for i in range(3)], axis=1).astype(np.float32)
+    if unit_scale != 1.0:
+        means = means * np.float32(unit_scale)
+        scales = scales * np.float32(unit_scale)
+    if floor_units is not None:
+        means[:, 2] -= np.float32(floor_units * unit_scale)
 
     if Rq_wxyz is None:
         quats = np.zeros((len(arr), 4), np.float32)
@@ -204,6 +220,10 @@ def parse_args():
     p.add_argument("--scale", type=float, default=1.0)
     p.add_argument("--ply-up", default="Y", choices=["Y", "Z"])
     p.add_argument("--up-vector", default=None, help="任意上方向 x,y,z（优先级高于 --ply-up）")
+    p.add_argument("--unit-scale", type=float, default=1.0,
+                   help="ply 单位 → 米（means 与 scales 同乘）。米制建模时必须给")
+    p.add_argument("--floor-units", type=float, default=None,
+                   help="旋转后 ply 单位下的地面 z；给定则把地板平移到 z=0（配合 --unit-scale）")
     p.add_argument("--bg", default="0,0,0")
     return p.parse_args()
 
@@ -214,7 +234,12 @@ def main():
 
     bg = tuple(float(v) for v in args.bg.split(","))
     print("Loading %s ..." % args.ply)
-    splats = load_splats(args.ply, ply_up=args.ply_up, up_vector=args.up_vector)
+    if args.floor_units is not None and args.unit_scale == 1.0:
+        raise SystemExit("--floor-units 需要配合 --unit-scale（否则平移量单位不明）")
+    print("frame: unit_scale=%g floor_units=%s up=%s"
+          % (args.unit_scale, args.floor_units, args.up_vector or ("ply-up " + args.ply_up)))
+    splats = load_splats(args.ply, ply_up=args.ply_up, up_vector=args.up_vector,
+                         unit_scale=args.unit_scale, floor_units=args.floor_units)
     print("Loaded %d gaussians, SH degree %d" % (splats["count"], int(round(math.sqrt(splats["colors"].shape[1]))) - 1))
 
     if args.cameras:
