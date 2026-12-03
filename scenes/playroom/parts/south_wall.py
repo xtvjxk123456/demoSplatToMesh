@@ -1,11 +1,13 @@
-"""south_wall：壁挂书桌（含显示器支臂）+ 儿童漂浮层板 + 开放书架。
+"""south_wall：主门 + 护墙板。
 
+2026-12-03 A1 实测：门在 **-Y 墙** 的东段（x 0.75..1.50），原来错放在 +Y。
 贴墙面 y = seams.SOUTH_WALL_Y（-1.70），厚度向室内（+y）展开。
-坐标区间取自 inventory：
-  书桌 x[-0.30,1.10] z[0.95,1.50]
-  儿童层板 x[0.75,1.25] z[1.25,2.45]
-  开放书架 x[-1.35,-0.15] z[0.10,2.45]
-surface decals 不建几何（贴图层面），见 inventory。
+
+  south.door_main          x[0.75,1.50] z[0,2.05]
+  south.wainscot_panels    x[0.45,1.70] z[0,1.05]（门两侧的白色护墙板）
+  south.wall_panels_black  估算值、low confidence → **不建**
+
+注意：x<0.45 段没有南墙（那里是楼梯与楼梯间），所以护墙板从 x=0.45 起。
 """
 import scene_helpers
 from _geom import boxes
@@ -14,39 +16,32 @@ import materials
 import seams
 
 Y = seams.SOUTH_WALL_Y
+T = 0.045
+
+DOOR_X = (0.75, 1.50)
+DOOR_Z = (0.0, 2.02)
+WAINSCOT_X = (0.45, 1.70)
+WAINSCOT_Z = (0.0, 1.05)
 
 
 def build(root, cfg):
     col = scene_helpers.get_or_create_collection("south_wall")
     zone = scene_helpers.make_zone_root("south_wall", col, cfg, "south_wall", parent=root)
 
-    mat_desk = materials.get("wood.desk_top")
-    mat_joinery = materials.get("paint.joinery_satin")
-    mat_dark = materials.get("plastic.black_matte")
+    mat_door = materials.get("paint.joinery_satin")
+    mat_panel = materials.get("paint.joinery_eggshell")
 
-    # 1) 壁挂书桌：台面 + 显示器支臂 + 屏幕
-    boxes("South_Desk", [
-        ((-0.30, Y, 1.12), (1.10, Y + 0.50, 1.16)),          # 台面
-        ((0.30, Y + 0.06, 1.16), (0.38, Y + 0.12, 1.58)),    # 支臂立柱
-        ((0.16, Y + 0.10, 1.34), (0.52, Y + 0.16, 1.62)),    # 屏幕（简化）
-    ], mat_desk, col, zone)
-    boxes("South_DeskDark", [((0.16, Y + 0.10, 1.34), (0.52, Y + 0.16, 1.62))], mat_dark, col, zone)
+    # 门：门板 + 门框（门框略宽于门板，贴墙向室内凸出）
+    boxes("South_Door", [
+        ((DOOR_X[0], Y, DOOR_Z[0]), (DOOR_X[1], Y + T, DOOR_Z[1])),
+        ((DOOR_X[0] - 0.05, Y + T, 0.0), (DOOR_X[1] + 0.05, Y + T + 0.015, DOOR_Z[1] + 0.05)),
+    ], mat_door, col, zone)
 
-    # 2) 儿童漂浮层板：5 层窄板（板 + 薄挡边）
-    shelves = []
-    z = 1.28
-    for _ in range(5):
-        shelves.append(((0.78, Y, z), (1.26, Y + 0.16, z + 0.022)))
-        z += 0.28
-    boxes("South_ShelvesKids", shelves, mat_joinery, col, zone)
-
-    # 3) 开放书架：柜体 + 4 层隔板
-    book = [((-1.35, Y, 0.0), (-1.35 + 0.04, Y + 0.34, 2.40)),      # 左侧板
-            ((-0.19, Y, 0.0), (-0.15, Y + 0.34, 2.40)),             # 右侧板
-            ((-1.35, Y, 2.36), (-0.15, Y + 0.34, 2.40))]            # 顶板
-    for k in range(1, 5):
-        zz = 0.10 + k * 0.56
-        book.append(((-1.35, Y, zz), (-0.15, Y + 0.34, zz + 0.025)))
-    boxes("South_Bookcase", book, mat_joinery, col, zone)
+    # 护墙板：门两侧的白色门板式分隔（厚度 0.025）
+    panels = [
+        ((WAINSCOT_X[0], Y, WAINSCOT_Z[0]), (DOOR_X[0] - 0.05, Y + 0.025, WAINSCOT_Z[1])),  # 门西侧
+        ((DOOR_X[1] + 0.05, Y, WAINSCOT_Z[0]), (WAINSCOT_X[1], Y + 0.025, WAINSCOT_Z[1])),  # 门东侧
+    ]
+    boxes("South_Wainscot", panels, mat_panel, col, zone)
 
     return zone

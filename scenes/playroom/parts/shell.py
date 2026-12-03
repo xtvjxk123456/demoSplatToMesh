@@ -1,12 +1,11 @@
-"""shell：地板、天花（上层木地板底面，带楼梯口）、四面墙。
+"""shell：地板、天花（上层木地板底面，带楼梯口）、四面墙、楼梯间。
 
-几何全部由 seams.py 的平面常量与 room 范围推导，避免和接缝各写一份。
-四壁做成 0.06m 厚的盒体（而不是单面片）：BVH 审计与阴影需要实体厚度。
+2026-12-03 按 A1 实测重排：
+- 房间地板 x[-2.16,1.76] y[-1.76,1.78]；-Y 侧 x[-1.55,0.45] 段是楼梯间凹位（延伸到 y=-2.46）
+- 天花在楼梯上方开口 x[-0.20,0.45] y[-1.76,-1.45]
+- 南墙只存在于 x≥0.45（x<0.45 是楼梯与楼梯间），西墙在 y[-1.70,-1.30] 有通走廊的门洞
 
-尺寸来源：
-  x ∈ [-2.16, 1.76]、y ∈ [-1.70, 1.72]、z ∈ [0, 2.714]
-  楼梯口默认 [-0.30, 0.90] × [0.85, 1.72]（按 ref_north_stairs 里楼梯没入天花的
-  位置估的，P2-F 拼上 stairs 后用 seam s.stair_opening 复核并可调）
+所有尺寸来自 seams.py 的常量，不在这里另写一份。
 """
 import bmesh
 import bpy
@@ -16,14 +15,21 @@ import scene_helpers
 import seams
 
 X0, X1 = -2.16, 1.76
-Y0, Y1 = seams.SOUTH_WALL_Y, seams.NORTH_WALL_Y
+Y0, Y1 = -1.76, 1.78
 Z0, Z1 = seams.FLOOR_Z, seams.CEILING_Z
-WALL_T = 0.06
+T = seams.WALL_T
 
-# 楼梯口（米制）：楼梯向西升高，顶端没入天花，因此洞口在西端
-# 依据：点云北侧带 z p90 从 x=-1.7 的 2.60m 单调降到 x=+1.5 的 0.68m
-STAIR_HOLE_X = (X0, -1.20)
-STAIR_HOLE_Y = (0.75, Y1)
+# 楼梯间凹位（-Y 侧）
+RX0, RX1 = seams.STAIR_X0, seams.STAIR_X1
+RY0, RY1 = seams.STAIR_Y0 - T, -1.76
+
+# 天花洞口
+HX0, HX1 = seams.STAIR_HOLE_X
+HY0, HY1 = seams.STAIR_HOLE_Y
+
+# 西墙门洞
+WY0, WY1 = seams.WEST_OPENING_Y
+WZ0, WZ1 = seams.WEST_OPENING_Z
 
 
 def _mesh_box(name, boxes, mat, col, parent):
@@ -55,17 +61,21 @@ def _mesh_box(name, boxes, mat, col, parent):
 
 
 def _ceiling_boxes():
-    """天花板带楼梯口：把整块板按洞口拆成 4 块（西 / 东 / 南，北侧无剩余）。"""
-    hx0, hx1 = STAIR_HOLE_X
-    hy0, hy1 = STAIR_HOLE_Y
-    boxes = [
-        ((X0, Y0, Z1), (hx0, Y1, Z1 + WALL_T)),          # 洞口以西整条
-        ((hx1, Y0, Z1), (X1, Y1, Z1 + WALL_T)),          # 洞口以东整条
-        ((hx0, Y0, Z1), (hx1, hy0, Z1 + WALL_T)),        # 洞口以南
+    """天花减楼梯口：按洞口把整块板拆成 3 块（西 / 东 / 洞南侧）。"""
+    return [
+        ((X0, Y0, Z1), (HX0, Y1, Z1 + T)),           # 洞口以西整条
+        ((HX1, Y0, Z1), (X1, Y1, Z1 + T)),           # 洞口以东整条
+        ((HX0, HY1, Z1), (HX1, Y1, Z1 + T)),         # 洞口南侧（往房间内侧）
     ]
-    if hy1 < Y1:
-        boxes.append(((hx0, hy1, Z1), (hx1, Y1, Z1 + WALL_T)))  # 洞口以北
-    return boxes
+
+
+def _west_wall_boxes():
+    """西墙：门洞两侧 + 门洞上方过梁。"""
+    return [
+        ((X0, Y0, Z0), (X0 + T, WY0, Z1)),                    # 洞口以南的窄条
+        ((X0, WY1, Z0), (X0 + T, Y1, Z1)),                    # 洞口以北整段
+        ((X0, WY0, WZ1), (X0 + T, WY1, Z1)),                  # 门洞上方过梁
+    ]
 
 
 def build(root, cfg):
@@ -76,16 +86,26 @@ def build(root, cfg):
     mat_ceil = materials.get("paint.ceiling_wood")
     mat_wall = materials.get("paint.wall_matte")
 
-    # shell.floor：地板
-    _mesh_box("Shell_Floor", [((X0, Y0, Z0 - WALL_T), (X1, Y1, Z0))], mat_floor, col, zone)
+    # 地板：主房间 + 楼梯间凹位
+    _mesh_box("Shell_Floor", [
+        ((X0, Y0, Z0 - T), (X1, Y1, Z0)),
+        ((RX0, RY0, Z0 - T), (RX1, RY1, Z0)),
+    ], mat_floor, col, zone)
 
-    # shell.ceiling_upper_floor：上层木地板底面，留楼梯口
+    # 天花（= 上层木地板底面），带楼梯口
     _mesh_box("Shell_Ceiling", _ceiling_boxes(), mat_ceil, col, zone)
 
-    # shell.wall_*：四面墙（内表面落在 seams 的平面上，盒体向外加厚）
-    _mesh_box("Shell_Wall_South", [((X0, Y0 - WALL_T, Z0), (X1, Y0, Z1))], mat_wall, col, zone)
-    _mesh_box("Shell_Wall_North", [((X0, Y1, Z0), (X1, Y1 + WALL_T, Z1))], mat_wall, col, zone)
-    _mesh_box("Shell_Wall_West", [((X0 - WALL_T, Y0, Z0), (X0, Y1, Z1))], mat_wall, col, zone)
-    _mesh_box("Shell_Wall_East", [((X1, Y0, Z0), (X1 + WALL_T, Y1, Z1))], mat_wall, col, zone)
+    # 北墙（+Y，书桌/书架那面）
+    _mesh_box("Shell_Wall_North", [((X0, Y1, Z0), (X1, Y1 + T, Z1))], mat_wall, col, zone)
+    # 南墙（-Y，只有 x≥0.45；x<0.45 是楼梯间）
+    _mesh_box("Shell_Wall_South", [((RX1, Y0, Z0), (X1, Y0 + T, Z1))], mat_wall, col, zone)
+    # 西墙（-X，带通走廊门洞）
+    _mesh_box("Shell_Wall_West", _west_wall_boxes(), mat_wall, col, zone)
+    # 东墙（+X，贴纸墙，无窗）
+    _mesh_box("Shell_Wall_East", [((X1, Y0, Z0), (X1 + T, Y1, Z1))], mat_wall, col, zone)
+
+    # 楼梯间：后墙 + 东侧壁（洞口的另外两面）
+    _mesh_box("Shell_StairBack", [((RX0, RY0, Z0), (RX1, RY0 + T, Z1))], mat_wall, col, zone)
+    _mesh_box("Shell_StairSide", [((RX1, RY0, Z0), (RX1 + T, Y0 + T, Z1))], mat_wall, col, zone)
 
     return zone

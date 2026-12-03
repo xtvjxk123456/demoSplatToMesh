@@ -1,8 +1,10 @@
-"""stairs：踏步（实体斜梯）+ 车木栏杆 + 斜扶手 + 端柱。
+"""stairs：实体踏步 + 楼梯侧板（白色裙板）+ 车木栏杆 + 斜扶手 + 端柱。
 
-方向由点云实测确定：北侧带 z p90 从 x=-1.7 的 2.60m 降到 x=+1.5 的 0.68m，
-即**楼梯向西升高**，底端在东（靠门），顶端在西并没入天花洞口
-（洞口见 shell.STAIR_HOLE_X / seam s.stair_opening）。
+方向由点云实测确定（2026-12-03）：低端 x=-1.55（z≈0.2）→ 高端 x=+0.45（z≈2.40），
+即**楼梯朝 +X 升高**；位于 -Y 墙外侧的楼梯间 y∈[-2.40,-1.45]。
+（旧版写反了：既在 +Y 墙，又朝 -X 升。）
+
+数据源：seams.STAIR_*。
 """
 import math
 
@@ -14,14 +16,16 @@ import materials
 import scene_helpers
 import seams
 
-Y_IN, Y_OUT = 0.86, 1.70      # 楼梯宽度（贴北墙）
-X_BOTTOM = -0.10              # 最下一级的踏面前缘（参考图里底端在中偏左）
-N_RISERS = 13
-RISER_H = seams.CEILING_Z / N_RISERS      # ≈0.2088
-TREAD = 0.155                             # 踏面进深（受限于西墙；空间受限楼梯，约 53°）
-RAIL_H = 0.92                             # 扶手相对踏面高度
-POST = 0.026                              # 栏杆截面
-POSTS_PER_STEP = 2                        # 每级两根，接近参考图的密排车木栏杆
+X0, X1 = seams.STAIR_X0, seams.STAIR_X1
+Y0, Y1 = seams.STAIR_Y0, seams.STAIR_Y1
+TOP_Z = seams.STAIR_TOP_Z
+N = seams.STAIR_RISERS
+RISER_H = TOP_Z / N
+TREAD = (X1 - X0) / N
+RAIL_H = 0.92
+POST = 0.026
+POSTS_PER_STEP = 2
+SKIRT_Y = (Y1 - 0.035, Y1)      # 白色裙板贴房间一侧
 
 
 def _mesh_from(name, verts, faces, mat, col, parent):
@@ -40,16 +44,9 @@ def _mesh_from(name, verts, faces, mat, col, parent):
     return ob
 
 
-def _box(name, mn, mx, mat, col, parent):
-    v = [(mn[0], mn[1], mn[2]), (mx[0], mn[1], mn[2]), (mx[0], mx[1], mn[2]), (mn[0], mx[1], mn[2]),
-         (mn[0], mn[1], mx[2]), (mx[0], mn[1], mx[2]), (mx[0], mx[1], mx[2]), (mn[0], mx[1], mx[2])]
-    f = [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)] + [(0, 3, 2, 1), (4, 5, 6, 7)]
-    return _mesh_from(name, v, f, mat, col, parent)
-
-
-def _boxes(name, boxes, mat, col, parent):
+def _boxes(name, box_list, mat, col, parent):
     verts, faces = [], []
-    for mn, mx in boxes:
+    for mn, mx in box_list:
         b = len(verts)
         verts += [(mn[0], mn[1], mn[2]), (mx[0], mn[1], mn[2]), (mx[0], mx[1], mn[2]), (mn[0], mx[1], mn[2]),
                   (mn[0], mn[1], mx[2]), (mx[0], mn[1], mx[2]), (mx[0], mx[1], mx[2]), (mn[0], mx[1], mx[2])]
@@ -75,6 +72,16 @@ def _sloped_bar(name, a, b, width, thick, mat, col, parent):
     return ob
 
 
+def _skirt(name, mat, col, parent):
+    """楼梯侧板：三角形竖板，把阶梯包成参考图里的白色平板侧面。"""
+    ya, yb = SKIRT_Y
+    verts = [(X0, ya, 0.0), (X1, ya, 0.0), (X1, ya, TOP_Z),
+             (X0, yb, 0.0), (X1, yb, 0.0), (X1, yb, TOP_Z)]
+    faces = [(0, 1, 2), (5, 4, 3),
+             (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]
+    return _mesh_from(name, verts, faces, mat, col, parent)
+
+
 def build(root, cfg):
     col = scene_helpers.get_or_create_collection("stairs")
     zone = scene_helpers.make_zone_root("stairs", col, cfg, "stairs", parent=root)
@@ -82,33 +89,36 @@ def build(root, cfg):
     mat_tread = materials.get("wood.stair_tread")
     mat_rail = materials.get("wood.baluster")
     mat_hand = materials.get("wood.handrail")
+    mat_skirt = materials.get("paint.joinery_satin")
 
-    # 1) 实体踏步：每级是从地面到该级台面的实心块（闭合斜梯）
+    # 1) 实体踏步：每级从地面到该级台面的实心块（朝 +X 升）
     steps = []
-    for i in range(N_RISERS):
-        x_hi = X_BOTTOM - i * TREAD
-        x_lo = x_hi - TREAD
-        steps.append(((x_lo, Y_IN, seams.FLOOR_Z), (x_hi, Y_OUT, (i + 1) * RISER_H)))
+    for i in range(N):
+        x_lo = X0 + i * TREAD
+        x_hi = x_lo + TREAD
+        steps.append(((x_lo, Y0, seams.FLOOR_Z), (x_hi, Y1, (i + 1) * RISER_H)))
     _boxes("Stairs_Flight", steps, mat_tread, col, zone)
 
-    # 2) 栏杆柱（每级两根，从踏面到扶手）
-    by = Y_IN + 0.03
+    # 2) 侧板：房间一侧的白色三角板
+    _skirt("Stairs_Skirt", mat_skirt, col, zone)
+
+    # 3) 栏杆柱（每级两根，从踏面到扶手），贴在侧板内侧
+    by = Y1 - 0.075
     posts = []
-    for i in range(N_RISERS):
+    for i in range(N):
         z_top = (i + 1) * RISER_H
         for k in range(POSTS_PER_STEP):
-            x_c = X_BOTTOM - i * TREAD - TREAD * (k + 0.5) / POSTS_PER_STEP
+            x_c = X0 + i * TREAD + TREAD * (k + 0.5) / POSTS_PER_STEP
             posts.append(((x_c - POST / 2, by - POST / 2, z_top),
                           (x_c + POST / 2, by + POST / 2, z_top + RAIL_H)))
-    # 端柱
-    posts.append(((X_BOTTOM - 0.05, by - 0.06, seams.FLOOR_Z),
-                  (X_BOTTOM + 0.05, by + 0.06, RISER_H + RAIL_H + 0.10)))
+    # 端柱（底端）
+    posts.append(((X0 + 0.01, by - 0.06, seams.FLOOR_Z),
+                  (X0 + 0.07, by + 0.06, RISER_H + RAIL_H + 0.10)))
     _boxes("Stairs_Balustrade", posts, mat_rail, col, zone)
 
-    # 3) 斜扶手：一根，从底端第一级踏面到顶端最后一级
-    a = (X_BOTTOM + 0.06, by, RISER_H + RAIL_H)
-    x_top = X_BOTTOM - N_RISERS * TREAD
-    b = (x_top, by, N_RISERS * RISER_H + RAIL_H)
+    # 4) 斜扶手：从底端到顶端
+    a = (X0 + 0.05, by, RISER_H + RAIL_H)
+    b = (X1 - 0.03, by, TOP_Z + RAIL_H)
     _sloped_bar("Stairs_Handrail", a, b, 0.055, 0.045, mat_hand, col, zone)
 
     return zone

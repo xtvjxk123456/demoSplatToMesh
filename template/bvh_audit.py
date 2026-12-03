@@ -34,18 +34,40 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser(description="Audit cross-collection mesh intersections using BVHTree.")
     p.add_argument("--min-overlap", type=int, default=8, help="最少相交面片对才报")
+    p.add_argument("--shrink", type=float, default=0.002,
+                   help="审计前把每个网格沿法向缩小这么多米（默认 2mm）："
+                        "贴面接触不算穿模，真实体积相交仍会报")
     p.add_argument("--json", default=None, help="findings 输出路径")
     p.add_argument("--include-same-collection", action="store_true")
     p.add_argument("--limit", type=int, default=60, help="最多打印多少条")
     args = p.parse_args(argv)
 
     deps = bpy.context.evaluated_depsgraph_get()
+
+    def build_tree(obj):
+        """世界坐标 + 按 AABB 中心等比缩小，避免「贴面」被判成穿模。"""
+        mw = obj.matrix_world
+        vs = [mw @ v.co for v in obj.data.vertices]
+        faces = [tuple(p.vertices) for p in obj.data.polygons]
+        if args.shrink > 0 and vs:
+            mn = Vector((min(v.x for v in vs), min(v.y for v in vs), min(v.z for v in vs)))
+            mx = Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
+            c = (mn + mx) * 0.5
+            f = []
+            for i in range(3):
+                size = mx[i] - mn[i]
+                f.append(max(0.0, 1.0 - 2.0 * args.shrink / size) if size > 1e-6 else 0.0)
+            vs = [Vector((c.x + (v.x - c.x) * f[0],
+                          c.y + (v.y - c.y) * f[1],
+                          c.z + (v.z - c.z) * f[2])) for v in vs]
+        return BVHTree.FromPolygons(vs, faces, all_triangles=False)
+
     entries = []
     for obj in bpy.data.objects:
         if obj.type != "MESH" or obj.hide_render or len(obj.data.polygons) == 0:
             continue
         owner = obj.users_collection[0].name if obj.users_collection else "Scene"
-        entries.append((obj.name, owner, world_aabb(obj), BVHTree.FromObject(obj, deps)))
+        entries.append((obj.name, owner, world_aabb(obj), build_tree(obj)))
 
     hits = []
     n = len(entries)

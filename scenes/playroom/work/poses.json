@@ -3,7 +3,7 @@
   "z_up": true,
   "upright": true,
   "frozen": "2026-12-03",
-  "policy": "\u7ad9\u7acb\u89c6\u89d2/\u65e0 roll/|pitch|<=25\u00b0\uff1b\u51bb\u7ed3\u540e\u4e0d\u5f97\u968f\u624b\u6539",
+  "policy": "站立视角/无 roll/|pitch|<=25°；冻结后不得随手改",
   "cameras": [
     {
       "id": "ref_north_stairs",
@@ -333,5 +333,6 @@
       ],
       "pitch_deg": -8.7
     }
-  ]
+  ],
+  "naming_note": "机位名沿用 2026-12-03 之前的旧分区命名。A1 实测后：+Y 是书桌/书架，-Y 是楼梯/门。所以 ref_north_stairs 实际拍的是 -Y 墙的楼梯，ref_south_desk 拍的是 -Y 墙的门。名字只是历史标识，冻结不改（policy 见本文件 policy 字段）。"
 }

@@ -195,9 +195,13 @@ def main():
     out, m = make_3panel_edge_compare(
         Image.open(args.reference), Image.open(args.render), args.title, args.thresh)
     out.save(args.output, quality=94)
-    print("Saved %s | model->ref median=%.2fpx | cov2px=%.1f%% | (双向 median=%.2fpx)"
-          % (args.output, m["model_to_ref_median_px"], m["coverage_2px_pct"],
-             m["median_edge_px"]))
+    if m["model_to_ref_median_px"] is None:
+        print("Saved %s | 模型或参考一侧没有检出边（ref_edges=%d model_edges=%d）"
+              % (args.output, m["ref_edges"], m["model_edges"]))
+    else:
+        print("Saved %s | model->ref median=%.2fpx | cov2px=%.1f%% | (双向 median=%.2fpx)"
+              % (args.output, m["model_to_ref_median_px"], m["coverage_2px_pct"],
+                 m["median_edge_px"]))
 
 
 if __name__ == "__main__":

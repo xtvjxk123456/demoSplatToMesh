@@ -1,21 +1,41 @@
 """跨区接缝常量：两侧 part 必须 import 同一个值，不允许各写一份。
 
 坐标系：米制、Z 上、地面 z=0（ply → 模型的变换见 scene_config.json 的
-`world_from_transforms`）。平面值取自标定与点云统计，不是目测：
+`world_from_transforms`）。数值来源（2026-12-03 实测，见 docs/TASKS.md A1）：
 
-- 地面 z=0：scale.json 的 floor_z_units × unit_to_m 归零后的结果（实测 p1=-0.011 m）
-- 天花 z=2.714：墙面垂直跨度 × unit_to_m（实测 p99=2.732 m，天花未被 RANSAC 命中，取墙面推定值）
-- 墙面位置：点云各向 p1/p99（室内核心范围 x[-2.16,1.76] y[-1.68,1.77]）
+- 地面 z=0：floor_z_units × unit_to_m 归零
+- 天花 z=2.714：墙面垂直跨度 × unit_to_m（点云最高点 p99 也是 2.71）
+- 墙内表面：x[-2.10,+1.72]、y[-1.70,+1.72]（点云各向 p1/p99 + 平面拟合）
+- 楼梯：低端 x=-1.55（z≈0.2）→ 高端 x=+0.45（z≈2.40），**朝 +X 升高**；
+  宽度方向 y∈[-2.40,-1.45]，即位于 -Y 墙外侧的楼梯间（不是房间内）
+- 西墙门洞：y∈[-1.70,-1.30]，通走廊（ref_west_corner 可见）
 
 容差 tol_mm 是 seam_check 的判定上限，先按 PLAN 的 2mm；楼梯口这类拼接缝放宽。
 """
 
 FLOOR_Z = 0.0
 CEILING_Z = 2.714
+
 SOUTH_WALL_Y = -1.70
+NORTH_WALL_Y = 1.72
 WEST_WALL_X = -2.10
 EAST_WALL_X = 1.72
-NORTH_WALL_Y = 1.72
+
+WALL_T = 0.06
+
+# 楼梯（-Y 墙外侧的楼梯间）
+STAIR_X0, STAIR_X1 = -1.55, 0.45
+STAIR_Y0, STAIR_Y1 = -2.40, -1.45
+STAIR_TOP_Z = 2.40
+STAIR_RISERS = 13
+
+# 西墙门洞（通走廊）
+WEST_OPENING_Y = (-1.70, -1.30)
+WEST_OPENING_Z = (0.0, 2.05)
+
+# 天花在楼梯上方开口（让楼梯穿到上层）
+STAIR_HOLE_X = (-0.20, 0.45)
+STAIR_HOLE_Y = (-1.76, -1.45)
 
 SEAMS = {
     "s.floor_plane": {
@@ -24,35 +44,41 @@ SEAMS = {
         "tol_mm": 2.0,
         "note": "所有落地件共用地板基准；模型地板必须压在这里，不能各自微调",
     },
+    "s.north_wall": {
+        "parts": ["north_wall", "shell"],
+        "plane": {"point": [0.0, NORTH_WALL_Y, 1.2], "normal": [0.0, -1.0, 0.0]},
+        "tol_mm": 2.0,
+        "note": "书桌 / 开放书架 / 儿童层架 / 贴纸所在墙（+Y）",
+    },
     "s.south_wall": {
         "parts": ["south_wall", "shell"],
-        "plane": {"point": [0.0, SOUTH_WALL_Y, 1.2], "normal": [0.0, 1.0, 0.0]},
+        "plane": {"point": [1.1, SOUTH_WALL_Y, 1.2], "normal": [0.0, 1.0, 0.0]},
         "tol_mm": 2.0,
-        "note": "壁挂书桌 / 儿童层板 / 开放书架背板贴合面",
+        "note": "主门所在墙（-Y）。注意：该墙只存在于 x≥0.45；x<0.45 段是楼梯与楼梯间",
     },
     "s.west_wall": {
         "parts": ["west_wall", "shell"],
-        "plane": {"point": [WEST_WALL_X, -0.6, 1.2], "normal": [1.0, 0.0, 0.0]},
+        "plane": {"point": [WEST_WALL_X, 0.6, 1.2], "normal": [1.0, 0.0, 0.0]},
         "tol_mm": 2.0,
-        "note": "封闭衣柜背面与婴儿车挂点所在墙面",
+        "note": "衣柜（y 0.35..1.60）与婴儿车（y -0.95..-0.10）所在墙；南段 y -1.70..-1.30 是通走廊的门洞",
     },
     "s.east_wall": {
         "parts": ["east_wall", "shell"],
-        "plane": {"point": [EAST_WALL_X, -0.6, 1.2], "normal": [-1.0, 0.0, 0.0]},
+        "plane": {"point": [EAST_WALL_X, 0.0, 1.2], "normal": [-1.0, 0.0, 0.0]},
         "tol_mm": 2.0,
-        "note": "窗框与窗台贴合面",
+        "note": "贴纸墙（实测无窗）",
     },
-    "s.north_wall": {
-        "parts": ["north_wall", "shell"],
-        "plane": {"point": [0.8, NORTH_WALL_Y, 1.2], "normal": [0.0, -1.0, 0.0]},
-        "tol_mm": 2.0,
-        "note": "主门与护墙板贴合面",
+    "s.stair_back": {
+        "parts": ["stairs", "shell"],
+        "plane": {"point": [0.0, STAIR_Y0, 1.2], "normal": [0.0, 1.0, 0.0]},
+        "tol_mm": 5.0,
+        "note": "楼梯间的后墙；楼梯体与它贴合",
     },
     "s.stair_opening": {
         "parts": ["stairs", "shell"],
-        "plane": {"point": [-1.70, 1.20, CEILING_Z], "normal": [0.0, 0.0, 1.0]},
+        "plane": {"point": [0.125, -1.6, CEILING_Z], "normal": [0.0, 0.0, 1.0]},
         "tol_mm": 5.0,
-        "note": "楼梯向西升高到顶端，在天花西端开口；洞口 x∈[-2.16,-1.20] y∈[0.75,1.72]",
+        "note": "天花在楼梯上方的开口：x[-0.20,0.45]、y[-1.76,-1.45]，楼梯由此外露到上层",
     },
 }
 

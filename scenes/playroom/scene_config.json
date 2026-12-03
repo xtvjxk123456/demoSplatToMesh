@@ -1,6 +1,6 @@
 {
   "scene_name": "playroom",
-  "description": "纯 ply 输入（无 transforms.json / 原图）。标定来源：orient_candidates 的 cand_00（agent-visual 选定，机检 1 水平/6 垂直/81% 质量在平面上方），尺度 0.3384 来自 detect_scale 多锚点共识（wall_height x2 + footprint x1，3 票）。天花板未重建，净高由墙面垂直跨度推定，uncertainty ±0.1m。",
+  "description": "纯 ply 输入（无 transforms.json / 原图）。朝向 cand_00（1 水平/6 垂直/81% 在平面上方），尺度 0.3384（wall_height x2 + footprint x1 共识）。2026-12-03 A1 实测重排：书桌/书架在 +Y、楼梯/门在 -Y、东墙无窗；楼梯在 -Y 墙外侧的楼梯间，朝 +X 升高。",
   "paths": {
     "splat_ply": "scenes/playroom/data/splat.ply",
     "parts_dir": "scenes/playroom/parts",
@@ -27,11 +27,11 @@
     "zone_frames": {
       "room": { "origin": [0, 0, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
       "shell": { "origin": [0, 0, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
-      "stairs": { "origin": [-0.75, 1.45, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
-      "north_wall": { "origin": [0.8, 1.72, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
-      "south_wall": { "origin": [-0.2, -1.7, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
-      "west_wall": { "origin": [-2.1, -0.6, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
-      "east_wall": { "origin": [1.72, -0.6, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 }
+      "stairs": { "origin": [-0.55, -1.925, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "north_wall": { "origin": [0.6, 1.72, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "south_wall": { "origin": [1.1, -1.7, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "west_wall": { "origin": [-2.1, 0.3, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 },
+      "east_wall": { "origin": [1.72, 0, 0], "yaw_deg": 0, "roll_deg": 0, "pitch_deg": 0 }
     }
   },
   "render": {
