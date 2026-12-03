@@ -152,3 +152,13 @@ cd /d <gsplat-1.5.3 源码目录>
 - `bootstrap_env.py` 在 Blackwell（sm_120+）上只做「装 torch cu128 + 诊断」，**不会自动源码编译 gsplat**，
   这一步要按 §2.1 的批处理手动跑一次（用 `--check-only` 可确认是否已就绪）；
 - `ply_tomography.py` 与 `splat_preview.py` 各自复制了一份 ply 头解析，后续可抽公共模块（当前刻意保留独立，避免模板代码与工具耦合）。
+
+
+### s2m310 环境坑：装 ultralytics 会换掉 torch
+
+pip install ultralytics 会把 	orch 升级成 **CPU 版**（实测 2.14.1+cpu），gsplat/CUDA 直接失效。
+修法：
+`
+pip install --force-reinstall torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu124
+`
+以后装 ultralytics 用 pip install --no-deps ultralytics，或装完立刻把 torch 装回 cu124。
