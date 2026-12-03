@@ -11,12 +11,12 @@
   - 结果：书桌/书架/儿童层架在 **+Y**，楼梯/主门/护墙板在 **−Y**；衣柜实际在 −X 墙北段（y +0.35..+1.60），婴儿车原 y 基本正确
   - **重要修正**：+X 墙实测是贴纸墙，**没有窗** → `east.window` 改名 `east.wall_decals`，不再建窗
   - 遗留：`south.wall_panels_black`、`east.sill_low_band` 仍是估算值，已标 `bbox_source=estimated` + low，P2-E 前不建模
-- [x] **A2** 同步契约：`partition.json` / `ownership.json` / `scene_config.zone_frames` / `parts/seams.py` — `04b7a??`（2026-12-03）
+- [x] **A2** 同步契约：`partition.json` / `ownership.json` / `scene_config.zone_frames` / `parts/seams.py` — `276fd2a`（2026-12-03）
   - `seams.py` 新增 / 重写：`STAIR_X0/X1`（朝 +X 升）、`STAIR_Y0/Y1`（-Y 墙外楼梯间）、`WEST_OPENING_Y/Z`、`STAIR_HOLE_X/Y`
   - `partition.json`：对象按新归属重排（书桌/书架 → north_wall，门/护墙板 → south_wall，east 无窗）
   - `ownership.json`：对象名同步（North_Door → South_Door 等），east_wall 置空
   - 验收：`gate_check --stage partition` PASS
-- [x] **A3** 六个 part 按新坐标重建（含楼梯坡度复核） — `04b7a??`（2026-12-03）
+- [x] **A3** 六个 part 按新坐标重建（含楼梯坡度复核） — `276fd2a`（2026-12-03）
   - shell：南墙只到 x≥0.45，楼梯间凹位 + 后墙 + 东侧壁，天花开口、西墙门洞
   - stairs：改为朝 +X 升，13 级 / 2.40m 高 / 2.00m 长（≈50°），加白色裙板
   - north_wall：书架 / 书桌+显示器 / 儿童层架；south_wall：门 + 护墙板；west_wall：衣柜移北段 + 婴儿车；east_wall：不建几何
