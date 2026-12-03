@@ -83,6 +83,55 @@
   - 副作用（有益）：`south_wall` 从「只剩 1 个有效机位」变成 3 个，暴露出门的真实偏差 **12.37px**——之前是被过曝藏住了
 - [ ] **D9** converge runner + `work/metrics.jsonl` 趋势
 
+## G. 自动化路线（2026-12-03 立 —— **下次开工先读这一节**）
+
+现状：几何已经能对上，但「测一个参数 → 渲染 → 人眼看图 → 再改」这个循环太慢，
+一件要 5–8 轮。目标：把**物体拆分 / 比例（bbox）/ 位置**变成脚本产出，人只在最后抽查一次。
+
+### G1 物体拆分：在 3D 里分，而不是 2D 检测再提升
+
+- 候选：**Carveout**（SAM 3，对已训练 3DGS 分割并导出每物体 ply）、
+  **Gaussian Grouping / SAGA**（训练时带 mask）。
+- 产出：每个物体的高斯集合 → **直接取 bbox，没有反投影误差**。
+- 对比：`splat_analyzer`（2D 检测 + 深度提升）实测中心误差 6–25cm、尺寸虚大 2–5 倍，
+  只能当**初值/物体清单**，不能当尺子。
+
+### G2 兜底：粗框 + 边缘拟合（用现成指标）
+
+- `tools/import_boxes.py` 已能把 `splat_analyzer` 的框换到米制世界。
+- 以 6 个参数（中心 xyz + 尺寸 xyz）为变量，在 3–4 个机位上最小化
+  `edge_compare` 的 model→ref 中位误差（Nelder-Mead / 坐标下降），从粗框出发迭代。
+- 每次评估 = 一次 `assemble --only <part>` 快速渲染；几十次即可收敛。
+- **上限**：splat 本身 ±5cm 模糊，拟合到 2–3cm 就是底，别拿它追更细。
+
+### G3 人工只做一次
+
+- 全跑完出一张 **contact sheet**（每件 3–4× 局部 + 50/50），一次性标「过/不过」。
+- 不再逐参数问。
+
+### G4 已经有的基础（不用重做）
+
+- 深度：`tools/splat_render_gpu.py --depth`（gsplat `RGB+ED`）+ `tools/measure_px.py`
+  （11×11 窗口中位 + 一致率，抗浮点）
+- 变换：`tools/import_boxes.py`（splat → 米制世界）
+- 指标：`tools/review_part.py`、`tools/gate_check.py`
+- 规程：`AGENTS.md §9`
+
+### G5 建议的第一天
+
+1. 跑 Carveout / Gaussian Grouping，导出每物体 ply。
+2. 写 `tools/objects_from_segments.py`：每段 → 世界 bbox → 写 inventory 的 `detected_*` 字段。
+3. 分不开的（书架 vs 柜体、楼梯 vs 裙板）再用 G2 拟合。
+4. 出 contact sheet，人工一次确认。
+
+## H. 当前未完成（交接）
+
+- 儿童层架：框体已按深度/边缘测到 `x 0.88..1.60, y 1.57..1.70, z 0.31..1.24`；
+  参考图顶板上方还有 16cm 的**书**，尚未建模（是否需要内容，待定）。
+- 衣柜、婴儿车：尚未用深度校，仍是 A1 的估算值。
+- 门：已加贴脸/线脚/把手，但门板拱形顶未做。
+- shell：西墙走廊洞口已按反投影测量；south_wall 的 12px 主要来自门的内容缺失。
+
 ## E. 工程与文档
 
 - [ ] **E10** `assemble_scene.py`：`parts_dir` 缺失应报「配置错误」，不是「模块失败」
