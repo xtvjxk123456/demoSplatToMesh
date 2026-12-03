@@ -46,6 +46,9 @@ def parse():
     p.add_argument("--no-light", action="store_true", help="不自动加环境光与太阳")
     p.add_argument("--engine", default="auto", choices=["auto", "eevee", "cycles"])
     p.add_argument("--fill-energy", type=float, default=40.0, help="室内顶灯面光功率(W)")
+    p.add_argument("--exposure", type=float, default=-1.5,
+                   help="曝光档。默认 -1.5：太阳2.2+顶灯40W 在 Standard 视图下会把白墙推到 255，"
+                        "实测模型平均亮度 235 而参考图 143，约差 1.5 档")
     a = p.parse_args(argv)
     if not a.cameras and not (a.eye and a.target and a.fov_deg and a.out):
         raise SystemExit("need --cameras/--out-dir, or --eye/--target/--fov-deg/--out")
@@ -101,13 +104,14 @@ def add_fill_light(scene, room=None, energy=40.0):
     return fill
 
 
-def setup_render(scene, res, samples, engine="auto"):
+def setup_render(scene, res, samples, engine="auto", exposure=0.0):
     scene.render.resolution_x = res
     scene.render.resolution_y = res
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "Standard"
+    scene.view_settings.exposure = float(exposure)
 
     if engine == "cycles":
         # GI 会在墙角/地脚产生自然明暗，边缘对比才够；EEVEE 平光下一个空房间几乎没有边
@@ -185,7 +189,7 @@ def main():
     if not a.no_light:
         world_light(scene)
         add_fill_light(scene, energy=a.fill_energy)
-    setup_render(scene, a.res, a.samples, a.engine)
+    setup_render(scene, a.res, a.samples, a.engine, a.exposure)
 
     if a.cameras:
         with open(a.cameras, "r", encoding="utf-8") as f:
