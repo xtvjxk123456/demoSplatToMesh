@@ -221,6 +221,38 @@ def main():
                                   "conf": ev.get("conf")}})
     objs.sort(key=lambda o: (-o["support"], o["label"]))
 
+    # 二次合并：同一物体常被切成上下两半（足迹相同、z 相邻），按足迹重叠 + z 间隙合并
+    def ov(a0, a1, b0, b1):
+        """两个区间重叠长度 / 较短区间长度。"""
+        inter = max(0.0, min(a1, b1) - max(a0, b0))
+        return inter / max(1e-6, min(a1 - a0, b1 - b0))
+
+    def same_column(a, b):
+        return (ov(a[0], a[3], b[0], b[3]) >= 0.6 and ov(a[1], a[4], b[1], b[4]) >= 0.6)
+
+    def zgap(a, b):
+        return max(0.0, max(a[2], b[2]) - min(a[5], b[5]))
+
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(objs)):
+            for j in range(i + 1, len(objs)):
+                a, b = objs[i]["aabb_world"], objs[j]["aabb_world"]
+                if same_column(a, b) and zgap(a, b) <= 0.20:
+                    u = [min(a[0], b[0]), min(a[1], b[1]), min(a[2], b[2]),
+                         max(a[3], b[3]), max(a[4], b[4]), max(a[5], b[5])]
+                    objs[i]["aabb_world"] = [round(float(v), 3) for v in u]
+                    objs[i]["support"] += objs[j]["support"]
+                    objs[i]["points"] += objs[j]["points"]
+                    objs[i]["label"] = "|".join(sorted(set(objs[i]["label"].split("|") + objs[j]["label"].split("|"))))
+                    objs.pop(j)
+                    merged = True
+                    break
+            if merged:
+                break
+    objs.sort(key=lambda o: (-o["support"], o["label"]))
+
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump({"source": args.analyzer or args.poses, "frames": len(views), "objects": objs}, fh,

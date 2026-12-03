@@ -238,7 +238,16 @@
         "detail_cabinet"
       ],
       "notes": "白色平板门，六格压花面板，亮银执手；门框与墙齐平，底部有门槛线　实测：门在 -Y 墙 x∈[0.75,1.50]，白框与参考图完全重合。",
-      "bbox_source": "measured 2026-12-03（墙面刻度图 y=-1.50/-1.66 平面读数）"
+      "bbox_source": "measured 2026-12-03（墙面刻度图 y=-1.50/-1.66 平面读数）",
+      "detected_bbox": [
+        0.402,
+        -1.722,
+        0.069,
+        1.128,
+        -1.469,
+        2.011
+      ],
+      "detected_source": "segments_prompt5.json (segmentation, support=7, overlap=100%)"
     },
     {
       "id": "south.wainscot_panels",
@@ -259,7 +268,16 @@
         "detail_cabinet"
       ],
       "notes": "门左侧与楼梯下方的白色门板式护墙板，与门同高；无把手（非门）　实测范围（高度按图估）：楼梯下白色护墙板与门侧板。",
-      "bbox_source": "not built 2026-12-03：参考图门旁是黄墙，白护墙板只在楼梯下方（属 stairs 裙板）；此前在 1.25..1.45 建的白板是多余的"
+      "bbox_source": "not built 2026-12-03：参考图门旁是黄墙，白护墙板只在楼梯下方（属 stairs 裙板）；此前在 1.25..1.45 建的白板是多余的",
+      "detected_bbox": [
+        0.402,
+        -1.722,
+        0.069,
+        1.128,
+        -1.469,
+        2.011
+      ],
+      "detected_source": "segments_prompt5.json (segmentation, support=7, overlap=61%)"
     },
     {
       "id": "south.wall_panels_black",
@@ -290,7 +308,7 @@
       "bbox_m": [
         -0.37,
         1.15,
-        0.96,
+        0.0,
         0.82,
         1.7,
         1.16
@@ -302,7 +320,16 @@
         "survey_d_back"
       ],
       "notes": "壁挂电脑桌：棕色台面、显示器支臂、键盘、黑色走线；台面上方墙面贴着黄色儿童画　实测：桌面 z≈0.75，进深 0.55（y 1.10→1.70），含显示器高度到 1.30。",
-      "bbox_source": "measured 2026-12-03：台面顶 1.16（4x 局部叠加确认）"
+      "bbox_source": "measured 2026-12-03：台面顶 1.16 + 金属腿落地（旧 bbox 只写到台面，z 0.96 起）",
+      "detected_bbox": [
+        -0.331,
+        1.121,
+        0.015,
+        0.822,
+        1.727,
+        1.148
+      ],
+      "detected_source": "segments_prompt5.json (segmentation, support=7, overlap=100%)"
     },
     {
       "id": "north.shelves_kids",
@@ -355,14 +382,14 @@
       "notes": "开放书架：顶层文件夹/档案盒，下面几层平装书、桌游盒；与西墙衣柜连成 L 形　实测：宽 0.95（x -1.50..-0.55），进深 0.35，顶到 2.42。",
       "bbox_source": "measured 2026-12-03：前脸 y=1.48（地板交线）、右边界 -0.37（梯度+分割两种方法一致）",
       "detected_bbox": [
-        -1.468,
-        1.278,
-        0.027,
-        -0.316,
-        1.769,
-        2.256
+        -1.463,
+        1.264,
+        0.026,
+        -0.296,
+        1.782,
+        2.351
       ],
-      "detected_source": "segments_prompt.json (segmentation, support=6, overlap=100%)"
+      "detected_source": "segments_prompt5.json (segmentation, support=13, overlap=97%)"
     },
     {
       "id": "west.wardrobe_closed",
@@ -386,13 +413,13 @@
       "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）",
       "detected_bbox": [
         -1.795,
-        0.248,
+        0.247,
         0.049,
-        -1.316,
-        1.451,
+        -1.363,
+        1.448,
         2.338
       ],
-      "detected_source": "segments_prompt.json (segmentation, support=3, overlap=100%)"
+      "detected_source": "segments_prompt5.json (segmentation, support=10, overlap=100%)"
     },
     {
       "id": "west.stroller",
@@ -422,7 +449,7 @@
         0.081,
         1.026
       ],
-      "detected_source": "segments_prompt.json (segmentation, support=6, overlap=100%)"
+      "detected_source": "segments_prompt5.json (segmentation, support=6, overlap=100%)"
     },
     {
       "id": "north.wall_decals",
