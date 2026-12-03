@@ -19,6 +19,12 @@
 - `scenes/<scene>/reviews/*.json` —— 可机的 findings
 - `scenes/<scene>/scene.blend` —— 最终可交付场景
 
+**顺序约束：流程跑通之前不写 skill。**
+先让一个场景从 ply 真正跑到 `scene.blend`（P2-A→P2-H，产物齐备、闸门机检通过），
+再把已验证的操作封装成 `.opencode/skills/*/SKILL.md`。
+在此之前不建 `opencode.json` 的 builder/reviewer agent，也不写 SKILL.md——
+口径还没定就封装，只会把错误固化进提示词。
+
 ---
 
 ## 2. 硬性输入约束（最重要，决定了架构）
@@ -48,13 +54,22 @@
 
 ## 3. 环境事实（会改变行为的部分，完整细节见 `docs/ENV_NOTES.md`）
 
-- **Blender 5.3.0**（`D:\software\blender-5.3.0-windows-x64\blender.exe`）**没有 3DGS 导入**；
-  把 3DGS ply 拖进去不报错，但得到 0 面空壳。高保真查看必须走 gsplat。
-  （5.3.0 实测仍无 splat 算子/无高斯语义的 `wm.ply_import` 参数，别指望升级 Blender 解决，详见 ENV_NOTES §1。）
-- **两套解释器，不能混用**：项目内 `.venv`（3.10）跑图像/切片/闸门；
-  `conda s2m310` 的 `python.exe`（3.10 + torch 2.7.1+cu128 + gsplat 1.5.3 源码编译）跑渲染。
-  原因：本机 RTX 5060 是 Blackwell（sm_120），cu124 内核跑不了；gsplat 的 Windows 预编译 wheel
-  只到 cu124 且只有 cp310，所以必须 cu128 + 源码编译。
+**有两台开发机，环境不同。先跑 `python tools/bootstrap_env.py --check-only` 探测，别照抄路径。**
+
+| 项 | 当前机（C 盘） | 另一台机（D 盘） |
+|---|---|---|
+| 仓库 | `C:\code\splat_to_model` | `D:\Code\demoSplatToMesh` |
+| Blender | 5.2.2 `C:\software\blender-5.2.2-windows-x64\blender.exe` | 5.3.0 `D:\software\blender-5.3.0-windows-x64\blender.exe` |
+| 图像/闸门 | 系统 `python` 3.13 | 项目 `.venv` 3.10 |
+| 渲染 | conda `s2m310`：torch 2.4.1+cu124 / gsplat 1.5.3+pt24cu124 | conda `s2m310`：torch 2.7.1+cu128 / gsplat 1.5.3 源码编译 |
+| GPU | RTX 3060 12GB（sm_86） | RTX 5060（sm_120 / Blackwell） |
+
+- **两台机的 Blender 都没有 3DGS 导入**：拖 ply 进去不报错，但得到 0 面空壳。
+  5.3.0 实测也没有 splat 算子、没有高斯语义的 `wm.ply_import` 参数，
+  别指望升级 Blender 解决（详见 ENV_NOTES §1）。
+- **两套解释器，不能混用**：图像/切片/闸门用系统 Python 或 `.venv`；
+  渲染必须用 conda `s2m310`。原因：gsplat 的 Windows 预编译 wheel 只到 cu124 且只有 cp310，
+  Blackwell 跑不了 cu124 内核，必须 cu128 + 源码编译（ENV_NOTES §2.1）。
 - **Brush CLI 只能训练，不能离线渲染**。
 - **环境由脚本自动初始化**（`tools/bootstrap_env.py`），支持在线直装与离线 `--wheels DIR`
   两种模式；skill 调用它，不要求使用者手工照文档敲命令。
