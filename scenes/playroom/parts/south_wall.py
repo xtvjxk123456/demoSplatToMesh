@@ -30,7 +30,6 @@ def build(root, cfg):
     zone = scene_helpers.make_zone_root("south_wall", col, cfg, "south_wall", parent=root)
 
     mat_door = materials.get("paint.joinery_satin")
-    mat_panel = materials.get("paint.joinery_eggshell")
 
     # 门：贴脸（architrave，凸出墙面）+ 内凹门板 + 线脚 + 把手
     # 2026-12-03 对照参考图：门洞 x 0.47..1.20、顶 2.02；贴脸宽 ~5.5cm、凸出 ~4.5cm；
@@ -54,17 +53,19 @@ def build(root, cfg):
     ], mat_door, col, zone)
 
     mat_metal = materials.get("metal.hardware_satin")
-    # 把手在 −X 侧（参考图：铰链在 +X，把手在 −X），杠杆朝 +X 伸
+    # 把手：玫瑰底座 + 颈 + 平行门面的杠杆。
+    # 之前是一根垂直伸出的长方体 + 一个小盒子，渲染出来像两个不相干的块。
+    # 参考图：铰链在 +X，把手在 −X 侧，杠杆朝 +X 指。
+    hx = DOOR_X[0] + 0.06
     boxes("South_DoorHandle", [
-        ((DOOR_X[0] + 0.02, my, 0.865), (DOOR_X[0] + 0.13, my + 0.055, 0.895)),
-        ((DOOR_X[0] + 0.02, my, 0.845), (DOOR_X[0] + 0.04, my + 0.015, 0.915)),
+        ((hx - 0.030, my, 0.862), (hx + 0.030, my + 0.012, 0.928)),          # 玫瑰
+        ((hx - 0.011, my + 0.012, 0.886), (hx + 0.011, my + 0.045, 0.904)),  # 颈
+        ((hx - 0.010, my + 0.040, 0.882), (hx + 0.110, my + 0.058, 0.908)),  # 杠杆
     ], mat_metal, col, zone)
 
-    # 护墙板：门两侧的白色门板式分隔（厚度 0.025）；不足 5cm 的一侧不建
-    panels = []
-    for lo, hi in ((WAINSCOT_X[0], DOOR_X[0] - 0.05), (DOOR_X[1] + 0.05, WAINSCOT_X[1])):
-        if hi - lo >= 0.05:
-            panels.append(((lo, Y, WAINSCOT_Z[0]), (hi, Y + 0.025, WAINSCOT_Z[1])))
-    boxes("South_Wainscot", panels, mat_panel, col, zone)
+    # 护墙板：**不建**。参考图门两侧是黄墙（门东侧 1.25..1.45 也是墙），
+    # 白色护墙板只在楼梯下方，那是 stairs 的裙板。之前在这里建了一块 0.2m 宽的白板，
+    # 叠图上看起来像「门左下方多出一个矩形」。
+    _ = (WAINSCOT_X, WAINSCOT_Z)
 
     return zone
