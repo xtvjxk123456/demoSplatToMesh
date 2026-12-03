@@ -1,0 +1,14 @@
+{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "east_wall", "value": 45.0, "ts": "2026-12-04T00:59:13"}
+{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "east_wall", "value": 14.5, "ts": "2026-12-04T00:59:13"}
+{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "floor_items", "value": 28.931, "ts": "2026-12-04T00:59:13"}
+{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "floor_items", "value": 7.2, "ts": "2026-12-04T00:59:13"}
+{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "north_wall", "value": 2.414, "ts": "2026-12-04T00:59:13"}
+{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "north_wall", "value": 48.4, "ts": "2026-12-04T00:59:13"}
+{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "shell", "value": 5.831, "ts": "2026-12-04T00:59:13"}
+{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "shell", "value": 28.5, "ts": "2026-12-04T00:59:13"}
+{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "south_wall", "value": 8.246, "ts": "2026-12-04T00:59:14"}
+{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "south_wall", "value": 17.0, "ts": "2026-12-04T00:59:14"}
+{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "stairs", "value": 4.062, "ts": "2026-12-04T00:59:14"}
+{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "stairs", "value": 29.2, "ts": "2026-12-04T00:59:14"}
+{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "west_wall", "value": 5.465, "ts": "2026-12-04T00:59:14"}
+{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "west_wall", "value": 29.3, "ts": "2026-12-04T00:59:14"}

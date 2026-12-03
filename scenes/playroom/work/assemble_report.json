@@ -1,5 +1,5 @@
 {
-  "parts_dir": "C:\\code\\splat_to_model\\scenes\\playroom\\parts",
+  "parts_dir": "D:\\Code\\demoSplatToMesh\\scenes\\playroom\\parts",
   "only": null,
   "built": [
     "east_wall",
@@ -14,5 +14,5 @@
   "skipped": [],
   "objects": 73,
   "device": "GPU",
-  "output": "C:\\Users\\net02\\AppData\\Local\\Temp\\opencode\\playroom_v43.blend"
+  "output": "D:\\Code\\demoSplatToMesh\\scenes\\playroom\\scene.blend"
 }
