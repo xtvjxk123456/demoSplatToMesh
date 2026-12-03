@@ -288,12 +288,12 @@
       "support": "wall",
       "kind": "furniture",
       "bbox_m": [
-        -0.4,
+        -0.37,
         1.15,
-        0.99,
+        0.96,
         0.82,
         1.7,
-        1.5
+        1.16
       ],
       "confidence": "high",
       "ref_poses": [
@@ -302,7 +302,7 @@
         "survey_d_back"
       ],
       "notes": "壁挂电脑桌：棕色台面、显示器支臂、键盘、黑色走线；台面上方墙面贴着黄色儿童画　实测：桌面 z≈0.75，进深 0.55（y 1.10→1.70），含显示器高度到 1.30。",
-      "bbox_source": "measured 2026-12-03（墙面刻度图直接读数，plane y=1.36）"
+      "bbox_source": "measured 2026-12-03：台面顶 1.16（4x 局部叠加确认）"
     },
     {
       "id": "north.shelves_kids",
@@ -310,12 +310,12 @@
       "support": "wall",
       "kind": "furniture",
       "bbox_m": [
-        0.85,
-        1.45,
-        0.5,
-        1.27,
+        0.88,
+        1.57,
+        0.31,
+        1.6,
         1.7,
-        1.38
+        1.24
       ],
       "confidence": "high",
       "ref_poses": [
@@ -323,7 +323,7 @@
         "survey_d_back"
       ],
       "notes": "白色窄层板 5 层，放彩色绘本（封面朝外）；与 south.bookcase_open 是两处不同收纳，勿合并　实测：+Y 墙最东侧的白色多层儿童书架，进深 0.30。",
-      "bbox_source": "measured 2026-12-03（墙面刻度图直接读数，plane y=1.36）"
+      "bbox_source": "measured 2026-12-03：深度扫描 y=1.57 / 边缘检测 z 0.31..1.24"
     },
     {
       "id": "north.bookcase_open",
@@ -331,10 +331,10 @@
       "support": "floor",
       "kind": "furniture",
       "bbox_m": [
-        -1.42,
-        1.35,
-        0.05,
-        -0.45,
+        -1.41,
+        1.48,
+        0.0,
+        -0.37,
         1.7,
         2.45
       ],
@@ -344,7 +344,7 @@
         "close_cabinet"
       ],
       "notes": "开放书架：顶层文件夹/档案盒，下面几层平装书、桌游盒；与西墙衣柜连成 L 形　实测：宽 0.95（x -1.50..-0.55），进深 0.35，顶到 2.42。",
-      "bbox_source": "measured 2026-12-03（墙面刻度图直接读数，plane y=1.36）"
+      "bbox_source": "measured 2026-12-03：前脸 y=1.48（地板交线）、右边界 -0.37（梯度+分割两种方法一致）"
     },
     {
       "id": "west.wardrobe_closed",
