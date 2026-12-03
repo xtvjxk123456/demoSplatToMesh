@@ -19,6 +19,11 @@ Y = seams.NORTH_WALL_Y
 BOOK_X = (-1.42, -0.45)    # 刻度图实测：宽 0.97m（之前误取到 0.00，宽了 45%）
 BOOK_Y = (1.35, 1.70)
 BOOK_Z = (0.05, 2.45)
+# 2026-12-03 反投影实测（栈面 y=1.35，地面读数 z=-0.01 校验通过）：
+#   下柜顶（门板上沿）z=0.79；上部隔板 z=1.13 / 1.56 / 1.91 / 2.28
+# 参考图里下半部是带两扇门和竖向把手的封闭柜体，不是开放隔板
+BOOK_CAB_Z = 0.79
+BOOK_SHELF_Z = (1.13, 1.56, 1.91, 2.28)
 
 DESK_X = (-0.40, 0.82)     # 刻度图实测：桌面从书架右边缘外侧开始
 DESK_Y = (1.15, 1.70)
@@ -36,8 +41,9 @@ def build(root, cfg):
     mat_joinery = materials.get("paint.joinery_satin")
     mat_desk = materials.get("wood.desk_top")
     mat_dark = materials.get("plastic.black_matte")
+    mat_metal = materials.get("metal.hardware_satin")
 
-    # 1) 开放书架：两侧板 + 顶板 + 背板 + 4 层隔板
+    # 1) 书架：下柜（两扇门 + 竖向把手）+ 上部开放隔板
     x0, x1 = BOOK_X
     y0, y1 = BOOK_Y
     z0, z1 = BOOK_Z
@@ -46,12 +52,22 @@ def build(root, cfg):
         ((x1 - 0.04, y0, z0), (x1, y1, z1)),                 # 右侧板
         ((x0, y0, z1 - 0.04), (x1, y1, z1)),                 # 顶板
         ((x0, y1 - 0.02, z0), (x1, y1, z1)),                 # 背板
-        ((x0, y0, z0), (x1, y1, z0 + 0.04)),                 # 底板
+        ((x0, y0, z0), (x1, y1, BOOK_CAB_Z)),                # 下柜柜体
     ]
-    for k in range(1, 5):
-        zz = z0 + 0.04 + k * (z1 - z0 - 0.08) / 5.0
+    for zz in BOOK_SHELF_Z:
         book.append(((x0 + 0.04, y0, zz), (x1 - 0.04, y1 - 0.02, zz + 0.025)))
     boxes("North_Bookcase", book, mat_joinery, col, zone)
+
+    # 下柜两扇门（向室内凸 2cm，中间留门缝）+ 竖向把手
+    mid = (x0 + x1) / 2.0
+    boxes("North_BookcaseDoors", [
+        ((x0 + 0.02, y0 - 0.02, z0 + 0.03), (mid - 0.005, y0, BOOK_CAB_Z - 0.03)),
+        ((mid + 0.005, y0 - 0.02, z0 + 0.03), (x1 - 0.02, y0, BOOK_CAB_Z - 0.03)),
+    ], mat_joinery, col, zone)
+    boxes("North_BookcaseHandles", [
+        ((mid - 0.045, y0 - 0.05, 0.60), (mid - 0.025, y0 - 0.02, 0.72)),
+        ((mid + 0.025, y0 - 0.05, 0.60), (mid + 0.045, y0 - 0.02, 0.72)),
+    ], mat_metal, col, zone)
 
     # 2) 壁挂书桌：台面 + 前挡板 + 显示器（支架 + 屏）
     dx0, dx1 = DESK_X
