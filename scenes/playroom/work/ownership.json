@@ -35,7 +35,12 @@
       "West_WardrobeHandles",
       "West_Stroller"
     ],
-    "east_wall": [],
+    "east_wall": [
+      "East_Door",
+      "East_DoorGlass",
+      "East_DoorGlassFrame",
+      "East_DoorCurtain"
+    ],
     "floor_items": [
       "Floor_BeanbagRed",
       "Floor_BeanbagYellow",

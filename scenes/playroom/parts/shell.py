@@ -111,8 +111,14 @@ def build(root, cfg):
     _mesh_box("Shell_Wall_South", [((RX1, Y0 - T, Z0), (X1, Y0, Z1))], mat_wall, col, zone)
     # 西墙（-X，带通走廊门洞）
     _mesh_box("Shell_Wall_West", _west_wall_boxes(), mat_wall, col, zone)
-    # 东墙（+X，贴纸墙，无窗）
-    _mesh_box("Shell_Wall_East", [((X1, Y0, Z0), (X1 + T, Y1, Z1))], mat_wall, col, zone)
+    # 东墙（+X，贴纸墙，无窗）。2026-12-03：北段 y0.55..1.37 是通门厅的门洞（带亮窗）
+    ey0, ey1 = seams.EAST_DOOR_Y
+    ez1 = seams.EAST_DOOR_Z[1]
+    _mesh_box("Shell_Wall_East", [
+        ((X1, Y0, Z0), (X1 + T, ey0, Z1)),                 # 洞口以南
+        ((X1, ey1, Z0), (X1 + T, Y1, Z1)),                 # 洞口以北
+        ((X1, ey0, ez1), (X1 + T, ey1, Z1)),               # 门洞上方过梁
+    ], mat_wall, col, zone)
 
     # 楼梯间：后墙 + 东侧壁（洞口的另外两面）
     _mesh_box("Shell_StairBack", [((RX0, RY0, Z0), (RX1, RY0 + T, Z1))], mat_wall, col, zone)

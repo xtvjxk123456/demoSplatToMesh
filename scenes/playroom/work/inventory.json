@@ -596,6 +596,20 @@
       "bbox_source": "measured 2026-12-03 深度：灯罩中心 (x -0.32, y -1.19, z 2.20)；在房间内侧、楼梯口前方，不在楼梯上方",
       "confidence": "medium",
       "zone": "room"
+    },
+    {
+      "id": "east.door_hall",
+      "bbox_m": [
+        1.61,
+        0.55,
+        0.0,
+        1.72,
+        1.37,
+        2.27
+      ],
+      "bbox_source": "measured 2026-12-03 深度（ref_north_door）：洞 y 0.55..1.37、顶 z 2.27，上部 2.05..2.27 为玻璃亮窗；门内侧挂帘",
+      "confidence": "high",
+      "zone": "east_wall"
     }
   ],
   "artefacts": [

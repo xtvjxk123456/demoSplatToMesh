@@ -67,7 +67,8 @@
       "zone_frame": "east_wall",
       "objects": [
         "east.wall_decals",
-        "east.sill_low_band"
+        "east.sill_low_band",
+        "east.door_hall"
       ]
     },
     {

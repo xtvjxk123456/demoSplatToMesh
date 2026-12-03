@@ -25,7 +25,7 @@ MATERIALS = {
     "wood.handrail": dict(color=(0.42, 0.28, 0.14), roughness=0.40, specular=0.55),
     "wood.desk_top": dict(color=(0.40, 0.27, 0.14), roughness=0.42, specular=0.50),
     # 软装
-    "fabric.curtain_beige": dict(color=(0.72, 0.63, 0.50), roughness=0.90, specular=0.20),
+    "fabric.curtain_beige": dict(color=(0.50, 0.40, 0.26), roughness=0.92, specular=0.18),
     "fabric.stroller_grey": dict(color=(0.42, 0.45, 0.47), roughness=0.85, specular=0.25),
     # 五金与塑料
     "metal.hardware_satin": dict(color=(0.72, 0.72, 0.73), roughness=0.32, metallic=1.0),
