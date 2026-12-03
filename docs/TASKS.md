@@ -157,6 +157,25 @@ Carveout 用不了（只支持 Ubuntu 原生 + 4090/5090），改用等价管线
 - 门：已加贴脸/线脚/把手，但门板拱形顶未做。
 - shell：西墙走廊洞口已按反投影测量；south_wall 的 12px 主要来自门的内容缺失。
 
+## I. 2026-12-04 本机复跑 + 东墙第二扇门
+
+- [x] **I1** P0 本机基线：整场景装配 7 modules / **78 objects**、`bvh_audit` 65 meshes / 0 overlaps
+- [x] **I2** 补东墙储物间门 + 门上挂画（codex MCP 实现）
+  - 实测（ref_east_window 像素射线与 x=1.71 求交）：门洞 `y -1.69…-1.02`、洞顶 2.08、
+    门扇顶 2.03、把手 `(-1.06,1.05)`、挂画 `y -1.52…-0.98 / z 2.10…2.23`
+  - 旧 HANDOFF 的 `y -1.44…-1.07` 是挂画范围，不是门洞
+  - 改动：`seams.py` +2 常量、`shell.py` 东墙切第二洞、`east_wall.py` +5 物体
+  - 指标：east_wall **45px → 6.00px / 22.5%**
+- [x] **I3** 修参考图与 poses 不同批（关键坑）
+  - `renders/ref` 8 张是旧机位渲的，与当前 `poses.json` 内容完全不同（mean 差 46–80）
+  - 重渲 8 张 + 全部 part review 重算；旧指标全部作废
+- [x] **I4** `metrics.jsonl` wave 0 按正确参考图重写 → `converge` PASS
+- 当前 `part`（5.0px / 30%）：north_wall ✅ 1.71/58.8；east_wall 6.00/22.5；
+  floor_items 7.04/26.1；shell 5.42/23.2；south_wall 15.03/16.3；stairs 4.24/28.9；
+  west_wall 5.26/29.3
+- 待办：south_wall 15px（门的内容缺失）、shell/west/stairs 只差一点、
+  floor_items 多物体 part 的边缘口径、8 张参考图还剩 4 张没系统过
+
 ## E. 工程与文档
 
 - [ ] **E10** `assemble_scene.py`：`parts_dir` 缺失应报「配置错误」，不是「模块失败」

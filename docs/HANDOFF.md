@@ -8,9 +8,12 @@
 
 ## 0. 一句话现状
 
-`scenes/playroom` 已经**建出了一个完整的房间**：7 个 part 模块、73 个物体、
-`bvh_audit` 0 相交，闸门 `alignment / inventory / partition / assemble / audit` 全过。
-**`part` 与 `converge` 未过**（见 §3），这也是下一轮要处理的事。
+`scenes/playroom` 已经**建出了一个完整的房间**：7 个 part 模块、78 个物体、
+`bvh_audit` 0 相交，闸门 `alignment / inventory / partition / assemble / audit / converge` 全过，
+**`part` 未过**（6/7 项，见 §3）。
+
+2026-12-04 补上了东墙南端的储物间平板门 + 门上挂画（代码由 codex MCP 实现），
+并把 8 张参考图按当前 `poses.json` 重渲——**之前所有 part 指标都是在过期参考图上算的，已作废重算**。
 
 不是空管线——是可以渲出图的模型；但「逐件对参考图」的精度还没做完。
 
@@ -64,28 +67,32 @@ python tools\bootstrap_env.py --check-only
 
 ---
 
-## 3. 闸门与产物（2026-12-03 实测）
+## 3. 闸门与产物（2026-12-04 实测，参考图已与 poses 对齐）
 
 ```
 [PASS] alignment
 [PASS] inventory
 [PASS] partition
 [FAIL] part
-   - part_shell.json      中位误差 5.83px > 5.00px，2px 覆盖 28.5% < 30.0%
-   - part_south_wall.json 中位误差 8.25px > 5.00px，2px 覆盖 17.0% < 30.0%
-   - part_stairs.json     2px 覆盖 29.2% < 30.0%
-   - part_west_wall.json  中位误差 5.46px > 5.00px，2px 覆盖 29.3% < 30.0%
+   - part_east_wall.json  中位误差  6.00px > 5.00px，2px 覆盖 22.5% < 30.0%
+   - part_floor_items.json 中位误差 7.04px > 5.00px，2px 覆盖 26.1% < 30.0%
+   - part_shell.json      中位误差  5.42px > 5.00px，2px 覆盖 23.2% < 30.0%
+   - part_south_wall.json 中位误差 15.03px > 5.00px，2px 覆盖 16.3% < 30.0%
+   - part_stairs.json     2px 覆盖 28.9% < 30.0%
+   - part_west_wall.json  中位误差  5.26px > 5.00px，2px 覆盖 29.3% < 30.0%
 [PASS] assemble
 [PASS] audit
-[FAIL] converge
-   - work/metrics.jsonl 不存在
+[PASS] converge
 ```
 
-- `part_north_wall` / `part_east_wall` 已过。
-- `part` 的四个失败**都是「模型轮廓 vs 参考图」的偏差**，不是崩溃；南墙 8.25px 最差。
-- `converge` 只是没跑过 `metrics_log.py`，补一次记录即可。
+- 唯一真正过 `part` 的是 `north_wall`：**1.71px / 58.8%**。
+- `south_wall` 15.03px 最差（门的内容缺失，见 `TASKS.md` §H）；`shell` / `west_wall` / `stairs`
+  只差 0.3–0.5px 或 0.7–1.1 个百分点。
+- `east_wall` 从 45px 降到 6.00px（补了第二扇门），已接近阈值。
+- **2026-12-04 之前的 part 指标全部作废**：`renders/ref` 里的 8 张图与当前 `poses.json` 不是同一批，
+  旧数值（shell 5.83 / south 8.25 / stairs 4.06 / west 5.46 / floor 28.93）不可比。
 
-产物规模：`assemble_report` 73 objects，`audit_geometry` 65 meshes / **0 findings**，
+产物规模：`assemble_report` **78 objects**，`audit_geometry` 65 meshes / **0 findings**，
 `inventory.json` 26 条（shell 6 / room 6 / south 5 / north 4 / west 2 / east 2 / east_wall 1）。
 参考机位 8 个：`ref_north_stairs`、`ref_north_door`、`ref_south_desk`、`ref_south_shelves`、
 `ref_west_corner`、`ref_east_window`、`ref_overview_se`、`ref_overview_nw`。
@@ -114,17 +121,24 @@ python tools\bootstrap_env.py --check-only
 
 ## 5. 接下来做什么（按顺序）
 
-### 5.1 补东墙第二扇门（储物间）——最明确的一个缺口
+### 5.1 东墙第二扇门（储物间）——✅ 2026-12-04 已完成
 
-东墙其实有**两扇门**：
-- 带亮窗 + 帘子的门厅门（`y 0.55…1.37`，顶 2.27）——**已建**；
-- 平板门 + 上方小黑板（实测 `y −1.44…−1.07`，`x=1.71`）——**没建**。
+东墙有**两扇门**：
+- 带亮窗 + 帘子的门厅门（`y 0.55…1.37`，顶 2.27）——`east_wall.py`；
+- 南端储物间平板门——`seams.EAST_STORAGE_DOOR_Y = (-1.69, -1.02)`、洞顶 2.08，
+  门扇顶 2.03，把手 `(y,z)=(-1.06,1.05)`，门上方挂画 `y -1.52…-0.98 / z 2.10…2.23`。
 
-在 `seams.py` 加成第二组常量，`shell.py` 东墙再切一段，`east_wall.py` 建门扇 + 小黑板。
+实现方式：`seams.py` 加常量 → `shell.py` 东墙切第二洞 → `east_wall.py` 建门扇/门套/把手/挂画。
+建模代码由 codex MCP 子代理写（见 `AGENTS.md` §4.4），数值与参考图核对由主会话做。
 
-### 5.2 逐张过 8 张参考图，出一张「遗漏清单」再动手
+> HANDOFF 旧版写的 `y −1.44…−1.07` 实测是**挂画**的范围，不是门洞；门洞已按
+> `ref_east_window` 像素射线与 `x=1.71` 求交重测。
 
-上一轮的问题是**只看了 2 张图就下结论**，`ref_north_door` / `ref_east_window` 几乎没看，
+### 5.2 逐张过 8 张参考图，出「遗漏清单」再动手
+
+2026-12-04 已用当前 poses 重渲 8 张并看了 `ref_east_window` / `ref_north_door` /
+`ref_south_shelves` / `ref_north_stairs`；**还差 `ref_south_desk` / `ref_west_corner` /
+`ref_overview_se` / `ref_overview_nw`** 的系统过图。上一轮的教训是只看了 2 张就下结论，
 导致整扇门漏掉。这次先把 8 张逐张过完，列成清单，再按清单改代码。
 
 ### 5.3 按清单补细节
@@ -185,6 +199,12 @@ python tools\metrics_log.py --scene scenes\playroom --append ...
 8. 不要把 ply / blend / 渲染图提交进 git（`.gitignore` 已拦）。
 9. **不要用 `--help` 之外的方式猜 CLI**：`splat_render_gpu.py` 的参数是
    `--out-dir` / `--unit-scale` / `--floor-units` / `--up-vector` / `--depth`。
+10. **`renders/ref` 必须与 `poses.json` 同批**：2026-12-04 实测旧图与当前 poses 完全不同
+    （8 张 mean 差 46–80），导致 part 指标整批失真——`east_wall` 45px→6px、`floor_items`
+    28.9→7.0、`south_wall` 8.25→15.03。换机、改机位、改 `up` 后，先重渲 8 张再跑 review。
+11. **量 y/z 用「射线与墙面求交」，不要直接用 splat 深度反投影**：该 ply 的期望深度有
+    ±7cm 系统偏差（墙面应 x=1.71，实测 1.47–1.65）；射线与 `x=1.71` 平面求交后，
+    门洞/挂画的 y、z 误差在 3–5cm 内，和 splat 本身模糊同量级。
 
 ---
 

@@ -104,6 +104,18 @@
 - `work/ownership.json` 是「谁该负责哪个物体」的唯一权威，审计与修复分派都靠它。
 - skill 之间**不互相调用**，只通过磁盘产物交接；每个 skill 开头先校验上游产物是否存在。
 
+### 4.4 Blender 建模由 codex MCP 执行（2026-12-04 用户要求）
+
+- `scenes/*/parts/*.py` 的几何实现交给 codex（Code Mode 的 `tools.codex.spawn_agent`），
+  利用其 3D 建模能力；主会话负责**测量、上下文、验证、提交**。
+- 派发前必须给足：工作目录、要读的文件清单（邻近 part / seams / shell / _geom / materials）、
+  精确世界坐标与来源、参考图与深度图路径、禁止改动清单、**一条**验证命令。
+- **不要让 codex 猜尺寸**。尺寸先由主会话测（射线与平面求交优先，splat 深度有 ±7cm 系统偏差），
+  写进 prompt；参考图只用于确认语义（门/画/把手）。
+- codex 不跑 git、不跑 `review_part`（慢），只跑一次 `assemble_scene.py --only <zone>` 自检；
+  渲染对比、指标、bvh_audit 由主会话做。
+- 已执行案例：东墙储物间门（`feat(east_wall)`，2026-12-04）。
+
 ---
 
 ## 5. 质量要求（用户明确要求，不是建议）
