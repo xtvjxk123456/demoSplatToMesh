@@ -15,7 +15,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--segments", required=True)
     ap.add_argument("--scene", required=True)
-    ap.add_argument("--pad", type=float, default=0.25)
+    ap.add_argument("--pad", type=float, default=0.20)
+    ap.add_argument("--min-inside", type=float, default=0.6,
+                    help="簇 bbox 落在目标框内的体积占比下限（低于此不采信）")
     args = ap.parse_args()
 
     scene = os.path.abspath(args.scene)
@@ -31,6 +33,13 @@ def main():
         return "x[%+.2f,%+.2f] y[%+.2f,%+.2f] z[%+.2f,%+.2f]" % (
             b[0], b[3], b[1], b[4], b[2], b[5])
 
+    def inside_frac(box, lo, hi):
+        """簇的 bbox 有多少体积落在 (lo,hi) 里。"""
+        c_lo = np.clip(box[:3], lo, hi)
+        c_hi = np.clip(box[3:], lo, hi)
+        vol = float(np.prod(np.clip(box[3:] - box[:3], 1e-6, None)))
+        return float(np.prod(np.clip(c_hi - c_lo, 0, None))) / vol
+
     print("%-26s %-46s %-46s %s" % ("object", "inventory", "measured (union)", "Δlo/Δhi per axis"))
     for o in inv:
         b = o.get("bbox_m")
@@ -38,7 +47,7 @@ def main():
             continue
         inv_b = np.array(b, float)
         lo, hi = inv_b[:3] - args.pad, inv_b[3:] + args.pad
-        sel = [c for c in clusters if np.all(c["c"] >= lo) and np.all(c["c"] <= hi)]
+        sel = [c for c in clusters if inside_frac(c["box"], lo, hi) >= args.min_inside]
         if not sel:
             print("%-26s %-46s %s" % (o["id"], fmt(inv_b), "（无物簇）"))
             continue
