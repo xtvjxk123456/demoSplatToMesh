@@ -1,7 +1,7 @@
 {
   "lens": "part",
   "part": "north_wall",
-  "generated_at": "2026-12-03T15:12:31",
+  "generated_at": "2026-12-03T15:14:11",
   "generator": "tools/review_part.py",
   "scope": "只评 north_wall 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
@@ -95,16 +95,16 @@
         "skipped": null
       },
       "ref_west_corner": {
-        "median_edge_px": 110.766,
-        "match_pct": 4.75,
-        "model_to_ref_median_px": 29.0,
-        "model_to_ref_p90_px": 66.978,
-        "coverage_1px_pct": 4.75,
-        "coverage_2px_pct": 7.45,
-        "coverage_4px_pct": 13.9,
-        "ref_to_model_median_px": 120.609,
+        "median_edge_px": 113.991,
+        "match_pct": 5.73,
+        "model_to_ref_median_px": 25.971,
+        "model_to_ref_p90_px": 68.0,
+        "coverage_1px_pct": 5.73,
+        "coverage_2px_pct": 8.98,
+        "coverage_4px_pct": 15.93,
+        "ref_to_model_median_px": 122.332,
         "ref_edges": 29872,
-        "model_edges": 3223,
+        "model_edges": 2706,
         "image": "reviews/evidence/north_wall/ref_west_corner_edges_small.jpg",
         "used": false,
         "skipped": null

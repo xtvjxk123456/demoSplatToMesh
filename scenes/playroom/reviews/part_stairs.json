@@ -1,7 +1,7 @@
 {
   "lens": "part",
   "part": "stairs",
-  "generated_at": "2026-12-03T15:12:11",
+  "generated_at": "2026-12-03T15:13:51",
   "generator": "tools/review_part.py",
   "scope": "只评 stairs 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
