@@ -54,8 +54,12 @@
   - 校准：playroom blockout 实测 `model→ref 3.0px / cov2px 44.4%`（ref_north_stairs），阈值定 `median ≤ 5px`、`cov2px ≥ 40%`
   - 效果：6 份旧评审被明确判为「缺新指标、需重生成」，不再是虚假的 1.5px 不可能阈值
   - 待办：阈值随模型改善收紧（在 `template/gates.json` 的 `_comment` 里已注明）
-  - **2026-12-03 复测（B4b 口径修正后）**：north_wall 3.00px / 41.6% **PASS**；shell 5.83 / 28.5、south_wall 6.00 / 24.3、west_wall 5.69 / 28.8、stairs 5.35 / 28.3
-  - **口径不自洽**：`cov2px ≥ 40%` 在高斯近似下等价于 median ≈ 3.2px，比 `median ≤ 5px` 更紧，实际由覆盖率单向决定。两条要么一起收到 3.2px，要么把覆盖率放到 ~30%（待定）
+  - **2026-12-03 复测（B4b 口径修正后）**：north_wall 3.00px / 41.6%；shell 5.83 / 28.5、south_wall 6.00 / 24.3、west_wall 5.69 / 28.8、stairs 5.35 / 28.3
+  - **口径不自洽 → 已分阶段**（用户 2026-12-03 决定 C）：`part`（blockout）= 5.0px / 30%；`part_detail`（细节）= 3.2px / 40%。40% 覆盖率在误差近似正态时等价于 ≈3.2px，两条必须同时收紧；`--stage all` 不含 `part_detail`
+  - **仍在 blockout 闸门外**（四个 part 差 0.35–1.00px、覆盖率差 1–6 个百分点）。已定位三个来源：
+    1. **西墙走廊开口**位置/形状不对 —— `ref_west_corner` 对**每一个** part 都是 19.00px，说明是共用的 shell 几何错，不是各区的错
+    2. **门/柜缺面层细节** —— 近景 `ref_south_shelves` 模型渲成一块纯白板（258 条边 vs 参考 3799 条），指标失效；已加守卫 `--min-edges`（默认 300，不足则不参与评分）
+    3. **楼梯坡度未定** —— 点云按踏面拟合斜率在 0.4~1.0 摆动（残差 0.4m），需两机位三角化
 
 ## D. P2-F / P2-G / P2-H 的真实缺口
 

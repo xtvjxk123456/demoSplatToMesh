@@ -1,7 +1,7 @@
 {
   "lens": "part",
   "part": "stairs",
-  "generated_at": "2026-12-03T14:59:06",
+  "generated_at": "2026-12-03T15:06:37",
   "generator": "tools/review_part.py",
   "scope": "只评 stairs 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
@@ -46,7 +46,8 @@
         "ref_edges": 52660,
         "model_edges": 916,
         "image": "reviews/evidence/stairs/ref_north_stairs_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_north_door": {
         "median_edge_px": 228.113,
@@ -60,7 +61,8 @@
         "ref_edges": 35134,
         "model_edges": 812,
         "image": "reviews/evidence/stairs/ref_north_door_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_south_desk": {
         "median_edge_px": 5.099,
@@ -74,7 +76,8 @@
         "ref_edges": 18684,
         "model_edges": 20387,
         "image": "reviews/evidence/stairs/ref_south_desk_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_south_shelves": {
         "median_edge_px": 21.541,
@@ -88,7 +91,8 @@
         "ref_edges": 4576,
         "model_edges": 4038,
         "image": "reviews/evidence/stairs/ref_south_shelves_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_west_corner": {
         "median_edge_px": 4.0,
@@ -102,7 +106,8 @@
         "ref_edges": 11466,
         "model_edges": 10191,
         "image": "reviews/evidence/stairs/ref_west_corner_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_east_window": {
         "median_edge_px": null,
@@ -116,7 +121,8 @@
         "ref_edges": 12850,
         "model_edges": 0,
         "image": "reviews/evidence/stairs/ref_east_window_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": "too_few_model_edges"
       },
       "ref_overview_se": {
         "median_edge_px": 162.69,
@@ -130,7 +136,8 @@
         "ref_edges": 40438,
         "model_edges": 898,
         "image": "reviews/evidence/stairs/ref_overview_se_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_overview_nw": {
         "median_edge_px": 5.385,
@@ -144,7 +151,8 @@
         "ref_edges": 15186,
         "model_edges": 10777,
         "image": "reviews/evidence/stairs/ref_overview_nw_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       }
     }
   },

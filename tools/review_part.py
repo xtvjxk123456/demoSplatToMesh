@@ -160,6 +160,8 @@ def main():
     ap.add_argument("--min-coverage", type=float, default=0.06)
     ap.add_argument("--samples", type=int, default=16)
     ap.add_argument("--thresh", type=float, default=32.0)
+    ap.add_argument("--min-edges", type=int, default=300,
+                    help="模型边少于该值的机位不参与评分：白门对白墙时渲染几乎没有边，指标是噪声")
     args = ap.parse_args()
 
     scene = os.path.abspath(args.scene)
@@ -245,8 +247,10 @@ def main():
             ev_rel = os.path.relpath(thumb, scene).replace("\\", "/")
         else:
             ev_rel = os.path.relpath(ev, scene).replace("\\", "/")
-        per_pose[pid] = dict(m, image=ev_rel, used=pid in used)
-        if pid in used:
+        few = m.get("model_edges", 0) < args.min_edges
+        per_pose[pid] = dict(m, image=ev_rel, used=(pid in used) and not few,
+                             skipped="too_few_model_edges" if few else None)
+        if pid in used and not few:
             if m["model_to_ref_median_px"] is not None:
                 medians.append(m["model_to_ref_median_px"])
                 covs.append(m["coverage_2px_pct"])
@@ -295,8 +299,8 @@ def main():
         "findings": findings,
     }
     save_json(out_path, doc)
-    print("\n%d/%d 机位参与评分 | model->ref median %.2fpx | cov2px %.1f%%"
-          % (len(medians), len(cams), med, cov))
+    print("\n%d/%d 机位参与评分（%d 个因模型边过少跳过） | model->ref median %.2fpx | cov2px %.1f%%"
+          % (len(medians), len(cams), sum(1 for v in per_pose.values() if v.get("skipped")), med, cov))
     print("Review -> %s" % out_path)
 
 

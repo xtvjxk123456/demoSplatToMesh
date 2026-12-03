@@ -1,7 +1,7 @@
 {
   "lens": "part",
   "part": "south_wall",
-  "generated_at": "2026-12-03T14:58:57",
+  "generated_at": "2026-12-03T15:06:28",
   "generator": "tools/review_part.py",
   "scope": "只评 south_wall 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
@@ -46,7 +46,8 @@
         "ref_edges": 52660,
         "model_edges": 916,
         "image": "reviews/evidence/south_wall/ref_north_stairs_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_north_door": {
         "median_edge_px": 228.113,
@@ -60,7 +61,8 @@
         "ref_edges": 35134,
         "model_edges": 812,
         "image": "reviews/evidence/south_wall/ref_north_door_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_south_desk": {
         "median_edge_px": 72.0,
@@ -74,21 +76,23 @@
         "ref_edges": 5304,
         "model_edges": 610,
         "image": "reviews/evidence/south_wall/ref_south_desk_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_south_shelves": {
-        "median_edge_px": 210.9,
+        "median_edge_px": 210.924,
         "match_pct": 1.16,
         "model_to_ref_median_px": 133.015,
         "model_to_ref_p90_px": 135.059,
         "coverage_1px_pct": 1.16,
-        "coverage_2px_pct": 1.93,
-        "coverage_4px_pct": 2.7,
+        "coverage_2px_pct": 1.94,
+        "coverage_4px_pct": 2.71,
         "ref_to_model_median_px": 224.357,
         "ref_edges": 3799,
-        "model_edges": 259,
+        "model_edges": 258,
         "image": "reviews/evidence/south_wall/ref_south_shelves_edges_small.jpg",
-        "used": true
+        "used": false,
+        "skipped": "too_few_model_edges"
       },
       "ref_west_corner": {
         "median_edge_px": 113.991,
@@ -102,7 +106,8 @@
         "ref_edges": 29872,
         "model_edges": 2954,
         "image": "reviews/evidence/south_wall/ref_west_corner_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_east_window": {
         "median_edge_px": null,
@@ -116,7 +121,8 @@
         "ref_edges": 12850,
         "model_edges": 0,
         "image": "reviews/evidence/south_wall/ref_east_window_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": "too_few_model_edges"
       },
       "ref_overview_se": {
         "median_edge_px": 162.69,
@@ -130,7 +136,8 @@
         "ref_edges": 40438,
         "model_edges": 898,
         "image": "reviews/evidence/south_wall/ref_overview_se_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_overview_nw": {
         "median_edge_px": 67.0,
@@ -144,7 +151,8 @@
         "ref_edges": 3168,
         "model_edges": 265,
         "image": "reviews/evidence/south_wall/ref_overview_nw_edges_small.jpg",
-        "used": true
+        "used": false,
+        "skipped": "too_few_model_edges"
       }
     }
   },

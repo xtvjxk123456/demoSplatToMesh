@@ -170,11 +170,11 @@ def gate_partition(scene, pol):
     return not reasons, reasons, metrics
 
 
-def gate_part(scene, pol, part=None):
+def gate_part(scene, pol, part=None, key="part"):
     reviews = find_part_reviews(os.path.join(scene, "reviews"), part)
     if not reviews:
         return False, ["没有 part 评审产物（reviews/part_*.json）"], {}
-    p = pol["part"]
+    p = pol.get(key) or pol["part"]
     reasons, metrics = [], {}
     for path, doc in reviews:
         name = os.path.basename(path)
@@ -266,6 +266,7 @@ GATES = {
     "inventory": lambda s, p, o: gate_inventory(s, p),
     "partition": lambda s, p, o: gate_partition(s, p),
     "part": lambda s, p, o: gate_part(s, p, o.get("part")),
+    "part_detail": lambda s, p, o: gate_part(s, p, o.get("part"), key="part_detail"),
     "assemble": lambda s, p, o: gate_assemble(s, p),
     "audit": lambda s, p, o: gate_audit(s, p, o.get("lens")),
     "converge": lambda s, p, o: gate_converge(s, p),
@@ -285,7 +286,7 @@ def main():
 
     scene = os.path.abspath(args.scene)
     policy = load_json(args.policy) or {}
-    stages = list(GATES) if args.stage == "all" else [args.stage]
+    stages = [s for s in GATES if s != "part_detail"] if args.stage == "all" else [args.stage]
 
     results, ok_all = {}, True
     for st in stages:

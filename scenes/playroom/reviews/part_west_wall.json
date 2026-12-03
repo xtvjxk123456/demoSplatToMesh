@@ -1,7 +1,7 @@
 {
   "lens": "part",
   "part": "west_wall",
-  "generated_at": "2026-12-03T14:59:47",
+  "generated_at": "2026-12-03T15:06:47",
   "generator": "tools/review_part.py",
   "scope": "只评 west_wall 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
@@ -46,7 +46,8 @@
         "ref_edges": 9383,
         "model_edges": 616,
         "image": "reviews/evidence/west_wall/ref_north_stairs_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_north_door": {
         "median_edge_px": 228.113,
@@ -60,7 +61,8 @@
         "ref_edges": 35134,
         "model_edges": 812,
         "image": "reviews/evidence/west_wall/ref_north_door_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_south_desk": {
         "median_edge_px": 66.91,
@@ -74,7 +76,8 @@
         "ref_edges": 24230,
         "model_edges": 2404,
         "image": "reviews/evidence/west_wall/ref_south_desk_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_south_shelves": {
         "median_edge_px": 354.359,
@@ -88,7 +91,8 @@
         "ref_edges": 10140,
         "model_edges": 491,
         "image": "reviews/evidence/west_wall/ref_south_shelves_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": null
       },
       "ref_west_corner": {
         "median_edge_px": 43.324,
@@ -102,7 +106,8 @@
         "ref_edges": 15295,
         "model_edges": 1628,
         "image": "reviews/evidence/west_wall/ref_west_corner_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_east_window": {
         "median_edge_px": null,
@@ -116,7 +121,8 @@
         "ref_edges": 12850,
         "model_edges": 0,
         "image": "reviews/evidence/west_wall/ref_east_window_edges_small.jpg",
-        "used": false
+        "used": false,
+        "skipped": "too_few_model_edges"
       },
       "ref_overview_se": {
         "median_edge_px": 49.092,
@@ -130,7 +136,8 @@
         "ref_edges": 19473,
         "model_edges": 1803,
         "image": "reviews/evidence/west_wall/ref_overview_se_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_overview_nw": {
         "median_edge_px": 86.977,
@@ -144,7 +151,8 @@
         "ref_edges": 38501,
         "model_edges": 2313,
         "image": "reviews/evidence/west_wall/ref_overview_nw_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       }
     }
   },

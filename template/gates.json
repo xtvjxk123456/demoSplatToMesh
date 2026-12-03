@@ -12,8 +12,14 @@
     "max_low_confidence_ratio": 0.35
   },
   "part": {
-    "_comment": "口径改为单方向：模型边 -> 最近参考边。不达标判据任一条成立即 FAIL。阈值 2026-12-03 用 playroom blockout 校准，后续按改善收紧。",
+    "_comment": "blockout 阶段（2026-12-03 定为 5.0px / 30%）。口径是单方向的：模型边 -> 最近参考边。细节阶段改用 part_detail（3.2px / 40%），两者读同一批 reviews/part_*.json，切换阶段只换 --stage。",
     "model_to_ref_median_px_max": 5.0,
+    "coverage_2px_min": 30.0,
+    "block_max": 0
+  },
+  "part_detail": {
+    "_comment": "细节阶段闸门。40% 覆盖率在误差近似正态时等价于中位误差 ≈3.2px，故两条阈值同步收紧，避免覆盖率单方向决定结果。blockout 达标后再启用。",
+    "model_to_ref_median_px_max": 3.2,
     "coverage_2px_min": 40.0,
     "block_max": 0
   },

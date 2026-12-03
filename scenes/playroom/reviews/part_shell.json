@@ -1,7 +1,7 @@
 {
   "lens": "part",
   "part": "shell",
-  "generated_at": "2026-12-03T14:58:47",
+  "generated_at": "2026-12-03T15:06:18",
   "generator": "tools/review_part.py",
   "scope": "只评 shell 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
@@ -45,7 +45,8 @@
         "ref_edges": 51564,
         "model_edges": 916,
         "image": "reviews/evidence/shell/ref_north_stairs_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_north_door": {
         "median_edge_px": 216.924,
@@ -59,7 +60,8 @@
         "ref_edges": 30868,
         "model_edges": 740,
         "image": "reviews/evidence/shell/ref_north_door_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_south_desk": {
         "median_edge_px": 72.173,
@@ -73,7 +75,8 @@
         "ref_edges": 18217,
         "model_edges": 1660,
         "image": "reviews/evidence/shell/ref_south_desk_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_south_shelves": {
         "median_edge_px": 280.89,
@@ -87,7 +90,8 @@
         "ref_edges": 8620,
         "model_edges": 332,
         "image": "reviews/evidence/shell/ref_south_shelves_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_west_corner": {
         "median_edge_px": 113.991,
@@ -101,7 +105,8 @@
         "ref_edges": 29872,
         "model_edges": 2954,
         "image": "reviews/evidence/shell/ref_west_corner_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_east_window": {
         "median_edge_px": null,
@@ -115,7 +120,8 @@
         "ref_edges": 12850,
         "model_edges": 0,
         "image": "reviews/evidence/shell/ref_east_window_edges_small.jpg",
-        "used": true
+        "used": false,
+        "skipped": "too_few_model_edges"
       },
       "ref_overview_se": {
         "median_edge_px": 162.69,
@@ -129,7 +135,8 @@
         "ref_edges": 40438,
         "model_edges": 898,
         "image": "reviews/evidence/shell/ref_overview_se_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       },
       "ref_overview_nw": {
         "median_edge_px": 86.977,
@@ -143,7 +150,8 @@
         "ref_edges": 38501,
         "model_edges": 2313,
         "image": "reviews/evidence/shell/ref_overview_nw_edges_small.jpg",
-        "used": true
+        "used": true,
+        "skipped": null
       }
     }
   },
