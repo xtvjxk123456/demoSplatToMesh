@@ -1,17 +1,17 @@
 {
   "lens": "part",
   "part": "south_wall",
-  "generated_at": "2026-12-04T01:13:14",
+  "generated_at": "2026-12-04T02:01:55",
   "generator": "tools/review_part.py",
   "scope": "只评 south_wall 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
     "method": "按该 part AABB 的屏幕覆盖率选机位（阈值 6%），不是人工挑",
     "used": [
       "ref_south_shelves",
-      "ref_south_desk",
-      "ref_overview_nw"
+      "ref_south_desk"
     ],
     "not_applicable": [
+      "ref_overview_nw",
       "ref_east_window",
       "ref_north_door",
       "ref_north_stairs",
@@ -19,9 +19,9 @@
       "ref_west_corner"
     ],
     "coverage": {
-      "ref_south_shelves": 0.3063,
-      "ref_south_desk": 0.247,
-      "ref_overview_nw": 0.0675,
+      "ref_south_shelves": 0.2463,
+      "ref_south_desk": 0.1996,
+      "ref_overview_nw": 0.0564,
       "ref_east_window": 0.0,
       "ref_north_door": 0.0,
       "ref_north_stairs": 0.0,
@@ -30,8 +30,8 @@
     }
   },
   "metrics": {
-    "model_to_ref_median_px": 15.033,
-    "coverage_2px_pct": 16.3,
+    "model_to_ref_median_px": 1.5,
+    "coverage_2px_pct": 69.0,
     "metric_definition": "对 used 机位取中位数；单方向（模型边→最近参考边）+ 2px 覆盖率，见 template/edge_compare.py",
     "per_pose": {
       "ref_north_stairs": {
@@ -65,31 +65,31 @@
         "skipped": null
       },
       "ref_south_desk": {
-        "median_edge_px": 25.08,
-        "match_pct": 7.1,
-        "model_to_ref_median_px": 15.033,
-        "model_to_ref_p90_px": 32.062,
-        "coverage_1px_pct": 7.1,
-        "coverage_2px_pct": 11.89,
-        "coverage_4px_pct": 17.98,
-        "ref_to_model_median_px": 27.459,
-        "ref_edges": 4700,
-        "model_edges": 1774,
+        "median_edge_px": 15.0,
+        "match_pct": 53.61,
+        "model_to_ref_median_px": 1.0,
+        "model_to_ref_p90_px": 19.0,
+        "coverage_1px_pct": 53.61,
+        "coverage_2px_pct": 65.54,
+        "coverage_4px_pct": 72.41,
+        "ref_to_model_median_px": 25.0,
+        "ref_edges": 4500,
+        "model_edges": 1149,
         "image": "reviews/evidence/south_wall/ref_south_desk_edges_small.jpg",
         "used": true,
         "skipped": null
       },
       "ref_south_shelves": {
-        "median_edge_px": 41.0,
-        "match_pct": 14.31,
-        "model_to_ref_median_px": 40.311,
-        "model_to_ref_p90_px": 46.39,
-        "coverage_1px_pct": 14.31,
-        "coverage_2px_pct": 16.34,
-        "coverage_4px_pct": 18.03,
-        "ref_to_model_median_px": 41.055,
-        "ref_edges": 3800,
-        "model_edges": 1481,
+        "median_edge_px": 20.494,
+        "match_pct": 40.58,
+        "model_to_ref_median_px": 2.0,
+        "model_to_ref_p90_px": 10.0,
+        "coverage_1px_pct": 40.58,
+        "coverage_2px_pct": 72.49,
+        "coverage_4px_pct": 82.66,
+        "ref_to_model_median_px": 49.219,
+        "ref_edges": 3728,
+        "model_edges": 796,
         "image": "reviews/evidence/south_wall/ref_south_shelves_edges_small.jpg",
         "used": true,
         "skipped": null
@@ -140,52 +140,21 @@
         "skipped": null
       },
       "ref_overview_nw": {
-        "median_edge_px": 15.652,
-        "match_pct": 27.6,
+        "median_edge_px": 17.029,
+        "match_pct": 46.28,
         "model_to_ref_median_px": 2.0,
-        "model_to_ref_p90_px": 13.243,
-        "coverage_1px_pct": 27.6,
-        "coverage_2px_pct": 51.61,
-        "coverage_4px_pct": 65.6,
-        "ref_to_model_median_px": 20.591,
-        "ref_edges": 2513,
-        "model_edges": 529,
-        "image": "reviews/evidence/south_wall/ref_overview_nw_edges_small.jpg",
-        "used": true,
+        "model_to_ref_p90_px": 16.167,
+        "coverage_1px_pct": 46.28,
+        "coverage_2px_pct": 57.44,
+        "coverage_4px_pct": 66.51,
+        "ref_to_model_median_px": 21.024,
+        "ref_edges": 2228,
+        "model_edges": 430,
+        "image": "reviews/evidence/south_wall/ref_overview_nw_edges.jpg",
+        "used": false,
         "skipped": null
       }
     }
   },
-  "findings": [
-    {
-      "id": "f.part.south_wall.001",
-      "severity": "flag",
-      "owner_part": "south_wall",
-      "summary": "单区阶段模型边->参考边中位误差 15.03px（阈值 5.0）",
-      "evidence": [
-        "reviews/evidence/south_wall/ref_south_shelves_edges_small.jpg",
-        "reviews/evidence/south_wall/ref_south_desk_edges_small.jpg"
-      ],
-      "metric": {
-        "model_to_ref_median_px": 15.033,
-        "coverage_2px_pct": 16.34
-      },
-      "fix_hint": "按最差机位对齐该区几何；别调整机位来迁就模型"
-    },
-    {
-      "id": "f.part.south_wall.002",
-      "severity": "flag",
-      "owner_part": "south_wall",
-      "summary": "2px 内覆盖率 16.3%（阈值 40%）",
-      "evidence": [
-        "reviews/evidence/south_wall/ref_south_shelves_edges_small.jpg",
-        "reviews/evidence/south_wall/ref_south_desk_edges_small.jpg"
-      ],
-      "metric": {
-        "coverage_2px_pct": 16.34,
-        "model_to_ref_median_px": 15.033
-      },
-      "fix_hint": "覆盖率低通常意味着该区的物体缺失或轮廓形状差得远，先补形体再谈细节"
-    }
-  ]
+  "findings": []
 }
