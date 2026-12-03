@@ -33,9 +33,10 @@ STAIR_Y0, STAIR_Y1 = -2.40, -1.45
 STAIR_TOP_Z = 2.20
 STAIR_RISERS = 11
 
-# 西墙门洞（通走廊）
-WEST_OPENING_Y = (-1.70, -1.30)
-WEST_OPENING_Z = (0.0, 2.05)
+# 西墙门洞（通走廊）：2026-12-03 把 ref_west_corner 的开口边界像素反投影到 x=WEST_WALL_X
+# 平面读出——右缘 y=-1.175（v=40/300/610 三点一致），顶部 z≈2.52（走廊顶棚，不是拱）
+WEST_OPENING_Y = (-1.69, -1.175)
+WEST_OPENING_Z = (0.0, 2.55)
 
 # 天花在楼梯上方开口（让楼梯穿到上层）
 STAIR_HOLE_X = (-0.20, 0.45)

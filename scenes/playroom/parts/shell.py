@@ -118,4 +118,17 @@ def build(root, cfg):
     _mesh_box("Shell_StairBack", [((RX0, RY0, Z0), (RX1, RY0 + T, Z1))], mat_wall, col, zone)
     _mesh_box("Shell_StairSide", [((RX1, RY0, Z0), (RX1 + T, Y0, Z1))], mat_wall, col, zone)
 
+    # 西墙走廊：开口后面不能是空洞（渲成纯黑会让边界变成参考图里没有的强边），
+    # 补 1.2m 深的走廊短段：地面 + 两侧壁 + 尽头墙 + 顶
+    oy0, oy1 = seams.WEST_OPENING_Y
+    oz1 = seams.WEST_OPENING_Z[1]
+    cx0 = X0 - 1.20
+    _mesh_box("Shell_Corridor", [
+        ((cx0, oy0, oz1), (X0, oy1, oz1 + T)),               # 顶
+        ((cx0, oy0, Z0), (cx0 + T, oy1, oz1)),               # 尽头墙
+        ((cx0, oy0, Z0), (X0, oy0 + T, oz1)),                # 南侧壁
+        ((cx0, oy1 - T, Z0), (X0, oy1, oz1)),                # 北侧壁
+    ], mat_wall, col, zone)
+    _mesh_box("Shell_CorridorFloor", [((cx0, oy0, Z0 - T), (X0, oy1, Z0))], mat_floor, col, zone)
+
     return zone
