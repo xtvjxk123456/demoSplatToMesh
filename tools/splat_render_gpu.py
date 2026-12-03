@@ -196,14 +196,17 @@ def render(splats, cam, bg=(0.0, 0.0, 0.0), scale=1.0):
         means=splats["means"], quats=splats["quats"], scales=splats["scales"],
         opacities=splats["opacities"], colors=colors,
         viewmats=w2c.unsqueeze(0), Ks=Ks, width=W, height=H,
-        sh_degree=sh_degree, render_mode="RGB",
+        sh_degree=sh_degree, render_mode="RGB+ED",   # RGB + 期望深度（相机 z）
     )
-    img = img[0].clamp(0, 1)
+    out = img[0]
+    rgb, depth = out[..., :3], out[..., 3]          # 先拆再 clamp，否则深度会被夹到 1
+    rgb = rgb.clamp(0, 1)
     a = alpha[0].clamp(0, 1)                       # (H,W,1)
-    bg_t = torch.tensor(bg, dtype=torch.float32, device=img.device).view(1, 1, 3)
-    img = img + (1.0 - a) * bg_t                   # 手工合成背景，避开 gsplat 的 backgrounds 形状约束
-    img = img.clamp(0, 1).cpu().numpy()
-    return (img * 255.0 + 0.5).astype(np.uint8), a[..., 0].cpu().numpy(), int(splats["count"])
+    bg_t = torch.tensor(bg, dtype=torch.float32, device=rgb.device).view(1, 1, 3)
+    rgb = rgb + (1.0 - a) * bg_t                   # 手工合成背景，避开 gsplat 的 backgrounds 形状约束
+    rgb = rgb.clamp(0, 1).cpu().numpy()
+    return ((rgb * 255.0 + 0.5).astype(np.uint8), a[..., 0].cpu().numpy(),
+            depth.cpu().numpy().astype(np.float32), int(splats["count"]))
 
 
 def parse_args():
@@ -212,6 +215,8 @@ def parse_args():
     p.add_argument("--out")
     p.add_argument("--out-dir")
     p.add_argument("--cameras")
+    p.add_argument("--depth", action="store_true",
+                   help="同时保存每像素期望深度（<id>_depth.npy，相机 z 方向，单位=场景米）")
     p.add_argument("--eye")
     p.add_argument("--target")
     p.add_argument("--up-world", default="0,0,1")
@@ -243,16 +248,18 @@ def main():
     print("Loaded %d gaussians, SH degree %d" % (splats["count"], int(round(math.sqrt(splats["colors"].shape[1]))) - 1))
 
     if args.cameras:
-        with open(args.cameras, "r") as f:
+        with open(args.cameras, "r", encoding="utf-8") as f:
             cams = json.load(f)
         if isinstance(cams, dict):
             cams = cams.get("cameras", [])
         out_dir = os.path.abspath(args.out_dir or "renders/ref")
         os.makedirs(out_dir, exist_ok=True)
         for cam in cams:
-            img, alpha, n = render(splats, cam, bg=bg, scale=args.scale)
+            img, alpha, depth, n = render(splats, cam, bg=bg, scale=args.scale)
             dst = os.path.join(out_dir, "%s.png" % cam.get("id", "cam"))
             Image.fromarray(img).save(dst)
+            if args.depth:
+                np.save(os.path.join(out_dir, "%s_depth.npy" % cam.get("id", "cam")), depth)
             print("  %-24s coverage %.1f%% -> %s" % (cam.get("id", "cam"), 100.0 * float((alpha > 0.05).mean()), dst))
         return
 
@@ -263,10 +270,12 @@ def main():
         [float(v) for v in args.target.split(",")],
         [float(v) for v in args.up_world.split(",")],
         args.fov_deg, args.res, args.res)
-    img, alpha, n = render(splats, cam, bg=bg, scale=args.scale)
+    img, alpha, depth, n = render(splats, cam, bg=bg, scale=args.scale)
     out = os.path.abspath(args.out)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     Image.fromarray(img).save(out)
+    if args.depth:
+        np.save(os.path.splitext(out)[0] + "_depth.npy", depth)
     print("Rendered -> %s (coverage %.1f%%)" % (out, 100.0 * float((alpha > 0.05).mean())))
 
 
