@@ -1,8 +1,9 @@
 """stairs：实体踏步 + 楼梯侧板（白色裙板）+ 车木栏杆 + 斜扶手 + 端柱。
 
-方向由点云实测确定（2026-12-03）：低端 x=-1.55（z≈0.2）→ 高端 x=+0.45（z≈2.40），
-即**楼梯朝 +X 升高**；位于 -Y 墙外侧的楼梯间 y∈[-2.40,-1.45]。
-（旧版写反了：既在 +Y 墙，又朝 -X 升。）
+方向由点云实测确定（2026-12-03）：**朝 +X 升高**，数值一律取 `seams.STAIR_*`，
+不在本文件重复写（曾因两处各写一份导致方向写反）。
+坡度仍有不确定性：点云按踏面分层拟合的斜率在 0.4~1.0 之间摆动（残差 0.4m），
+需要两个机位三角化才能定死，当前用 `seams` 的保守值。
 
 数据源：seams.STAIR_*。
 """
@@ -23,6 +24,7 @@ N = seams.STAIR_RISERS
 RISER_H = TOP_Z / N
 TREAD = (X1 - X0) / N
 RAIL_H = 0.92
+RAIL_MAX_Z = seams.CEILING_Z - 0.02   # 扶手/栏杆不得穿过天花（旧版顶到 3.12，穿顶 0.4m）
 POST = 0.026
 POSTS_PER_STEP = 2
 SKIRT_Y = (Y1 - 0.035, Y1)      # 白色裙板贴房间一侧
@@ -106,11 +108,14 @@ def build(root, cfg):
     by = Y1 - 0.075
     posts = []
     for i in range(N):
-        z_top = (i + 1) * RISER_H
+        z_base = (i + 1) * RISER_H
+        z_top = min(z_base + RAIL_H, RAIL_MAX_Z)
+        if z_top - z_base < 0.10:
+            continue                      # 已贴天花，再放柱只会穿顶
         for k in range(POSTS_PER_STEP):
             x_c = X0 + i * TREAD + TREAD * (k + 0.5) / POSTS_PER_STEP
-            posts.append(((x_c - POST / 2, by - POST / 2, z_top),
-                          (x_c + POST / 2, by + POST / 2, z_top + RAIL_H)))
+            posts.append(((x_c - POST / 2, by - POST / 2, z_base),
+                          (x_c + POST / 2, by + POST / 2, z_top)))
     # 端柱（底端）
     posts.append(((X0 + 0.01, by - 0.06, seams.FLOOR_Z),
                   (X0 + 0.07, by + 0.06, RISER_H + RAIL_H + 0.10)))
@@ -119,6 +124,9 @@ def build(root, cfg):
     # 4) 斜扶手：从底端到顶端
     a = (X0 + 0.05, by, RISER_H + RAIL_H)
     b = (X1 - 0.03, by, TOP_Z + RAIL_H)
+    if b[2] > RAIL_MAX_Z:                 # 截到天花高度，保持同一斜率
+        t = (RAIL_MAX_Z - a[2]) / (b[2] - a[2])
+        b = (a[0] + t * (b[0] - a[0]), by, RAIL_MAX_Z)
     _sloped_bar("Stairs_Handrail", a, b, 0.055, 0.045, mat_hand, col, zone)
 
     return zone

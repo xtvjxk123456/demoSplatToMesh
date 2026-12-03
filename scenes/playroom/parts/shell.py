@@ -1,11 +1,13 @@
-"""shell：地板、天花（上层木地板底面，带楼梯口）、四面墙、楼梯间。
+"""shell：地板、天花（上层木地板底面，带楼梯口）、四面墙、南半边跌级吊顶、楼梯间。
 
 2026-12-03 按 A1 实测重排：
-- 房间地板 x[-2.16,1.76] y[-1.76,1.78]；-Y 侧 x[-1.55,0.45] 段是楼梯间凹位（延伸到 y=-2.46）
-- 天花在楼梯上方开口 x[-0.20,0.45] y[-1.76,-1.45]
-- 南墙只存在于 x≥0.45（x<0.45 是楼梯与楼梯间），西墙在 y[-1.70,-1.30] 有通走廊的门洞
+- 房间地板 x[-2.177,1.71] y[-1.69,1.72]；-Y 侧 x[-1.05,0.40] 段是楼梯间凹位（延伸到 y=-2.46）
+- 天花在楼梯上方开口 x[-0.20,0.45] y[-1.69,-1.45]
+- 南墙只存在于 x≥0.40（x<0.40 是楼梯与楼梯间），西墙在 y[-1.70,-1.30] 有通走廊的门洞
+- 南半边有跌级吊顶：z=2.45，前缘 y=-0.76（参考图门上方那条白带）
 
-所有尺寸来自 seams.py 的常量，不在这里另写一份。
+墙位一律取 seams.*，这里不再写死数值（曾因写死 -2.16/1.76/-1.76/1.78 与 seams 差 4~8cm，
+导致每个贴墙件都浮空）。
 """
 import bmesh
 import bpy
@@ -14,14 +16,14 @@ import materials
 import scene_helpers
 import seams
 
-X0, X1 = -2.16, 1.76
-Y0, Y1 = -1.76, 1.78
+X0, X1 = seams.WEST_WALL_X, seams.EAST_WALL_X
+Y0, Y1 = seams.SOUTH_WALL_Y, seams.NORTH_WALL_Y
 Z0, Z1 = seams.FLOOR_Z, seams.CEILING_Z
 T = seams.WALL_T
 
 # 楼梯间凹位（-Y 侧）
 RX0, RX1 = seams.STAIR_X0, seams.STAIR_X1
-RY0, RY1 = seams.STAIR_Y0 - T, -1.76
+RY0, RY1 = seams.STAIR_Y0 - T, Y0
 
 # 天花洞口
 HX0, HX1 = seams.STAIR_HOLE_X
@@ -70,11 +72,12 @@ def _ceiling_boxes():
 
 
 def _west_wall_boxes():
-    """西墙：门洞两侧 + 门洞上方过梁。"""
+    """西墙：门洞两侧 + 门洞上方过梁。墙在房间外侧（X0-T..X0），
+    和北/东墙一致；之前写成 X0..X0+T 会吃掉贴墙的衣柜和婴儿车。"""
     return [
-        ((X0, Y0, Z0), (X0 + T, WY0, Z1)),                    # 洞口以南的窄条
-        ((X0, WY1, Z0), (X0 + T, Y1, Z1)),                    # 洞口以北整段
-        ((X0, WY0, WZ1), (X0 + T, WY1, Z1)),                  # 门洞上方过梁
+        ((X0 - T, Y0, Z0), (X0, WY0, Z1)),                    # 洞口以南的窄条
+        ((X0 - T, WY1, Z0), (X0, Y1, Z1)),                    # 洞口以北整段
+        ((X0 - T, WY0, WZ1), (X0, WY1, Z1)),                  # 门洞上方过梁
     ]
 
 
@@ -95,10 +98,17 @@ def build(root, cfg):
     # 天花（= 上层木地板底面），带楼梯口
     _mesh_box("Shell_Ceiling", _ceiling_boxes(), mat_ceil, col, zone)
 
+    # 南半边跌级吊顶：板（z 2.45）+ 前缘竖面（到主天花）。参考图门上方那条白带即前缘。
+    sy0, sy1 = seams.SOFFIT_Y
+    _mesh_box("Shell_Soffit", [
+        ((X0, sy0, seams.SOFFIT_Z), (X1, sy1, seams.SOFFIT_Z + T)),
+        ((X0, sy1, seams.SOFFIT_Z), (X1, sy1 + 0.02, Z1)),
+    ], mat_ceil, col, zone)
+
     # 北墙（+Y，书桌/书架那面）
     _mesh_box("Shell_Wall_North", [((X0, Y1, Z0), (X1, Y1 + T, Z1))], mat_wall, col, zone)
-    # 南墙（-Y，只有 x≥0.45；x<0.45 是楼梯间）
-    _mesh_box("Shell_Wall_South", [((RX1, Y0, Z0), (X1, Y0 + T, Z1))], mat_wall, col, zone)
+    # 南墙（-Y，只有 x≥0.40；x<0.40 是楼梯间）。墙在房间外侧（Y0-T..Y0）
+    _mesh_box("Shell_Wall_South", [((RX1, Y0 - T, Z0), (X1, Y0, Z1))], mat_wall, col, zone)
     # 西墙（-X，带通走廊门洞）
     _mesh_box("Shell_Wall_West", _west_wall_boxes(), mat_wall, col, zone)
     # 东墙（+X，贴纸墙，无窗）
@@ -106,6 +116,6 @@ def build(root, cfg):
 
     # 楼梯间：后墙 + 东侧壁（洞口的另外两面）
     _mesh_box("Shell_StairBack", [((RX0, RY0, Z0), (RX1, RY0 + T, Z1))], mat_wall, col, zone)
-    _mesh_box("Shell_StairSide", [((RX1, RY0, Z0), (RX1 + T, Y0 + T, Z1))], mat_wall, col, zone)
+    _mesh_box("Shell_StairSide", [((RX1, RY0, Z0), (RX1 + T, Y0, Z1))], mat_wall, col, zone)
 
     return zone

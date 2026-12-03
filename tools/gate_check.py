@@ -179,6 +179,9 @@ def gate_part(scene, pol, part=None):
     for path, doc in reviews:
         name = os.path.basename(path)
         counts = count_severity(doc)
+        if doc.get("status") == "no_geometry":
+            metrics[name] = {"status": "no_geometry", "counts": counts}
+            continue
         m = doc.get("metrics") or {}
         med = m.get("model_to_ref_median_px")
         cov = m.get("coverage_2px_pct")

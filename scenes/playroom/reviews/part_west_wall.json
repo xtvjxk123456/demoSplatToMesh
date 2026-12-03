@@ -1,29 +1,150 @@
 {
   "lens": "part",
   "part": "west_wall",
-  "generated_at": "2026-12-03T02:34:16",
-  "scope": "封闭双门衣柜（含把手）+ 悬挂婴儿车。",
+  "generated_at": "2026-12-03T14:59:47",
+  "generator": "tools/review_part.py",
+  "scope": "只评 west_wall 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
+    "method": "按该 part AABB 的屏幕覆盖率选机位（阈值 6%），不是人工挑",
     "used": [
       "ref_west_corner",
-      "ref_overview_se"
+      "ref_overview_se",
+      "ref_overview_nw",
+      "ref_north_stairs"
     ],
-    "reason": "只取该 part 在画面中占主导的机位；其余机位不含该 part 的可比轮廓"
+    "not_applicable": [
+      "ref_east_window",
+      "ref_north_door",
+      "ref_south_desk",
+      "ref_south_shelves"
+    ],
+    "coverage": {
+      "ref_west_corner": 0.492,
+      "ref_overview_se": 0.4749,
+      "ref_overview_nw": 0.2188,
+      "ref_north_stairs": 0.1927,
+      "ref_east_window": 0.0,
+      "ref_north_door": 0.0,
+      "ref_south_desk": 0.0,
+      "ref_south_shelves": 0.0
+    }
   },
   "metrics": {
-    "median_edge_px": 32.0,
-    "match_pct": 16.87,
-    "metric_definition": "对 used 机位取中位数，与 gates.json 的 part 阈值同口径",
+    "model_to_ref_median_px": 5.692,
+    "coverage_2px_pct": 28.8,
+    "metric_definition": "对 used 机位取中位数；单方向（模型边→最近参考边）+ 2px 覆盖率，见 template/edge_compare.py",
     "per_pose": {
+      "ref_north_stairs": {
+        "median_edge_px": 64.008,
+        "match_pct": 15.91,
+        "model_to_ref_median_px": 6.0,
+        "model_to_ref_p90_px": 14.142,
+        "coverage_1px_pct": 15.91,
+        "coverage_2px_pct": 22.56,
+        "coverage_4px_pct": 42.69,
+        "ref_to_model_median_px": 68.0,
+        "ref_edges": 9383,
+        "model_edges": 616,
+        "image": "reviews/evidence/west_wall/ref_north_stairs_edges_small.jpg",
+        "used": true
+      },
+      "ref_north_door": {
+        "median_edge_px": 228.113,
+        "match_pct": 18.6,
+        "model_to_ref_median_px": 3.162,
+        "model_to_ref_p90_px": 7.791,
+        "coverage_1px_pct": 18.6,
+        "coverage_2px_pct": 34.85,
+        "coverage_4px_pct": 60.47,
+        "ref_to_model_median_px": 236.222,
+        "ref_edges": 35134,
+        "model_edges": 812,
+        "image": "reviews/evidence/west_wall/ref_north_door_edges_small.jpg",
+        "used": false
+      },
+      "ref_south_desk": {
+        "median_edge_px": 66.91,
+        "match_pct": 16.01,
+        "model_to_ref_median_px": 7.0,
+        "model_to_ref_p90_px": 60.723,
+        "coverage_1px_pct": 16.01,
+        "coverage_2px_pct": 29.2,
+        "coverage_4px_pct": 42.26,
+        "ref_to_model_median_px": 73.335,
+        "ref_edges": 24230,
+        "model_edges": 2404,
+        "image": "reviews/evidence/west_wall/ref_south_desk_edges_small.jpg",
+        "used": false
+      },
+      "ref_south_shelves": {
+        "median_edge_px": 354.359,
+        "match_pct": 3.26,
+        "model_to_ref_median_px": 17.0,
+        "model_to_ref_p90_px": 48.415,
+        "coverage_1px_pct": 3.26,
+        "coverage_2px_pct": 12.02,
+        "coverage_4px_pct": 17.72,
+        "ref_to_model_median_px": 378.543,
+        "ref_edges": 10140,
+        "model_edges": 491,
+        "image": "reviews/evidence/west_wall/ref_south_shelves_edges_small.jpg",
+        "used": false
+      },
       "ref_west_corner": {
-        "status": "ok",
-        "match_pct": 12.16,
-        "median_px": 32.0
+        "median_edge_px": 43.324,
+        "match_pct": 17.26,
+        "model_to_ref_median_px": 6.708,
+        "model_to_ref_p90_px": 32.585,
+        "coverage_1px_pct": 17.26,
+        "coverage_2px_pct": 25.92,
+        "coverage_4px_pct": 39.68,
+        "ref_to_model_median_px": 50.01,
+        "ref_edges": 15295,
+        "model_edges": 1628,
+        "image": "reviews/evidence/west_wall/ref_west_corner_edges_small.jpg",
+        "used": true
+      },
+      "ref_east_window": {
+        "median_edge_px": null,
+        "match_pct": 0.0,
+        "model_to_ref_median_px": null,
+        "model_to_ref_p90_px": null,
+        "coverage_1px_pct": 0.0,
+        "coverage_2px_pct": 0.0,
+        "coverage_4px_pct": 0.0,
+        "ref_to_model_median_px": null,
+        "ref_edges": 12850,
+        "model_edges": 0,
+        "image": "reviews/evidence/west_wall/ref_east_window_edges_small.jpg",
+        "used": false
       },
       "ref_overview_se": {
-        "status": "ok",
-        "match_pct": 16.87,
-        "median_px": 20.881
+        "median_edge_px": 49.092,
+        "match_pct": 21.3,
+        "model_to_ref_median_px": 5.385,
+        "model_to_ref_p90_px": 45.0,
+        "coverage_1px_pct": 21.3,
+        "coverage_2px_pct": 31.67,
+        "coverage_4px_pct": 46.37,
+        "ref_to_model_median_px": 55.0,
+        "ref_edges": 19473,
+        "model_edges": 1803,
+        "image": "reviews/evidence/west_wall/ref_overview_se_edges_small.jpg",
+        "used": true
+      },
+      "ref_overview_nw": {
+        "median_edge_px": 86.977,
+        "match_pct": 30.52,
+        "model_to_ref_median_px": 2.828,
+        "model_to_ref_p90_px": 37.43,
+        "coverage_1px_pct": 30.52,
+        "coverage_2px_pct": 42.93,
+        "coverage_4px_pct": 65.93,
+        "ref_to_model_median_px": 94.868,
+        "ref_edges": 38501,
+        "model_edges": 2313,
+        "image": "reviews/evidence/west_wall/ref_overview_nw_edges_small.jpg",
+        "used": true
       }
     }
   },
@@ -32,23 +153,31 @@
       "id": "f.part.west_wall.001",
       "severity": "flag",
       "owner_part": "west_wall",
-      "summary": "已修正：婴儿车原先与衣柜在 y 上重叠（被埋进柜体），bbox 从 y[-1.21,0.19] 改为 [-0.30,0.50]",
+      "summary": "单区阶段模型边->参考边中位误差 5.69px（阈值 5.0）",
       "evidence": [
-        "renders/edges/all/ref_west_corner_edges.jpg"
+        "reviews/evidence/west_wall/ref_west_corner_edges_small.jpg",
+        "reviews/evidence/west_wall/ref_overview_se_edges_small.jpg"
       ],
-      "metric": {},
-      "fix_hint": "已修；inventory 的 west.stroller bbox 与 notes 同步更新（点云聚类把柜内点并了进来）"
+      "metric": {
+        "model_to_ref_median_px": 5.6925,
+        "coverage_2px_pct": 28.795
+      },
+      "fix_hint": "按最差机位对齐该区几何；别调整机位来迁就模型"
     },
     {
       "id": "f.part.west_wall.002",
-      "severity": "note",
+      "severity": "flag",
       "owner_part": "west_wall",
-      "summary": "衣柜门缝用两块薄板表达，把手为竖条；参考图里是内凹长把手",
+      "summary": "2px 内覆盖率 28.8%（阈值 40%）",
       "evidence": [
-        "renders/parts/all/ref_west_corner.png"
+        "reviews/evidence/west_wall/ref_west_corner_edges_small.jpg",
+        "reviews/evidence/west_wall/ref_overview_se_edges_small.jpg"
       ],
-      "metric": {},
-      "fix_hint": "P2-F 后换成凹槽+金属条"
+      "metric": {
+        "coverage_2px_pct": 28.795,
+        "model_to_ref_median_px": 5.6925
+      },
+      "fix_hint": "覆盖率低通常意味着该区的物体缺失或轮廓形状差得远，先补形体再谈细节"
     }
   ]
 }

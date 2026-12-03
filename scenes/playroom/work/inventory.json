@@ -246,7 +246,7 @@
       "support": "wall",
       "kind": "architecture",
       "bbox_m": [
-        0.2,
+        0.4,
         -1.7,
         0.0,
         1.45,
@@ -259,7 +259,7 @@
         "detail_cabinet"
       ],
       "notes": "门左侧与楼梯下方的白色门板式护墙板，与门同高；无把手（非门）　实测范围（高度按图估）：楼梯下白色护墙板与门侧板。",
-      "bbox_source": "measured 2026-12-03（墙面刻度图 y=-1.50/-1.66 平面读数）"
+      "bbox_source": "measured 2026-12-03（南墙只到 x>=0.40，门东侧 1.25..1.45）"
     },
     {
       "id": "south.wall_panels_black",
