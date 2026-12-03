@@ -512,6 +512,76 @@
       ],
       "notes": "东墙下段一条低矮体（点云聚类 x[0.90,1.81] z[0,0.75]），近景只见普通墙面 + 窗台，未见柜体。疑似窗台/暖气罩 + 过曝，待 P2-C 确认　低置信：东墙下部疑似低矮台/玩具架；未实测，P2-E 前不建模。",
       "bbox_source": "estimated（图像估算，未实测；不要当量测值用）"
+    },
+    {
+      "id": "room.mat_foam",
+      "bbox_m": [
+        -1.26,
+        -0.15,
+        0.0,
+        0.25,
+        1.19,
+        0.012
+      ],
+      "bbox_source": "measured 2026-12-03 分割：泡沫拼接地垫（0.25m 方格）",
+      "confidence": "medium",
+      "zone": "room"
+    },
+    {
+      "id": "room.kids_table",
+      "bbox_m": [
+        0.97,
+        -0.3,
+        0.0,
+        1.52,
+        0.15,
+        0.535
+      ],
+      "bbox_source": "measured 2026-12-03 分割：儿童小桌，台面 z 0.50..0.54",
+      "confidence": "medium",
+      "zone": "room"
+    },
+    {
+      "id": "room.kids_chairs",
+      "bbox_m": [
+        1.05,
+        -0.65,
+        0.0,
+        1.35,
+        0.52,
+        0.56
+      ],
+      "bbox_source": "measured 2026-12-03 分割：桌两侧各一把小椅",
+      "confidence": "medium",
+      "zone": "room"
+    },
+    {
+      "id": "room.beanbag_yellow",
+      "bbox_m": [
+        -0.92,
+        -1.54,
+        0.08,
+        -0.25,
+        -1.15,
+        0.35
+      ],
+      "bbox_source": "measured 2026-12-03 分割：黄色豆袋（楼梯旁）",
+      "confidence": "medium",
+      "zone": "room"
+    },
+    {
+      "id": "room.beanbag_red",
+      "bbox_m": [
+        0.38,
+        0.5,
+        0.0,
+        1.12,
+        1.23,
+        0.38
+      ],
+      "bbox_source": "measured 2026-12-03 分割：红色豆袋",
+      "confidence": "medium",
+      "zone": "room"
     }
   ],
   "artefacts": [

@@ -75,6 +75,23 @@ def build(root, cfg):
         ((mid + 0.025, y0 - 0.05, 0.60), (mid + 0.045, y0 - 0.02, 0.72)),
     ], mat_metal, col, zone)
 
+    # 书：每层一排（按颜色分组，一组一个对象）。固定种子，重跑结果一致。
+    import random
+    rng = random.Random(7)
+    palette = ["toy.red", "toy.blue", "toy.green", "toy.yellow", "toy.orange", "toy.purple", "toy.pink"]
+    by_color = {}
+    for zz in BOOK_SHELF_Z:
+        bx = x0 + 0.05
+        while bx < x1 - 0.07:
+            w = rng.uniform(0.02, 0.045)
+            h = rng.uniform(0.14, 0.23)
+            nm = rng.choice(palette)
+            by_color.setdefault(nm, []).append(
+                ((bx, y0 + 0.02, zz + 0.025), (bx + w, y0 + 0.20, zz + 0.025 + h)))
+            bx += w + 0.004
+    for nm, bl in by_color.items():
+        boxes("North_BookcaseBooks", bl, materials.get(nm), col, zone)
+
     # 2) 书桌：木台面 + 金属框（两条前腿 + 下部横杆）+ 显示器
     dx0, dx1 = DESK_X
     dy0, dy1 = DESK_Y
@@ -111,5 +128,21 @@ def build(root, cfg):
         zz = kz0 + k * (kz1 - kz0) / 4.0
         kid.append(((kx0, ky0, min(zz, kz1 - 0.022)), (kx1, ky1, min(zz, kz1 - 0.022) + 0.022)))
     boxes("North_ShelvesKids", kid, mat_joinery, col, zone)
+
+    # 层架上的书（和书架同一套写法，单独种子）
+    rng2 = random.Random(11)
+    by_color2 = {}
+    for k in range(4):
+        zz = kz0 + k * (kz1 - kz0) / 4.0 + 0.022
+        bx = kx0 + 0.03
+        while bx < kx1 - 0.05:
+            w = rng2.uniform(0.015, 0.030)
+            h = rng2.uniform(0.12, 0.18)
+            nm = rng2.choice(palette)
+            by_color2.setdefault(nm, []).append(
+                ((bx, ky0 + 0.02, zz), (bx + w, ky0 + 0.10, zz + h)))
+            bx += w + 0.003
+    for nm, bl in by_color2.items():
+        boxes("North_ShelvesKidsBooks", bl, materials.get(nm), col, zone)
 
     return zone

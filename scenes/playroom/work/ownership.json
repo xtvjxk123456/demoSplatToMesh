@@ -3,21 +3,112 @@
   "scene": "playroom",
   "note": "审计与修复分派的唯一权威。键 = part id（= parts/<id>.py），值 = 该 part 负责的 Blender 对象名。2026-12-03 按 A1 实测重排（南北互换、东墙去窗）。",
   "owners": {
-    "shell": ["Shell_Floor", "Shell_Ceiling", "Shell_Wall_South", "Shell_Wall_North", "Shell_Wall_West", "Shell_Wall_East", "Shell_StairBack", "Shell_StairSide"],
-    "stairs": ["Stairs_Flight", "Stairs_Skirt", "Stairs_Balustrade", "Stairs_Handrail"],
-    "north_wall": ["North_Bookcase", "North_Desk", "North_DeskDark", "North_ShelvesKids"],
-    "south_wall": ["South_Door", "South_Wainscot"],
-    "west_wall": ["West_Wardrobe", "West_WardrobeHandles", "West_Stroller"],
-    "east_wall": []
+    "shell": [
+      "Shell_Floor",
+      "Shell_Ceiling",
+      "Shell_Wall_South",
+      "Shell_Wall_North",
+      "Shell_Wall_West",
+      "Shell_Wall_East",
+      "Shell_StairBack",
+      "Shell_StairSide"
+    ],
+    "stairs": [
+      "Stairs_Flight",
+      "Stairs_Skirt",
+      "Stairs_Balustrade",
+      "Stairs_Handrail"
+    ],
+    "north_wall": [
+      "North_Bookcase",
+      "North_BookcaseBooks",
+      "North_Desk",
+      "North_DeskDark",
+      "North_ShelvesKids"
+    ],
+    "south_wall": [
+      "South_Door",
+      "South_Wainscot"
+    ],
+    "west_wall": [
+      "West_Wardrobe",
+      "West_WardrobeHandles",
+      "West_Stroller"
+    ],
+    "east_wall": [],
+    "floor_items": [
+      "Floor_Mat",
+      "Floor_KidsTable",
+      "Floor_KidsTableLegs",
+      "Floor_ChairAFrame",
+      "Floor_ChairALegs",
+      "Floor_ChairBFrame",
+      "Floor_ChairBLegs",
+      "Floor_BeanbagYellow",
+      "Floor_BeanbagRed"
+    ]
   },
   "unowned_policy": "block",
   "seams": [
-    { "id": "s.floor_plane", "parts": ["shell", "stairs", "north_wall", "south_wall", "west_wall", "east_wall"], "tol_mm": 2.0 },
-    { "id": "s.north_wall", "parts": ["north_wall", "shell"], "tol_mm": 2.0 },
-    { "id": "s.south_wall", "parts": ["south_wall", "shell"], "tol_mm": 2.0 },
-    { "id": "s.west_wall", "parts": ["west_wall", "shell"], "tol_mm": 2.0 },
-    { "id": "s.east_wall", "parts": ["east_wall", "shell"], "tol_mm": 2.0 },
-    { "id": "s.stair_back", "parts": ["stairs", "shell"], "tol_mm": 5.0 },
-    { "id": "s.stair_opening", "parts": ["stairs", "shell"], "tol_mm": 5.0 }
+    {
+      "id": "s.floor_plane",
+      "parts": [
+        "shell",
+        "stairs",
+        "north_wall",
+        "south_wall",
+        "west_wall",
+        "east_wall"
+      ],
+      "tol_mm": 2.0
+    },
+    {
+      "id": "s.north_wall",
+      "parts": [
+        "north_wall",
+        "shell"
+      ],
+      "tol_mm": 2.0
+    },
+    {
+      "id": "s.south_wall",
+      "parts": [
+        "south_wall",
+        "shell"
+      ],
+      "tol_mm": 2.0
+    },
+    {
+      "id": "s.west_wall",
+      "parts": [
+        "west_wall",
+        "shell"
+      ],
+      "tol_mm": 2.0
+    },
+    {
+      "id": "s.east_wall",
+      "parts": [
+        "east_wall",
+        "shell"
+      ],
+      "tol_mm": 2.0
+    },
+    {
+      "id": "s.stair_back",
+      "parts": [
+        "stairs",
+        "shell"
+      ],
+      "tol_mm": 5.0
+    },
+    {
+      "id": "s.stair_opening",
+      "parts": [
+        "stairs",
+        "shell"
+      ],
+      "tol_mm": 5.0
+    }
   ]
 }

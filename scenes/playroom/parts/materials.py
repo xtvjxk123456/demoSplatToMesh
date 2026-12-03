@@ -10,14 +10,14 @@
 
 MATERIALS = {
     # 建筑面
-    "paint.wall_matte": dict(color=(0.84, 0.82, 0.78), roughness=0.88, specular=0.30),
+    "paint.wall_matte": dict(color=(0.85, 0.77, 0.60), roughness=0.88, specular=0.30),
     # 天花是刷白的（参考图为白色带檐口）；"ceiling_wood" 只留给真正的木饰面天花
     "paint.ceiling_white": dict(color=(0.86, 0.85, 0.82), roughness=0.90, specular=0.25),
     "paint.ceiling_wood": dict(color=(0.52, 0.36, 0.18), roughness=0.62, specular=0.35),
     # 地板：暖色橡木
-    "paint.floor_light": dict(color=(0.46, 0.33, 0.19), roughness=0.55, specular=0.42),
+    "paint.floor_light": dict(color=(0.52, 0.31, 0.13), roughness=0.55, specular=0.42),
     # 白色定制件（门、衣柜、层板、护墙板）
-    "paint.joinery_satin": dict(color=(0.88, 0.87, 0.84), roughness=0.50, specular=0.45, coat=0.05),
+    "paint.joinery_satin": dict(color=(0.89, 0.87, 0.82), roughness=0.50, specular=0.45, coat=0.05),
     "paint.joinery_eggshell": dict(color=(0.90, 0.89, 0.86), roughness=0.62, specular=0.35),
     # 木作
     "wood.stair_tread": dict(color=(0.46, 0.31, 0.16), roughness=0.48, specular=0.45),
@@ -31,6 +31,15 @@ MATERIALS = {
     "metal.hardware_satin": dict(color=(0.72, 0.72, 0.73), roughness=0.32, metallic=1.0),
     "plastic.black_matte": dict(color=(0.05, 0.05, 0.05), roughness=0.70, specular=0.30),
     "plastic.white_gloss": dict(color=(0.90, 0.90, 0.90), roughness=0.25, specular=0.50, coat=0.2),
+    # 玩具/软装色板（泡沫垫、豆袋、童桌椅、书脊）
+    "toy.red": dict(color=(0.55, 0.06, 0.07), roughness=0.65, specular=0.25),
+    "toy.yellow": dict(color=(0.85, 0.62, 0.05), roughness=0.65, specular=0.25),
+    "toy.blue": dict(color=(0.06, 0.18, 0.55), roughness=0.65, specular=0.25),
+    "toy.green": dict(color=(0.18, 0.45, 0.15), roughness=0.65, specular=0.25),
+    "toy.orange": dict(color=(0.80, 0.35, 0.05), roughness=0.65, specular=0.25),
+    "toy.purple": dict(color=(0.35, 0.12, 0.45), roughness=0.65, specular=0.25),
+    "toy.pink": dict(color=(0.85, 0.45, 0.55), roughness=0.65, specular=0.25),
+    "toy.grey": dict(color=(0.45, 0.45, 0.47), roughness=0.70, specular=0.20),
 }
 
 

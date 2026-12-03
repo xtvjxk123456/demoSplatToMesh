@@ -8,42 +8,80 @@
       "file": "parts/shell.py",
       "collection": "shell",
       "zone_frame": "shell",
-      "objects": ["shell.floor", "shell.ceiling_upper_floor", "shell.wall_south", "shell.wall_north", "shell.wall_west", "shell.wall_east"]
+      "objects": [
+        "shell.floor",
+        "shell.ceiling_upper_floor",
+        "shell.wall_south",
+        "shell.wall_north",
+        "shell.wall_west",
+        "shell.wall_east"
+      ]
     },
     {
       "id": "stairs",
       "file": "parts/stairs.py",
       "collection": "stairs",
       "zone_frame": "stairs",
-      "objects": ["south.staircase", "south.balustrade"]
+      "objects": [
+        "south.staircase",
+        "south.balustrade"
+      ]
     },
     {
       "id": "north_wall",
       "file": "parts/north_wall.py",
       "collection": "north_wall",
       "zone_frame": "north_wall",
-      "objects": ["north.desk_wall_mounted", "north.shelves_kids", "north.bookcase_open", "north.wall_decals"]
+      "objects": [
+        "north.desk_wall_mounted",
+        "north.shelves_kids",
+        "north.bookcase_open",
+        "north.wall_decals"
+      ]
     },
     {
       "id": "south_wall",
       "file": "parts/south_wall.py",
       "collection": "south_wall",
       "zone_frame": "south_wall",
-      "objects": ["south.door_main", "south.wainscot_panels", "south.wall_panels_black"]
+      "objects": [
+        "south.door_main",
+        "south.wainscot_panels",
+        "south.wall_panels_black"
+      ]
     },
     {
       "id": "west_wall",
       "file": "parts/west_wall.py",
       "collection": "west_wall",
       "zone_frame": "west_wall",
-      "objects": ["west.wardrobe_closed", "west.stroller"]
+      "objects": [
+        "west.wardrobe_closed",
+        "west.stroller"
+      ]
     },
     {
       "id": "east_wall",
       "file": "parts/east_wall.py",
       "collection": "east_wall",
       "zone_frame": "east_wall",
-      "objects": ["east.wall_decals", "east.sill_low_band"]
+      "objects": [
+        "east.wall_decals",
+        "east.sill_low_band"
+      ]
+    },
+    {
+      "id": "floor_items",
+      "file": "parts/floor_items.py",
+      "collection": "floor_items",
+      "zone_frame": "room",
+      "objects": [
+        "room.mat_foam",
+        "room.kids_table",
+        "room.kids_chairs",
+        "room.beanbag_yellow",
+        "room.beanbag_red"
+      ]
     }
   ],
   "open_issues": [

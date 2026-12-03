@@ -3,6 +3,7 @@
   "only": null,
   "built": [
     "east_wall",
+    "floor_items",
     "north_wall",
     "shell",
     "south_wall",
@@ -11,7 +12,7 @@
   ],
   "failed": [],
   "skipped": [],
-  "objects": 36,
+  "objects": 65,
   "device": "GPU",
-  "output": "C:\\Users\\net02\\AppData\\Local\\Temp\\opencode\\playroom_v30.blend"
+  "output": "C:\\Users\\net02\\AppData\\Local\\Temp\\opencode\\playroom_v36.blend"
 }
