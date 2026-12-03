@@ -8,7 +8,7 @@
 {"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "shell", "value": 23.2, "ts": "2026-12-04T01:13:59"}
 {"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "south_wall", "value": 1.5, "ts": "2026-12-04T02:03:23", "note": "south_wall 修正本地系偏 0.036m + 删除参考图不存在的凸出门套"}
 {"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "south_wall", "value": 69.0, "ts": "2026-12-04T02:03:23", "note": "south_wall 同上"}
-{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "stairs", "value": 4.236, "ts": "2026-12-04T01:13:59"}
-{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "stairs", "value": 28.9, "ts": "2026-12-04T01:13:59"}
+{"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "stairs", "value": 4.06, "ts": "2026-12-04T02:35:28", "note": "stairs 裙板贴墙 5mm，去掉 +X 端面硬边"}
+{"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "stairs", "value": 29.3, "ts": "2026-12-04T02:35:28", "note": "stairs 同上"}
 {"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "west_wall", "value": 5.261, "ts": "2026-12-04T01:13:59"}
 {"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "west_wall", "value": 29.3, "ts": "2026-12-04T01:13:59"}
