@@ -34,9 +34,9 @@ DESK_Y = (1.15, 1.70)
 DESK_TOP = 1.12            # 4x local overlay: reference top edge py~517 -> z~1.16 (standing desk); slab 1.12..1.16
 DESK_LEG_X = (-0.22, 0.53) # 两条前腿中心（反投影）
 
-KID_X = (0.85, 1.27)       # 刻度图实测
-KID_Y = (1.45, 1.70)
-KID_Z = (0.50, 1.38)
+KID_X = (0.88, 1.60)       # 2026-12-03 深度实测：前脸 y=1.57，右边界约 x=1.60（旧 0.85..1.27 窄且深了 12cm）
+KID_Y = (1.57, 1.70)
+KID_Z = (0.45, 1.28)
 
 
 def build(root, cfg):
