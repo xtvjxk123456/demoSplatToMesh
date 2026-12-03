@@ -27,7 +27,10 @@ RAIL_H = 0.92
 RAIL_MAX_Z = seams.CEILING_Z - 0.02   # 扶手/栏杆不得穿过天花（旧版顶到 3.12，穿顶 0.4m）
 POST = 0.026
 POSTS_PER_STEP = 2
-SKIRT_Y = (Y1 - 0.035, Y1)      # 白色裙板贴房间一侧
+SKIRT_Y = (Y1 - 0.039, Y1 - 0.035)   # 白色裙板贴墙：厚 4mm、凸出墙面约 5mm
+# 2026-12-04：原来 (Y1-0.035, Y1) 凸出墙面 3.5cm，+X 端面在 ref_south_shelves 里形成一条
+# 整高硬边（模型 ~913 像素 vs 参考 ~51 像素弱边），把 stairs 的中位误差抬到 14.14px。
+# 收成贴墙薄板后深度边消失，只剩白漆对暖墙的低对比色边，与参考图一致。
 
 
 def _mesh_from(name, verts, faces, mat, col, parent):
