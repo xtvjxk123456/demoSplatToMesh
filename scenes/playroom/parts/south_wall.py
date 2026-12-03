@@ -32,12 +32,33 @@ def build(root, cfg):
     mat_door = materials.get("paint.joinery_satin")
     mat_panel = materials.get("paint.joinery_eggshell")
 
-    # 门：门板 + 门框（门框略宽于门板，贴墙向室内凸出）。门框西边不能越过南墙的墙垛
-    fx0 = max(DOOR_X[0] - 0.05, seams.STAIR_X1 + seams.WALL_T)
-    boxes("South_Door", [
-        ((DOOR_X[0], Y, DOOR_Z[0]), (DOOR_X[1], Y + T, DOOR_Z[1])),
-        ((fx0, Y + T, 0.0), (DOOR_X[1] + 0.05, Y + T + 0.015, DOOR_Z[1] + 0.05)),
+    # 门：贴脸（architrave，凸出墙面）+ 内凹门板 + 线脚 + 把手
+    # 2026-12-03 对照参考图：门洞 x 0.47..1.20、顶 2.02；贴脸宽 ~5.5cm、凸出 ~4.5cm；
+    # 门口里是内凹门板，门板上有中横档/下横档/竖梃三道线脚，右侧有把手
+    ax0, ax1, az1 = DOOR_X[0], DOOR_X[1], DOOR_Z[1]
+    AW, AD, LEAF_T = 0.055, 0.045, 0.020
+    ax0 = max(ax0 - AW, seams.STAIR_X1 + seams.WALL_T)   # 西侧贴脸不越过南墙垛
+    boxes("South_DoorArchitrave", [
+        ((ax0, Y, 0.0), (DOOR_X[0], Y + AD, az1 + AW)),          # 左贴脸
+        ((DOOR_X[1], Y, 0.0), (DOOR_X[1] + AW, Y + AD, az1 + AW)),  # 右贴脸
+        ((ax0, Y, az1), (DOOR_X[1] + AW, Y + AD, az1 + AW)),     # 上贴脸
     ], mat_door, col, zone)
+
+    boxes("South_Door", [((DOOR_X[0], Y, 0.0), (DOOR_X[1], Y + LEAF_T, az1))], mat_door, col, zone)
+
+    my = Y + LEAF_T
+    boxes("South_DoorMoulding", [
+        ((DOOR_X[0] + 0.06, my, 0.95), (DOOR_X[1] - 0.06, my + 0.008, 1.06)),
+        ((DOOR_X[0] + 0.06, my, 0.18), (DOOR_X[1] - 0.06, my + 0.008, 0.22)),
+        ((0.83, my, 0.22), (0.845, my + 0.008, 0.95)),
+    ], mat_door, col, zone)
+
+    mat_metal = materials.get("metal.hardware_satin")
+    # 把手在 −X 侧（参考图：铰链在 +X，把手在 −X），杠杆朝 +X 伸
+    boxes("South_DoorHandle", [
+        ((DOOR_X[0] + 0.02, my, 0.865), (DOOR_X[0] + 0.13, my + 0.055, 0.895)),
+        ((DOOR_X[0] + 0.02, my, 0.845), (DOOR_X[0] + 0.04, my + 0.015, 0.915)),
+    ], mat_metal, col, zone)
 
     # 护墙板：门两侧的白色门板式分隔（厚度 0.025）；不足 5cm 的一侧不建
     panels = []
