@@ -113,19 +113,25 @@ def main():
             if det.boxes is None or len(det.boxes) == 0:
                 continue
             boxes = [[float(v) for v in b] for b in det.boxes.xyxy]
+            confs = [float(v) for v in det.boxes.conf]
             labels = [yolo.names[int(c)] for c in det.boxes.cls]
             seg = sam_model(img, bboxes=boxes, device=args.device, verbose=False)[0]
             if seg.masks is None:
                 continue
-            pairs = list(zip(labels, seg.masks.data.cpu().numpy()))
+            pairs = list(zip(labels, seg.masks.data.cpu().numpy(), boxes, confs))
         else:
             det = model(img, device=args.device, retina_masks=True, imgsz=max(W, H),
                         conf=args.conf, iou=args.iou_thr, verbose=False)[0]
             if det.masks is None:
                 continue
-            pairs = [("object", m) for m in det.masks.data.cpu().numpy()]
+            pairs = []
+            for m in det.masks.data.cpu().numpy():
+                mm = m > 0.5
+                ys, xs = np.where(mm)
+                bb = [float(xs.min()), float(ys.min()), float(xs.max()), float(ys.max())] if xs.size else [0, 0, 0, 0]
+                pairs.append(("object", m, bb, 1.0))
 
-        for label, m in pairs:
+        for label, m, bb, conf in pairs:
             mm = m > 0.5
             frac = mm.mean()
             if frac > args.max_mask_frac:
@@ -146,7 +152,9 @@ def main():
             ext = mx - mn
             if np.prod(np.clip(ext, 1e-3, None)) < 1e-3:   # 退化
                 continue
-            masks_meta.append({"frame": fi, "label": label,
+            masks_meta.append({"frame": fi, "label": label, "conf": float(conf),
+                               "bbox2d": [round(float(v), 1) for v in bb],
+                               "view": os.path.basename(img),
                                "box": np.concatenate([mn, mx]),
                                "n": int(len(pw)), "frac": float(frac)})
         if (fi + 1) % 10 == 0:
@@ -205,8 +213,12 @@ def main():
         mx = np.median(boxes[:, 3:], axis=0)
         npts = int(sum(masks_meta[i]["n"] for i in ids))
         labels = sorted(set(masks_meta[i]["label"] for i in ids))
+        best = max(ids, key=lambda i: masks_meta[i].get("conf", 0.0))
+        ev = masks_meta[best]
         objs.append({"label": "|".join(labels), "support": len(ids), "points": npts,
-                     "aabb_world": [round(float(v), 3) for v in np.concatenate([mn, mx])]})
+                     "aabb_world": [round(float(v), 3) for v in np.concatenate([mn, mx])],
+                     "evidence": {"view": ev.get("view"), "bbox2d": ev.get("bbox2d"),
+                                  "conf": ev.get("conf")}})
     objs.sort(key=lambda o: (-o["support"], o["label"]))
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
