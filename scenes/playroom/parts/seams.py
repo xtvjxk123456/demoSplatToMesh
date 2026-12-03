@@ -52,6 +52,10 @@ EAST_DOOR_Y = (0.55, 1.37)
 EAST_DOOR_Z = (0.0, 2.27)
 EAST_DOOR_GLASS_Z = (2.05, 2.27)
 
+# 储物间门洞：2026-12-04，ref_east_window 像素射线与 x=EAST_WALL_X 平面求交，深度交叉验证。
+EAST_STORAGE_DOOR_Y = (SOUTH_WALL_Y, -1.02)  # 南端到墙角，北端取洞口边界
+EAST_STORAGE_DOOR_TOP_Z = 2.08               # 洞顶取门套外沿
+
 # 南半边跌级吊顶：实测 z≈2.45、前缘 y≈-0.76（494 点沿 x 贯通，投到 ref_overview_nw 落在
 # 门上方白带底边）。进深方向到 y=-1.40 靠楼梯口边界推定，点云没稳定重建吊顶面本身。
 SOFFIT_Z = 2.45
