@@ -37,15 +37,17 @@
     ],
     "east_wall": [],
     "floor_items": [
-      "Floor_Mat",
-      "Floor_KidsTable",
-      "Floor_KidsTableLegs",
+      "Floor_BeanbagRed",
+      "Floor_BeanbagYellow",
       "Floor_ChairAFrame",
       "Floor_ChairALegs",
       "Floor_ChairBFrame",
       "Floor_ChairBLegs",
-      "Floor_BeanbagYellow",
-      "Floor_BeanbagRed"
+      "Floor_KidsTable",
+      "Floor_KidsTableLegs",
+      "Floor_Mat",
+      "Floor_PendantCords",
+      "Floor_PendantLights"
     ]
   },
   "unowned_policy": "block",

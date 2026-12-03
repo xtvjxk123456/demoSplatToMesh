@@ -582,6 +582,20 @@
       "bbox_source": "measured 2026-12-03 分割：红色豆袋",
       "confidence": "medium",
       "zone": "room"
+    },
+    {
+      "id": "room.pendant_lights",
+      "bbox_m": [
+        -0.455,
+        -1.245,
+        2.18,
+        -0.145,
+        -1.135,
+        2.45
+      ],
+      "bbox_source": "measured 2026-12-03 深度：灯罩中心 (x -0.32, y -1.19, z 2.20)；在房间内侧、楼梯口前方，不在楼梯上方",
+      "confidence": "medium",
+      "zone": "room"
     }
   ],
   "artefacts": [

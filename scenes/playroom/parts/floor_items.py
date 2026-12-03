@@ -22,6 +22,13 @@ CHAIR_B = (1.05, 1.35, 0.22, 0.52)
 BAG_Y = (-0.92, -0.25, -1.54, -1.15, 0.08, 0.35)
 BAG_R = (0.38, 1.12, 0.50, 1.10, 0.00, 0.38)   # y 上限收到 1.10：分割框含桌面阴影，会和书桌腿相交
 
+# 吊灯：深度实测（ref_overview_nw, 2026-12-03）灯罩中心 (x -0.32, y -1.19, z 2.20)。
+# 注意：它在房间内侧、楼梯口前方，**不在楼梯上方**（y=-1.19，南墙在 -1.69）。
+LAMP_Y = -1.19
+LAMP_Z = (2.18, 2.34)
+LAMP_XS = (-0.40, -0.30, -0.20)
+LAMP_CEIL = 2.45          # 吊顶下表面（南半边跌级吊顶）
+
 
 def _mat(col, zone):
     """泡沫拼接垫：0.25m 方格，颜色交错，厚度 1.2cm。"""
@@ -87,5 +94,17 @@ def build(root, cfg):
     _chair(CHAIR_B, "Floor_ChairB", col, zone)
     _bag(BAG_Y, "Floor_BeanbagYellow", "toy.yellow", col, zone)
     _bag(BAG_R, "Floor_BeanbagRed", "toy.red", col, zone)
+
+    # 吊灯：三盏灯罩 + 吊线
+    shade_mat = materials.get("paint.joinery_eggshell")
+    cord_mat = materials.get("paint.joinery_satin")
+    shades, cords = [], []
+    for lx in LAMP_XS:
+        shades.append(((lx - 0.055, LAMP_Y - 0.055, LAMP_Z[0]),
+                       (lx + 0.055, LAMP_Y + 0.055, LAMP_Z[1])))
+        cords.append(((lx - 0.006, LAMP_Y - 0.006, LAMP_Z[1]),
+                      (lx + 0.006, LAMP_Y + 0.006, LAMP_CEIL)))
+    boxes("Floor_PendantLights", shades, shade_mat, col, zone)
+    boxes("Floor_PendantCords", cords, cord_mat, col, zone)
 
     return zone
