@@ -8,6 +8,10 @@
 
 贴纸（north.wall_decals）不建几何：属于贴图层面。
 """
+import math
+
+from mathutils import Matrix
+
 import scene_helpers
 from _geom import boxes
 
@@ -16,20 +20,19 @@ import seams
 
 Y = seams.NORTH_WALL_Y
 
-BOOK_X = (-1.42, -0.45)    # 刻度图实测：宽 0.97m（之前误取到 0.00，宽了 45%）
-BOOK_Y = (1.35, 1.70)
-BOOK_Z = (0.05, 2.45)
+BOOK_X = (-1.41, -0.37)    # 2026-12-03 梯度检测实测：左 -1.406 / 右 -0.367（旧右边界 -0.45 窄了 8.3cm）
+BOOK_Y = (1.48, 1.70)      # 2026-12-03: 前脸实测 y=1.48（旧 1.35 深了 13cm，导致投影位移和底部对不上）
+BOOK_Z = (0.00, 2.45)      # 2026-12-03: 柜体落在地板上（旧值 0.05 让整个书架悬空 5cm，底部透出墙裙）
 # 2026-12-03 反投影实测（栈面 y=1.35，地面读数 z=-0.01 校验通过）：
-#   下柜顶（门板上沿）z=0.79；上部隔板 z=1.13 / 1.56 / 1.91 / 2.28
+#   下柜顶（门板上沿）z=0.87；上部隔板（板中心）1.21 / 1.52 / 1.84 / 2.15；顶板 2.44
 # 参考图里下半部是带两扇门和竖向把手的封闭柜体，不是开放隔板
-BOOK_CAB_Z = 0.79
-BOOK_SHELF_Z = (1.13, 1.56, 1.91, 2.28)
+BOOK_CAB_Z = 0.87
+BOOK_SHELF_Z = (1.20, 1.51, 1.83, 2.14)
 
-DESK_X = (-0.40, 0.82)     # 刻度图实测：桌面从书架右边缘外侧开始
+DESK_X = (-0.37, 0.82)     # 左端顶住书架右边缘（实测 -0.367）
 DESK_Y = (1.15, 1.70)
-DESK_TOP = 0.94            # 2026-12-03 反投影实测台面前缘 0.90–0.95（旧值 0.99 偏高 5cm）
+DESK_TOP = 1.12            # 4x local overlay: reference top edge py~517 -> z~1.16 (standing desk); slab 1.12..1.16
 DESK_LEG_X = (-0.22, 0.53) # 两条前腿中心（反投影）
-MON_X = (-0.20, 0.18)      # 显示器屏幕 x 范围
 
 KID_X = (0.85, 1.27)       # 刻度图实测
 KID_Y = (1.45, 1.70)
@@ -54,7 +57,8 @@ def build(root, cfg):
         ((x1 - 0.04, y0, z0), (x1, y1, z1)),                 # 右侧板
         ((x0, y0, z1 - 0.04), (x1, y1, z1)),                 # 顶板
         ((x0, y1 - 0.02, z0), (x1, y1, z1)),                 # 背板
-        ((x0, y0, z0), (x1, y1, BOOK_CAB_Z)),                # 下柜柜体
+        ((x0, y0 + 0.02, z0), (x1, y1, 0.03)),               # 内凹底座（2cm，产生参考图里那道软阴影）
+        ((x0, y0, 0.03), (x1, y1, BOOK_CAB_Z)),              # 下柜柜体
     ]
     for zz in BOOK_SHELF_Z:
         book.append(((x0 + 0.04, y0, zz), (x1 - 0.04, y1 - 0.02, zz + 0.025)))
@@ -83,11 +87,15 @@ def build(root, cfg):
     legs.append(((DESK_LEG_X[0], dy0 + 0.04, 0.47), (DESK_LEG_X[1], dy0 + 0.06, 0.51)))
     boxes("North_DeskFrame", legs, mat_metal, col, zone)
 
-    boxes("North_DeskDark", [
-        ((MON_X[0], dy0 + 0.22, 1.10), (MON_X[1], dy0 + 0.30, 1.55)),     # 屏
-    ], mat_dark, col, zone)
+    # 显示器：屏幕斜对房间（参考图能看到它的左侧面），绕 Z 转 −25°；
+    # 直对墙时投影出来是方脸，而照片里又窄又高
+    mw, mh, mt = 0.42, 0.55, 0.028
+    mon = boxes("North_DeskDark", [((-mw / 2, -mt / 2, -mh / 2), (mw / 2, mt / 2, mh / 2))],
+                mat_dark, col, zone)
+    mon.matrix_basis = (Matrix.Translation((0.0, dy0 + 0.30, 1.36))
+                        @ Matrix.Rotation(math.radians(-25.0), 4, "Z"))
     boxes("North_DeskStand", [
-        ((-0.012, dy0 + 0.25, DESK_TOP + 0.04), (0.012, dy0 + 0.29, 1.10)),
+        ((-0.015, dy0 + 0.26, DESK_TOP + 0.04), (0.015, dy0 + 0.29, 1.09)),
         ((-0.11, dy0 + 0.22, DESK_TOP + 0.04), (0.11, dy0 + 0.31, DESK_TOP + 0.07)),
     ], mat_dark, col, zone)
 
