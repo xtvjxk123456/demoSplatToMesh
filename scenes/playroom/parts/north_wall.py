@@ -27,7 +27,9 @@ BOOK_SHELF_Z = (1.13, 1.56, 1.91, 2.28)
 
 DESK_X = (-0.40, 0.82)     # 刻度图实测：桌面从书架右边缘外侧开始
 DESK_Y = (1.15, 1.70)
-DESK_TOP = 0.99            # 点云 z 峰值 1.05，扣板厚后台面 0.99
+DESK_TOP = 0.94            # 2026-12-03 反投影实测台面前缘 0.90–0.95（旧值 0.99 偏高 5cm）
+DESK_LEG_X = (-0.22, 0.53) # 两条前腿中心（反投影）
+MON_X = (-0.20, 0.18)      # 显示器屏幕 x 范围
 
 KID_X = (0.85, 1.27)       # 刻度图实测
 KID_Y = (1.45, 1.70)
@@ -69,17 +71,24 @@ def build(root, cfg):
         ((mid + 0.025, y0 - 0.05, 0.60), (mid + 0.045, y0 - 0.02, 0.72)),
     ], mat_metal, col, zone)
 
-    # 2) 壁挂书桌：台面 + 前挡板 + 显示器（支架 + 屏）
+    # 2) 书桌：木台面 + 金属框（两条前腿 + 下部横杆）+ 显示器
     dx0, dx1 = DESK_X
     dy0, dy1 = DESK_Y
-    desk = [
-        ((dx0, dy0, DESK_TOP), (dx1, dy1, DESK_TOP + 0.04)),          # 台面
-        ((dx0, dy0, DESK_TOP - 0.14), (dx1, dy0 + 0.02, DESK_TOP)),   # 前挡板
-        ((-0.05, dy0 + 0.20, DESK_TOP + 0.04), (0.03, dy0 + 0.28, 1.18)),   # 支臂
-    ]
-    boxes("North_Desk", desk, mat_desk, col, zone)
+    LEG = 0.05
+    boxes("North_Desk", [((dx0, dy0, DESK_TOP), (dx1, dy1, DESK_TOP + 0.04))], mat_desk, col, zone)
+
+    legs = []
+    for lx in DESK_LEG_X:
+        legs.append(((lx - LEG / 2, dy0 + 0.03, 0.0), (lx + LEG / 2, dy0 + 0.03 + LEG, DESK_TOP)))
+    legs.append(((DESK_LEG_X[0], dy0 + 0.04, 0.47), (DESK_LEG_X[1], dy0 + 0.06, 0.51)))
+    boxes("North_DeskFrame", legs, mat_metal, col, zone)
+
     boxes("North_DeskDark", [
-        ((-0.25, dy0 + 0.24, 1.18), (0.12, dy0 + 0.30, 1.50)),        # 屏幕
+        ((MON_X[0], dy0 + 0.22, 1.10), (MON_X[1], dy0 + 0.30, 1.55)),     # 屏
+    ], mat_dark, col, zone)
+    boxes("North_DeskStand", [
+        ((-0.012, dy0 + 0.25, DESK_TOP + 0.04), (0.012, dy0 + 0.29, 1.10)),
+        ((-0.11, dy0 + 0.22, DESK_TOP + 0.04), (0.11, dy0 + 0.31, DESK_TOP + 0.07)),
     ], mat_dark, col, zone)
 
     # 3) 儿童多层架：5 层窄板 + 两侧板（矮架，顶到书桌高度）
