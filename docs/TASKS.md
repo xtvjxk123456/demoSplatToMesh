@@ -124,6 +124,31 @@
 3. 分不开的（书架 vs 柜体、楼梯 vs 裙板）再用 G2 拟合。
 4. 出 contact sheet，人工一次确认。
 
+### G6 已落地（2026-12-03，Windows + RTX 3060 实测）
+
+Carveout 用不了（只支持 Ubuntu 原生 + 4090/5090），改用等价管线：
+
+1. `tools/make_pose_ring.py` —— 房间内 16 机位环视（视高 1.55m，看向对面）。
+2. `splat_render_gpu.py --cameras --depth` —— RGB + 每像素深度（gsplat `RGB+ED`）。
+3. `tools/segment_objects.py --prompt "..."` —— YOLO-World 文本检测 + SAM2 掩膜 →
+   按深度提升 → 3D 聚类 → **同物体上下两半按 x/y 重叠 ≥60% + z 间隙 ≤0.2m 合并**。
+4. `tools/refine_boxes.py --write` —— 每个清单物体取「体积重叠最高」的簇，写 `detected_bbox`
+   / `detected_source` / `detected_support`，**不改 `bbox_m`**。
+5. `tools/contact_sheet.py` —— 每簇一张证据裁剪 + 标签 + 世界尺寸，一页看完。
+
+实测精度（16 视角、conf 0.08、同义词 door/doorway、shelf/bookshelf、cupboard/wardrobe、pram/stroller）：
+
+| 物体 | 偏差 |
+|---|---|
+| 书桌 | x +0.04/0.00，y ±0.03，z ±0.01 |
+| 婴儿车 | x +0.02/+0.04，z −0.05/−0.02 |
+| 门 | x −0.07/−0.07，z +0.07/−0.04 |
+| 书架 | x −0.05/+0.07，z +0.03/−0.10（y 前脸 +0.22 是凸出的书） |
+| 衣柜 | 前脸 −1.36 vs −1.42；背面被遮挡截断 |
+
+**未解决**：楼梯检不出（白楼梯白墙，手工值已准，沿用）；儿童层架会带上书桌右边缘。
+**耗时**：16 视角全流程约 1–2 分钟 + 一张 contact sheet 人工复核。
+
 ## H. 当前未完成（交接）
 
 - 儿童层架：框体已按深度/边缘测到 `x 0.88..1.60, y 1.57..1.70, z 0.31..1.24`；
