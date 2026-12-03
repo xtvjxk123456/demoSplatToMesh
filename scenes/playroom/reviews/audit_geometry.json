@@ -1,20 +1,5 @@
 {
   "lens": "geometry",
   "meshes": 65,
-  "findings": [
-    {
-      "id": "f.geo.000",
-      "lens": "geometry",
-      "severity": "block",
-      "owner_part": "east_wall",
-      "summary": "East_DoorGlassFrame 与 Shell_Wall_East 相交（8 面片对）",
-      "evidence": [],
-      "metric": {
-        "overlap_faces": 8,
-        "other_owner": "shell",
-        "other_object": "Shell_Wall_East"
-      },
-      "fix_hint": ""
-    }
-  ]
+  "findings": []
 }
