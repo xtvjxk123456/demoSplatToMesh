@@ -323,7 +323,16 @@
         "survey_d_back"
       ],
       "notes": "白色窄层板 5 层，放彩色绘本（封面朝外）；与 south.bookcase_open 是两处不同收纳，勿合并　实测：+Y 墙最东侧的白色多层儿童书架，进深 0.30。",
-      "bbox_source": "measured 2026-12-03：深度扫描 y=1.57 / 边缘检测 z 0.31..1.24"
+      "bbox_source": "measured 2026-12-03：深度扫描 y=1.57 / 边缘检测 z 0.31..1.24",
+      "detected_bbox": [
+        0.643,
+        1.161,
+        0.204,
+        1.647,
+        1.728,
+        1.385
+      ],
+      "detected_source": "segments_prompt.json (segmentation, support=6, overlap=61%)"
     },
     {
       "id": "north.bookcase_open",
@@ -344,7 +353,16 @@
         "close_cabinet"
       ],
       "notes": "开放书架：顶层文件夹/档案盒，下面几层平装书、桌游盒；与西墙衣柜连成 L 形　实测：宽 0.95（x -1.50..-0.55），进深 0.35，顶到 2.42。",
-      "bbox_source": "measured 2026-12-03：前脸 y=1.48（地板交线）、右边界 -0.37（梯度+分割两种方法一致）"
+      "bbox_source": "measured 2026-12-03：前脸 y=1.48（地板交线）、右边界 -0.37（梯度+分割两种方法一致）",
+      "detected_bbox": [
+        -1.468,
+        1.278,
+        0.027,
+        -0.316,
+        1.769,
+        2.256
+      ],
+      "detected_source": "segments_prompt.json (segmentation, support=6, overlap=100%)"
     },
     {
       "id": "west.wardrobe_closed",
@@ -365,7 +383,16 @@
         "survey_b_corner"
       ],
       "notes": "白色双门封闭衣柜，竖向长把手；底部有红色垫板。**此前第一版误记为东墙柜体，已纠正**　实测：衣柜在 -X 墙北段（y 0.35..1.60），门面朝 +X。原 bbox 的 y 是反的。",
-      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）"
+      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）",
+      "detected_bbox": [
+        -1.795,
+        0.248,
+        0.049,
+        -1.316,
+        1.451,
+        2.338
+      ],
+      "detected_source": "segments_prompt.json (segmentation, support=3, overlap=100%)"
     },
     {
       "id": "west.stroller",
@@ -386,7 +413,16 @@
         "survey_b_corner"
       ],
       "notes": "婴儿车挂在西墙挂钩上（离地悬空）。真实挂件，不要当 floater 删除；bbox 已修正：点云聚类把衣柜内部点并了进来，原 y[-1.21,0.19] 与衣柜重叠，实测应位于衣柜北侧 y[-0.30,0.50]。　实测：-X 墙中段，紧贴墙；原 y 范围基本正确。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）",
+      "detected_bbox": [
+        -2.081,
+        -0.908,
+        0.048,
+        -1.51,
+        0.081,
+        1.026
+      ],
+      "detected_source": "segments_prompt.json (segmentation, support=6, overlap=100%)"
     },
     {
       "id": "north.wall_decals",
