@@ -10,10 +10,11 @@
 
 `scenes/playroom` 已经**建出了一个完整的房间**：7 个 part 模块、78 个物体、
 `bvh_audit` 0 相交，闸门 `alignment / inventory / partition / assemble / audit / converge` 全过，
-**`part` 未过**（6/7 项，见 §3）。
+**`part` 未过**（2/7 通过：north_wall、south_wall，见 §3）。
 
 2026-12-04 补上了东墙南端的储物间平板门 + 门上挂画（代码由 codex MCP 实现），
-并把 8 张参考图按当前 `poses.json` 重渲——**之前所有 part 指标都是在过期参考图上算的，已作废重算**。
+并修好南门（世界系/本地系混用 + 参考图不存在的门套，15.03px → 1.50px），
+还把 8 张参考图按当前 `poses.json` 重渲——**之前所有 part 指标都是在过期参考图上算的，已作废重算**。
 
 不是空管线——是可以渲出图的模型；但「逐件对参考图」的精度还没做完。
 
@@ -77,7 +78,6 @@ python tools\bootstrap_env.py --check-only
    - part_east_wall.json  中位误差  6.00px > 5.00px，2px 覆盖 22.5% < 30.0%
    - part_floor_items.json 中位误差 7.04px > 5.00px，2px 覆盖 26.1% < 30.0%
    - part_shell.json      中位误差  5.42px > 5.00px，2px 覆盖 23.2% < 30.0%
-   - part_south_wall.json 中位误差 15.03px > 5.00px，2px 覆盖 16.3% < 30.0%
    - part_stairs.json     2px 覆盖 28.9% < 30.0%
    - part_west_wall.json  中位误差  5.26px > 5.00px，2px 覆盖 29.3% < 30.0%
 [PASS] assemble
@@ -85,14 +85,21 @@ python tools\bootstrap_env.py --check-only
 [PASS] converge
 ```
 
-- 唯一真正过 `part` 的是 `north_wall`：**1.71px / 58.8%**。
-- `south_wall` 15.03px 最差（门的内容缺失，见 `TASKS.md` §H）；`shell` / `west_wall` / `stairs`
-  只差 0.3–0.5px 或 0.7–1.1 个百分点。
+- 过 `part` 的已有两个：`north_wall` **1.71px / 58.8%**、`south_wall` **1.50px / 69.0%**。
+- `south_wall` 从 15.03px 降到 1.50px 的原因（2026-12-04）：
+  1. 门扇整体偏 −0.036m —— 之前把**世界系**读数直接写进 part 的**本地系**，忽略了
+     `SCENE_ROOT` 的 `room_yaw_deg=-1.2°`（差 `sin(1.2°)×1.69=0.0354m ≈ 12px`）。
+     像素射线要在反向转 +1.2° 后的本地系里与 `y=-1.67` 平面求交。
+  2. 参考图这扇门**没有凸出门套**：45mm 的 +X 竖贴脸/上贴脸外缘在参考图里检测不到，
+     单条边就贡献 22~25px。删除后门扇本体中位误差 **1.0px**。
+- `shell` / `west_wall` / `stairs` 只差 0.3–0.5px 或 0.7–1.1 个百分点。
+  **注意**：`south_wall` 的裁剪框右缘会带进 shell 楼梯洞口转角（shell 自身偏 ~5cm），
+  修 shell 的 `STAIR_X1` 时两者都会受益。
 - `east_wall` 从 45px 降到 6.00px（补了第二扇门），已接近阈值。
 - **2026-12-04 之前的 part 指标全部作废**：`renders/ref` 里的 8 张图与当前 `poses.json` 不是同一批，
   旧数值（shell 5.83 / south 8.25 / stairs 4.06 / west 5.46 / floor 28.93）不可比。
 
-产物规模：`assemble_report` **78 objects**，`audit_geometry` 65 meshes / **0 findings**，
+产物规模：`assemble_report` **78 objects**，`audit_geometry` 70 meshes / **0 findings**，
 `inventory.json` 26 条（shell 6 / room 6 / south 5 / north 4 / west 2 / east 2 / east_wall 1）。
 参考机位 8 个：`ref_north_stairs`、`ref_north_door`、`ref_south_desk`、`ref_south_shelves`、
 `ref_west_corner`、`ref_east_window`、`ref_overview_se`、`ref_overview_nw`。

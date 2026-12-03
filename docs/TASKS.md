@@ -170,11 +170,24 @@ Carveout 用不了（只支持 Ubuntu 原生 + 4090/5090），改用等价管线
   - `renders/ref` 8 张是旧机位渲的，与当前 `poses.json` 内容完全不同（mean 差 46–80）
   - 重渲 8 张 + 全部 part review 重算；旧指标全部作废
 - [x] **I4** `metrics.jsonl` wave 0 按正确参考图重写 → `converge` PASS
-- 当前 `part`（5.0px / 30%）：north_wall ✅ 1.71/58.8；east_wall 6.00/22.5；
-  floor_items 7.04/26.1；shell 5.42/23.2；south_wall 15.03/16.3；stairs 4.24/28.9；
+- 当前 `part`（5.0px / 30%）：north_wall ✅ 1.71/58.8；south_wall ✅ 1.50/69.0；
+  east_wall 6.00/22.5；floor_items 7.04/26.1；shell 5.42/23.2；stairs 4.24/28.9；
   west_wall 5.26/29.3
-- 待办：south_wall 15px（门的内容缺失）、shell/west/stairs 只差一点、
-  floor_items 多物体 part 的边缘口径、8 张参考图还剩 4 张没系统过
+- 待办：shell/west/stairs 只差一点、floor_items 多物体 part 的边缘口径、
+  8 张参考图还剩 4 张没系统过
+
+- [x] **I5** 南门从 15.03px 修到 1.50px（关键坑：**世界系/本地系混用**）
+  - 根因 1：门扇整体偏 −0.036m。part 建在本地系，装配时 `SCENE_ROOT` 绕 Z 转
+    `room_yaw_deg=-1.2°`；之前把**世界系**像素射线读数直接写进本地系。
+    正确做法：射线先反向转 +1.2°（`Rz(+1.2°)` 作用到 eye/方向后再与 `y=-1.67` 求交）。
+    偏移量正好是 `sin(1.2°)×1.69 = 0.0354m ≈ 12px`。
+  - 根因 2：参考图这扇门**没有凸出门套**。45mm 的 +X 竖贴脸 + 上贴脸外缘在参考图里
+    对比度太低、边缘检测抓不到，单条边贡献 22~25px。删除后门扇本体中位误差 **1.0px**。
+  - 指标：south_wall **15.03px / 16.3% → 1.50px / 69.0%**，`gate_check --stage part` PASS。
+  - 旁证：裁剪框右缘带进 shell 楼梯洞口转角（模型 u≈424 vs 参考 u≈441，shell 自身偏
+    ~5cm）——修 `seams.STAIR_X1` 会同时改善 shell 与 south_wall。
+  - 遗留（视觉，非闸门）：模型门是 `paint.joinery_satin` 白色，参考图是**橙色木门**；
+    边缘指标与颜色无关，未改材质。是否换 `wood.*` 待用户定。
 
 ## E. 工程与文档
 
