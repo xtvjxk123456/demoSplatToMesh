@@ -17,7 +17,7 @@ import seams
 
 X = seams.WEST_WALL_X
 
-WARD_Y = (0.35, 1.60)
+WARD_Y = (0.35, 1.70)   # 与北墙之间不留缝（衣柜填满西北角）
 WARD_Z = (0.0, 2.45)
 WARD_D = 0.68          # 进深（贴墙 → 室内）
 

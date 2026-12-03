@@ -11,8 +11,11 @@
 MATERIALS = {
     # 建筑面
     "paint.wall_matte": dict(color=(0.84, 0.82, 0.78), roughness=0.88, specular=0.30),
+    # 天花是刷白的（参考图为白色带檐口）；"ceiling_wood" 只留给真正的木饰面天花
+    "paint.ceiling_white": dict(color=(0.86, 0.85, 0.82), roughness=0.90, specular=0.25),
     "paint.ceiling_wood": dict(color=(0.52, 0.36, 0.18), roughness=0.62, specular=0.35),
-    "paint.floor_light": dict(color=(0.52, 0.48, 0.43), roughness=0.62, specular=0.40),
+    # 地板：暖色橡木
+    "paint.floor_light": dict(color=(0.46, 0.33, 0.19), roughness=0.55, specular=0.42),
     # 白色定制件（门、衣柜、层板、护墙板）
     "paint.joinery_satin": dict(color=(0.88, 0.87, 0.84), roughness=0.50, specular=0.45, coat=0.05),
     "paint.joinery_eggshell": dict(color=(0.90, 0.89, 0.86), roughness=0.62, specular=0.35),

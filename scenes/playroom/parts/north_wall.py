@@ -1,12 +1,10 @@
 """north_wall：开放式书架 + 壁挂书桌（含显示器）+ 儿童多层架。
 
 2026-12-03 A1 实测：这三件都在 **+Y 墙**（原来错放在 -Y）。
-贴墙面 y = seams.NORTH_WALL_Y（+1.72），厚度向室内（-y）展开；bbox 取自
-inventory 的 measured 值：
-
-  开放书架  x[-1.50,-0.55] y[1.35,1.70] z[0.05,2.42]
-  书桌      x[ 0.00, 1.10] y[1.10,1.70] z[0.72,0.76]（桌面）+ 显示器到 1.30
-  儿童层架  x[ 1.15, 1.55] y[1.40,1.70] z[0.90,1.80]
+2026-12-03 二次实测修正（点云 0.1m 分桶 + 投影网格）：
+  开放书架  x[-1.42, 0.00] y[1.35,1.70] z[0.05,2.42]   ← 原来裁到 -0.55，偏窄一半
+  书桌      x[ 0.00, 1.12] y[1.15,1.70] 台面 z≈1.05      ← 原来按 0.75 建，偏低
+  儿童层架  x[ 1.15, 1.60] y[1.45,1.70] z[0.25,1.20]     ← 原来是矮架不是高层板
 
 贴纸（north.wall_decals）不建几何：属于贴图层面。
 """
@@ -18,17 +16,17 @@ import seams
 
 Y = seams.NORTH_WALL_Y
 
-BOOK_X = (-1.40, -0.55)   # 左端让开衣柜门面（衣柜进深到 x=-1.42），避免角部互相穿插
+BOOK_X = (-1.42, 0.00)     # 左端与衣柜门面齐平（衣柜进深到 x=-1.42）
 BOOK_Y = (1.35, 1.70)
 BOOK_Z = (0.05, 2.42)
 
-DESK_X = (0.00, 1.10)
-DESK_Y = (1.10, 1.70)
-DESK_TOP = 0.75
+DESK_X = (0.00, 1.12)
+DESK_Y = (1.15, 1.70)
+DESK_TOP = 1.05
 
-KID_X = (1.15, 1.55)
-KID_Y = (1.40, 1.70)
-KID_Z = (0.90, 1.80)
+KID_X = (1.15, 1.60)
+KID_Y = (1.45, 1.70)
+KID_Z = (0.25, 1.20)
 
 
 def build(root, cfg):
@@ -60,15 +58,15 @@ def build(root, cfg):
     dy0, dy1 = DESK_Y
     desk = [
         ((dx0, dy0, DESK_TOP), (dx1, dy1, DESK_TOP + 0.04)),          # 台面
-        ((dx0, dy0, 0.62), (dx1, dy0 + 0.02, DESK_TOP)),              # 前挡板
-        ((0.36, dy0 + 0.16, DESK_TOP + 0.04), (0.44, dy0 + 0.24, 0.98)),   # 支臂
+        ((dx0, dy0, DESK_TOP - 0.14), (dx1, dy0 + 0.02, DESK_TOP)),   # 前挡板
+        ((0.58, dy0 + 0.20, DESK_TOP + 0.04), (0.66, dy0 + 0.28, 1.24)),   # 支臂
     ]
     boxes("North_Desk", desk, mat_desk, col, zone)
     boxes("North_DeskDark", [
-        ((0.30, dy0 + 0.20, 1.02), (0.86, dy0 + 0.26, 1.42)),         # 屏幕
+        ((0.40, dy0 + 0.24, 1.24), (0.92, dy0 + 0.30, 1.58)),         # 屏幕
     ], mat_dark, col, zone)
 
-    # 3) 儿童多层架：4 层窄板 + 两侧板
+    # 3) 儿童多层架：5 层窄板 + 两侧板（矮架，顶到书桌高度）
     kx0, kx1 = KID_X
     ky0, ky1 = KID_Y
     kz0, kz1 = KID_Z
@@ -76,9 +74,9 @@ def build(root, cfg):
         ((kx0, ky0, kz0), (kx0 + 0.02, ky1, kz1)),
         ((kx1 - 0.02, ky0, kz0), (kx1, ky1, kz1)),
     ]
-    for k in range(4):
+    for k in range(5):
         zz = kz0 + k * (kz1 - kz0) / 4.0
-        kid.append(((kx0, ky0, zz), (kx1, ky1, zz + 0.022)))
+        kid.append(((kx0, ky0, min(zz, kz1 - 0.022)), (kx1, ky1, min(zz, kz1 - 0.022) + 0.022)))
     boxes("North_ShelvesKids", kid, mat_joinery, col, zone)
 
     return zone

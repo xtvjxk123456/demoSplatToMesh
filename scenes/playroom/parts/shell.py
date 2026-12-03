@@ -83,7 +83,7 @@ def build(root, cfg):
     zone = scene_helpers.make_zone_root("shell", col, cfg, "shell", parent=root)
 
     mat_floor = materials.get("paint.floor_light")
-    mat_ceil = materials.get("paint.ceiling_wood")
+    mat_ceil = materials.get("paint.ceiling_white")
     mat_wall = materials.get("paint.wall_matte")
 
     # 地板：主房间 + 楼梯间凹位

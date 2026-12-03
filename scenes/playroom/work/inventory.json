@@ -1,7 +1,7 @@
 {
   "schema": "inventory/1",
   "scene": "playroom",
-  "note": "第三版（A1 实测）：bbox 以点云实测 + 参考图线框投影复核为准；bbox_source 标 measured 的可用，标 estimated 的不要当量测值。本轮修正了南北归属（书桌/书架在 +Y，楼梯/门在 -Y）与东墙误判为窗。",
+  "note": "第三版（A1 实测）：bbox 以点云实测 + 参考图线框投影复核为准；bbox_source 标 measured 的可用，标 estimated 的不要当量测值。本轮修正了南北归属（书桌/书架在 +Y，楼梯/门在 -Y）与东墙误判为窗。 2026-12-03 二次修正：书架宽度、书桌高度(1.05)、儿童矮架、衣柜到北墙。",
   "scene_kind": "楼梯厅（stair landing），上方为上一层木地板，楼梯口开口",
   "zones": [
     {
@@ -289,11 +289,11 @@
       "kind": "furniture",
       "bbox_m": [
         0.0,
-        1.1,
-        0.68,
-        1.1,
+        1.15,
+        1.05,
+        1.12,
         1.7,
-        1.3
+        1.58
       ],
       "confidence": "high",
       "ref_poses": [
@@ -302,7 +302,7 @@
         "survey_d_back"
       ],
       "notes": "壁挂电脑桌：棕色台面、显示器支臂、键盘、黑色走线；台面上方墙面贴着黄色儿童画　实测：桌面 z≈0.75，进深 0.55（y 1.10→1.70），含显示器高度到 1.30。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）"
     },
     {
       "id": "north.shelves_kids",
@@ -311,11 +311,11 @@
       "kind": "furniture",
       "bbox_m": [
         1.15,
-        1.4,
-        0.9,
-        1.55,
+        1.45,
+        0.25,
+        1.6,
         1.7,
-        1.8
+        1.2
       ],
       "confidence": "high",
       "ref_poses": [
@@ -323,7 +323,7 @@
         "survey_d_back"
       ],
       "notes": "白色窄层板 5 层，放彩色绘本（封面朝外）；与 south.bookcase_open 是两处不同收纳，勿合并　实测：+Y 墙最东侧的白色多层儿童书架，进深 0.30。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）"
     },
     {
       "id": "north.bookcase_open",
@@ -331,10 +331,10 @@
       "support": "floor",
       "kind": "furniture",
       "bbox_m": [
-        -1.5,
+        -1.42,
         1.35,
         0.05,
-        -0.55,
+        0.0,
         1.7,
         2.42
       ],
@@ -344,7 +344,7 @@
         "close_cabinet"
       ],
       "notes": "开放书架：顶层文件夹/档案盒，下面几层平装书、桌游盒；与西墙衣柜连成 L 形　实测：宽 0.95（x -1.50..-0.55），进深 0.35，顶到 2.42。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）"
     },
     {
       "id": "west.wardrobe_closed",
@@ -356,7 +356,7 @@
         0.35,
         0.0,
         -1.42,
-        1.6,
+        1.7,
         2.45
       ],
       "confidence": "high",
@@ -365,7 +365,7 @@
         "survey_b_corner"
       ],
       "notes": "白色双门封闭衣柜，竖向长把手；底部有红色垫板。**此前第一版误记为东墙柜体，已纠正**　实测：衣柜在 -X 墙北段（y 0.35..1.60），门面朝 +X。原 bbox 的 y 是反的。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）"
     },
     {
       "id": "west.stroller",
