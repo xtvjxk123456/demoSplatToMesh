@@ -171,10 +171,10 @@ Carveout 用不了（只支持 Ubuntu 原生 + 4090/5090），改用等价管线
   - 重渲 8 张 + 全部 part review 重算；旧指标全部作废
 - [x] **I4** `metrics.jsonl` wave 0 按正确参考图重写 → `converge` PASS
 - 当前 `part`（5.0px / 30%）：north_wall ✅ 1.71/58.8；south_wall ✅ 1.50/69.0；
-  east_wall 6.00/22.5；floor_items 7.04/26.1；shell 5.42/23.2；stairs 4.24/28.9；
+  east_wall 6.00/22.5；floor_items 7.04/26.1；shell 5.42/23.2；stairs 4.06/29.3；
   west_wall 5.26/29.3
-- 待办：shell/west/stairs 只差一点、floor_items 多物体 part 的边缘口径、
-  8 张参考图还剩 4 张没系统过
+- 待办：shell（单独渲染的口径）、west_wall 婴儿车建模、east_wall 门边沿、
+  floor_items 多物体 part 的边缘口径、8 张参考图还剩 4 张没系统过
 
 - [x] **I5** 南门从 15.03px 修到 1.50px（关键坑：**世界系/本地系混用**）
   - 根因 1：门扇整体偏 −0.036m。part 建在本地系，装配时 `SCENE_ROOT` 绕 Z 转
@@ -184,10 +184,20 @@ Carveout 用不了（只支持 Ubuntu 原生 + 4090/5090），改用等价管线
   - 根因 2：参考图这扇门**没有凸出门套**。45mm 的 +X 竖贴脸 + 上贴脸外缘在参考图里
     对比度太低、边缘检测抓不到，单条边贡献 22~25px。删除后门扇本体中位误差 **1.0px**。
   - 指标：south_wall **15.03px / 16.3% → 1.50px / 69.0%**，`gate_check --stage part` PASS。
-  - 旁证：裁剪框右缘带进 shell 楼梯洞口转角（模型 u≈424 vs 参考 u≈441，shell 自身偏
-    ~5cm）——修 `seams.STAIR_X1` 会同时改善 shell 与 south_wall。
-  - 遗留（视觉，非闸门）：模型门是 `paint.joinery_satin` 白色，参考图是**橙色木门**；
-    边缘指标与颜色无关，未改材质。是否换 `wood.*` 待用户定。
+  - **更正**：不能改 `seams.STAIR_X1`。之前把参考图 u=441/470（实为电灯开关）当成墙角，
+    误判「shell 偏 5cm」。实测 `Shell_Wall_South` 世界 x 从 0.37 起、本地 `STAIR_X1=0.41`，
+    反投影 u=740 → local x=0.410，完全一致。
+  - 材质：参考图门面均值 rgb (219,159,91)、墙 (216,155,76)——**门和墙同为暖色、门略浅**；
+    整张图是 splat 的暖色偏，门本身是**奶白漆门**，不是木门。模型 `paint.joinery_satin`
+    的「门比墙略浅」关系与参考一致，**不换木色**。
+
+- [x] **I6** `stairs` 裙板贴墙：4.24px / 28.9% → **4.06px / 29.3%**
+  - `Stairs_Skirt` 原凸出墙面 3.5cm，+X 端面在 `ref_south_shelves` 里是整高硬边
+    （模型 ~913 像素 vs 参考 ~51 像素弱边），该机位 med 14.14px。
+  - 改为 `SKIRT_Y=(Y1-0.039, Y1-0.035)`（4mm 厚、离墙 5mm）后深度边消失。
+  - 剩余 0.7pp 覆盖差，卡在 `ref_overview_nw`（26.4%）与 `ref_south_desk`（32.2%）。
+  - 遗留：`Stairs_Flight` 的 +X 端面（x=0.375）仍是一条整高竖边（ref_south_shelves u≈738
+    med 27px），是下一步可查的点。
 
 ## E. 工程与文档
 

@@ -13,7 +13,8 @@
 **`part` 未过**（2/7 通过：north_wall、south_wall，见 §3）。
 
 2026-12-04 补上了东墙南端的储物间平板门 + 门上挂画（代码由 codex MCP 实现），
-并修好南门（世界系/本地系混用 + 参考图不存在的门套，15.03px → 1.50px），
+修好南门（世界系/本地系混用 + 参考图不存在的门套，15.03px → 1.50px），
+收薄楼梯裙板（4.24px → 4.06px），
 还把 8 张参考图按当前 `poses.json` 重渲——**之前所有 part 指标都是在过期参考图上算的，已作废重算**。
 
 不是空管线——是可以渲出图的模型；但「逐件对参考图」的精度还没做完。
@@ -78,7 +79,7 @@ python tools\bootstrap_env.py --check-only
    - part_east_wall.json  中位误差  6.00px > 5.00px，2px 覆盖 22.5% < 30.0%
    - part_floor_items.json 中位误差 7.04px > 5.00px，2px 覆盖 26.1% < 30.0%
    - part_shell.json      中位误差  5.42px > 5.00px，2px 覆盖 23.2% < 30.0%
-   - part_stairs.json     2px 覆盖 28.9% < 30.0%
+   - part_stairs.json     2px 覆盖 29.3% < 30.0%
    - part_west_wall.json  中位误差  5.26px > 5.00px，2px 覆盖 29.3% < 30.0%
 [PASS] assemble
 [PASS] audit
@@ -92,10 +93,22 @@ python tools\bootstrap_env.py --check-only
      像素射线要在反向转 +1.2° 后的本地系里与 `y=-1.67` 平面求交。
   2. 参考图这扇门**没有凸出门套**：45mm 的 +X 竖贴脸/上贴脸外缘在参考图里检测不到，
      单条边就贡献 22~25px。删除后门扇本体中位误差 **1.0px**。
-- `shell` / `west_wall` / `stairs` 只差 0.3–0.5px 或 0.7–1.1 个百分点。
-  **注意**：`south_wall` 的裁剪框右缘会带进 shell 楼梯洞口转角（shell 自身偏 ~5cm），
-  修 shell 的 `STAIR_X1` 时两者都会受益。
-- `east_wall` 从 45px 降到 6.00px（补了第二扇门），已接近阈值。
+- `stairs` 从 4.24px / 28.9% 降到 **4.06px / 29.3%**（2026-12-04）：
+  `Stairs_Skirt` 原来凸出墙面 3.5cm，+X 端面在 `ref_south_shelves` 里形成整高硬边
+  （模型 ~913 像素 vs 参考 ~51 像素的弱边）；改成 4mm 厚、离墙 5mm 的贴墙板后深度边消失。
+- `shell` 5.42px 的主因**不是几何位置错**：`Shell_Wall_South` 世界 x 从 0.37 起、
+  本地 `STAIR_X1=0.41`，反投影到参考图 u=740 恰是 local x=0.410（一致）。
+  真正原因是 **shell 单独渲染**（`part_aabb` 对 shell 用 `only="shell"`），它的地板远端边、
+  走廊短段端面、墙角在参考图里都被楼梯/家具挡住或对比太软 → 模型有硬边、参考没有。
+  它的中位数是 8 机位里第 4/5 个的平均（5.00 和 5.83），把 `ref_north_stairs` 从 5.83
+  降到 <5.0 就能过，但那条边是低对比地板线，不建议硬凑。
+- `west_wall` 5.26px 的最大误差是**婴儿车**：参考图是复杂推车，模型是一个灰盒子
+  （`ref_overview_se` 该区域 med≈40px）；衣柜本身对得很好。
+- `east_wall` 从 45px 降到 6.00px（补了第二扇门）。剩余误差是储物间门/贴脸的边沿
+  在 `ref_south_shelves` 里沿 y 向约差 5cm，需要按该机位重测端点。
+- `floor_items` 7.04px 是多物体 part 的裁剪口径问题（AABB 跨多个散落物体）。
+- 共同规律：过不了的基本是「模型硬边 vs 参考图被遮挡/对比很软的边」或「复杂物体简化为盒子」。
+  南门/楼梯裙板都是删掉或收薄多余硬边就过；复杂物体需要补真几何。
 - **2026-12-04 之前的 part 指标全部作废**：`renders/ref` 里的 8 张图与当前 `poses.json` 不是同一批，
   旧数值（shell 5.83 / south 8.25 / stairs 4.06 / west 5.46 / floor 28.93）不可比。
 
