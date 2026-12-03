@@ -6,7 +6,7 @@
 
 ## A. 把坐标修对（P2-E 返工）
 
-- [x] **A1** 逐件重测 bbox 并修正南北归属 — `bfd????`（2026-12-03）
+- [x] **A1** 逐件重测 bbox 并修正南北归属 — `aa5f76e`（2026-12-03）
   - 做法：墙刻度投影 + bbox 3D 线框投影到参考图逐件核对；不再沿用「看图估」的 y 符号
   - 结果：书桌/书架/儿童层架在 **+Y**，楼梯/主门/护墙板在 **−Y**；衣柜实际在 −X 墙北段（y +0.35..+1.60），婴儿车原 y 基本正确
   - **重要修正**：+X 墙实测是贴纸墙，**没有窗** → `east.window` 改名 `east.wall_decals`，不再建窗
@@ -25,7 +25,7 @@
 
 ## C. 闸门口径
 
-- [x] **C6** `part` 改为「单方向 model→ref + 覆盖率」，阈值用实测校准 — `feat(review)`（2026-12-03）
+- [x] **C6** `part` 改为「单方向 model→ref + 覆盖率」，阈值用实测校准 — `54bf09f`（2026-12-03）
   - 新指标：`model_to_ref_median_px` / `coverage_2px_pct` / `coverage_4px_pct` / `p90`；`median_edge_px` 保留但只作参考
   - 校准：playroom blockout 实测 `model→ref 3.0px / cov2px 44.4%`（ref_north_stairs），阈值定 `median ≤ 5px`、`cov2px ≥ 40%`
   - 效果：6 份旧评审被明确判为「缺新指标、需重生成」，不再是虚假的 1.5px 不可能阈值
