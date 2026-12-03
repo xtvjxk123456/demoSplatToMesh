@@ -1,7 +1,7 @@
 {
   "lens": "part",
   "part": "west_wall",
-  "generated_at": "2026-12-03T15:36:29",
+  "generated_at": "2026-12-03T17:48:23",
   "generator": "tools/review_part.py",
   "scope": "只评 west_wall 负责的物体；其他 part 的轮廓在本轮必然对不上，这是单区阶段的预期，全画面判定在 P2-F 拼装后。",
   "pose_policy": {
