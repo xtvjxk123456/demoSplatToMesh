@@ -18,9 +18,9 @@ import seams
 Y = seams.SOUTH_WALL_Y
 T = 0.045
 
-DOOR_X = (0.75, 1.50)
+DOOR_X = (0.47, 1.20)
 DOOR_Z = (0.0, 2.02)
-WAINSCOT_X = (0.45, 1.70)
+WAINSCOT_X = (0.20, 1.45)
 WAINSCOT_Z = (0.0, 1.05)
 
 

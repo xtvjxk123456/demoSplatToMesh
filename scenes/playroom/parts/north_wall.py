@@ -16,17 +16,17 @@ import seams
 
 Y = seams.NORTH_WALL_Y
 
-BOOK_X = (-1.42, 0.00)     # 左端与衣柜门面齐平（衣柜进深到 x=-1.42）
+BOOK_X = (-1.42, -0.45)    # 刻度图实测：宽 0.97m（之前误取到 0.00，宽了 45%）
 BOOK_Y = (1.35, 1.70)
-BOOK_Z = (0.05, 2.42)
+BOOK_Z = (0.05, 2.45)
 
-DESK_X = (0.00, 1.12)
+DESK_X = (-0.40, 0.82)     # 刻度图实测：桌面从书架右边缘外侧开始
 DESK_Y = (1.15, 1.70)
-DESK_TOP = 1.05
+DESK_TOP = 0.99            # 点云 z 峰值 1.05，扣板厚后台面 0.99
 
-KID_X = (1.15, 1.60)
+KID_X = (0.85, 1.27)       # 刻度图实测
 KID_Y = (1.45, 1.70)
-KID_Z = (0.25, 1.20)
+KID_Z = (0.50, 1.38)
 
 
 def build(root, cfg):
@@ -59,11 +59,11 @@ def build(root, cfg):
     desk = [
         ((dx0, dy0, DESK_TOP), (dx1, dy1, DESK_TOP + 0.04)),          # 台面
         ((dx0, dy0, DESK_TOP - 0.14), (dx1, dy0 + 0.02, DESK_TOP)),   # 前挡板
-        ((0.58, dy0 + 0.20, DESK_TOP + 0.04), (0.66, dy0 + 0.28, 1.24)),   # 支臂
+        ((-0.05, dy0 + 0.20, DESK_TOP + 0.04), (0.03, dy0 + 0.28, 1.18)),   # 支臂
     ]
     boxes("North_Desk", desk, mat_desk, col, zone)
     boxes("North_DeskDark", [
-        ((0.40, dy0 + 0.24, 1.24), (0.92, dy0 + 0.30, 1.58)),         # 屏幕
+        ((-0.25, dy0 + 0.24, 1.18), (0.12, dy0 + 0.30, 1.50)),        # 屏幕
     ], mat_dark, col, zone)
 
     # 3) 儿童多层架：5 层窄板 + 两侧板（矮架，顶到书桌高度）

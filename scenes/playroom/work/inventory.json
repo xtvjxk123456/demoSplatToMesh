@@ -182,12 +182,12 @@
       "support": "floor",
       "kind": "structure",
       "bbox_m": [
-        -1.55,
+        -1.05,
         -2.0,
         0.0,
-        0.45,
+        0.4,
         -1.45,
-        2.4
+        2.2
       ],
       "confidence": "high",
       "ref_poses": [
@@ -195,7 +195,7 @@
         "close_ceiling_edge"
       ],
       "notes": "木踏步 + 白色封闭式斜梁侧板，向上没入楼梯口；约 11~12 级。未逐级量测　实测：低端 x=-1.55（z≈0.2），高端 x≈+0.45（z≈2.40），沿 +X 升高；整体在 y∈[-2.00,-1.45]，即 -Y 墙外侧的楼梯间。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03（墙面刻度图 y=-1.50/-1.66 平面读数）"
     },
     {
       "id": "south.balustrade",
@@ -203,12 +203,12 @@
       "support": "north.staircase",
       "kind": "structure",
       "bbox_m": [
-        -1.55,
+        -1.05,
         -1.6,
         0.3,
-        0.45,
+        0.4,
         -1.48,
-        2.45
+        2.25
       ],
       "confidence": "high",
       "ref_poses": [
@@ -217,7 +217,7 @@
         "detail_desk"
       ],
       "notes": "车木纺锤栏杆 + 方形斜扶手 + 粗车木端柱；栏杆等距（适合做机械 pivot 与阵列校核）　实测：栏杆在楼梯靠房间一侧（y≈-1.55），扶手随梯段升高。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03（墙面刻度图 y=-1.50/-1.66 平面读数）"
     },
     {
       "id": "south.door_main",
@@ -225,10 +225,10 @@
       "support": "wall",
       "kind": "opening",
       "bbox_m": [
-        0.75,
+        0.47,
         -1.74,
         0.0,
-        1.5,
+        1.2,
         -1.62,
         2.05
       ],
@@ -238,7 +238,7 @@
         "detail_cabinet"
       ],
       "notes": "白色平板门，六格压花面板，亮银执手；门框与墙齐平，底部有门槛线　实测：门在 -Y 墙 x∈[0.75,1.50]，白框与参考图完全重合。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03（墙面刻度图 y=-1.50/-1.66 平面读数）"
     },
     {
       "id": "south.wainscot_panels",
@@ -246,10 +246,10 @@
       "support": "wall",
       "kind": "architecture",
       "bbox_m": [
-        0.45,
+        0.2,
         -1.7,
         0.0,
-        1.7,
+        1.45,
         -1.6,
         1.05
       ],
@@ -259,7 +259,7 @@
         "detail_cabinet"
       ],
       "notes": "门左侧与楼梯下方的白色门板式护墙板，与门同高；无把手（非门）　实测范围（高度按图估）：楼梯下白色护墙板与门侧板。",
-      "bbox_source": "measured 2026-12-03（墙刻度 + bbox 线框投影复核，见 docs/TASKS.md A1）"
+      "bbox_source": "measured 2026-12-03（墙面刻度图 y=-1.50/-1.66 平面读数）"
     },
     {
       "id": "south.wall_panels_black",
@@ -288,12 +288,12 @@
       "support": "wall",
       "kind": "furniture",
       "bbox_m": [
-        0.0,
+        -0.4,
         1.15,
-        1.05,
-        1.12,
+        0.99,
+        0.82,
         1.7,
-        1.58
+        1.5
       ],
       "confidence": "high",
       "ref_poses": [
@@ -302,7 +302,7 @@
         "survey_d_back"
       ],
       "notes": "壁挂电脑桌：棕色台面、显示器支臂、键盘、黑色走线；台面上方墙面贴着黄色儿童画　实测：桌面 z≈0.75，进深 0.55（y 1.10→1.70），含显示器高度到 1.30。",
-      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）"
+      "bbox_source": "measured 2026-12-03（墙面刻度图直接读数，plane y=1.36）"
     },
     {
       "id": "north.shelves_kids",
@@ -310,12 +310,12 @@
       "support": "wall",
       "kind": "furniture",
       "bbox_m": [
-        1.15,
+        0.85,
         1.45,
-        0.25,
-        1.6,
+        0.5,
+        1.27,
         1.7,
-        1.2
+        1.38
       ],
       "confidence": "high",
       "ref_poses": [
@@ -323,7 +323,7 @@
         "survey_d_back"
       ],
       "notes": "白色窄层板 5 层，放彩色绘本（封面朝外）；与 south.bookcase_open 是两处不同收纳，勿合并　实测：+Y 墙最东侧的白色多层儿童书架，进深 0.30。",
-      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）"
+      "bbox_source": "measured 2026-12-03（墙面刻度图直接读数，plane y=1.36）"
     },
     {
       "id": "north.bookcase_open",
@@ -334,9 +334,9 @@
         -1.42,
         1.35,
         0.05,
-        0.0,
+        -0.45,
         1.7,
-        2.42
+        2.45
       ],
       "confidence": "high",
       "ref_poses": [
@@ -344,7 +344,7 @@
         "close_cabinet"
       ],
       "notes": "开放书架：顶层文件夹/档案盒，下面几层平装书、桌游盒；与西墙衣柜连成 L 形　实测：宽 0.95（x -1.50..-0.55），进深 0.35，顶到 2.42。",
-      "bbox_source": "measured 2026-12-03 二次实测（点云 0.1m 分桶 + 投影网格）"
+      "bbox_source": "measured 2026-12-03（墙面刻度图直接读数，plane y=1.36）"
     },
     {
       "id": "west.wardrobe_closed",
