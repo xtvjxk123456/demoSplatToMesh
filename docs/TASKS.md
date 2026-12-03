@@ -75,6 +75,12 @@
 
 - [ ] **D7** `seam_check.py`（PLAN 要求 seam ≤2mm，当前 assemble 闸门只看 load 失败）
 - [ ] **D8** P2-G 另外三路 lens：lighting / mechanical / realism（现在只有 geometry）
+- [x] **D8a** 曝光修正（白墙被推到 255 的根因） — `357bc44`（2026-12-03）
+  - 实测：模型平均亮度 **235**、纯白像素 **35–58%**；参考图 **143**、≈0%
+  - 根因：`Standard` 视图 + 太阳 2.2 + 顶灯 40W；新增 `--exposure`（默认 **−1.5**）
+  - 修正后：平均 **137–150**、纯白 **0%**
+  - 指标：north_wall 3.00→**2.24px**、stairs 4.50→**4.06px**、west_wall 5.69→**5.46px**
+  - 副作用（有益）：`south_wall` 从「只剩 1 个有效机位」变成 3 个，暴露出门的真实偏差 **12.37px**——之前是被过曝藏住了
 - [ ] **D9** converge runner + `work/metrics.jsonl` 趋势
 
 ## E. 工程与文档
