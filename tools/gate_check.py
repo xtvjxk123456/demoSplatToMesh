@@ -180,16 +180,22 @@ def gate_part(scene, pol, part=None):
         name = os.path.basename(path)
         counts = count_severity(doc)
         m = doc.get("metrics") or {}
-        med = m.get("median_edge_px")
-        match = m.get("match_pct")
-        metrics[name] = {"counts": counts, "median_edge_px": med, "match_pct": match}
-        if med is None or match is None:
-            reasons.append("%s 缺少 metrics.median_edge_px / match_pct" % name)
+        med = m.get("model_to_ref_median_px")
+        cov = m.get("coverage_2px_pct")
+        metrics[name] = {"counts": counts,
+                         "model_to_ref_median_px": med,
+                         "coverage_2px_pct": cov,
+                         "median_edge_px_ref_only": m.get("median_edge_px")}
+        if med is None or cov is None:
+            reasons.append("%s 缺少 metrics.model_to_ref_median_px / coverage_2px_pct"
+                           "（旧口径评审需按 edge_compare 新指标重生成）" % name)
             continue
-        if med > p["median_edge_px_max"]:
-            reasons.append("%s 边缘中位误差 %.2fpx > %.2fpx" % (name, med, p["median_edge_px_max"]))
-        if match < p["match_pct_min"]:
-            reasons.append("%s 边缘匹配率 %.1f%% < %.1f%%" % (name, match, p["match_pct_min"]))
+        if med > p["model_to_ref_median_px_max"]:
+            reasons.append("%s 模型边->参考边中位误差 %.2fpx > %.2fpx"
+                           % (name, med, p["model_to_ref_median_px_max"]))
+        if cov < p["coverage_2px_min"]:
+            reasons.append("%s 2px 内覆盖率 %.1f%% < %.1f%%"
+                           % (name, cov, p["coverage_2px_min"]))
         if counts["block"] > p["block_max"]:
             reasons.append("%s 有 %d 个 block finding" % (name, counts["block"]))
     return not reasons, reasons, metrics

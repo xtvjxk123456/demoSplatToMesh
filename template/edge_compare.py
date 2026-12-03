@@ -43,7 +43,15 @@ def extract_thinned_edges(rgb, thresh=32.0):
 
 
 def make_3panel_edge_compare(ref_im, model_im, title="View", edge_thresh=32.0):
-    """返回 (image, match_pct, median_px_err)。"""
+    """返回 (image, metrics)。
+
+    指标口径（2026-12-03 改）：
+      - model_to_ref_* 是**单方向**：模型边到最近参考边的距离。闸门用它，
+        因为参考图是 splat 渲染，含大量纹理边（书脊/贴纸/地毯），双向中位数
+        会被这些边主导，几何完全正确也到不了 1.5px。
+      - ref_to_ref 方向只作参考，不进闸门。
+      - coverage_2px = 模型边里 2px 内有参考边的比例。
+    """
     ref_rgb = np.asarray(ref_im.convert("RGB"))
     md_rgb = np.asarray(model_im.convert("RGB"))
     if ref_rgb.shape != md_rgb.shape:
@@ -57,13 +65,31 @@ def make_3panel_edge_compare(ref_im, model_im, title="View", edge_thresh=32.0):
     md_dil = ndimage.binary_dilation(md_e, iterations=1)
     match = (sp_e & md_dil) | (md_e & sp_dil)
 
-    if sp_e.any() and md_e.any():
-        d_md = ndimage.distance_transform_edt(~sp_e)[md_e]
-        d_sp = ndimage.distance_transform_edt(~md_e)[sp_e]
+    d_md = ndimage.distance_transform_edt(~sp_e)[md_e] if md_e.any() else np.array([])
+    d_sp = ndimage.distance_transform_edt(~md_e)[sp_e] if sp_e.any() else np.array([])
+    if d_md.size and d_sp.size:
         med_px = float(np.median(np.concatenate([d_md, d_sp])))
         match_pct = 100.0 * float((md_e & sp_dil).sum()) / float(md_e.sum() + 1e-6)
+        metrics = {
+            "median_edge_px": round(med_px, 3),          # 双向，仅作参考
+            "match_pct": round(match_pct, 2),            # 模型边 1px 内命中率
+            "model_to_ref_median_px": round(float(np.median(d_md)), 3),
+            "model_to_ref_p90_px": round(float(np.percentile(d_md, 90)), 3),
+            "coverage_1px_pct": round(100.0 * float((d_md <= 1.0).mean()), 2),
+            "coverage_2px_pct": round(100.0 * float((d_md <= 2.0).mean()), 2),
+            "coverage_4px_pct": round(100.0 * float((d_md <= 4.0).mean()), 2),
+            "ref_to_model_median_px": round(float(np.median(d_sp)), 3),
+            "ref_edges": int(sp_e.sum()),
+            "model_edges": int(md_e.sum()),
+        }
     else:
-        med_px, match_pct = float("nan"), 0.0
+        metrics = {
+            "median_edge_px": None, "match_pct": 0.0,
+            "model_to_ref_median_px": None, "model_to_ref_p90_px": None,
+            "coverage_1px_pct": 0.0, "coverage_2px_pct": 0.0, "coverage_4px_pct": 0.0,
+            "ref_to_model_median_px": None,
+            "ref_edges": int(sp_e.sum()), "model_edges": int(md_e.sum()),
+        }
 
     p1 = ref_rgb.copy()
     p1[sp_e] = (p1[sp_e].astype(np.float32) * 0.25 + MAGENTA * 0.75).astype(np.uint8)
@@ -77,7 +103,8 @@ def make_3panel_edge_compare(ref_im, model_im, title="View", edge_thresh=32.0):
     out = Image.new("RGB", (W * 3 + 8, H + 26), (12, 13, 16))
     labels = [f"REFERENCE + EDGES (Magenta) - {title}",
               f"3D MODEL + EDGES (Cyan) - {title}",
-              f"EDGE OVERLAY: med={med_px:.1f}px | match={match_pct:.0f}% (Yellow=Match)"]
+              f"EDGE OVERLAY: model->ref med={metrics['model_to_ref_median_px']}px "
+              f"cov2px={metrics['coverage_2px_pct']}% (Yellow=Match)"]
     for i, (arr, lbl) in enumerate(zip([p1, p2, p3], labels)):
         im = Image.fromarray(arr)
         d = ImageDraw.Draw(im)
@@ -93,7 +120,7 @@ def make_3panel_edge_compare(ref_im, model_im, title="View", edge_thresh=32.0):
         df.rectangle([x_cur, y0 + 2, x_cur + 12, y0 + 14], fill=col)
         df.text((x_cur + 17, y0 + 2), txt, fill=(225, 225, 225))
         x_cur += 17 + len(txt) * 6 + 22
-    return out, match_pct, med_px
+    return out, metrics
 
 
 def run_batch(batch_path, out_dir):
@@ -112,33 +139,36 @@ def run_batch(batch_path, out_dir):
             rows.append({"id": pid, "status": "missing_render", "render": mdl})
             print("  %-20s SKIP (no render)" % pid)
             continue
-        out, match_pct, med_px = make_3panel_edge_compare(
+        out, m = make_3panel_edge_compare(
             Image.open(ref), Image.open(mdl), title=it.get("title", pid),
             edge_thresh=float(it.get("thresh", 32.0)))
         dst = os.path.join(out_dir, "%s_edges.jpg" % pid)
         out.save(dst, quality=94)
-        if med_px != med_px:      # NaN：某一侧完全没有检出边
-            rows.append({"id": pid, "status": "no_edges", "match_pct": 0.0,
-                         "median_px": None, "image": dst})
-            print("  %-20s NO EDGES (match=0) -> %s" % (pid, dst))
+        if m["model_to_ref_median_px"] is None:      # 某一侧完全没有检出边
+            rows.append({"id": pid, "status": "no_edges", "image": dst, **m})
+            print("  %-20s NO EDGES (ref=%d model=%d) -> %s"
+                  % (pid, m["ref_edges"], m["model_edges"], dst))
             continue
-        rows.append({"id": pid, "status": "ok", "match_pct": round(match_pct, 2),
-                     "median_px": round(med_px, 3), "image": dst})
-        print("  %-20s match=%5.1f%%  med=%.2fpx -> %s" % (pid, match_pct, med_px, dst))
+        rows.append({"id": pid, "status": "ok", "image": dst, **m})
+        print("  %-20s model->ref med=%.2fpx cov2px=%5.1f%% (ref_edges=%d model_edges=%d)"
+              % (pid, m["model_to_ref_median_px"], m["coverage_2px_pct"],
+                 m["ref_edges"], m["model_edges"]))
 
     ok = [r for r in rows if r["status"] == "ok"]
-    ok.sort(key=lambda r: (-r["median_px"], r["match_pct"]))
+    ok.sort(key=lambda r: (-r["model_to_ref_median_px"], r["coverage_2px_pct"]))
     summary = os.path.join(out_dir, "summary.json")
     with open(summary, "w", encoding="utf-8") as f:
         json.dump({"poses": rows,
+                   "metric": "model_to_ref（单方向）+ coverage_2px；median_edge_px 为双向仅参考",
                    "worst_first": [r["id"] for r in ok],
                    "no_edges": [r["id"] for r in rows if r["status"] == "no_edges"]},
                   f, ensure_ascii=False, indent=2)
     if ok:
-        med = float(np.median([r["median_px"] for r in ok]))
+        med = float(np.median([r["model_to_ref_median_px"] for r in ok]))
+        cov = float(np.median([r["coverage_2px_pct"] for r in ok]))
         worst = ok[0]
-        print("\n%d/%d ok | median %.2fpx | worst: %s (%.2fpx)"
-              % (len(ok), len(rows), med, worst["id"], worst["median_px"]))
+        print("\n%d/%d ok | model->ref median %.2fpx | cov2px median %.1f%% | worst: %s (%.2fpx)"
+              % (len(ok), len(rows), med, cov, worst["id"], worst["model_to_ref_median_px"]))
     else:
         print("\n0/%d ok | 没有任何一帧两侧都检出边" % len(rows))
 
@@ -162,10 +192,12 @@ def main():
 
     if not (args.reference and args.render and args.output):
         raise SystemExit("need reference render output, or --batch/--out-dir")
-    out, match_pct, med_px = make_3panel_edge_compare(
+    out, m = make_3panel_edge_compare(
         Image.open(args.reference), Image.open(args.render), args.title, args.thresh)
     out.save(args.output, quality=94)
-    print("Saved %s | match=%.1f%% | median_edge_err=%.2f px" % (args.output, match_pct, med_px))
+    print("Saved %s | model->ref median=%.2fpx | cov2px=%.1f%% | (双向 median=%.2fpx)"
+          % (args.output, m["model_to_ref_median_px"], m["coverage_2px_pct"],
+             m["median_edge_px"]))
 
 
 if __name__ == "__main__":

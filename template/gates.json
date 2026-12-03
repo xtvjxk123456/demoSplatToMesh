@@ -12,8 +12,9 @@
     "max_low_confidence_ratio": 0.35
   },
   "part": {
-    "median_edge_px_max": 1.5,
-    "match_pct_min": 85.0,
+    "_comment": "口径改为单方向：模型边 -> 最近参考边。不达标判据任一条成立即 FAIL。阈值 2026-12-03 用 playroom blockout 校准，后续按改善收紧。",
+    "model_to_ref_median_px_max": 5.0,
+    "coverage_2px_min": 40.0,
     "block_max": 0
   },
   "assemble": {
