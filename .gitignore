@@ -26,3 +26,9 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# 模型权重（uvc/ultralytics 下载到工作目录）
+*.pt
+*.pth
+*.onnx
+weights/

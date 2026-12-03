@@ -53,10 +53,15 @@ def main():
                     help="覆盖画面超过该比例的掩膜丢弃（墙/地板）")
     ap.add_argument("--merge-iou", type=float, default=0.25)
     ap.add_argument("--min-support", type=int, default=3)
+    ap.add_argument("--prompt", default=None,
+                    help="文本提示（逗号分隔）。给了就用 YOLO-World 检测 + SAM2 出掩膜；不给则 FastSAM 全自动")
+    ap.add_argument("--yolo", default="yolov8s-worldv2.pt")
+    ap.add_argument("--sam", default="sam2_b.pt")
+    ap.add_argument("--fastsam-weights", default="FastSAM-s.pt")
     ap.add_argument("--device", default="0")
     args = ap.parse_args()
 
-    from ultralytics import FastSAM
+    from ultralytics import FastSAM, SAM, YOLOWorld
 
     scene = os.path.abspath(args.scene)
     M = np.array(json.load(open(os.path.join(scene, "scene_config.json"), encoding="utf-8"))
@@ -90,24 +95,42 @@ def main():
                           f, f, cx, cy, W, H))
         print("analyzer frames: %d" % len(views))
 
-    model = FastSAM("FastSAM-s.pt")
-    masks_meta = []          # 每个掩膜: dict(box, npts, support=frame)
+    if args.prompt:
+        yolo = YOLOWorld(args.yolo)
+        yolo.set_classes([p.strip() for p in args.prompt.split(",") if p.strip()])
+        sam_model = SAM(args.sam)
+        print("prompt: %s" % args.prompt)
+    else:
+        model = FastSAM(args.fastsam_weights)
+
+    masks_meta = []          # 每个掩膜: dict(label, box, n, frame)
     print("views: %d" % len(views))
 
     for fi, (img, dpath, Wm, fx, fy, cx, cy, W, H) in enumerate(views):
         dep = np.load(dpath)
-        res = model(img, device=args.device, retina_masks=True, imgsz=max(W, H),
-                    conf=args.conf, iou=args.iou_thr, verbose=False)
-        mk = res[0].masks
-        if mk is None:
-            continue
-        data = mk.data.cpu().numpy()
-        for mi in range(data.shape[0]):
-            m = data[mi] > 0.5
-            frac = m.mean()
+        if args.prompt:
+            det = yolo(img, device=args.device, conf=args.conf, verbose=False)[0]
+            if det.boxes is None or len(det.boxes) == 0:
+                continue
+            boxes = [[float(v) for v in b] for b in det.boxes.xyxy]
+            labels = [yolo.names[int(c)] for c in det.boxes.cls]
+            seg = sam_model(img, bboxes=boxes, device=args.device, verbose=False)[0]
+            if seg.masks is None:
+                continue
+            pairs = list(zip(labels, seg.masks.data.cpu().numpy()))
+        else:
+            det = model(img, device=args.device, retina_masks=True, imgsz=max(W, H),
+                        conf=args.conf, iou=args.iou_thr, verbose=False)[0]
+            if det.masks is None:
+                continue
+            pairs = [("object", m) for m in det.masks.data.cpu().numpy()]
+
+        for label, m in pairs:
+            mm = m > 0.5
+            frac = mm.mean()
             if frac > args.max_mask_frac:
                 continue
-            vv, uu = np.where(m)
+            vv, uu = np.where(mm)
             if vv.size < 200:
                 continue
             sel = (uu % args.stride == 0) & (vv % args.stride == 0)
@@ -123,7 +146,8 @@ def main():
             ext = mx - mn
             if np.prod(np.clip(ext, 1e-3, None)) < 1e-3:   # 退化
                 continue
-            masks_meta.append({"frame": fi, "box": np.concatenate([mn, mx]),
+            masks_meta.append({"frame": fi, "label": label,
+                               "box": np.concatenate([mn, mx]),
                                "n": int(len(pw)), "frac": float(frac)})
         if (fi + 1) % 10 == 0:
             print("  view %d/%d, masks kept %d" % (fi + 1, len(views), len(masks_meta)))
@@ -162,6 +186,8 @@ def main():
                 i, j = idxs[a], idxs[b]
                 if find(i) == find(j):
                     continue
+                if masks_meta[i]["label"] != masks_meta[j]["label"]:
+                    continue
                 if iou(masks_meta[i]["box"], masks_meta[j]["box"]) >= args.merge_iou:
                     union(i, j)
 
@@ -178,9 +204,10 @@ def main():
         mn = np.median(boxes[:, :3], axis=0)
         mx = np.median(boxes[:, 3:], axis=0)
         npts = int(sum(masks_meta[i]["n"] for i in ids))
-        objs.append({"support": len(ids), "points": npts,
+        labels = sorted(set(masks_meta[i]["label"] for i in ids))
+        objs.append({"label": "|".join(labels), "support": len(ids), "points": npts,
                      "aabb_world": [round(float(v), 3) for v in np.concatenate([mn, mx])]})
-    objs.sort(key=lambda o: -o["support"])
+    objs.sort(key=lambda o: (-o["support"], o["label"]))
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
@@ -190,8 +217,8 @@ def main():
     print("\n%d 个物簇（support>=%d），前 15：" % (len(objs), args.min_support))
     for o in objs[:15]:
         b = o["aabb_world"]
-        print("  support=%-3d pts=%-6d  x[%+.2f,%+.2f] y[%+.2f,%+.2f] z[%+.2f,%+.2f]" % (
-            o["support"], o["points"], b[0], b[3], b[1], b[4], b[2], b[5]))
+        print("  %-16s support=%-3d pts=%-6d  x[%+.2f,%+.2f] y[%+.2f,%+.2f] z[%+.2f,%+.2f]" % (
+            o["label"], o["support"], o["points"], b[0], b[3], b[1], b[4], b[2], b[5]))
     print("\nwrote %s" % args.out)
 
 
