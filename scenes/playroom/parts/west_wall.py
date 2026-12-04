@@ -1,4 +1,4 @@
-"""west_wall：封闭双门衣柜 + 婴儿车。
+"""west_wall：封闭衣柜 + 婴儿车。
 
 2026-12-03 A1 实测：衣柜在 **-X 墙北段** y[0.35,1.60]（原 bbox 的 y 是反的）。
 2026-12-04 婴儿车重测（`tools/fit_object.py` + `segment_objects.py`，Splat 深度点云，
@@ -12,22 +12,56 @@
 
 贴墙面 x = seams.WEST_WALL_X（-2.177），厚度向室内（+x）展开。
 """
+from math import cos, sin, tau
+
 import scene_helpers
-from _geom import boxes
+from _geom import boxes, mesh_from
 
 import materials
 import seams
 
 X = seams.WEST_WALL_X
 
-WARD_Y = (0.35, 1.70)   # 与北墙之间不留缝（衣柜填满西北角）
-WARD_Z = (0.0, 2.45)
-WARD_D = 0.757         # 进深（贴墙 → 室内）。墙位改到 -2.177 后，前脸仍落在实测的 -1.42
+# wardrobe_front / wardrobe_oblique 同名地标，本地系。柜体贴地和贴北墙。
+WARD_Y = (0.22, 1.70)
+WARD_Z = (0.0, 2.47)
+WARD_FRONT_X = -1.55
+WARD_DOOR_SPLIT_Y = (0.709, 1.198)
+WARD_DOOR_SPLIT_Z = 0.867
 
 # 婴儿车（本地系，实测 0.59 x 0.81 x 0.94 m）
 STROLLER_X = (-2.073, -1.468)
 STROLLER_Y = (-0.808, 0.008)
 STROLLER_Z = (0.0, 1.00)
+
+# 近侧轮毂来自两张补拍参考图的三角化；半径按轮毂离地高度。
+# 远侧轮沿原轮距近似放置，胎宽根据参考轮廓估计。
+STROLLER_WHEELS = (
+    (-1.571, -0.630, 0.150, 0.067),
+    (-1.637, -0.046, 0.090, 0.052),
+    (-2.006, -0.662, 0.150, 0.067),
+    (-2.006, -0.079, 0.090, 0.052),
+)
+
+
+def _stroller_wheels(mat, col, zone):
+    verts, faces = [], []
+    sides = 24
+    for outer_x, y, radius, width in STROLLER_WHEELS:
+        start = len(verts)
+        for x, r in ((outer_x, radius * 0.8), (outer_x - width * 0.22, radius),
+                     (outer_x - width * 0.78, radius), (outer_x - width, radius * 0.8)):
+            verts.extend((x, y + r * cos(tau * i / sides), radius + r * sin(tau * i / sides))
+                         for i in range(sides))
+        for ring in range(3):
+            a = start + ring * sides
+            faces.extend((a + i, a + (i + 1) % sides, a + sides + (i + 1) % sides, a + sides + i)
+                         for i in range(sides))
+        faces.extend((tuple(range(start, start + sides)),
+                      tuple(range(start + 3 * sides, start + 4 * sides))))
+    wheels = mesh_from("West_StrollerWheels", verts, faces, mat, col, zone)
+    for face in wheels.data.polygons:
+        face.use_smooth = len(face.vertices) == 4
 
 
 def build(root, cfg):
@@ -41,19 +75,26 @@ def build(root, cfg):
     mat_canopy = materials.get("fabric.stroller_canopy")
     mat_rubber = materials.get("plastic.black_matte")
 
-    # 1) 衣柜：柜体 + 两扇门（薄板表达门缝）+ 竖向把手
+    # 1) 衣柜：两列上下门板，靠书架侧有一扇窄高门。
     y0, y1 = WARD_Y
     z0, z1 = WARD_Z
-    xf = X + WARD_D
-    mid = (y0 + y1) / 2.0
-    boxes("West_Wardrobe", [
-        ((X, y0, z0), (xf - 0.02, y1, z1)),              # 柜体
-        ((xf - 0.02, y0, z0), (xf, mid - 0.005, z1)),    # 左门
-        ((xf - 0.02, mid + 0.005, z0), (xf, y1, z1)),    # 右门
-    ], mat_joinery, col, zone)
+    front = WARD_FRONT_X
+    mid, side = WARD_DOOR_SPLIT_Y
+    split = WARD_DOOR_SPLIT_Z
+    gap = 0.003
+    cabinet = [((X, y0, z0), (front - 0.02, y1, z1))]
+    for low_y, high_y in ((y0, mid), (mid, side)):
+        for low_z, high_z in ((0.06, split), (split, z1)):
+            cabinet.append(((front - 0.02, low_y + gap, low_z + gap),
+                            (front, high_y - gap, high_z - gap)))
+    cabinet.append(((front - 0.02, side + gap, 0.06), (front, y1, z1 - gap)))
+    boxes("West_Wardrobe", cabinet, mat_joinery, col, zone)
     boxes("West_WardrobeHandles", [
-        ((xf, mid - 0.05, 1.05), (xf + 0.02, mid - 0.02, 1.45)),
-        ((xf, mid + 0.02, 1.05), (xf + 0.02, mid + 0.05, 1.45)),
+        ((front, 0.656, 0.994), (-1.522, 0.686, 1.206)),
+        ((front, 0.743, 0.996), (-1.522, 0.773, 1.204)),
+        ((front, 0.652, 0.511), (-1.522, 0.682, 0.720)),
+        ((front, 0.735, 0.518), (-1.517, 0.765, 0.728)),
+        ((front, 1.389, 0.994), (-1.484, 1.419, 1.202)),
     ], mat_metal, col, zone)
 
     # 2) 婴儿车：四个轮 + 底架 + 车身 + 遮阳篷 + 推把
@@ -62,17 +103,14 @@ def build(root, cfg):
     y0, y1 = STROLLER_Y
     _, ztop = STROLLER_Z
 
-    wheels = [
-        ((x0, y0 + 0.03, 0.00), (x0 + 0.07, y0 + 0.15, 0.22)),      # 后左
-        ((x1 - 0.07, y0 + 0.03, 0.00), (x1, y0 + 0.15, 0.22)),      # 后右
-        ((x0 + 0.01, y1 - 0.14, 0.00), (x0 + 0.07, y1 - 0.04, 0.18)),  # 前左
-        ((x1 - 0.07, y1 - 0.14, 0.00), (x1, y1 - 0.04, 0.18)),      # 前右
-    ]
-    boxes("West_StrollerWheels", wheels, mat_rubber, col, zone)
+    _stroller_wheels(mat_rubber, col, zone)
 
     chassis = [
         ((x0 + 0.02, y0 + 0.10, 0.18), (x0 + 0.09, y1 - 0.05, 0.26)),   # 左侧架
-        ((x1 - 0.09, y0 + 0.10, 0.18), (x1 - 0.02, y1 - 0.05, 0.26)),   # 右侧架
+        ((-1.663, -0.663, 0.18), (-1.592, -0.046, 0.26)),             # 近侧架
+        ((-2.045, -0.094, 0.09), (-2.022, -0.064, 0.20)),              # 远侧前轮叉
+        ((-1.674, -0.062, 0.09), (-1.650, -0.030, 0.20)),              # 近侧前轮叉
+        ((-1.621, -0.645, 0.15), (-1.596, -0.615, 0.22)),              # 近侧后轮连接
     ]
     boxes("West_StrollerChassis", chassis, mat_metal, col, zone)
 

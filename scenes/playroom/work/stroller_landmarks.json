@@ -1,0 +1,160 @@
+{
+  "camera_file": "work/poses_position_review.json",
+  "method": "Native pixels; closest points on calibrated rays; hub positions read back from Blender outer wheel faces.",
+  "landmarks": {
+    "rear_near": {
+      "reference_uv": {
+        "stroller_a": [
+          510,
+          950
+        ],
+        "stroller_b": [
+          406,
+          801
+        ]
+      },
+      "world_m": [
+        -1.58357,
+        -0.5967,
+        0.15053
+      ],
+      "ray_gap_cm": 2.14,
+      "old_world_m": [
+        -1.4827147112192134,
+        -0.687099038905564,
+        0.10999999940395355
+      ],
+      "old_error_cm": 14.14,
+      "old_uv": {
+        "stroller_a": [
+          458.86,
+          1039.8
+        ],
+        "stroller_b": [
+          320.76,
+          836.46
+        ]
+      },
+      "new_world_m": [
+        -1.5838490709602602,
+        -0.5969612828715364,
+        0.15000000246800482
+      ],
+      "new_error_cm": 0.07,
+      "new_uv": {
+        "stroller_a": [
+          506.75,
+          942.12
+        ],
+        "stroller_b": [
+          403.84,
+          807.55
+        ]
+      }
+    },
+    "front_near": {
+      "reference_uv": {
+        "stroller_a": [
+          870,
+          860
+        ],
+        "stroller_b": [
+          726,
+          989
+        ]
+      },
+      "world_m": [
+        -1.63769,
+        -0.01206,
+        0.08958
+      ],
+      "ray_gap_cm": 0.59,
+      "old_world_m": [
+        -1.4693953381009968,
+        -0.05123854144292989,
+        0.09000000357627869
+      ],
+      "old_error_cm": 17.28,
+      "old_uv": {
+        "stroller_a": [
+          915.69,
+          935.9
+        ],
+        "stroller_b": [
+          630.34,
+          1049.85
+        ]
+      },
+      "new_world_m": [
+        -1.6376042449900146,
+        -0.01170716976882824,
+        0.08999999969576795
+      ],
+      "new_error_cm": 0.06,
+      "new_uv": {
+        "stroller_a": [
+          871.21,
+          861.58
+        ],
+        "stroller_b": [
+          726.79,
+          986.77
+        ]
+      }
+    },
+    "pivot": {
+      "reference_uv": {
+        "stroller_a": [
+          680,
+          589
+        ],
+        "stroller_b": [
+          513,
+          594
+        ]
+      },
+      "world_m": [
+        -1.60623,
+        -0.35831,
+        0.59627
+      ],
+      "ray_gap_cm": 0.61
+    },
+    "handle_side_joint": {
+      "reference_uv": {
+        "stroller_a": [
+          416,
+          414
+        ],
+        "stroller_b": [
+          334,
+          382
+        ]
+      },
+      "world_m": [
+        -1.59393,
+        -0.66899,
+        0.8356
+      ],
+      "ray_gap_cm": 0.11
+    },
+    "canopy_high": {
+      "reference_uv": {
+        "stroller_a": [
+          473,
+          224
+        ],
+        "stroller_b": [
+          532,
+          238
+        ]
+      },
+      "world_m": [
+        -1.85724,
+        -0.53177,
+        1.00539
+      ],
+      "ray_gap_cm": 0.49
+    }
+  }
+}

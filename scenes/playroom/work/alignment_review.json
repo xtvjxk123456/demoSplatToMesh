@@ -3,10 +3,10 @@
   "coordinate_frame": "calibrated world XYZ, metres",
   "source": "scene.blend",
   "status_counts": {
-    "pending": 22,
+    "pending": 21,
+    "checked": 4,
     "partial": 5,
     "offset": 1,
-    "checked": 3,
     "unverified": 1
   },
   "point_cloud_method": "SAM2 box prompt on native reference, 3px erosion, camera-z back-projection; 0 < world Z < 1.25m; bounds at 0.5th and 99.5th percentiles. Bounds cover sampled visible surfaces.",
@@ -384,19 +384,24 @@
       ],
       "model_aabb_world_m": [
         [
-          -2.1692,
-          0.3797,
+          -2.1719,
+          0.2528,
           0.0
         ],
         [
-          -1.3772,
+          -1.454,
           1.7452,
-          2.45
+          2.47
         ]
       ],
-      "status": "pending",
-      "note": "??????",
-      "evidence": []
+      "status": "checked",
+      "note": "用两机位地标修正柜体前脸和南边界。上下门缝、把手和右侧窄高门按原图地标核对。柜体贴底和北墙端按装配约束。",
+      "evidence": [
+        "work/wardrobe_landmarks.json",
+        "reviews/evidence/position/wardrobe_front_alignment.jpg",
+        "reviews/evidence/position/wardrobe_oblique_alignment.jpg",
+        "reviews/evidence/position/ref_overview_se_alignment.jpg"
+      ]
     },
     "stroller": {
       "collection": "west_wall",
@@ -410,19 +415,23 @@
       ],
       "model_aabb_world_m": [
         [
-          -2.0888,
+          -2.0889,
           -0.7758,
           0.0
         ],
         [
-          -1.4683,
-          0.03,
+          -1.5181,
+          0.0791,
           1.0
         ]
       ],
       "status": "partial",
-      "note": "??????????????????? 5.0 cm?a ???????b ??????????????????",
-      "evidence": [],
+      "note": "近侧前后轮毂按两机位三角化修正。整车包围盒受视角遮挡和掩膜漏推把影响，仍需分部件核对车篷与推把。远侧轮位置和胎宽为近似。",
+      "evidence": [
+        "work/stroller_landmarks.json",
+        "reviews/evidence/position/stroller_wheels_stroller_a.jpg",
+        "reviews/evidence/position/stroller_wheels_stroller_b.jpg"
+      ],
       "observations": {
         "stroller_a": {
           "box_prompt_uv": [
@@ -449,20 +458,21 @@
             0.5225
           ],
           "points": 216051,
-          "evidence": "reviews/evidence/position/stroller_stroller_a.jpg",
+          "evidence": "reviews/evidence/position/stroller_wheels_stroller_a.jpg",
           "model_minus_observed_bounds_cm": [
             [
-              -1.87,
+              -1.88,
               3.56,
               -4.83
             ],
             [
-              8.01,
-              1.67,
+              3.03,
+              6.58,
               0.32
             ]
           ],
-          "visible_silhouette_iou": 0.396
+          "visible_silhouette_iou": 0.436,
+          "visible_silhouette_iou_before_wheel_repair": 0.396
         },
         "stroller_b": {
           "box_prompt_uv": [
@@ -489,20 +499,21 @@
             0.5293
           ],
           "points": 214323,
-          "evidence": "reviews/evidence/position/stroller_stroller_b.jpg",
+          "evidence": "reviews/evidence/position/stroller_wheels_stroller_b.jpg",
           "model_minus_observed_bounds_cm": [
             [
-              -9.24,
+              -9.25,
               2.62,
               -5.26
             ],
             [
-              8.13,
-              -4.25,
+              3.15,
+              0.66,
               -0.59
             ]
           ],
-          "visible_silhouette_iou": 0.495
+          "visible_silhouette_iou": 0.54,
+          "visible_silhouette_iou_before_wheel_repair": 0.495
         }
       },
       "cross_view_visible_box_center_delta_m": 0.0503

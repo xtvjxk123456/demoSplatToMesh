@@ -1,0 +1,390 @@
+{
+  "camera_file": "work/poses_position_review.json",
+  "method": "Corresponding native pixels, closest points on calibrated rays, and world-space Blender vertices.",
+  "landmarks": {
+    "cross": {
+      "reference_uv": {
+        "wardrobe_front": [
+          511,
+          717
+        ],
+        "wardrobe_oblique": [
+          502,
+          725
+        ]
+      },
+      "world_m": [
+        -1.5158,
+        0.74072,
+        0.86675
+      ],
+      "ray_gap_cm": 0.33,
+      "new_world_m": [
+        -1.534812,
+        0.741305,
+        0.867
+      ],
+      "model_error_cm": 1.9
+    },
+    "south_split": {
+      "reference_uv": {
+        "wardrobe_front": [
+          364,
+          714
+        ],
+        "wardrobe_oblique": [
+          339,
+          745
+        ]
+      },
+      "world_m": [
+        -1.54727,
+        0.25266,
+        0.87144
+      ],
+      "ray_gap_cm": 0.17,
+      "new_world_m": [
+        -1.545053,
+        0.252412,
+        0.867
+      ],
+      "model_error_cm": 0.5
+    },
+    "south_top": {
+      "reference_uv": {
+        "wardrobe_front": [
+          363,
+          222
+        ],
+        "wardrobe_oblique": [
+          329,
+          143
+        ]
+      },
+      "world_m": [
+        -1.54687,
+        0.26051,
+        2.47443
+      ],
+      "ray_gap_cm": 0.78,
+      "new_world_m": [
+        -1.545053,
+        0.252412,
+        2.47
+      ],
+      "model_error_cm": 0.94
+    },
+    "south_base": {
+      "reference_uv": {
+        "wardrobe_front": [
+          365,
+          967
+        ],
+        "wardrobe_oblique": [
+          342,
+          1040
+        ]
+      },
+      "world_m": [
+        -1.56086,
+        0.24731,
+        0.02266
+      ],
+      "ray_gap_cm": 0.55,
+      "new_world_m": [
+        -1.545053,
+        0.252412,
+        0.0
+      ],
+      "model_error_cm": 2.81
+    },
+    "handle1_top": {
+      "reference_uv": {
+        "wardrobe_front": [
+          500,
+          613
+        ],
+        "wardrobe_oblique": [
+          491,
+          616
+        ]
+      },
+      "world_m": [
+        -1.51503,
+        0.7057,
+        1.20639
+      ],
+      "ray_gap_cm": 0.22,
+      "new_world_m": [
+        -1.507614,
+        0.702727,
+        1.206
+      ],
+      "model_error_cm": 0.8
+    },
+    "handle1_bottom": {
+      "reference_uv": {
+        "wardrobe_front": [
+          498,
+          678
+        ],
+        "wardrobe_oblique": [
+          490,
+          686
+        ]
+      },
+      "world_m": [
+        -1.51249,
+        0.69889,
+        0.99397
+      ],
+      "ray_gap_cm": 0.13,
+      "new_world_m": [
+        -1.507614,
+        0.702727,
+        0.994
+      ],
+      "model_error_cm": 0.62
+    },
+    "handle2_top": {
+      "reference_uv": {
+        "wardrobe_front": [
+          527,
+          614
+        ],
+        "wardrobe_oblique": [
+          517,
+          615
+        ]
+      },
+      "world_m": [
+        -1.51182,
+        0.79392,
+        1.2043
+      ],
+      "ray_gap_cm": 0.44,
+      "new_world_m": [
+        -1.505792,
+        0.789708,
+        1.204
+      ],
+      "model_error_cm": 0.74
+    },
+    "handle2_bottom": {
+      "reference_uv": {
+        "wardrobe_front": [
+          525,
+          676
+        ],
+        "wardrobe_oblique": [
+          515,
+          684
+        ]
+      },
+      "world_m": [
+        -1.51313,
+        0.7862,
+        0.99575
+      ],
+      "ray_gap_cm": 0.78,
+      "new_world_m": [
+        -1.505792,
+        0.789708,
+        0.996
+      ],
+      "model_error_cm": 0.81
+    },
+    "handle3_top": {
+      "reference_uv": {
+        "wardrobe_front": [
+          499,
+          761
+        ],
+        "wardrobe_oblique": [
+          490,
+          774
+        ]
+      },
+      "world_m": [
+        -1.52062,
+        0.70043,
+        0.72011
+      ],
+      "ray_gap_cm": 0.11,
+      "new_world_m": [
+        -1.507698,
+        0.698728,
+        0.72
+      ],
+      "model_error_cm": 1.3
+    },
+    "handle3_bottom": {
+      "reference_uv": {
+        "wardrobe_front": [
+          498,
+          824
+        ],
+        "wardrobe_oblique": [
+          490,
+          842
+        ]
+      },
+      "world_m": [
+        -1.51722,
+        0.69655,
+        0.51102
+      ],
+      "ray_gap_cm": 0.34,
+      "new_world_m": [
+        -1.507698,
+        0.698728,
+        0.511
+      ],
+      "model_error_cm": 0.98
+    },
+    "handle4_top": {
+      "reference_uv": {
+        "wardrobe_front": [
+          525,
+          759
+        ],
+        "wardrobe_oblique": [
+          516,
+          768
+        ]
+      },
+      "world_m": [
+        -1.51092,
+        0.78626,
+        0.72769
+      ],
+      "ray_gap_cm": 0.08,
+      "new_world_m": [
+        -1.50096,
+        0.781605,
+        0.728
+      ],
+      "model_error_cm": 1.1
+    },
+    "handle4_bottom": {
+      "reference_uv": {
+        "wardrobe_front": [
+          523,
+          822
+        ],
+        "wardrobe_oblique": [
+          516,
+          837
+        ]
+      },
+      "world_m": [
+        -1.50121,
+        0.77904,
+        0.5179
+      ],
+      "ray_gap_cm": 1.19,
+      "new_world_m": [
+        -1.50096,
+        0.781605,
+        0.518
+      ],
+      "model_error_cm": 0.26
+    },
+    "handle5_top": {
+      "reference_uv": {
+        "wardrobe_front": [
+          726,
+          615
+        ],
+        "wardrobe_oblique": [
+          683,
+          608
+        ]
+      },
+      "world_m": [
+        -1.45895,
+        1.43373,
+        1.20235
+      ],
+      "ray_gap_cm": 0.33,
+      "new_world_m": [
+        -1.454271,
+        1.434771,
+        1.202
+      ],
+      "model_error_cm": 0.48
+    },
+    "handle5_bottom": {
+      "reference_uv": {
+        "wardrobe_front": [
+          727,
+          679
+        ],
+        "wardrobe_oblique": [
+          684,
+          668
+        ]
+      },
+      "world_m": [
+        -1.4545,
+        1.43651,
+        0.99365
+      ],
+      "ray_gap_cm": 0.5,
+      "new_world_m": [
+        -1.454271,
+        1.434771,
+        0.994
+      ],
+      "model_error_cm": 0.18
+    },
+    "right_seam_base": {
+      "reference_uv": {
+        "wardrobe_front": [
+          660,
+          954
+        ],
+        "wardrobe_oblique": [
+          630,
+          931
+        ]
+      },
+      "world_m": [
+        -1.49365,
+        1.2265,
+        0.08454
+      ],
+      "ray_gap_cm": 1.06,
+      "new_world_m": [
+        -1.524571,
+        1.230198,
+        0.06
+      ],
+      "model_error_cm": 3.97
+    },
+    "right_seam_top": {
+      "reference_uv": {
+        "wardrobe_front": [
+          663,
+          228
+        ],
+        "wardrobe_oblique": [
+          635,
+          225
+        ]
+      },
+      "world_m": [
+        -1.48764,
+        1.23163,
+        2.45795
+      ],
+      "ray_gap_cm": 3.68,
+      "new_world_m": [
+        -1.524571,
+        1.230198,
+        2.467
+      ],
+      "model_error_cm": 3.8
+    }
+  }
+}

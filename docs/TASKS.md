@@ -614,6 +614,36 @@ python tools\footprint_z0.py --masks "$p\masks_pt" --labels "rug,play_mat" `
 按清单记录的原图像素框做 SAM2 分割，逐视图反投影并与 `render_obj_mask.py` 的模型剪影叠加。
 优先核对固定结构的对应地标，再把家具的偏差落实到同名特征。
 
+### M11 婴儿车轮毂对位与车轮修正
+
+旧轮子由整车包围盒的边界和固定偏移构造。包围盒同时受推把、车篷、掩膜漏分和自遮挡影响，
+无法约束轮毂。补拍视图 `stroller_a` / `stroller_b` 在原图上选同一个轮毂，
+近侧后轮、前轮的射线最近距离分别为 2.14cm、0.59cm。旧成品轮毂距三角化点分别为 14.14cm、17.28cm。
+
+用近侧轮毂的三角化位置重建前后轮，并修改对应车架接头。远侧轮的尺寸与轮距仍为近似值。
+成品近侧两轮轮毂距三角化目标均小于 1mm，测量不确定度仍由射线残差及原图地标精度决定。
+两个新增机位的整车可见剪影 IoU 从 0.396 / 0.495 到 0.436 / 0.540。
+整场景 119 个网格，跨区碰撞 0 项。车篷与推把可用本次记录的地标继续分部件对位。
+
+工具读取同名地标的原图像素，输出视差角、每条射线到拟合点的距离以及回投误差。
+规格带有 `new_world_m` 时会同时检查从 Blender 读回的成品点。
+用留出的机位或另一独立特征核对位置，避免把同一批输入的拟合残差当成绝对精度。
+
+```powershell
+python tools/triangulate_landmarks.py --poses scenes/playroom/work/poses_position_review.json --spec scenes/playroom/work/stroller_landmarks.json --out "$env:TEMP/stroller_triangulation.json"
+```
+
+### M12 西墙衣柜柜体与门面
+
+用 `wardrobe_front` / `wardrobe_oblique` 的对应角点确认旧前脸向房间多伸约 13cm，
+南端短约 13cm。旧柜体沿用早期平面假设，门缝和把手随柜体几何按比例放置，
+导致两层门与把手的位置都缺少原图约束。
+
+按可见柜角修正前脸和南端，用可见门缝定两列上下门和靠书架的窄高门，按两视图定位五组把手。
+从成品网格读回的把手端点距三角化目标最多 1.3cm，柜角及门缝最多 4.0cm。
+用未参与拟合的 `ref_overview_se` 回投核对。柜体贴底、北端贴合北墙是装配约束。
+测量与成品坐标见 `work/wardrobe_landmarks.json`。
+
 ## E. 工程与文档
 
 - [ ] **E10** `assemble_scene.py`：`parts_dir` 缺失应报「配置错误」，不是「模块失败」
