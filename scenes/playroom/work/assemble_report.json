@@ -12,7 +12,7 @@
   ],
   "failed": [],
   "skipped": [],
-  "objects": 125,
+  "objects": 127,
   "device": "GPU",
   "output": "C:\\code\\splat_to_model\\scenes\\playroom\\scene.blend"
 }

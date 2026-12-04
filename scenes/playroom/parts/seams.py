@@ -48,13 +48,15 @@ STAIR_HOLE_Y = (-1.69, -1.45)
 
 # 东墙门洞（通门厅；带玻璃亮窗和帘子）。2026-12-03 深度实测：
 #   y 0.55..1.37，洞顶 z≈2.27，上部 2.05..2.27 是玻璃亮窗
-EAST_DOOR_Y = (0.55, 1.37)
-EAST_DOOR_Z = (0.0, 2.27)
-EAST_DOOR_GLASS_Z = (2.05, 2.27)
+EAST_DOOR_Y = (0.55, 1.44)  # 南端沿用；北端 ref_north_door 洞口内缘，局部 x=1.71
+EAST_DOOR_Z = (0.0, 2.28)  # ref_north_door 亮窗上方洞口内缘，局部 x=1.71
+EAST_DOOR_GLASS_Z = (2.05, 2.28)  # 原亮窗下沿；上沿与洞顶同基准
+EAST_DOOR_CASING_Y = (0.44, 1.60)  # 南端 ref_overview_nw，北端 ref_north_door 外侧白边估读
 
 # 储物间门洞：2026-12-04，ref_east_window 像素射线与 x=EAST_WALL_X 平面求交，深度交叉验证。
-EAST_STORAGE_DOOR_Y = (SOUTH_WALL_Y, -1.02)  # 南端到墙角，北端取洞口边界
-EAST_STORAGE_DOOR_TOP_Z = 2.08               # 洞顶取门套外沿
+EAST_STORAGE_DOOR_Y = (SOUTH_WALL_Y, -0.97)  # 南端固定墙角；北端正视与 NW 内缘局部平面读数
+EAST_STORAGE_DOOR_TOP_Z = 2.045             # ref_east_window / ref_overview_nw 外沿，局部 x=1.71
+EAST_STORAGE_CASING_Y = -0.925              # ref_east_window 北柱外侧，局部 x=1.71
 
 # 南半边跌级吊顶：实测 z≈2.45、前缘 y≈-0.76（494 点沿 x 贯通，投到 ref_overview_nw 落在
 # 门上方白带底边）。进深方向到 y=-1.40 靠楼梯口边界推定，点云没稳定重建吊顶面本身。

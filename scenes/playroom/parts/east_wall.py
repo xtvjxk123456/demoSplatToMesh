@@ -1,11 +1,4 @@
-"""east_wall：北段门厅门（带玻璃亮窗和帘子）、南端储物间门及门上挂画。
-
-2026-12-03 深度实测（ref_north_door）：门洞 y 0.55..1.37、洞顶 z≈2.27，
-上部 z 2.05..2.27 是玻璃亮窗，帘子挂在门内侧。
-
-墙内表面 x = seams.EAST_WALL_X（1.71），门扇内退，门套向室内（-x）凸出。
-门洞由 shell 开出；东墙的贴纸属贴图层，不建几何。
-"""
+"""East hall door, storage door and picture. Measurements: work/spec_batch2.json."""
 import scene_helpers
 from _geom import boxes
 
@@ -43,48 +36,49 @@ def build(root, cfg):
         ((X + 0.030, Y1 - 0.06, G0 - 0.06), (X + T - 0.005, Y1 - 0.02, G1 - 0.005)),
     ], mat_door, col, zone)
 
-    # 3) 帘子：门内侧一片薄板，**只到亮窗下沿**（参考图玻璃是露出来的）
+    # ref_north_door / ref_overview_nw curtain edges, projected to local x=1.71.
+    curtain_y0, curtain_y1, curtain_top = 0.63, 1.49, 2.04
     boxes("East_DoorCurtain", [
-        ((X - 0.10, Y0 - 0.06, 0.10), (X - 0.07, Y1 + 0.06, G0 - 0.02)),
+        ((X - 0.10, curtain_y0, 0.10), (X - 0.07, curtain_y1, curtain_top)),
     ], mat_curtain, col, zone)
 
-    # 4) 门套（贴脸）：围绕洞口一圈，凸出墙面 2cm，让门在平光下也能读出来
-    AW = 0.06
+    # Outer edges meet the skirting. Inner edges use the shell opening.
+    cy0, cy1 = seams.EAST_DOOR_CASING_Y
+    casing_back = X - 0.002
+    hall_face, hall_back = X - 0.004, X - 0.002  # 2 mm finish + 2 mm BVH clearance
+    casing_top = 2.44  # ref_overview_nw south top and ref_north_door stepped header
     boxes("East_DoorArchitrave", [
-        ((X - 0.02, Y0 - AW, 0.0), (X, Y0, Z1 + AW)),
-        ((X - 0.02, Y1, 0.0), (X, Y1 + AW, Z1 + AW)),
-        ((X - 0.02, Y0 - AW, Z1), (X, Y1 + AW, Z1 + AW)),
+        ((hall_face, cy0, Z0), (hall_back, Y0, Z1)),
+        ((hall_face, Y1, Z0), (hall_back, cy1, Z1)),
+        ((hall_face, cy0, Z1), (hall_back, cy1, casing_top)),
     ], mat_door, col, zone)
 
-    # 5) 储物间平板门。2026-12-04 ref_east_window：射线与 x=X 平面求交，深度交叉验证。
     sy0, sy1 = seams.EAST_STORAGE_DOOR_Y
-    leaf_top = 2.03  # 实测门扇上沿，底部取地板 z=0
-    leaf_x = X + seams.WALL_T - T  # 延续门厅门内退做法，45mm 门扇完整落在 60mm 墙厚内
-    gap = 0.002  # 装配留缝，两侧各 2mm
+    leaf_top = 1.91  # ref_east_window / ref_south_shelves / ref_overview_nw on local x=1.71
+    leaf_x = X + seams.WALL_T - T
+    gap = 0.002  # Assembly clearance.
     boxes("East_StorageDoor", [
         ((leaf_x, sy0 + gap, Z0), (X + seams.WALL_T, sy1 - gap, leaf_top)),
     ], mat_door, col, zone)
 
-    # 门套宽 50mm、凸出 20mm（按任务给定）；北柱盖住侧缝，南侧到墙角省略立柱。
-    storage_aw = 0.05
-    trim_north = sy1 - 0.005  # 向洞口压入 5mm，盖过 2mm 侧缝
+    storage_top = seams.EAST_STORAGE_DOOR_TOP_Z
+    north_trim = seams.EAST_STORAGE_CASING_Y
     boxes("East_StorageDoorArchitrave", [
-        ((X - 0.02, trim_north, Z0), (X, trim_north + storage_aw, leaf_top)),
-        ((X - 0.02, sy0, leaf_top), (X, trim_north + storage_aw, seams.EAST_STORAGE_DOOR_TOP_Z)),
+        ((casing_back, sy1, Z0), (X, north_trim, storage_top)),
+        ((X, sy0, leaf_top), (leaf_x, sy1, storage_top)),
     ], mat_door, col, zone)
 
-    # 同机位实测把手中心 y≈-1.06、z≈1.05，从门扇向室内伸 40mm。
-    handle_y, handle_z = -1.06, 1.05
+    # Recessed pull silhouette from ref_east_window, checked in ref_overview_nw.
+    handle_y, handle_z = -1.015, 1.04
     boxes("East_StorageDoorHandle", [
-        ((leaf_x - 0.03, handle_y - 0.006, handle_z - 0.006),
-         (leaf_x, handle_y + 0.006, handle_z + 0.006)),
-        ((leaf_x - 0.04, handle_y - 0.008, handle_z - 0.02),
-         (leaf_x - 0.03, handle_y + 0.008, handle_z + 0.02)),
+        ((leaf_x - 0.002, handle_y - 0.017, handle_z - 0.055),
+         (leaf_x, handle_y + 0.017, handle_z + 0.055)),
     ], materials.get("metal.hardware_satin"), col, zone)
 
-    # 同机位实测挂画外沿；按给定总厚 20mm 贴墙，浅色背板留 5mm 可见细边。
-    py0, py1 = -1.52, -0.98
-    pz0, pz1 = 2.10, 2.23
+    # ref_east_window / ref_overview_nw wall-constrained compromise.
+    # The ref_south_shelves ray intersections disagree in depth (spec_batch2.json).
+    py0, py1 = -1.48, -1.02
+    pz0, pz1 = 2.11, 2.38
     frame_edge = 0.005
     boxes("East_StoragePictureFrame", [
         ((X - 0.015, py0, pz0), (X, py1, pz1)),

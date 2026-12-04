@@ -1,4 +1,4 @@
-"""floor_items：地面与软装——条纹地毯、字母泡沫垫、儿童桌、两把椅子、两个豆袋、三盏吊灯。
+"""floor_items：地面与软装——条纹地毯、字母泡沫垫、儿童桌、两把椅子、两个豆袋、五盏吊灯。
 
 位置来自 2026-12-03 的分割/深度测量（与 work/detected_boxes.json 同源）：
   儿童桌   x[ 0.97, 1.52] y[-0.30, 0.15] 台面 z 0.50..0.54
@@ -15,6 +15,8 @@
 下面 QUAD 常量已经换成**部件本地系**（世界 → 本地 = Rz(+1.2°)，见 `room_yaw_deg`）。
 参考图里地毯是 10 条竖条纹（红/灰/黑/鲑/棕/橄榄/绿/橙/黄/灰），带金色包边。
 """
+from math import cos, sin, tau
+
 import scene_helpers
 from _geom import boxes, mesh_from
 
@@ -42,12 +44,20 @@ CHAIR_B = (1.05, 1.35, 0.22, 0.52)
 BAG_Y = (-0.92, -0.25, -1.54, -1.15, 0.08, 0.35)
 BAG_R = (0.38, 1.12, 0.50, 1.10, 0.00, 0.38)   # y 上限收到 1.10：分割框含桌面阴影，会和书桌腿相交
 
-# 吊灯：深度实测（ref_overview_nw, 2026-12-03）灯罩中心 (x -0.32, y -1.19, z 2.20)。
-# 注意：它在房间内侧、楼梯口前方，**不在楼梯上方**（y=-1.19，南墙在 -1.69）。
-LAMP_Y = -1.19
-LAMP_Z = (2.18, 2.34)
-LAMP_XS = (-0.40, -0.30, -0.20)
-LAMP_CEIL = 2.45          # 吊顶下表面（南半边跌级吊顶）
+# ref_overview_nw / ref_south_desk 罩口三角化，转本地系。罩顶取 NW 深度，
+# 两个遮挡的罩顶沿相邻灯罩估算。每项为罩口中心、罩顶中心、罩口直径。
+LAMP_SHADES = (
+    ((-0.197, -1.137, 2.246), (-0.244, -1.151, 2.405), 0.118),
+    ((-0.176, -1.247, 2.198), (-0.191, -1.241, 2.351), 0.113),
+    ((-0.290, -1.198, 2.176), (-0.316, -1.150, 2.325), 0.122),
+    ((-0.237, -1.343, 2.160), (-0.253, -1.332, 2.313), 0.123),
+    ((-0.374, -1.241, 2.228), (-0.310, -1.243, 2.388), 0.118),
+)
+LAMP_ANCHOR = (-0.370, -0.958, 2.45)  # ref_overview_nw 吊线汇合，射线 ∩ 吊顶 z=2.45
+
+# meas_floor_wide / meas_mats 射线 ∩ z=0，取两视图平均后转本地系。
+PUZZLE_QUAD = ((-1.161, 0.241), (-0.942, 0.287), (-0.861, 0.003), (-1.084, -0.060))
+BLOCK_BOX_QUAD = ((-0.703, 0.603), (-0.578, 0.741), (-0.474, 0.644), (-0.606, 0.508))
 
 
 def _quad_plate(name, quad, z0, z1, mat, col, zone):
@@ -138,12 +148,65 @@ def _chair(box, name, col, zone):
 
 def _bag(box, name, mat_name, col, zone):
     x0, x1, y0, y1, z0, z1 = box
-    mat = materials.get(mat_name)
-    # 上小下大，像个软袋
-    boxes(name, [
-        ((x0, y0, z0), (x1, y1, z0 + (z1 - z0) * 0.55)),
-        ((x0 + 0.06, y0 + 0.06, z0 + (z1 - z0) * 0.55), (x1 - 0.06, y1 - 0.06, z1)),
-    ], mat, col, zone)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    rx, ry = (x1 - x0) / 2, (y1 - y0) / 2
+    # 保留 BAG_* 包围盒。黄袋按两视图轮廓在长轴中段略收腰。
+    angles = [tau * i / 16 for i in range(16)]
+    waist = 1.30 if mat_name == "toy.yellow" else 0.0
+    profile = [sin(angle) * (1.0 + waist * cos(angle) ** 2) for angle in angles]
+    widest = max(profile)
+    rings = []
+    for height, radius in ((0.0, 0.56), (0.17, 0.88), (0.41, 1.0),
+                           (0.67, 0.92), (0.88, 0.67), (1.0, 0.35)):
+        rings.append([
+            (cx + rx * radius * cos(angle),
+             cy + ry * radius * width / widest,
+             z0 + (z1 - z0) * height)
+            for angle, width in zip(angles, profile)
+        ])
+    verts, faces = [], []
+    _append_rings(verts, faces, rings)
+    ob = mesh_from(name, verts, faces, materials.get(mat_name), col, zone)
+    for face in ob.data.polygons:
+        face.use_smooth = len(face.vertices) == 4
+
+
+def _append_rings(verts, faces, rings):
+    start, n = len(verts), len(rings[0])
+    for ring in rings:
+        verts.extend(ring)
+    for k in range(len(rings) - 1):
+        a = start + k * n
+        faces.extend((a + i, a + (i + 1) % n, a + n + (i + 1) % n, a + n + i)
+                     for i in range(n))
+    faces.append(tuple(start + i for i in reversed(range(n))))
+    faces.append(tuple(len(verts) - n + i for i in range(n)))
+
+
+def _circle(center, radius, count):
+    x, y, z = center
+    return [(x + radius * cos(tau * i / count), y + radius * sin(tau * i / count), z)
+            for i in range(count)]
+
+
+def _pendants(col, zone):
+    shade_verts, shade_faces = [], []
+    cord_verts, cord_faces = [], []
+    ax, ay, az = LAMP_ANCHOR
+    for i, (rim, tip, diameter) in enumerate(LAMP_SHADES):
+        # 环序从外顶绕过罩口到内顶，留下朝下的空腔。
+        inner_tip = (tip[0], tip[1], tip[2] - 0.004)
+        _append_rings(shade_verts, shade_faces, [
+            _circle(tip, 0.018, 12), _circle(rim, diameter / 2, 12),
+            _circle(rim, diameter / 2 - 0.003, 12), _circle(inner_tip, 0.015, 12),
+        ])
+        anchor = (ax + 0.009 * cos(tau * i / len(LAMP_SHADES)),
+                  ay + 0.009 * sin(tau * i / len(LAMP_SHADES)), az)
+        _append_rings(cord_verts, cord_faces, [_circle(tip, 0.0018, 6), _circle(anchor, 0.0018, 6)])
+    mesh_from("Floor_PendantLights", shade_verts, shade_faces,
+              materials.get("paint.joinery_eggshell"), col, zone)
+    mesh_from("Floor_PendantCords", cord_verts, cord_faces,
+              materials.get("paint.joinery_satin"), col, zone)
 
 
 def build(root, cfg):
@@ -158,16 +221,12 @@ def build(root, cfg):
     _bag(BAG_Y, "Floor_BeanbagYellow", "toy.yellow", col, zone)
     _bag(BAG_R, "Floor_BeanbagRed", "toy.red", col, zone)
 
-    # 吊灯：三盏灯罩 + 吊线
-    shade_mat = materials.get("paint.joinery_eggshell")
-    cord_mat = materials.get("paint.joinery_satin")
-    shades, cords = [], []
-    for lx in LAMP_XS:
-        shades.append(((lx - 0.055, LAMP_Y - 0.055, LAMP_Z[0]),
-                       (lx + 0.055, LAMP_Y + 0.055, LAMP_Z[1])))
-        cords.append(((lx - 0.006, LAMP_Y - 0.006, LAMP_Z[1]),
-                      (lx + 0.006, LAMP_Y + 0.006, LAMP_CEIL)))
-    boxes("Floor_PendantLights", shades, shade_mat, col, zone)
-    boxes("Floor_PendantCords", cords, cord_mat, col, zone)
+    _pendants(col, zone)
+
+    # 俯视图只定平面轮廓。厚度按可见薄拼板 / 浅盒近似，底面落在条纹顶面。
+    _quad_plate("Floor_LetterPuzzle", PUZZLE_QUAD, 0.0125, 0.027,
+                materials.get("wood.desk_top"), col, zone)
+    _quad_plate("Floor_BlockBox", BLOCK_BOX_QUAD, 0.0125, 0.068,
+                materials.get("mat.cream"), col, zone)
 
     return zone

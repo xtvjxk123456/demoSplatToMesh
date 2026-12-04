@@ -1,0 +1,2787 @@
+{
+  "unit": "m",
+  "coordinate_frame": "Camera / assembled scene world frame. Part coordinates use room-local frame rotated -1.2 degrees about Z on assembly.",
+  "evidence": "Original raster UV pairs are recorded with every geometric fit where available. References are splat renders. Overhead source images live under %TEMP%/opencode/meas_ref.",
+  "audit_scope": "items carries visible edge fits. measurements carries cropped or unresolved boundaries, silhouette-only inputs and two-view floor footprints. The audit evaluates the reference geometry, and built_world_points gives the wall-constrained approximation when it differs.",
+  "items": [
+    {
+      "id": "storage.opening_head",
+      "kind": "polyline",
+      "points": [
+        [
+          1.5506,
+          -0.921,
+          2.01804
+        ],
+        [
+          1.52629,
+          -1.45,
+          2.02367
+        ]
+      ],
+      "views": [
+        "ref_east_window",
+        "ref_south_shelves"
+      ],
+      "method": "Sobel check of the intersection of two back-projected image lines. Original-pixel wall-plane casts and an overview cross-check are recorded. The selected model height uses the consistent near-frontal and overview evidence at the forced wall plane.",
+      "observations": {
+        "ref_east_window": {
+          "pixels_uv": [
+            [
+              592,
+              179
+            ],
+            [
+              880,
+              173
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -0.93824,
+              2.05202
+            ],
+            [
+              1.71,
+              -1.6236,
+              2.06596
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.89954,
+              2.0479
+            ],
+            [
+              1.71,
+              -1.57198,
+              2.0586
+            ]
+          ]
+        },
+        "ref_south_shelves": {
+          "pixels_uv": [
+            [
+              88,
+              188
+            ],
+            [
+              168,
+              236
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.44924,
+              2.13387
+            ],
+            [
+              1.71,
+              -2.10151,
+              2.15879
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.3228,
+              2.11355
+            ],
+            [
+              1.71,
+              -1.89921,
+              2.12833
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              353,
+              280
+            ],
+            [
+              448,
+              288
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.03505,
+              2.03667
+            ],
+            [
+              1.71,
+              -1.77139,
+              2.04613
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.98466,
+              2.03371
+            ],
+            [
+              1.71,
+              -1.70162,
+              2.04094
+            ]
+          ]
+        }
+      },
+      "fixed_plane_endpoint_delta_m": {
+        "world_x_1_71_m": [
+          0.51751,
+          0.48684
+        ],
+        "room_local_x_1_71_m": [
+          0.42832,
+          0.33458
+        ]
+      },
+      "delta_note": "Line endpoints chosen along the visible span. Span-end y differences also include different visibility limits.",
+      "same_edge_local_z_range_m": {
+        "ref_east_window": [
+          2.0479,
+          2.0586
+        ],
+        "ref_south_shelves": [
+          2.11355,
+          2.12833
+        ],
+        "ref_overview_nw": [
+          2.03371,
+          2.04094
+        ]
+      },
+      "built_world_points": [
+        [
+          1.68931,
+          -1.0056,
+          2.045
+        ],
+        [
+          1.67423,
+          -1.72544,
+          2.045
+        ]
+      ],
+      "common_local_y_m": [
+        -1.63,
+        -1.5,
+        -1.35
+      ],
+      "same_y_ew_ss_z_delta_m": [
+        0.0619,
+        0.06064,
+        0.05918
+      ]
+    },
+    {
+      "id": "storage.leaf_head",
+      "kind": "polyline",
+      "points": [
+        [
+          1.66793,
+          -0.986,
+          1.90307
+        ],
+        [
+          1.66637,
+          -1.52,
+          1.90907
+        ]
+      ],
+      "views": [
+        "ref_east_window",
+        "ref_south_shelves"
+      ],
+      "method": "Sobel check of the intersection of two back-projected image lines. Original-pixel wall-plane casts and an overview cross-check are recorded. The selected model height uses the consistent near-frontal and overview evidence at the forced wall plane.",
+      "observations": {
+        "ref_east_window": {
+          "pixels_uv": [
+            [
+              617,
+              240
+            ],
+            [
+              870,
+              237
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.00034,
+              1.90932
+            ],
+            [
+              1.71,
+              -1.60653,
+              1.91638
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.96085,
+              1.90631
+            ],
+            [
+              1.71,
+              -1.55534,
+              1.91144
+            ]
+          ]
+        },
+        "ref_south_shelves": {
+          "pixels_uv": [
+            [
+              87,
+              294
+            ],
+            [
+              146,
+              317
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.44291,
+              1.92512
+            ],
+            [
+              1.71,
+              -1.88791,
+              1.93062
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.3171,
+              1.91311
+            ],
+            [
+              1.71,
+              -1.71272,
+              1.91477
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              354,
+              304
+            ],
+            [
+              444,
+              309
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.03811,
+              1.90536
+            ],
+            [
+              1.71,
+              -1.73585,
+              1.91252
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.98766,
+              1.90333
+            ],
+            [
+              1.71,
+              -1.66719,
+              1.90903
+            ]
+          ]
+        }
+      },
+      "fixed_plane_endpoint_delta_m": {
+        "world_x_1_71_m": [
+          0.44285,
+          0.28174
+        ],
+        "room_local_x_1_71_m": [
+          0.35631,
+          0.15742
+        ]
+      },
+      "delta_note": "Line endpoints chosen along the visible span. Span-end y differences also include different visibility limits.",
+      "same_edge_local_z_range_m": {
+        "ref_east_window": [
+          1.90631,
+          1.91144
+        ],
+        "ref_south_shelves": [
+          1.91311,
+          1.91477
+        ],
+        "ref_overview_nw": [
+          1.90333,
+          1.90903
+        ]
+      },
+      "built_world_points": [
+        [
+          1.68927,
+          -1.0076,
+          1.91
+        ],
+        [
+          1.67427,
+          -1.72344,
+          1.91
+        ]
+      ],
+      "common_local_y_m": [
+        -1.63,
+        -1.5,
+        -1.35
+      ],
+      "same_y_ew_ss_z_delta_m": [
+        0.00234,
+        0.00291,
+        0.00358
+      ]
+    },
+    {
+      "id": "storage.north_inner_jamb",
+      "kind": "polyline",
+      "points": [
+        [
+          1.71,
+          -0.99563,
+          1.90461
+        ],
+        [
+          1.71,
+          -0.9981,
+          1.76477
+        ]
+      ],
+      "views": [
+        "ref_east_window"
+      ],
+      "method": "Trace of the visible upper north leaf-side edge in the near-frontal original. Below v=301 the door-side gradient fades and the darker parallel casing band dominates. South_shelves sees a smeared white return with no distinct inner north casing break below the head. Its outer trace and south seam are in the observations as context. Overview head endpoints check the selected local opening y.",
+      "observations": {
+        "ref_east_window": {
+          "pixels_uv": [
+            [
+              599,
+              370
+            ],
+            [
+              614,
+              370
+            ],
+            [
+              591,
+              750
+            ],
+            [
+              612,
+              750
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -0.96214,
+              1.599
+            ],
+            [
+              1.71,
+              -0.9986,
+              1.599
+            ],
+            [
+              1.71,
+              -0.95718,
+              0.64048
+            ],
+            [
+              1.71,
+              -1.01038,
+              0.64048
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.92315,
+              1.59901
+            ],
+            [
+              1.71,
+              -0.95913,
+              1.59901
+            ],
+            [
+              1.71,
+              -0.91825,
+              0.6494
+            ],
+            [
+              1.71,
+              -0.97075,
+              0.6499
+            ]
+          ]
+        },
+        "ref_south_shelves": {
+          "pixels_uv": [
+            [
+              88,
+              385
+            ],
+            [
+              147,
+              385
+            ],
+            [
+              88,
+              750
+            ],
+            [
+              146,
+              750
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.44924,
+              1.74749
+            ],
+            [
+              1.71,
+              -1.89695,
+              1.77231
+            ],
+            [
+              1.71,
+              -1.44924,
+              1.0316
+            ],
+            [
+              1.71,
+              -1.88791,
+              0.91934
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.3228,
+              1.74244
+            ],
+            [
+              1.71,
+              -1.72065,
+              1.7645
+            ],
+            [
+              1.71,
+              -1.3228,
+              1.05487
+            ],
+            [
+              1.71,
+              -1.71272,
+              0.95511
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              353,
+              280
+            ],
+            [
+              354,
+              304
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.03505,
+              2.03667
+            ],
+            [
+              1.71,
+              -1.03811,
+              1.90536
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.98466,
+              2.03371
+            ],
+            [
+              1.71,
+              -0.98766,
+              1.90333
+            ]
+          ]
+        }
+      },
+      "built_world_points": [
+        [
+          1.68931,
+          -1.0056,
+          0.0
+        ],
+        [
+          1.68931,
+          -1.0056,
+          2.045
+        ]
+      ],
+      "near_frontal_overview_local_inner_y_delta_m": 0.027
+    },
+    {
+      "id": "storage.handle",
+      "kind": "polyline",
+      "points": [
+        [
+          1.70854,
+          -1.04945,
+          1.08761
+        ],
+        [
+          1.70206,
+          -1.04981,
+          0.9796
+        ]
+      ],
+      "views": [
+        "ref_east_window"
+      ],
+      "method": "Endpoint closest-ray midpoint checked against the near-frontal reference. Center is the midpoint. The south_shelves handle is fused into the oblique bright door-side return and cannot be identified there. Overview supplies the second view.",
+      "observations": {
+        "ref_east_window": {
+          "pixels_uv": [
+            [
+              631,
+              577
+            ],
+            [
+              631,
+              621
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.04985,
+              1.08671
+            ],
+            [
+              1.71,
+              -1.05202,
+              0.97483
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.00968,
+              1.09195
+            ],
+            [
+              1.71,
+              -1.01182,
+              0.98122
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              359,
+              447
+            ],
+            [
+              360,
+              465
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.05032,
+              1.08788
+            ],
+            [
+              1.71,
+              -1.05458,
+              0.98026
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.99961,
+              1.09171
+            ],
+            [
+              1.71,
+              -1.00377,
+              0.98488
+            ]
+          ]
+        }
+      },
+      "two_view_ray_gap_m": [
+        0.00106,
+        0.00471
+      ],
+      "fixed_plane_difference_m": {
+        "world_x_1_71_m": [
+          0.00126,
+          0.006
+        ],
+        "room_local_x_1_71_m": [
+          0.01007,
+          0.00884
+        ]
+      },
+      "center_world_m": [
+        1.7053,
+        -1.04963,
+        1.03361
+      ],
+      "built_center_world_m": [
+        1.70137,
+        -1.05086,
+        1.04
+      ]
+    },
+    {
+      "id": "storage.picture",
+      "kind": "quad",
+      "points": [
+        [
+          1.53751,
+          -0.97736,
+          2.31654
+        ],
+        [
+          1.50722,
+          -1.4031,
+          2.32815
+        ],
+        [
+          1.5029,
+          -1.40621,
+          2.09321
+        ],
+        [
+          1.53929,
+          -0.98169,
+          2.08092
+        ]
+      ],
+      "views": [
+        "ref_east_window",
+        "ref_south_shelves"
+      ],
+      "method": "Corresponding dark-frame corners triangulated with a closer-to-frontal overview cross-check. The oblique fixed-wall cast stretches the width because the reconstructed frame lies forward of the room plane. The modeled frame is wall-mounted using the near-frontal and overview local plane extents.",
+      "observations": {
+        "ref_east_window": {
+          "pixels_uv": [
+            [
+              625,
+              35
+            ],
+            [
+              829,
+              24
+            ],
+            [
+              827,
+              140
+            ],
+            [
+              625,
+              149
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.01066,
+              2.38177
+            ],
+            [
+              1.71,
+              -1.48836,
+              2.40656
+            ],
+            [
+              1.71,
+              -1.49435,
+              2.1423
+            ],
+            [
+              1.71,
+              -1.01554,
+              2.12153
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.97103,
+              2.3741
+            ],
+            [
+              1.71,
+              -1.44001,
+              2.39489
+            ],
+            [
+              1.71,
+              -1.44586,
+              2.13442
+            ],
+            [
+              1.71,
+              -0.97584,
+              2.11639
+            ]
+          ]
+        },
+        "ref_south_shelves": {
+          "pixels_uv": [
+            [
+              105,
+              4
+            ],
+            [
+              186,
+              82
+            ],
+            [
+              189,
+              202
+            ],
+            [
+              105,
+              154
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.56254,
+              2.53786
+            ],
+            [
+              1.71,
+              -2.30275,
+              2.6097
+            ],
+            [
+              1.71,
+              -2.33899,
+              2.29464
+            ],
+            [
+              1.71,
+              -1.56254,
+              2.22916
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.4244,
+              2.49881
+            ],
+            [
+              1.71,
+              -2.07295,
+              2.54866
+            ],
+            [
+              1.71,
+              -2.10404,
+              2.25241
+            ],
+            [
+              1.71,
+              -1.4244,
+              2.20324
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              362,
+              222
+            ],
+            [
+              425,
+              230
+            ],
+            [
+              427,
+              274
+            ],
+            [
+              364,
+              269
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.10516,
+              2.35819
+            ],
+            [
+              1.71,
+              -1.57697,
+              2.37771
+            ],
+            [
+              1.71,
+              -1.59141,
+              2.11765
+            ],
+            [
+              1.71,
+              -1.11234,
+              2.10355
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.05325,
+              2.3526
+            ],
+            [
+              1.71,
+              -1.51303,
+              2.3695
+            ],
+            [
+              1.71,
+              -1.52706,
+              2.11221
+            ],
+            [
+              1.71,
+              -1.06027,
+              2.09987
+            ]
+          ]
+        }
+      },
+      "two_view_ray_gap_m": [
+        0.00258,
+        0.00173,
+        0.00814,
+        0.00313
+      ],
+      "fixed_plane_difference_m": {
+        "world_x_1_71_m": [
+          0.57353,
+          0.83934,
+          0.85827,
+          0.55749
+        ],
+        "room_local_x_1_71_m": [
+          0.47021,
+          0.65135,
+          0.66867,
+          0.45689
+        ]
+      },
+      "near_frontal_overview_difference_m": {
+        "world_x_1_71_m": [
+          0.0974,
+          0.09319,
+          0.10014,
+          0.09846
+        ],
+        "room_local_x_1_71_m": [
+          0.08498,
+          0.07731,
+          0.08418,
+          0.08603
+        ]
+      },
+      "built_world_points": [
+        [
+          1.65863,
+          -1.51507,
+          2.11
+        ],
+        [
+          1.66827,
+          -1.05517,
+          2.11
+        ],
+        [
+          1.66827,
+          -1.05517,
+          2.38
+        ],
+        [
+          1.65863,
+          -1.51507,
+          2.38
+        ]
+      ]
+    },
+    {
+      "id": "hall.opening_head",
+      "kind": "polyline",
+      "points": [
+        [
+          1.71,
+          1.36977,
+          2.26143
+        ],
+        [
+          1.71,
+          1.07165,
+          2.27536
+        ],
+        [
+          1.71,
+          0.90391,
+          2.28397
+        ],
+        [
+          1.71,
+          0.63821,
+          2.28755
+        ]
+      ],
+      "views": [
+        "ref_north_door"
+      ],
+      "method": "Inner reveal above the glass in ref_north_door. Local x=1.71 gives a height ramp near 2.28 m. The second view clips the inner opening head and its glass is hidden by the jamb.",
+      "observations": {
+        "ref_north_door": {
+          "pixels_uv": [
+            [
+              693,
+              137
+            ],
+            [
+              750,
+              99
+            ],
+            [
+              790,
+              72
+            ],
+            [
+              870,
+              23
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              1.36977,
+              2.26143
+            ],
+            [
+              1.71,
+              1.07165,
+              2.27536
+            ],
+            [
+              1.71,
+              0.90391,
+              2.28397
+            ],
+            [
+              1.71,
+              0.63821,
+              2.28755
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              1.46385,
+              2.2787
+            ],
+            [
+              1.71,
+              1.14688,
+              2.28912
+            ],
+            [
+              1.71,
+              0.97008,
+              2.29573
+            ],
+            [
+              1.71,
+              0.6923,
+              2.29592
+            ]
+          ]
+        }
+      },
+      "built_world_points": [
+        [
+          1.72114,
+          0.51407,
+          2.28
+        ],
+        [
+          1.73978,
+          1.40387,
+          2.28
+        ]
+      ]
+    },
+    {
+      "id": "hall.casing_north",
+      "kind": "polyline",
+      "points": [
+        [
+          1.71,
+          1.69342,
+          2.30701
+        ],
+        [
+          1.71,
+          1.67095,
+          1.8422
+        ],
+        [
+          1.71,
+          1.66969,
+          1.32976
+        ]
+      ],
+      "views": [
+        "ref_north_door"
+      ],
+      "method": "Trace of outer white casing return beside the north wall. Local y varies with height because the edge is oblique and diffuse. North_stairs sees only the far right boundary.",
+      "observations": {
+        "ref_north_door": {
+          "pixels_uv": [
+            [
+              646,
+              150
+            ],
+            [
+              645,
+              290
+            ],
+            [
+              641,
+              440
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              1.69342,
+              2.30701
+            ],
+            [
+              1.71,
+              1.67095,
+              1.8422
+            ],
+            [
+              1.71,
+              1.66969,
+              1.32976
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              1.81202,
+              2.32991
+            ],
+            [
+              1.71,
+              1.7877,
+              1.84994
+            ],
+            [
+              1.71,
+              1.78634,
+              1.32113
+            ]
+          ]
+        },
+        "ref_north_stairs": {
+          "pixels_uv": [
+            [
+              885,
+              194
+            ],
+            [
+              882,
+              450
+            ],
+            [
+              873,
+              709
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              1.7117,
+              2.4597
+            ],
+            [
+              1.71,
+              1.65181,
+              1.31187
+            ],
+            [
+              1.71,
+              1.62231,
+              0.10191
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              1.78564,
+              2.47166
+            ],
+            [
+              1.71,
+              1.72362,
+              1.308
+            ],
+            [
+              1.71,
+              1.69307,
+              0.08215
+            ]
+          ]
+        }
+      },
+      "built_world_points": [
+        [
+          1.74313,
+          1.56384,
+          0.0
+        ],
+        [
+          1.74313,
+          1.56384,
+          2.44
+        ]
+      ],
+      "matching_z_m": [
+        1.4,
+        1.8,
+        2.2
+      ],
+      "two_view_local_y_delta_m": [
+        0.05802,
+        0.03773,
+        0.03428
+      ]
+    },
+    {
+      "id": "hall.curtain_top",
+      "kind": "polyline",
+      "points": [
+        [
+          1.71,
+          1.36994,
+          2.00739
+        ],
+        [
+          1.71,
+          1.08129,
+          2.03626
+        ],
+        [
+          1.71,
+          0.78554,
+          2.04662
+        ],
+        [
+          1.71,
+          0.60417,
+          2.05414
+        ]
+      ],
+      "views": [
+        "ref_north_door"
+      ],
+      "method": "Upper curtain turnover crosses below the glass in north_door. Overview sees the lower fabric edge but clips this turnover. Applied local y and z are a planar approximation of the fabric.",
+      "observations": {
+        "ref_north_door": {
+          "pixels_uv": [
+            [
+              690,
+              225
+            ],
+            [
+              744,
+              195
+            ],
+            [
+              817,
+              163
+            ],
+            [
+              875,
+              137
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              1.36994,
+              2.00739
+            ],
+            [
+              1.71,
+              1.08129,
+              2.03626
+            ],
+            [
+              1.71,
+              0.78554,
+              2.04662
+            ],
+            [
+              1.71,
+              0.60417,
+              2.05414
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              1.46403,
+              2.01803
+            ],
+            [
+              1.71,
+              1.15707,
+              2.04524
+            ],
+            [
+              1.71,
+              0.84598,
+              2.0533
+            ],
+            [
+              1.71,
+              0.6569,
+              2.05937
+            ]
+          ]
+        }
+      },
+      "built_world_points": [
+        [
+          1.72282,
+          0.59405,
+          2.04
+        ],
+        [
+          1.74083,
+          1.45386,
+          2.04
+        ]
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "id": "storage.south_jamb",
+      "kind": "polyline",
+      "points": [
+        [
+          1.67423,
+          -1.72544,
+          0.0
+        ],
+        [
+          1.67423,
+          -1.72544,
+          2.045
+        ]
+      ],
+      "views": [
+        "ref_east_window",
+        "ref_south_shelves",
+        "ref_overview_nw"
+      ],
+      "method": "Unverified as a two-view wall-plane y measurement. Vertical edge reads come from different heights. The required opening ends at the existing south wall corner. The leaf seam is faint and the contact is cropped in east_window and south_shelves.",
+      "status": "unverified",
+      "observations": {
+        "ref_east_window": {
+          "pixels_uv": [
+            [
+              888,
+              700
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.70341,
+              0.7712
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.64969,
+              0.78492
+            ]
+          ]
+        },
+        "ref_south_shelves": {
+          "pixels_uv": [
+            [
+              146,
+              750
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.88791,
+              0.91934
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.71272,
+              0.95511
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              443,
+              500
+            ],
+            [
+              444,
+              592
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.72411,
+              0.65931
+            ],
+            [
+              1.71,
+              -1.73202,
+              0.01002
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.65581,
+              0.67068
+            ],
+            [
+              1.71,
+              -1.66347,
+              0.02917
+            ]
+          ]
+        }
+      },
+      "local_y_range_m": [
+        -1.713,
+        -1.65
+      ],
+      "world_x_1_71_ew_ss_y_delta_m": 0.185
+    },
+    {
+      "id": "storage.north_casing_width",
+      "kind": "quad",
+      "points": [
+        [
+          1.68931,
+          -1.0056,
+          0.0
+        ],
+        [
+          1.69025,
+          -0.96061,
+          0.0
+        ],
+        [
+          1.69025,
+          -0.96061,
+          2.045
+        ],
+        [
+          1.68931,
+          -1.0056,
+          2.045
+        ]
+      ],
+      "views": [
+        "ref_east_window",
+        "ref_south_shelves",
+        "ref_overview_nw"
+      ],
+      "method": "Width 36 mm at v=370 and 53 mm at v=750 from east_window x=1.71 local. Selected 45 mm. Oblique north inner break merges into the bright return in south_shelves and the short width is unresolved in overview_nw.",
+      "status": "unverified",
+      "two_view_difference_m": null,
+      "observations": {
+        "ref_east_window": {
+          "pixels_uv": [
+            [
+              599,
+              370
+            ],
+            [
+              614,
+              370
+            ],
+            [
+              591,
+              750
+            ],
+            [
+              612,
+              750
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -0.96214,
+              1.599
+            ],
+            [
+              1.71,
+              -0.9986,
+              1.599
+            ],
+            [
+              1.71,
+              -0.95718,
+              0.64048
+            ],
+            [
+              1.71,
+              -1.01038,
+              0.64048
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.92315,
+              1.59901
+            ],
+            [
+              1.71,
+              -0.95913,
+              1.59901
+            ],
+            [
+              1.71,
+              -0.91825,
+              0.6494
+            ],
+            [
+              1.71,
+              -0.97075,
+              0.6499
+            ]
+          ]
+        },
+        "ref_south_shelves": {
+          "pixels_uv": [
+            [
+              88,
+              385
+            ],
+            [
+              147,
+              385
+            ],
+            [
+              88,
+              750
+            ],
+            [
+              146,
+              750
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.44924,
+              1.74749
+            ],
+            [
+              1.71,
+              -1.89695,
+              1.77231
+            ],
+            [
+              1.71,
+              -1.44924,
+              1.0316
+            ],
+            [
+              1.71,
+              -1.88791,
+              0.91934
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -1.3228,
+              1.74244
+            ],
+            [
+              1.71,
+              -1.72065,
+              1.7645
+            ],
+            [
+              1.71,
+              -1.3228,
+              1.05487
+            ],
+            [
+              1.71,
+              -1.71272,
+              0.95511
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              353,
+              280
+            ],
+            [
+              354,
+              304
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              -1.03505,
+              2.03667
+            ],
+            [
+              1.71,
+              -1.03811,
+              1.90536
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              -0.98466,
+              2.03371
+            ],
+            [
+              1.71,
+              -0.98766,
+              1.90333
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "hall.casing_south",
+      "kind": "polyline",
+      "points": [
+        [
+          1.71884,
+          0.40409,
+          0.0
+        ],
+        [
+          1.71884,
+          0.40409,
+          2.44
+        ]
+      ],
+      "views": [
+        "ref_north_door",
+        "ref_overview_nw"
+      ],
+      "method": "Unverified in north_door because the south outer jamb is clipped. Overview NW shows the broad south casing and stepped header above the opening.",
+      "observations": {
+        "ref_north_door": {
+          "pixels_uv": [
+            [
+              875,
+              200
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              0.59339,
+              1.92757
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              0.6457,
+              1.93128
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              38,
+              128
+            ],
+            [
+              65,
+              390
+            ],
+            [
+              85,
+              620
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              0.42781,
+              2.49187
+            ],
+            [
+              1.71,
+              0.41965,
+              1.47728
+            ],
+            [
+              1.71,
+              0.42565,
+              0.47345
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              0.46177,
+              2.4946
+            ],
+            [
+              1.71,
+              0.45361,
+              1.47684
+            ],
+            [
+              1.71,
+              0.45962,
+              0.46987
+            ]
+          ]
+        }
+      },
+      "built_world_points": [
+        [
+          1.71884,
+          0.40409,
+          0.0
+        ],
+        [
+          1.71884,
+          0.40409,
+          2.44
+        ]
+      ],
+      "status": "unverified",
+      "two_view_difference_m": null
+    },
+    {
+      "id": "hall.curtain_sides",
+      "kind": "polyline",
+      "points": [
+        [
+          1.65283,
+          0.59552,
+          0.1
+        ],
+        [
+          1.67084,
+          1.45533,
+          0.1
+        ],
+        [
+          1.67084,
+          1.45533,
+          2.04
+        ],
+        [
+          1.65283,
+          0.59552,
+          2.04
+        ]
+      ],
+      "views": [
+        "ref_north_door",
+        "ref_overview_nw"
+      ],
+      "method": "Unverified along the floor and behind the casing. North_door reads the north and south transitions at different heights. Overview sees the south-side fabric near y=0.63 local. Depth and drape vary along the edges.",
+      "observations": {
+        "ref_north_door": {
+          "pixels_uv": [
+            [
+              682,
+              240
+            ],
+            [
+              661,
+              720
+            ],
+            [
+              871,
+              220
+            ],
+            [
+              847,
+              640
+            ],
+            [
+              845,
+              725
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              1.41743,
+              1.97051
+            ],
+            [
+              1.71,
+              1.45464,
+              0.41225
+            ],
+            [
+              1.71,
+              0.60153,
+              1.88926
+            ],
+            [
+              1.71,
+              0.59883,
+              0.99709
+            ],
+            [
+              1.71,
+              0.58936,
+              0.80734
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              1.51485,
+              1.98053
+            ],
+            [
+              1.71,
+              1.55474,
+              0.3793
+            ],
+            [
+              1.71,
+              0.65415,
+              1.89259
+            ],
+            [
+              1.71,
+              0.65135,
+              0.99019
+            ],
+            [
+              1.71,
+              0.64152,
+              0.79841
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              15,
+              410
+            ],
+            [
+              31,
+              550
+            ],
+            [
+              32,
+              560
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              0.59822,
+              1.40517
+            ],
+            [
+              1.71,
+              0.59453,
+              0.82914
+            ],
+            [
+              1.71,
+              0.59474,
+              0.7865
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              0.63221,
+              1.40424
+            ],
+            [
+              1.71,
+              0.62851,
+              0.82573
+            ],
+            [
+              1.71,
+              0.62872,
+              0.7829
+            ]
+          ]
+        }
+      },
+      "built_world_points": [
+        [
+          1.72282,
+          0.59405,
+          0.1
+        ],
+        [
+          1.72282,
+          0.59405,
+          2.04
+        ],
+        [
+          1.74083,
+          1.45386,
+          2.04
+        ],
+        [
+          1.74083,
+          1.45386,
+          0.1
+        ]
+      ],
+      "status": "unverified",
+      "two_view_difference_m": null,
+      "shared_south_edge_z_m": [
+        0.8,
+        0.95
+      ],
+      "shared_south_edge_local_y_delta_m": [
+        0.01297,
+        0.01999
+      ]
+    },
+    {
+      "id": "pendant.shade_1",
+      "kind": "quad",
+      "points": [
+        [
+          -0.27976,
+          -1.13139,
+          2.246
+        ],
+        [
+          -0.16178,
+          -1.13386,
+          2.246
+        ],
+        [
+          -0.25006,
+          -1.14601,
+          2.405
+        ],
+        [
+          -0.28605,
+          -1.14526,
+          2.405
+        ]
+      ],
+      "views": [
+        "ref_overview_nw",
+        "ref_south_desk"
+      ],
+      "method": "Rim center by closest rays in both originals. Visible rim span lifted at its center z. Some rims are occluded, so this axial section includes interior and invisible edges. Top seen in NW depth only. South_desk crops the cord and top.",
+      "status": "partial",
+      "rim_center_uv": {
+        "ref_overview_nw": [
+          700,
+          168
+        ],
+        "ref_south_desk": [
+          702,
+          8
+        ]
+      },
+      "rim_width_span_u": {
+        "ref_overview_nw": [
+          682,
+          719
+        ],
+        "ref_south_desk": [
+          674,
+          727
+        ]
+      },
+      "two_view_ray_gap_m": 0.0208,
+      "rim_width_readings_m": {
+        "ref_overview_nw": 0.12525,
+        "ref_south_desk": 0.1115
+      },
+      "two_view_width_delta_m": 0.01375,
+      "center_world_m": [
+        -0.22077,
+        -1.13262,
+        2.246
+      ],
+      "top_world_m": [
+        -0.26805,
+        -1.14564,
+        2.405
+      ],
+      "tip_uv_overview_nw": [
+        719,
+        119
+      ],
+      "diameter_m": 0.118,
+      "vertical_height_m": 0.159
+    },
+    {
+      "id": "pendant.shade_2",
+      "kind": "quad",
+      "points": [
+        [
+          -0.25856,
+          -1.24186,
+          2.198
+        ],
+        [
+          -0.14559,
+          -1.24422,
+          2.198
+        ],
+        [
+          -0.19895,
+          -1.2371,
+          2.351
+        ],
+        [
+          -0.23494,
+          -1.23635,
+          2.351
+        ]
+      ],
+      "views": [
+        "ref_overview_nw",
+        "ref_south_desk"
+      ],
+      "method": "Rim center by closest rays in both originals. Visible rim span lifted at its center z. Some rims are occluded, so this axial section includes interior and invisible edges. Top occluded by nearer shades in NW and clipped in south_desk. Height estimated from adjacent shades.",
+      "status": "partial",
+      "rim_center_uv": {
+        "ref_overview_nw": [
+          708,
+          191
+        ],
+        "ref_south_desk": [
+          676,
+          49
+        ]
+      },
+      "rim_width_span_u": {
+        "ref_overview_nw": [
+          694,
+          718
+        ],
+        "ref_south_desk": [
+          652,
+          704
+        ]
+      },
+      "two_view_ray_gap_m": 0.01053,
+      "rim_width_readings_m": {
+        "ref_overview_nw": 0.08556,
+        "ref_south_desk": 0.11664
+      },
+      "two_view_width_delta_m": 0.03108,
+      "center_world_m": [
+        -0.20208,
+        -1.24304,
+        2.198
+      ],
+      "top_world_m": [
+        -0.21695,
+        -1.23673,
+        2.351
+      ],
+      "tip_uv_overview_nw": null,
+      "diameter_m": 0.113,
+      "vertical_height_m": 0.153
+    },
+    {
+      "id": "pendant.shade_3",
+      "kind": "quad",
+      "points": [
+        [
+          -0.37601,
+          -1.19039,
+          2.176
+        ],
+        [
+          -0.25404,
+          -1.19294,
+          2.176
+        ],
+        [
+          -0.32202,
+          -1.14351,
+          2.325
+        ],
+        [
+          -0.35801,
+          -1.14275,
+          2.325
+        ]
+      ],
+      "views": [
+        "ref_overview_nw",
+        "ref_south_desk"
+      ],
+      "method": "Rim center by closest rays in both originals. Visible rim span lifted at its center z. Some rims are occluded, so this axial section includes interior and invisible edges. Top seen in NW depth only. South_desk crops the cord and top.",
+      "status": "partial",
+      "rim_center_uv": {
+        "ref_overview_nw": [
+          734,
+          190
+        ],
+        "ref_south_desk": [
+          735,
+          50
+        ]
+      },
+      "rim_width_span_u": {
+        "ref_overview_nw": [
+          715,
+          754
+        ],
+        "ref_south_desk": [
+          709,
+          761
+        ]
+      },
+      "two_view_ray_gap_m": 0.00365,
+      "rim_width_readings_m": {
+        "ref_overview_nw": 0.1328,
+        "ref_south_desk": 0.11266
+      },
+      "two_view_width_delta_m": 0.02014,
+      "center_world_m": [
+        -0.31503,
+        -1.19166,
+        2.176
+      ],
+      "top_world_m": [
+        -0.34001,
+        -1.14313,
+        2.325
+      ],
+      "tip_uv_overview_nw": [
+        739,
+        139
+      ],
+      "diameter_m": 0.122,
+      "vertical_height_m": 0.149
+    },
+    {
+      "id": "pendant.shade_4",
+      "kind": "quad",
+      "points": [
+        [
+          -0.32656,
+          -1.33645,
+          2.16
+        ],
+        [
+          -0.20359,
+          -1.33903,
+          2.16
+        ],
+        [
+          -0.26284,
+          -1.32679,
+          2.313
+        ],
+        [
+          -0.29884,
+          -1.32603,
+          2.313
+        ]
+      ],
+      "views": [
+        "ref_overview_nw",
+        "ref_south_desk"
+      ],
+      "method": "Rim center by closest rays in both originals. Visible rim span lifted at its center z. Some rims are occluded, so this axial section includes interior and invisible edges. Top occluded by nearer shades in NW and clipped in south_desk. Height estimated from adjacent shades.",
+      "status": "partial",
+      "rim_center_uv": {
+        "ref_overview_nw": [
+          736,
+          204
+        ],
+        "ref_south_desk": [
+          690,
+          80
+        ]
+      },
+      "rim_width_span_u": {
+        "ref_overview_nw": [
+          722,
+          757
+        ],
+        "ref_south_desk": [
+          665,
+          716
+        ]
+      },
+      "two_view_ray_gap_m": 0.00706,
+      "rim_width_readings_m": {
+        "ref_overview_nw": 0.12654,
+        "ref_south_desk": 0.12093
+      },
+      "two_view_width_delta_m": 0.00561,
+      "center_world_m": [
+        -0.26507,
+        -1.33774,
+        2.16
+      ],
+      "top_world_m": [
+        -0.28084,
+        -1.32641,
+        2.313
+      ],
+      "tip_uv_overview_nw": null,
+      "diameter_m": 0.123,
+      "vertical_height_m": 0.153
+    },
+    {
+      "id": "pendant.shade_5",
+      "kind": "quad",
+      "points": [
+        [
+          -0.45889,
+          -1.23166,
+          2.228
+        ],
+        [
+          -0.34092,
+          -1.23413,
+          2.228
+        ],
+        [
+          -0.31797,
+          -1.23661,
+          2.388
+        ],
+        [
+          -0.35396,
+          -1.23586,
+          2.388
+        ]
+      ],
+      "views": [
+        "ref_overview_nw",
+        "ref_south_desk"
+      ],
+      "method": "Rim center by closest rays in both originals. Visible rim span lifted at its center z. Some rims are occluded, so this axial section includes interior and invisible edges. Top seen in NW depth only. South_desk crops the cord and top.",
+      "status": "partial",
+      "rim_center_uv": {
+        "ref_overview_nw": [
+          766,
+          173
+        ],
+        "ref_south_desk": [
+          768,
+          28
+        ]
+      },
+      "rim_width_span_u": {
+        "ref_overview_nw": [
+          747,
+          782
+        ],
+        "ref_south_desk": null
+      },
+      "two_view_ray_gap_m": 0.00858,
+      "rim_width_readings_m": {
+        "ref_overview_nw": 0.11819
+      },
+      "two_view_width_delta_m": null,
+      "center_world_m": [
+        -0.39991,
+        -1.2329,
+        2.228
+      ],
+      "top_world_m": [
+        -0.33596,
+        -1.23624,
+        2.388
+      ],
+      "tip_uv_overview_nw": [
+        750,
+        126
+      ],
+      "diameter_m": 0.118,
+      "vertical_height_m": 0.16
+    },
+    {
+      "id": "pendant.cords",
+      "kind": "polyline",
+      "points": [
+        [
+          -0.26805,
+          -1.14564,
+          2.405
+        ],
+        [
+          -0.38998,
+          -0.95004,
+          2.45
+        ],
+        [
+          -0.33596,
+          -1.23624,
+          2.388
+        ]
+      ],
+      "views": [
+        "ref_overview_nw",
+        "ref_south_desk"
+      ],
+      "method": "NW convergence pixel (733,75) on z=2.45. South_desk crops the cords. Thin lines and canopy position are only approximate.",
+      "status": "unverified",
+      "two_view_difference_m": null
+    },
+    {
+      "id": "beanbag.yellow",
+      "kind": "quad",
+      "points": [
+        [
+          -0.95205,
+          -1.5204,
+          0.08
+        ],
+        [
+          -0.27403,
+          -1.14451,
+          0.08
+        ],
+        [
+          -0.27403,
+          -1.14451,
+          0.35
+        ],
+        [
+          -0.95205,
+          -1.5204,
+          0.35
+        ]
+      ],
+      "views": [
+        "ref_overview_nw",
+        "ref_south_desk"
+      ],
+      "method": "Both views show a curved peanut-like silhouette and the overhead view shows its waist. Existing local bounds retained by request. Silhouette-only inputs do not supply a new two-view 3D bounds difference.",
+      "status": "shape_only",
+      "two_view_difference_m": null,
+      "local_bounds_m": [
+        -0.92,
+        -0.25,
+        -1.54,
+        -1.15,
+        0.08,
+        0.35
+      ]
+    },
+    {
+      "id": "beanbag.red",
+      "kind": "quad",
+      "points": [
+        [
+          0.39039,
+          0.49193,
+          0.0
+        ],
+        [
+          1.14279,
+          1.0763,
+          0.0
+        ],
+        [
+          1.14279,
+          1.0763,
+          0.38
+        ],
+        [
+          0.39039,
+          0.49193,
+          0.38
+        ]
+      ],
+      "views": [
+        "ref_north_door",
+        "ref_north_stairs",
+        "meas_floor_wide"
+      ],
+      "method": "Eye-level views crop the red bag. The overhead view shows a rounded outline. Existing local bounds retained by request. Silhouette-only inputs do not supply a new two-view 3D bounds difference.",
+      "status": "shape_only",
+      "two_view_difference_m": null,
+      "local_bounds_m": [
+        0.38,
+        1.12,
+        0.5,
+        1.1,
+        0,
+        0.38
+      ]
+    },
+    {
+      "id": "floor.letter_puzzle",
+      "kind": "quad",
+      "points": [
+        [
+          -1.15533,
+          0.26486,
+          0.0
+        ],
+        [
+          -0.93598,
+          0.3073,
+          0.0
+        ],
+        [
+          -0.86026,
+          0.02054,
+          0.0
+        ],
+        [
+          -1.08427,
+          -0.03721,
+          0.0
+        ]
+      ],
+      "views": [
+        "meas_floor_wide",
+        "meas_mats"
+      ],
+      "method": "Original-pixel corner pairs intersect z=0. Average the two plan quadrilaterals. Per TASKS M2, test the center difference instead of generic color-edge hits. Model rests on rug. Height is an approximate visual thickness.",
+      "status": "two_view_footprint",
+      "observations": {
+        "meas_floor_wide": {
+          "pixels_uv": [
+            [
+              181,
+              349
+            ],
+            [
+              228,
+              341
+            ],
+            [
+              244,
+              402
+            ],
+            [
+              195,
+              415
+            ]
+          ],
+          "points": [
+            [
+              -1.15501,
+              0.27121,
+              0.0
+            ],
+            [
+              -0.93573,
+              0.30854,
+              0.0
+            ],
+            [
+              -0.86108,
+              0.02394,
+              0.0
+            ],
+            [
+              -1.08969,
+              -0.03671,
+              0.0
+            ]
+          ]
+        },
+        "meas_mats": {
+          "pixels_uv": [
+            [
+              134,
+              434
+            ],
+            [
+              194,
+              421
+            ],
+            [
+              215,
+              500
+            ],
+            [
+              155,
+              515
+            ]
+          ],
+          "points": [
+            [
+              -1.15566,
+              0.25851,
+              0.0
+            ],
+            [
+              -0.93623,
+              0.30606,
+              0.0
+            ],
+            [
+              -0.85943,
+              0.01714,
+              0.0
+            ],
+            [
+              -1.07886,
+              -0.03771,
+              0.0
+            ]
+          ]
+        }
+      },
+      "center_delta_m": 0.00641,
+      "corner_delta_m": [
+        0.01271,
+        0.00253,
+        0.007,
+        0.01088
+      ],
+      "assumed_thickness_m": 0.0145
+    },
+    {
+      "id": "floor.block_box",
+      "kind": "quad",
+      "points": [
+        [
+          -0.69034,
+          0.61719,
+          0.0
+        ],
+        [
+          -0.56285,
+          0.753,
+          0.0
+        ],
+        [
+          -0.46033,
+          0.65363,
+          0.0
+        ],
+        [
+          -0.59513,
+          0.52015,
+          0.0
+        ]
+      ],
+      "views": [
+        "meas_floor_wide",
+        "meas_mats"
+      ],
+      "method": "Original-pixel corner pairs intersect z=0. Average the two plan quadrilaterals. Per TASKS M2, test the center difference instead of generic color-edge hits. Model rests on rug. Height is an approximate visual thickness.",
+      "status": "two_view_footprint",
+      "observations": {
+        "meas_floor_wide": {
+          "pixels_uv": [
+            [
+              280,
+              274
+            ],
+            [
+              308,
+              244
+            ],
+            [
+              330,
+              267
+            ],
+            [
+              302,
+              296
+            ]
+          ],
+          "points": [
+            [
+              -0.69313,
+              0.62112,
+              0.0
+            ],
+            [
+              -0.5625,
+              0.76108,
+              0.0
+            ],
+            [
+              -0.45986,
+              0.65378,
+              0.0
+            ],
+            [
+              -0.59049,
+              0.51848,
+              0.0
+            ]
+          ]
+        },
+        "meas_mats": {
+          "pixels_uv": [
+            [
+              262,
+              337
+            ],
+            [
+              296,
+              301
+            ],
+            [
+              324,
+              326
+            ],
+            [
+              286,
+              362
+            ]
+          ],
+          "points": [
+            [
+              -0.68754,
+              0.61326,
+              0.0
+            ],
+            [
+              -0.5632,
+              0.74491,
+              0.0
+            ],
+            [
+              -0.4608,
+              0.65349,
+              0.0
+            ],
+            [
+              -0.59977,
+              0.52183,
+              0.0
+            ]
+          ]
+        }
+      },
+      "center_delta_m": 0.00541,
+      "corner_delta_m": [
+        0.00965,
+        0.01619,
+        0.00099,
+        0.00987
+      ],
+      "assumed_thickness_m": 0.0555
+    },
+    {
+      "id": "hall.opening_jambs",
+      "kind": "polyline",
+      "points": [
+        [
+          1.72114,
+          0.51407,
+          0.0
+        ],
+        [
+          1.72114,
+          0.51407,
+          2.28
+        ],
+        [
+          1.73978,
+          1.40387,
+          2.28
+        ],
+        [
+          1.73978,
+          1.40387,
+          0.0
+        ]
+      ],
+      "views": [
+        "ref_north_door",
+        "ref_overview_nw"
+      ],
+      "method": "North inner break is read near the transom and behind the curtain. The south jamb is covered by the curtain and the transom is cropped in overview NW. Retained the supplied south opening y.",
+      "status": "unverified",
+      "two_view_difference_m": null,
+      "observations": {
+        "ref_north_door": {
+          "pixels_uv": [
+            [
+              693,
+              137
+            ],
+            [
+              691,
+              218
+            ],
+            [
+              870,
+              23
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              1.36977,
+              2.26143
+            ],
+            [
+              1.71,
+              1.36522,
+              2.027
+            ],
+            [
+              1.71,
+              0.63821,
+              2.28755
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              1.46385,
+              2.2787
+            ],
+            [
+              1.71,
+              1.45898,
+              2.03811
+            ],
+            [
+              1.71,
+              0.6923,
+              2.29592
+            ]
+          ]
+        },
+        "ref_overview_nw": {
+          "pixels_uv": [
+            [
+              30,
+              138
+            ],
+            [
+              15,
+              410
+            ]
+          ],
+          "world_x_1_71_m": [
+            [
+              1.71,
+              0.45776,
+              2.44865
+            ],
+            [
+              1.71,
+              0.59822,
+              1.40517
+            ]
+          ],
+          "room_local_x_1_71_m": [
+            [
+              1.71,
+              0.49169,
+              2.45142
+            ],
+            [
+              1.71,
+              0.63221,
+              1.40424
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "overlay_evidence_dir": "%TEMP%/opencode/batch2_evidence",
+  "overlay_legend": "Cyan circles mark original pixel picks. Green line projects built_world_points when present and otherwise projects points."
+}

@@ -20,3 +20,7 @@
 {"wave": 2, "stage": "part", "metric": "coverage_2px_pct", "part": "stairs", "value": 31.9, "ts": "2026-12-04T12:24:16", "note": "same"}
 {"wave": 2, "stage": "part", "metric": "model_to_ref_median_px", "part": "shell", "value": 8.11, "ts": "2026-12-04T12:24:17", "note": "skirting+cornice added; shell-only render confound (furniture hides trim in ref)"}
 {"wave": 2, "stage": "part", "metric": "coverage_2px_pct", "part": "shell", "value": 20.0, "ts": "2026-12-04T12:24:17", "note": "same"}
+{"wave": 3, "stage": "part", "metric": "model_to_ref_median_px", "part": "east_wall", "value": 3.0, "ts": "2026-12-04T13:58:16", "note": "storage/hall door endpoints re-measured, 2-view cross-check"}
+{"wave": 3, "stage": "part", "metric": "coverage_2px_pct", "part": "east_wall", "value": 44.7, "ts": "2026-12-04T13:58:16", "note": "same"}
+{"wave": 3, "stage": "part", "metric": "model_to_ref_median_px", "part": "floor_items", "value": 5.34, "ts": "2026-12-04T13:58:16", "note": "cone pendants + rounded beanbags + rug toys"}
+{"wave": 3, "stage": "part", "metric": "coverage_2px_pct", "part": "floor_items", "value": 28.7, "ts": "2026-12-04T13:58:16", "note": "same"}

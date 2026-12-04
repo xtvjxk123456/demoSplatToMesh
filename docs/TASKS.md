@@ -501,6 +501,34 @@ Carveout 用不了（只支持 Ubuntu 原生 + 4090/5090），改用等价管线
 - 西墙走廊洞口两侧的踢脚线终点、以及踢脚线是否该穿过南门洞两侧的 0.4cm 窄条，没逐段核。
 - 天花线脚与南半边跌级吊顶（z=2.45、前缘 y=-0.76）在东西墙段可能相叠（同 collection，audit 不报）。
 
+### M5 第 2 批（codex，2026-12-04）：east_wall 端点重测 + floor_items 内容
+
+派活范围：`east_wall.py` / `floor_items.py` / `seams.py` 的 `EAST_*` / `shell.py` 的东墙开洞块 + 相邻踢脚线。
+
+**codex 交付的测量**（`work/spec_batch2.json`，主会话复跑 `measure_audit` 7 PASS / 1 unverified / 0 FAIL）：
+- 储物间门：局部洞 `y[-1.69,-0.97]`、洞顶 `2.045`、门扇顶 `1.91`、北柱 45mm；
+  洞顶两机位差 **59–62mm**（明显偏大，采用与 `ref_overview_nw` 一致的一侧）。
+- 门厅门：局部洞 `y[0.55,1.44]`、洞顶 `2.28`、帘顶 `2.04`；北贴脸两机位差 34–58mm（按帘遮挡那一侧沿用旧值）。
+- 吊灯：五只圆锥，口径 113–123mm，中心射线差 4–21mm。
+- 地毯上木质拼板/积木盒：俯视两机位中心差 6.4mm / 5.4mm。
+
+**机检结果**：
+
+| 检查 | 结果 |
+|---|---|
+| `bvh_audit`（整场景） | 119 meshes / **0 findings**（中途出现过 `East_DoorArchitrave × Shell_Wall_East` 19 对面，已修） |
+| `part` east_wall | 6.00/22.5 → **3.00/44.7 → PASS** |
+| `part` floor_items | 6.06/29.8 → **5.34/28.7**（中位已过 5px，覆盖率差 1.3pp → 仍 FAIL） |
+| `measure_audit` | 0 FAIL |
+| `structure_check` East_* / Floor_* | 26.7% / 21.1% 与 62.4% / 28.0%（Floor 与改前一致） |
+
+**注意**：`ref_east_window` 的仓门洞顶两机位差 6cm、挂画两机位角点差 0.46–0.67m——
+说明那个位置在 splat 里本身就不稳（相机到墙角 + 遮挡），这两处数值别当 1cm 级真值。
+
+**codex-as-mcp 状态**：第 2 批首次调用正常返回；返工那一轮 `spawn_agent` **挂起/中断**
+（`Tool execution interrupted`，约 10 分钟无输出）。它中断前的文件改动已落盘、机检已通过；
+返工未完成的 `floor_items` 覆盖率只能主会话接手或下次重派。
+
 ## E. 工程与文档
 
 - [ ] **E10** `assemble_scene.py`：`parts_dir` 缺失应报「配置错误」，不是「模块失败」

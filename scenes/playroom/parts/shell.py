@@ -154,13 +154,13 @@ def build(root, cfg):
     t, z = SKIRT_T, SKIRT_TOP
     south_door_x0 = min(x for x, _ in DOOR_PROFILE)
     south_door_x1 = max(x for x, _ in DOOR_PROFILE)
-    east_casing = 0.06  # East_DoorArchitrave side casing in east_wall.py.
-    storage_casing_end = storage_y1 + 0.045  # North edge of East_StorageDoorArchitrave.
+    east_casing_south, east_casing_north = seams.EAST_DOOR_CASING_Y
+    storage_casing_end = seams.EAST_STORAGE_CASING_Y
     _mesh_box("Shell_Skirting", [
         ((X0, Y1 - t, Z0), (X1, Y1, z)),
         ((X0, WY1, Z0), (X0 + t, Y1 - t, z)),
-        ((X1 - t, storage_casing_end, Z0), (X1, ey0 - east_casing, z)),
-        ((X1 - t, ey1 + east_casing, Z0), (X1, Y1 - t, z)),
+        ((X1 - t, storage_casing_end, Z0), (X1, east_casing_south, z)),
+        ((X1 - t, east_casing_north, Z0), (X1, Y1 - t, z)),
         ((RX1, Y0, Z0), (south_door_x0, Y0 + t, z)),
         ((south_door_x1, Y0, Z0), (X1, Y0 + t, z)),
     ], mat_trim, col, zone)
