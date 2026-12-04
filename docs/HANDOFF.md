@@ -8,9 +8,9 @@
 
 ## 0. 一句话现状
 
-`scenes/playroom` 已经**建出了一个完整的房间**：7 个 part 模块、113 个物体、
+`scenes/playroom` 已经**建出了一个完整的房间**：7 个 part 模块、117 个物体、
 `bvh_audit` 0 相交，闸门 `alignment / inventory / partition / assemble / audit / converge` 全过，
-**`part` 未过**（3/7 通过：north_wall、south_wall、west_wall，见 §3）。
+**`part` 未过**（4/7 通过：north_wall、south_wall、west_wall、stairs，见 §3）。
 
 2026-12-04 补上了东墙南端的储物间平板门 + 门上挂画（代码由 codex MCP 实现），
 修好南门（世界系/本地系混用 + 参考图不存在的门套，15.03px → 1.50px），
@@ -42,7 +42,7 @@ python tools\bootstrap_env.py --check-only
   --unit-scale 0.3384 --floor-units -3.981096 `
   "--up-vector=-0.009154,-0.915860,-0.401393"
 
-# 5) 装配 + 审计，确认和交接时一致（应为 7 modules / 113 objects / 0 overlaps）
+# 5) 装配 + 审计，确认和交接时一致（应为 7 modules / 117 objects / 0 overlaps）
 & "<blender.exe>" -b --python template\assemble_scene.py -- --config scenes\playroom\scene_config.json --out scenes\playroom\scene.blend --report scenes\playroom\work\assemble_report.json --skip-pack
 & "<blender.exe>" -b scenes\playroom\scene.blend --python template\bvh_audit.py -- --json scenes\playroom\reviews\audit_geometry.json --shrink 0.002
 ```
@@ -78,15 +78,15 @@ python tools\bootstrap_env.py --check-only
 [FAIL] part
    - part_east_wall.json  中位误差  6.00px > 5.00px，2px 覆盖 22.5% < 30.0%
    - part_floor_items.json 中位误差 6.06px > 5.00px，2px 覆盖 29.8% < 30.0%
-   - part_shell.json      中位误差  5.42px > 5.00px，2px 覆盖 23.2% < 30.0%
-   - part_stairs.json     2px 覆盖 29.3% < 30.0%
+   - part_shell.json      中位误差  8.11px > 5.00px，2px 覆盖 20.0% < 30.0%（口径问题，见 TASKS §M4）
 [PASS] assemble
 [PASS] audit
 [PASS] converge
 ```
 
-- 过 `part` 的三个：`north_wall` **1.71px / 58.8%**、`south_wall` **1.50px / 69.0%**、
-  `west_wall` **4.30px / 33.1%**（2026-12-04 婴儿车按实测 0.59×0.81×0.94 重建后从 5.26/29.3 升上来）。
+- 过 `part` 的四个：`north_wall` **1.71px / 58.8%**、`south_wall` **1.50px / 69.0%**、
+  `west_wall` **4.30px / 33.1%**（婴儿车按实测 0.59×0.81×0.94 重建）、
+  `stairs` **3.80px / 31.9%**（codex：楼梯改白漆 + 木踏板 + 房间侧护墙板）。
 - `south_wall` 从 15.03px 降到 1.50px 的原因（2026-12-04）：
   1. 门扇整体偏 −0.036m —— 之前把**世界系**读数直接写进 part 的**本地系**，忽略了
      `SCENE_ROOT` 的 `room_yaw_deg=-1.2°`（差 `sin(1.2°)×1.69=0.0354m ≈ 12px`）。
@@ -112,7 +112,7 @@ python tools\bootstrap_env.py --check-only
 - **2026-12-04 之前的 part 指标全部作废**：`renders/ref` 里的 8 张图与当前 `poses.json` 不是同一批，
   旧数值（shell 5.83 / south 8.25 / stairs 4.06 / west 5.46 / floor 28.93）不可比。
 
-产物规模：`assemble_report` **113 objects**，`audit_geometry` 70 meshes / **0 findings**，
+产物规模：`assemble_report` **117 objects**，`audit_geometry` 70 meshes / **0 findings**，
 `inventory.json` 26 条（shell 6 / room 6 / south 5 / north 4 / west 2 / east 2 / east_wall 1）。
 参考机位 8 个：`ref_north_stairs`、`ref_north_door`、`ref_south_desk`、`ref_south_shelves`、
 `ref_west_corner`、`ref_east_window`、`ref_overview_se`、`ref_overview_nw`。

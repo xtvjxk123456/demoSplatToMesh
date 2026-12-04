@@ -471,6 +471,36 @@ Carveout 用不了（只支持 Ubuntu 原生 + 4090/5090），改用等价管线
 3. 改动文件清单 + 一条自检命令的输出；
 4. 没把握的项标 `unverified` 并写明原因，不许猜。
 
+### M4 第 1 批（codex，2026-12-04）：踢脚线 + 天花线脚 + 楼梯白漆
+
+派活范围：`parts/shell.py`、`parts/stairs.py`（+ `work/spec_trim.json`），主会话只跑机检。
+
+**codex 交付的测量**（`work/spec_trim.json`，两机位交叉）：
+- 踢脚线 `z_top≈0.19~0.20m`（`ref_south_desk` / `ref_overview_nw` 读数 0.194/0.200，差 5.3mm），厚 `0.015m`。
+- 天花线脚下沿 `z=2.625m`（`ref_north_stairs` / `ref_overview_se` 差 1mm），凸出 `0.132~0.138m`。
+- 两者的**厚度**都是双视图棱边间距估的，不是独立验证；地面交线没测。
+
+**机检结果**：
+
+| 检查 | 结果 |
+|---|---|
+| `measure_audit`（codex 自检） | 0 FAIL |
+| `measure_audit`（主会话复核建成几何） | 南墙踢脚线 PASS（hit 81/90%）、西墙 PASS（61%）、北墙线脚 PASS（68/62%）；北墙踢脚线 / 西墙线脚 `unverified`（被家具挡/不在画面）——**没有 FAIL** |
+| `assemble` | 7 modules / 117 objects / failed=[] |
+| `bvh_audit` | 117 meshes / 0 findings（注意：shell 内部相交不计，线与吊顶面可能叠） |
+| `structure_check` 楼梯 | `ref_exp` 5.7% → **62.4%**，`bnd_ok` 36.6% → 60.2% |
+| `part` stairs | 4.06/29.3 → **3.80/31.9 → PASS** |
+| `part` shell | 5.42/23.2 → **8.11/20.0（变差，见下）** |
+
+**`shell` 变差是口径问题，不是几何错**：`shell` 评审只渲 shell 本身（不带家具），
+北墙踢脚线在参考图里被书架挡住、在 shell-only 渲染里却暴露出来，于是多出一整条参考图没有的边。
+`ref_north_stairs` 5.83 → 9.22 就是这条。要看真实效果得看整场景渲染（`structure_check`/`structure_after_fix.json`）。
+
+**遗留**：
+- 线脚 13cm 凸出量只由「棱边到棱边」估，没独立验证；若是 45° 线脚，凸出应≈高度（0.089），偏差可能 4cm。
+- 西墙走廊洞口两侧的踢脚线终点、以及踢脚线是否该穿过南门洞两侧的 0.4cm 窄条，没逐段核。
+- 天花线脚与南半边跌级吊顶（z=2.45、前缘 y=-0.76）在东西墙段可能相叠（同 collection，audit 不报）。
+
 ## E. 工程与文档
 
 - [ ] **E10** `assemble_scene.py`：`parts_dir` 缺失应报「配置错误」，不是「模块失败」

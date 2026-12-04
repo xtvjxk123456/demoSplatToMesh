@@ -1,0 +1,62 @@
+{
+  "lens": "measure_audit",
+  "spec": "C:\\code\\splat_to_model\\scenes\\playroom\\work\\spec_trim.json",
+  "min_hit_pct": 60.0,
+  "tol_px": 4.0,
+  "items": [
+    {
+      "id": "skirt.top.south",
+      "kind": "polyline",
+      "inside_room": true,
+      "views": {
+        "ref_south_desk": {
+          "edge_hit_pct": 100.0,
+          "median_px_to_edge": 0.0,
+          "p90_px_to_edge": 1.41,
+          "grad_median": 0.157,
+          "in_frame_pct": 100.0,
+          "samples": 126
+        },
+        "ref_overview_nw": {
+          "edge_hit_pct": 100.0,
+          "median_px_to_edge": 0.0,
+          "p90_px_to_edge": 0.0,
+          "grad_median": 0.216,
+          "in_frame_pct": 100.0,
+          "samples": 48
+        }
+      },
+      "worst_median_px": 0.0,
+      "worst_edge_hit_pct": 100.0,
+      "verdict": "PASS"
+    },
+    {
+      "id": "cornice.bottom.north",
+      "kind": "polyline",
+      "inside_room": true,
+      "views": {
+        "ref_north_stairs": {
+          "edge_hit_pct": 25.9,
+          "median_px_to_edge": 5.1,
+          "p90_px_to_edge": 12.61,
+          "grad_median": 0.058,
+          "in_frame_pct": 100.0,
+          "samples": 54
+        },
+        "ref_overview_se": {
+          "edge_hit_pct": 0.0,
+          "median_px_to_edge": 9.9,
+          "p90_px_to_edge": 14.37,
+          "grad_median": 0.052,
+          "in_frame_pct": 100.0,
+          "samples": 59
+        }
+      },
+      "worst_median_px": 9.9,
+      "worst_edge_hit_pct": 0.0,
+      "verdict": "unverified",
+      "reason": "参考图在该处没有可检测边（白贴白）；按声明允许，主会话另判"
+    }
+  ],
+  "failed": 0
+}

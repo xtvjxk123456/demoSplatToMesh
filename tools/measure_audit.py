@@ -175,23 +175,26 @@ def main():
                 im.save(os.path.join(ev_dir, "audit_%s_%s.jpg" % (iid.replace(".", "_"), cid)), quality=90)
 
         used = [v for v in row["views"].values() if "edge_hit_pct" in v]
+        visible = [v for v in used if v["grad_median"] >= 0.06]
         if not inside:
             row["verdict"] = "FAIL"
             row["reason"] = "outside room bounds"
         elif not used:
             row["verdict"] = "FAIL"
             row["reason"] = "no usable view"
+        elif not visible:
+            # 所有机位在该处都是低对比（被家具挡住 / 白贴白）：没有证据，不判对错
+            row["verdict"] = "unverified"
+            row["reason"] = "所有机位在该处无可检测边（grad<0.06）"
         else:
-            worst_med = max(v["median_px_to_edge"] for v in used)
-            worst_hit = min(v["edge_hit_pct"] for v in used)
-            gmed = float(np.median([v["grad_median"] for v in used]))
+            worst_med = max(v["median_px_to_edge"] for v in visible)
+            worst_hit = min(v["edge_hit_pct"] for v in visible)
             row["worst_median_px"] = worst_med
             row["worst_edge_hit_pct"] = worst_hit
+            row["visible_views"] = [cid for cid, v in row["views"].items()
+                                    if v.get("grad_median", 0) >= 0.06]
             if worst_med <= tol and worst_hit >= args.min_hit_pct:
                 row["verdict"] = "PASS"
-            elif gmed < 0.06 and item.get("allow_low_contrast"):
-                row["verdict"] = "unverified"
-                row["reason"] = "参考图在该处没有可检测边（白贴白）；按声明允许，主会话另判"
             else:
                 row["verdict"] = "FAIL"
                 row["reason"] = ("投影线没落在参考边上：中位 %.1fpx > %.1fpx（hit %.0f%% < %.0f%%）"

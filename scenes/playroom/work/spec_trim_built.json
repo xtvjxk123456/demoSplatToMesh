@@ -1,0 +1,189 @@
+{
+  "items": [
+    {
+      "id": "skirt.north.asbuilt",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          -2.177,
+          1.72,
+          0.188
+        ],
+        [
+          1.71,
+          1.72,
+          0.188
+        ]
+      ],
+      "views": [
+        "ref_north_stairs",
+        "ref_overview_se"
+      ]
+    },
+    {
+      "id": "skirt.west.asbuilt",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          -2.177,
+          -1.175,
+          0.188
+        ],
+        [
+          -2.177,
+          1.72,
+          0.188
+        ]
+      ],
+      "views": [
+        "ref_west_corner"
+      ]
+    },
+    {
+      "id": "skirt.south.asbuilt",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          0.41,
+          -1.69,
+          0.188
+        ],
+        [
+          1.71,
+          -1.69,
+          0.188
+        ]
+      ],
+      "views": [
+        "ref_south_desk",
+        "ref_overview_nw"
+      ]
+    },
+    {
+      "id": "skirt.north.asmeasured",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          -2.177,
+          1.72,
+          0.197
+        ],
+        [
+          1.71,
+          1.72,
+          0.197
+        ]
+      ],
+      "views": [
+        "ref_north_stairs",
+        "ref_overview_se"
+      ]
+    },
+    {
+      "id": "skirt.west.asmeasured",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          -2.177,
+          -1.175,
+          0.197
+        ],
+        [
+          -2.177,
+          1.72,
+          0.197
+        ]
+      ],
+      "views": [
+        "ref_west_corner"
+      ]
+    },
+    {
+      "id": "skirt.south.asmeasured",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          0.41,
+          -1.69,
+          0.197
+        ],
+        [
+          1.71,
+          -1.69,
+          0.197
+        ]
+      ],
+      "views": [
+        "ref_south_desk",
+        "ref_overview_nw"
+      ]
+    },
+    {
+      "id": "cornice.north",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          -2.177,
+          1.72,
+          2.625
+        ],
+        [
+          1.71,
+          1.72,
+          2.625
+        ]
+      ],
+      "views": [
+        "ref_north_stairs",
+        "ref_overview_se"
+      ]
+    },
+    {
+      "id": "cornice.south",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          0.41,
+          -1.69,
+          2.625
+        ],
+        [
+          1.71,
+          -1.69,
+          2.625
+        ]
+      ],
+      "views": [
+        "ref_south_desk"
+      ]
+    },
+    {
+      "id": "cornice.west",
+      "kind": "polyline",
+      "tol_px": 4,
+      "points": [
+        [
+          -2.177,
+          -1.175,
+          2.625
+        ],
+        [
+          -2.177,
+          1.72,
+          2.625
+        ]
+      ],
+      "views": [
+        "ref_west_corner"
+      ]
+    }
+  ]
+}

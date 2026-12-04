@@ -27,10 +27,8 @@ RAIL_H = 0.92
 RAIL_MAX_Z = seams.CEILING_Z - 0.02   # 扶手/栏杆不得穿过天花（旧版顶到 3.12，穿顶 0.4m）
 POST = 0.026
 POSTS_PER_STEP = 2
-SKIRT_Y = (Y1 - 0.039, Y1 - 0.035)   # 白色裙板贴墙：厚 4mm、凸出墙面约 5mm
-# 2026-12-04：原来 (Y1-0.035, Y1) 凸出墙面 3.5cm，+X 端面在 ref_south_shelves 里形成一条
-# 整高硬边（模型 ~913 像素 vs 参考 ~51 像素弱边），把 stairs 的中位误差抬到 14.14px。
-# 收成贴墙薄板后深度边消失，只剩白漆对暖墙的低对比色边，与参考图一致。
+SKIRT_T = 0.004  # Existing facing stock, inset at the room-side Y1 plane.
+TREAD_CAP = 0.010  # Design thickness within the requested 12 mm, ref_south_desk wood/paint split.
 
 
 def _mesh_from(name, verts, faces, mat, col, parent):
@@ -77,13 +75,17 @@ def _sloped_bar(name, a, b, width, thick, mat, col, parent):
     return ob
 
 
-def _skirt(name, mat, col, parent):
-    """楼梯侧板：三角形竖板，把阶梯包成参考图里的白色平板侧面。"""
-    ya, yb = SKIRT_Y
-    verts = [(X0, ya, 0.0), (X1, ya, 0.0), (X1, ya, TOP_Z),
-             (X0, yb, 0.0), (X1, yb, 0.0), (X1, yb, TOP_Z)]
-    faces = [(0, 1, 2), (5, 4, 3),
-             (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)]
+def _facing(name, profiles, mat, col, parent):
+    """Extrude room-side x-z profiles into the reserved facing thickness."""
+    verts, faces = [], []
+    for profile in profiles:
+        start = len(verts)
+        n = len(profile)
+        verts += [(x, y, z) for y in (Y1 - SKIRT_T, Y1) for x, z in profile]
+        faces += [tuple(range(start, start + n)), tuple(reversed(range(start + n, start + 2*n)))]
+        for i in range(n):
+            j = (i + 1) % n
+            faces.append((start + j, start + i, start + i + n, start + j + n))
     return _mesh_from(name, verts, faces, mat, col, parent)
 
 
@@ -94,18 +96,31 @@ def build(root, cfg):
     mat_tread = materials.get("wood.stair_tread")
     mat_rail = materials.get("wood.baluster")
     mat_hand = materials.get("wood.handrail")
-    mat_skirt = materials.get("paint.joinery_satin")
+    mat_step = materials.get("paint.joinery_satin")
+    mat_skirt = materials.get("paint.joinery_eggshell")
 
-    # 1) 实体踏步：每级从地面到该级台面的实心块（朝 +X 升）
-    steps = []
+    # Reserve room for the wood and the facing inside the original step envelope.
+    steps, caps, upper_faces = [], [], []
+    skirt_start = X0 + TREAD * TREAD_CAP / RISER_H
     for i in range(N):
         x_lo = X0 + i * TREAD
         x_hi = x_lo + TREAD
-        steps.append(((x_lo, Y0, seams.FLOOR_Z), (x_hi, Y1, (i + 1) * RISER_H)))
-    _boxes("Stairs_Flight", steps, mat_tread, col, zone)
+        top = (i + 1) * RISER_H
+        paint_top = top - TREAD_CAP
+        steps.append(((x_lo, Y0, seams.FLOOR_Z), (x_hi, Y1 - SKIRT_T, paint_top)))
+        caps.append(((x_lo, Y0, paint_top), (x_hi, Y1, top)))
+        profile = [(x_lo, max(seams.FLOOR_Z, i * RISER_H - TREAD_CAP)),
+                   (x_lo, paint_top), (x_hi, paint_top)]
+        if i == 0:
+            profile.append((skirt_start, seams.FLOOR_Z))
+        upper_faces.append(profile)
+    _boxes("Stairs_Flight", steps, mat_step, col, zone)
+    _boxes("Stairs_TreadCaps", caps, mat_tread, col, zone)
 
-    # 2) 侧板：房间一侧的白色三角板
-    _skirt("Stairs_Skirt", mat_skirt, col, zone)
+    # Room-side wainscot below the diagonal with white step fascia above it.
+    _facing("Stairs_Skirt", [[(skirt_start, seams.FLOOR_Z), (X1, seams.FLOOR_Z),
+                             (X1, TOP_Z - TREAD_CAP)]], mat_skirt, col, zone)
+    _facing("Stairs_StepFascia", upper_faces, mat_step, col, zone)
 
     # 3) 栏杆柱（每级两根，从踏面到扶手），贴在侧板内侧
     by = Y1 - 0.075

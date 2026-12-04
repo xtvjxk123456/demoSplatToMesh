@@ -11,10 +11,12 @@
 """
 import bmesh
 import bpy
+from _geom import mesh_from
 
 import materials
 import scene_helpers
 import seams
+from south_wall import DOOR_PROFILE
 
 X0, X1 = seams.WEST_WALL_X, seams.EAST_WALL_X
 Y0, Y1 = seams.SOUTH_WALL_Y, seams.NORTH_WALL_Y
@@ -32,6 +34,11 @@ HY0, HY1 = seams.STAIR_HOLE_Y
 # 西墙门洞
 WY0, WY1 = seams.WEST_OPENING_Y
 WZ0, WZ1 = seams.WEST_OPENING_Z
+
+# work/spec_trim.json: south_desk + overview_nw, upper-edge rays and bead relief.
+SKIRT_TOP, SKIRT_T = 0.188, 0.015
+# work/spec_trim.json: north_stairs + overview_se, lower lip and z=2.714 ceiling rays.
+CORNICE_BOTTOM, CORNICE_T = 2.625, 0.132
 
 
 def _mesh_box(name, boxes, mat, col, parent):
@@ -81,6 +88,26 @@ def _west_wall_boxes():
     ]
 
 
+def _cornice(col, zone, mat):
+    """Sweep a splayed profile with mitered ends at the closed corners."""
+    t = CORNICE_T
+    runs = [
+        ((X0, Y1), (X1, Y1), (X0 + t, Y1 - t), (X1 - t, Y1 - t)),
+        ((X0, Y0), (X0, Y1), (X0 + t, Y0), (X0 + t, Y1 - t)),
+        ((X1, Y0), (X1, Y1), (X1 - t, Y0 + t), (X1 - t, Y1 - t)),
+        # HY0=Y0; start at HX1 to leave the ceiling opening clear.
+        ((HX1, Y0), (X1, Y0), (HX1, Y0 + t), (X1 - t, Y0 + t)),
+    ]
+    verts, faces = [], []
+    for a, b, front_a, front_b in runs:
+        i = len(verts)
+        verts += [(*a, CORNICE_BOTTOM), (*a, Z1), (*front_a, Z1),
+                  (*b, CORNICE_BOTTOM), (*b, Z1), (*front_b, Z1)]
+        faces += [tuple(i + n for n in f) for f in
+                  ((0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (2, 0, 3, 5))]
+    return mesh_from("Shell_Cornice", verts, faces, mat, col, zone)
+
+
 def build(root, cfg):
     col = scene_helpers.get_or_create_collection("shell")
     zone = scene_helpers.make_zone_root("shell", col, cfg, "shell", parent=root)
@@ -122,6 +149,22 @@ def build(root, cfg):
         ((X1, ey0, ez1), (X1 + T, ey1, Z1)),               # 门厅门洞上方过梁
         ((X1, ey1, Z0), (X1 + T, Y1, Z1)),                 # 门厅洞口以北
     ], mat_wall, col, zone)
+
+    mat_trim = materials.get("paint.joinery_eggshell")
+    t, z = SKIRT_T, SKIRT_TOP
+    south_door_x0 = min(x for x, _ in DOOR_PROFILE)
+    south_door_x1 = max(x for x, _ in DOOR_PROFILE)
+    east_casing = 0.06  # East_DoorArchitrave side casing in east_wall.py.
+    storage_casing_end = storage_y1 + 0.045  # North edge of East_StorageDoorArchitrave.
+    _mesh_box("Shell_Skirting", [
+        ((X0, Y1 - t, Z0), (X1, Y1, z)),
+        ((X0, WY1, Z0), (X0 + t, Y1 - t, z)),
+        ((X1 - t, storage_casing_end, Z0), (X1, ey0 - east_casing, z)),
+        ((X1 - t, ey1 + east_casing, Z0), (X1, Y1 - t, z)),
+        ((RX1, Y0, Z0), (south_door_x0, Y0 + t, z)),
+        ((south_door_x1, Y0, Z0), (X1, Y0 + t, z)),
+    ], mat_trim, col, zone)
+    _cornice(col, zone, mat_trim)
 
     # 楼梯间：后墙 + 东侧壁（洞口的另外两面）
     _mesh_box("Shell_StairBack", [((RX0, RY0, Z0), (RX1, RY0 + T, Z1))], mat_wall, col, zone)

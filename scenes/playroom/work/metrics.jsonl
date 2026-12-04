@@ -16,3 +16,7 @@
 {"wave": 1, "stage": "part", "metric": "coverage_2px_pct", "part": "floor_items", "value": 29.8, "ts": "2026-12-04T11:44:52", "note": "same"}
 {"wave": 1, "stage": "part", "metric": "model_to_ref_median_px", "part": "west_wall", "value": 4.3, "ts": "2026-12-04T11:44:52", "note": "stroller rebuilt from measured 0.59x0.80x0.94 box"}
 {"wave": 1, "stage": "part", "metric": "coverage_2px_pct", "part": "west_wall", "value": 33.1, "ts": "2026-12-04T11:44:52", "note": "same"}
+{"wave": 2, "stage": "part", "metric": "model_to_ref_median_px", "part": "stairs", "value": 3.8, "ts": "2026-12-04T12:24:16", "note": "white painted flight + tread caps + room-side skirt"}
+{"wave": 2, "stage": "part", "metric": "coverage_2px_pct", "part": "stairs", "value": 31.9, "ts": "2026-12-04T12:24:16", "note": "same"}
+{"wave": 2, "stage": "part", "metric": "model_to_ref_median_px", "part": "shell", "value": 8.11, "ts": "2026-12-04T12:24:17", "note": "skirting+cornice added; shell-only render confound (furniture hides trim in ref)"}
+{"wave": 2, "stage": "part", "metric": "coverage_2px_pct", "part": "shell", "value": 20.0, "ts": "2026-12-04T12:24:17", "note": "same"}
