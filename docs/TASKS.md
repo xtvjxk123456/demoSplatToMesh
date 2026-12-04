@@ -644,6 +644,22 @@ python tools/triangulate_landmarks.py --poses scenes/playroom/work/poses_positio
 用未参与拟合的 `ref_overview_se` 回投核对。柜体贴底、北端贴合北墙是装配约束。
 测量与成品坐标见 `work/wardrobe_landmarks.json`。
 
+### M13 P2-E 分区建模首轮
+
+七区均通过单区装配。西墙用 `stroller_a` / `stroller_b` 的同名接头重建斜推把杆。
+过去用整车外框和座椅转轴推断推把，无法约束推把自己的接头。近侧杆两端最大回投误差
+2.65px，远侧杆和握把仍是近似，现有座椅和车篷会遮住杆的中段。
+证据见 `work/stroller_handle_landmarks.json`。
+
+北墙在 `ref_overview_se` / `wardrobe_oblique` 核对四块中间层板，共五个开放格。
+同时拟合每块层板下缘的进深和高度，旧模型将四条前缘统一放在柜体前脸上。
+两机位取样段的平均回投误差从 5.79–10.63px 降到 0.27–0.55px。
+独立机位 `ref_north_stairs` 的四条前缘误差从 6.68–9.66px 降到 0.60–2.83px。
+证据见 `work/north_bookcase_courses.json`，书桌和柜体其他特征继续按逐件清单复核。
+
+西墙回归 5.00px / 32.9% → 4.00px / 38.5%，北墙 1.71px / 58.8% → 1.71px / 61.1%。
+合装 7 区、127 对象，审计 119 网格、0 项跨区碰撞，常规七项闸门通过。
+
 ## E. 工程与文档
 
 - [ ] **E10** `assemble_scene.py`：`parts_dir` 缺失应报「配置错误」，不是「模块失败」

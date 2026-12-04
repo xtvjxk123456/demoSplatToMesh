@@ -14,6 +14,8 @@
 """
 from math import cos, sin, tau
 
+from mathutils import Vector
+
 import scene_helpers
 from _geom import boxes, mesh_from
 
@@ -32,7 +34,10 @@ WARD_DOOR_SPLIT_Z = 0.867
 # 婴儿车（本地系，实测 0.59 x 0.81 x 0.94 m）
 STROLLER_X = (-2.073, -1.468)
 STROLLER_Y = (-0.808, 0.008)
-STROLLER_Z = (0.0, 1.00)
+
+# stroller_a / stroller_b 原图同名接头三角化，转换到房间本地系。
+STROLLER_HANDLE_SOCKET = (-1.589, -0.431, 0.468)
+STROLLER_HANDLE_JOINT = (-1.580, -0.702, 0.836)
 
 # 近侧轮毂来自两张补拍参考图的三角化；半径按轮毂离地高度。
 # 远侧轮沿原轮距近似放置，胎宽根据参考轮廓估计。
@@ -61,6 +66,42 @@ def _stroller_wheels(mat, col, zone):
                       tuple(range(start + 3 * sides, start + 4 * sides))))
     wheels = mesh_from("West_StrollerWheels", verts, faces, mat, col, zone)
     for face in wheels.data.polygons:
+        face.use_smooth = len(face.vertices) == 4
+
+
+def _stroller_handle(metal, rubber, col, zone):
+    socket = Vector(STROLLER_HANDLE_SOCKET)
+    joint = Vector(STROLLER_HANDLE_JOINT)
+    # 远侧杆间距和握把弯头按可见轮廓近似。
+    width = Vector((-0.39, -0.027, 0.0))
+    grip_end = joint + (joint - socket) * 0.36
+    segments = [
+        (socket, joint, 0.016),
+        (socket + width, joint + width, 0.016),
+        (joint, grip_end, 0.019),
+        (joint + width, grip_end + width, 0.019),
+        (grip_end, grip_end + width, 0.020),
+    ]
+    verts, faces = [], []
+    sides = 12
+    for start, end, radius in segments:
+        direction = (end - start).normalized()
+        cross = direction.orthogonal().normalized()
+        normal = direction.cross(cross)
+        offset = len(verts)
+        for center in (start, end):
+            verts.extend(center + radius * (cos(tau * i / sides) * cross + sin(tau * i / sides) * normal)
+                         for i in range(sides))
+        faces.extend((offset + i, offset + (i + 1) % sides,
+                      offset + sides + (i + 1) % sides, offset + sides + i)
+                     for i in range(sides))
+        faces.extend((tuple(range(offset, offset + sides)),
+                      tuple(range(offset + sides, offset + 2 * sides))))
+
+    handle = mesh_from("West_StrollerHandle", verts, faces, metal, col, zone)
+    handle.data.materials.append(rubber)
+    for face in handle.data.polygons:
+        face.material_index = int(face.index >= 2 * (sides + 2))
         face.use_smooth = len(face.vertices) == 4
 
 
@@ -101,7 +142,6 @@ def build(root, cfg):
     # 朝向按 ref_west_corner：推把在南端（-y），篷在北端，车身朝房间。
     x0, x1 = STROLLER_X
     y0, y1 = STROLLER_Y
-    _, ztop = STROLLER_Z
 
     _stroller_wheels(mat_rubber, col, zone)
 
@@ -129,11 +169,6 @@ def build(root, cfg):
     ]
     boxes("West_StrollerCanopy", canopy, mat_canopy, col, zone)
 
-    handle = [
-        ((x0 + 0.08, y0 + 0.02, 0.55), (x0 + 0.12, y0 + 0.08, 0.94)),   # 左立柱
-        ((x1 - 0.12, y0 + 0.02, 0.55), (x1 - 0.08, y0 + 0.08, 0.94)),   # 右立柱
-        ((x0 + 0.06, y0 + 0.00, 0.92), (x1 - 0.06, y0 + 0.07, ztop)),   # 推把横杆
-    ]
-    boxes("West_StrollerHandle", handle, mat_rubber, col, zone)
+    _stroller_handle(mat_metal, mat_rubber, col, zone)
 
     return zone

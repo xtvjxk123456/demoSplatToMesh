@@ -1,0 +1,68 @@
+{
+  "camera_file": "work/poses_position_review.json",
+  "method": "Same native image landmarks, calibrated rays; Blender world positions are centers of the near strut end rings.",
+  "landmarks": {
+    "socket": {
+      "reference_uv": {
+        "stroller_a": [
+          651,
+          692
+        ],
+        "stroller_b": [
+          491,
+          671
+        ]
+      },
+      "world_m": [
+        -1.5973841481232232,
+        -0.3980298813332229,
+        0.4677916643590241
+      ],
+      "new_world_m": [
+        -1.5976777076721191,
+        -0.39762791991233826,
+        0.46800002455711365
+      ],
+      "model_delta_m": 0.0005395962979631673,
+      "ray_gap_m": 0.005943236610571289,
+      "ray_angle_deg": 59.47799551831272,
+      "model_error_px": {
+        "stroller_a": 2.6425854056925306,
+        "stroller_b": 1.9696846054282524
+      }
+    },
+    "joint": {
+      "reference_uv": {
+        "stroller_a": [
+          416,
+          414
+        ],
+        "stroller_b": [
+          334,
+          382
+        ]
+      },
+      "world_m": [
+        -1.5939313511283753,
+        -0.6689896361887857,
+        0.8356025554172961
+      ],
+      "new_world_m": [
+        -1.5943551063537598,
+        -0.6687570810317993,
+        0.8360000848770142
+      ],
+      "model_delta_m": 0.0006258434815713668,
+      "ray_gap_m": 0.001060770779582167,
+      "ray_angle_deg": 61.628417717742984,
+      "model_error_px": {
+        "stroller_a": 0.23790429576031472,
+        "stroller_b": 0.7814876416506799
+      }
+    }
+  },
+  "evidence": [
+    "reviews/evidence/position/stroller_handle_stroller_a.jpg",
+    "reviews/evidence/position/stroller_handle_stroller_b.jpg"
+  ]
+}

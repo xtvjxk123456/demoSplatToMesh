@@ -3,9 +3,9 @@
   "coordinate_frame": "calibrated world XYZ, metres",
   "source": "scene.blend",
   "status_counts": {
-    "pending": 21,
+    "pending": 20,
+    "partial": 6,
     "checked": 4,
-    "partial": 5,
     "offset": 1,
     "unverified": 1
   },
@@ -287,7 +287,7 @@
       "model_aabb_world_m": [
         [
           -1.3787,
-          1.4474,
+          1.4473,
           0.0
         ],
         [
@@ -296,9 +296,13 @@
           2.45
         ]
       ],
-      "status": "pending",
-      "note": "??????",
-      "evidence": []
+      "status": "partial",
+      "note": "??????????????????????????????????????",
+      "evidence": [
+        "work/north_bookcase_courses.json",
+        "reviews/evidence/position/north_bookcase_ref_overview_se.jpg",
+        "reviews/evidence/position/north_bookcase_wardrobe_oblique.jpg"
+      ]
     },
     "desk": {
       "collection": "north_wall",
@@ -416,7 +420,7 @@
       "model_aabb_world_m": [
         [
           -2.0889,
-          -0.7758,
+          -0.8045,
           0.0
         ],
         [
@@ -426,11 +430,14 @@
         ]
       ],
       "status": "partial",
-      "note": "近侧前后轮毂按两机位三角化修正。整车包围盒受视角遮挡和掩膜漏推把影响，仍需分部件核对车篷与推把。远侧轮位置和胎宽为近似。",
+      "note": "?????????????????????????????????????????????????????????????",
       "evidence": [
         "work/stroller_landmarks.json",
         "reviews/evidence/position/stroller_wheels_stroller_a.jpg",
-        "reviews/evidence/position/stroller_wheels_stroller_b.jpg"
+        "reviews/evidence/position/stroller_wheels_stroller_b.jpg",
+        "work/stroller_handle_landmarks.json",
+        "reviews/evidence/position/stroller_handle_stroller_a.jpg",
+        "reviews/evidence/position/stroller_handle_stroller_b.jpg"
       ],
       "observations": {
         "stroller_a": {
@@ -462,7 +469,7 @@
           "model_minus_observed_bounds_cm": [
             [
               -1.88,
-              3.56,
+              0.69,
               -4.83
             ],
             [
@@ -503,7 +510,7 @@
           "model_minus_observed_bounds_cm": [
             [
               -9.25,
-              2.62,
+              -0.25,
               -5.26
             ],
             [

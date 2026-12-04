@@ -23,11 +23,11 @@ Y = seams.NORTH_WALL_Y
 BOOK_X = (-1.41, -0.37)    # 2026-12-03 梯度检测实测：左 -1.406 / 右 -0.367（旧右边界 -0.45 窄了 8.3cm）
 BOOK_Y = (1.48, 1.70)      # 2026-12-03: 前脸实测 y=1.48（旧 1.35 深了 13cm，导致投影位移和底部对不上）
 BOOK_Z = (0.00, 2.45)      # 2026-12-03: 柜体落在地板上（旧值 0.05 让整个书架悬空 5cm，底部透出墙裙）
-# 2026-12-03 反投影实测（栈面 y=1.35，地面读数 z=-0.01 校验通过）：
-#   下柜顶（门板上沿）z=0.87；上部隔板（板中心）1.21 / 1.52 / 1.84 / 2.15；顶板 2.44
-# 参考图里下半部是带两扇门和竖向把手的封闭柜体，不是开放隔板
+# 下柜顶取前次反投影。四块中间层板分出五个开放格。
 BOOK_CAB_Z = 0.87
-BOOK_SHELF_Z = (1.20, 1.51, 1.83, 2.14)
+# 层板前缘下沿的房间局部 (y, z)，拟合 ref_overview_se / wardrobe_oblique 同名边，
+# 取毫米精度。原图采样点与残差见 work/north_bookcase_courses.json。
+BOOK_SHELF_NOSES = ((1.443, 1.174), (1.447, 1.482), (1.439, 1.792), (1.454, 2.106))
 
 DESK_X = (-0.37, 0.82)     # 左端顶住书架右边缘（实测 -0.367）
 DESK_Y = (1.15, 1.70)
@@ -60,8 +60,8 @@ def build(root, cfg):
         ((x0, y0 + 0.02, z0), (x1, y1, 0.03)),               # 内凹底座（2cm，产生参考图里那道软阴影）
         ((x0, y0, 0.03), (x1, y1, BOOK_CAB_Z)),              # 下柜柜体
     ]
-    for zz in BOOK_SHELF_Z:
-        book.append(((x0 + 0.04, y0, zz), (x1 - 0.04, y1 - 0.02, zz + 0.025)))
+    for front_y, zz in BOOK_SHELF_NOSES:
+        book.append(((x0 + 0.04, front_y, zz), (x1 - 0.04, y1 - 0.02, zz + 0.025)))
     boxes("North_Bookcase", book, mat_joinery, col, zone)
 
     # 下柜两扇门（向室内凸 2cm，中间留门缝）+ 竖向把手
@@ -80,7 +80,7 @@ def build(root, cfg):
     rng = random.Random(7)
     palette = ["toy.red", "toy.blue", "toy.green", "toy.yellow", "toy.orange", "toy.purple", "toy.pink"]
     by_color = {}
-    for zz in BOOK_SHELF_Z:
+    for _, zz in BOOK_SHELF_NOSES:
         bx = x0 + 0.05
         while bx < x1 - 0.07:
             w = rng.uniform(0.02, 0.045)
