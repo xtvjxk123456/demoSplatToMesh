@@ -23,6 +23,7 @@ import json
 import os
 
 import numpy as np
+from PIL import Image
 from scipy import ndimage
 
 
@@ -59,6 +60,10 @@ def main():
     ap.add_argument("--sam", default="sam2_b.pt")
     ap.add_argument("--fastsam-weights", default="FastSAM-s.pt")
     ap.add_argument("--device", default="0")
+    ap.add_argument("--dump-points", default=None,
+                    help="把每个保留掩膜的世界点云存成 npy（<idx>_<label>.npy）+ index.json，供 fit_rects.py 拟合")
+    ap.add_argument("--dump-masks", default=None,
+                    help="把每个保留掩膜的像素掩膜存成 png（<idx>_<label>.png），供 z=0 足迹测量用")
     args = ap.parse_args()
 
     from ultralytics import FastSAM, SAM, YOLOWorld
@@ -104,6 +109,8 @@ def main():
         model = FastSAM(args.fastsam_weights)
 
     masks_meta = []          # 每个掩膜: dict(label, box, n, frame)
+    dump_index = []
+    dump_masks = []
     print("views: %d" % len(views))
 
     for fi, (img, dpath, Wm, fx, fy, cx, cy, W, H) in enumerate(views):
@@ -157,6 +164,23 @@ def main():
                                "view": os.path.basename(img),
                                "box": np.concatenate([mn, mx]),
                                "n": int(len(pw)), "frac": float(frac)})
+            if args.dump_points:
+                # 存原始世界点云：AABB 会把旋转的地毯量成外接方框，拟合必须用点
+                os.makedirs(args.dump_points, exist_ok=True)
+                slug = "".join(ch if ch.isalnum() else "_" for ch in label)
+                fn = "%03d_%s.npy" % (len(masks_meta) - 1, slug)
+                np.save(os.path.join(args.dump_points, fn), pw.astype(np.float32))
+                dump_index.append({"file": fn, "label": label, "view": os.path.basename(img),
+                                   "conf": float(conf), "n": int(len(pw))})
+            if args.dump_masks:
+                # 平放物体的可靠量法：掩膜像素 + 射线与 z=0 求交（深度有 ±7cm 噪声，
+                # 直接反投影会把 1.5m 的地毯沿视线方向拉成 2.8m，实测过）
+                os.makedirs(args.dump_masks, exist_ok=True)
+                slug = "".join(ch if ch.isalnum() else "_" for ch in label)
+                fn = "%03d_%s.png" % (len(masks_meta) - 1, slug)
+                Image.fromarray((mm * 255).astype(np.uint8)).save(os.path.join(args.dump_masks, fn))
+                dump_masks.append({"file": fn, "label": label, "view": os.path.basename(img),
+                                   "conf": float(conf)})
         if (fi + 1) % 10 == 0:
             print("  view %d/%d, masks kept %d" % (fi + 1, len(views), len(masks_meta)))
 
@@ -257,6 +281,14 @@ def main():
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump({"source": args.analyzer or args.poses, "frames": len(views), "objects": objs}, fh,
                   ensure_ascii=False, indent=2)
+    if args.dump_points:
+        with open(os.path.join(args.dump_points, "index.json"), "w", encoding="utf-8") as fh:
+            json.dump(dump_index, fh, ensure_ascii=False, indent=2)
+        print("points -> %s (%d masks)" % (args.dump_points, len(dump_index)))
+    if args.dump_masks:
+        with open(os.path.join(args.dump_masks, "index.json"), "w", encoding="utf-8") as fh:
+            json.dump(dump_masks, fh, ensure_ascii=False, indent=2)
+        print("masks -> %s (%d masks)" % (args.dump_masks, len(dump_masks)))
 
     print("\n%d 个物簇（support>=%d），前 15：" % (len(objs), args.min_support))
     for o in objs[:15]:
