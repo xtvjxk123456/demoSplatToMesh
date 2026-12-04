@@ -209,6 +209,15 @@
 `part` 的 `median` / `coverage_2px` 只能说明「比上一版好/坏」；
 **不能**用「3.00px」证明「这个书架对了」。单个物体错 10cm，中位数可能只动 0.3px。
 
+更具体地：**不要用单方向「模型边 → 最近参考边」的中位数当验收**。它有 3 个结构性缺陷
+（2026-12-04 实测）：
+1. 缺内容永远不扣分（参考→模型方向不进闸门：`south_wall` PASS 时参考边 4500、模型边 1149，
+   反方向中位 25–49px）。
+2. 「最近任意边」在纹理密集的图上很容易蒙对（spa 渲染一张图 1.8 万条边），白门对白墙也能拿 1.5px。
+3. 阈值是在同一批模型上校准的（循环论证）。
+→ 要判定「对不对」用**双向 + 逐物体 + 掩膜**的 `tools/structure_check.py`，
+或按物体的地标/分割对应关系；`part` 只留趋势。
+
 ### 9.5 常量必须带溯源
 
 每行常量注释写清：怎么测的、哪个平面、哪张图、是否人工判读。
@@ -235,3 +244,26 @@
    它的能力边界见 `docs/HANDOFF.md §7`：条纹/拼块物体上抓不到平移一个条纹宽度，别拿它当判据。
 4. **低对比 = 没有证据**，判 `unverified` 并写明原因，不要判「对」也不要判「错」。
 5. 允许把测量交给 codex；但它交回来的必须是「产物 + 两视图差 + 机检结果」，缺一退回。
+
+---
+
+## 10. 测量与评审工具链（速查，2026-12-04 落地）
+
+顺序（每一步的产物都能被下一步直接吃）：
+
+1. **深度**：`splat_render_gpu.py --depth`
+   - 8 个评审机位 → `$TEMP\opencode\depth_ref`（与 `renders/ref` 同批）
+   - 俯视测量机位 `work/poses_measure.json`（`meas_floor_wide` / `meas_mats`）→ `$TEMP\opencode\meas_ref`
+2. **分割**：
+   - `segment_objects.py --dump-points/--dump-masks`（YOLO-World + SAM2 → 3D 簇）；
+     **YOLO 在俯视图上是分布外样本**，别指望它。
+   - `point_segment.py`（SAM2 点/框提示；世界坐标投影成像素提示，不靠肉眼读像素）
+3. **拟合**：
+   - 平放物 `footprint_z0.py`：掩膜像素 + 射线∩`z=0` → 最小面积矩形；多机位按足迹重叠合并
+   - 立体物 `fit_object.py --box3d`：深度点云 → 最小面积矩形 + 3D 包围盒
+4. **机检**：`measure_audit.py --spec work/spec_*.json`（投影回参考图判落边/出界/低对比）
+5. **评审**：`render_obj_mask.py` + `structure_check.py`（双向、逐物体、出证据图）；
+   `review_part.py` + `gate_check.py`（回归闸门）
+
+口径提醒：俯视测量机位**不进** 8 个评审机位；`shell` 评审用整场景（`review_part.py` 内已处理）；
+`part` 只做回归（§9.4）。实测与标定见 `docs/TASKS.md` §K–§M，命令见 `docs/HANDOFF.md` §8。
