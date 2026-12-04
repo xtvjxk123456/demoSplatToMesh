@@ -119,14 +119,21 @@ def part_aabb(scene, part_id):
     并不存在（白门对奶白墙），会把指标抬到几十 px（实测 south_wall 40.79px）。带上 shell
     后 part 有真实背景，边缘才和参考图可比。
     为什么 AABB 只取自己的对象：带 shell 后整体 AABB 会把机位包进去，选机位就失真了。
+
+    为什么 shell 渲染**整场景**（2026-12-04 换口径）：shell 是墙/地/顶本身，它的踢脚线、
+    天花线脚在参考图里被家具挡着。只渲 shell 时这些线整条露出来，变成参考图里不存在的边
+    （实测加踢脚线后 ref_north_stairs 5.83 → 9.22px、shell 5.42 → 8.11）。参考图是完整房间，
+    所以 shell 的对照也必须带家具，遮挡关系才一致。其它 part 仍是 part+shell。
     """
-    only = part_id if part_id == "shell" else "%s,shell" % part_id
+    only = None if part_id == "shell" else "%s,shell" % part_id
     tmp = os.path.join(tempfile.gettempdir(), "s2m_review_%s.blend" % part_id)
     report = os.path.join(tempfile.gettempdir(), "s2m_review_%s.json" % part_id)
     cmd = [BLENDER, "-b", "--python", os.path.join(ROOT, "template", "assemble_scene.py"),
-           "--", "--config", CFG, "--only", only, "--out", tmp,
-           "--report", report, "--skip-pack"]
-    run(cmd, "assemble --only %s" % only)
+           "--", "--config", CFG]
+    if only:
+        cmd += ["--only", only]
+    cmd += ["--out", tmp, "--report", report, "--skip-pack"]
+    run(cmd, "assemble --only %s" % (only or "<all>"))
     dump = os.path.join(tempfile.gettempdir(), "s2m_aabb_%s.json" % part_id)
     run([BLENDER, "-b", tmp, "--python", os.path.join(ROOT, "tools", "dump_aabb.py"),
          "--", dump], "dump aabb")

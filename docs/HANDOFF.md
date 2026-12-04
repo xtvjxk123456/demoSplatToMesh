@@ -10,7 +10,7 @@
 
 `scenes/playroom` 已经**建出了一个完整的房间**：7 个 part 模块、119 个物体、
 `bvh_audit` 0 相交，闸门 `alignment / inventory / partition / assemble / audit / converge` 全过，
-**`part` 6/7 通过**（只剩 shell，且是 shell-only 渲染口径问题，见 §3 / TASKS §M4）。
+**八项闸门全绿**（shell 已按「整场景评审」新口径通过，见 TASKS §M7）。
 
 2026-12-04 补上了东墙南端的储物间平板门 + 门上挂画（代码由 codex MCP 实现），
 修好南门（世界系/本地系混用 + 参考图不存在的门套，15.03px → 1.50px），
@@ -75,8 +75,7 @@ python tools\bootstrap_env.py --check-only
 [PASS] alignment
 [PASS] inventory
 [PASS] partition
-[FAIL] part
-   - part_shell.json      中位误差  8.11px > 5.00px，2px 覆盖 20.0% < 30.0%（口径问题，见 TASKS §M4）
+[PASS] part
 [PASS] assemble
 [PASS] audit
 [PASS] converge
