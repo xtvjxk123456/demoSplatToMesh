@@ -24,3 +24,5 @@
 {"wave": 3, "stage": "part", "metric": "coverage_2px_pct", "part": "east_wall", "value": 44.7, "ts": "2026-12-04T13:58:16", "note": "same"}
 {"wave": 3, "stage": "part", "metric": "model_to_ref_median_px", "part": "floor_items", "value": 5.34, "ts": "2026-12-04T13:58:16", "note": "cone pendants + rounded beanbags + rug toys"}
 {"wave": 3, "stage": "part", "metric": "coverage_2px_pct", "part": "floor_items", "value": 28.7, "ts": "2026-12-04T13:58:16", "note": "same"}
+{"wave": 4, "stage": "part", "metric": "model_to_ref_median_px", "part": "floor_items", "value": 4.06, "ts": "2026-12-04T14:26:17", "note": "beanbags measured from mask+depth, part gate PASS"}
+{"wave": 4, "stage": "part", "metric": "coverage_2px_pct", "part": "floor_items", "value": 34.6, "ts": "2026-12-04T14:26:17", "note": "same"}

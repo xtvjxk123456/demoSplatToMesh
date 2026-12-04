@@ -3,8 +3,6 @@
 位置来自 2026-12-03 的分割/深度测量（与 work/detected_boxes.json 同源）：
   儿童桌   x[ 0.97, 1.52] y[-0.30, 0.15] 台面 z 0.50..0.54
   椅子     x[ 1.05, 1.35] y[-0.65,-0.35] / y[ 0.22, 0.52]
-  豆袋黄   x[-0.92,-0.25] y[-1.54,-1.15] z[0.08, 0.35]
-  豆袋红   x[ 0.38, 1.12] y[ 0.50, 1.23] z[0, 0.38]
 
 两块垫子改成**实测四边形**（2026-12-04，`tools/footprint_z0.py`，两个俯视机位
 `meas_floor_wide` / `meas_mats` 互相一致，见 `work/measure_mats.json`）：
@@ -15,7 +13,7 @@
 下面 QUAD 常量已经换成**部件本地系**（世界 → 本地 = Rz(+1.2°)，见 `room_yaw_deg`）。
 参考图里地毯是 10 条竖条纹（红/灰/黑/鲑/棕/橄榄/绿/橙/黄/灰），带金色包边。
 """
-from math import cos, sin, tau
+from math import cos, radians, sin, tau
 
 import scene_helpers
 from _geom import boxes, mesh_from
@@ -41,8 +39,56 @@ TAB = (0.97, 1.52, -0.30, 0.15)       # 儿童桌 x0,x1,y0,y1
 TAB_TOP = 0.50
 CHAIR_A = (1.05, 1.35, -0.65, -0.35)
 CHAIR_B = (1.05, 1.35, 0.22, 0.52)
-BAG_Y = (-0.92, -0.25, -1.54, -1.15, 0.08, 0.35)
-BAG_R = (0.38, 1.12, 0.50, 1.10, 0.00, 0.38)   # y 上限收到 1.10：分割框含桌面阴影，会和书桌腿相交
+# 黄袋横截面 (x, 中心 y, 中心 z, y 半径, z 半径)，世界系 m。
+# 黄袋：西角、南桌、西北总览与俯视的 SAM2 轮廓及深度拟合。
+# 红袋：东南/西北总览、北楼梯、北门与俯视的红色轮廓及深度拟合。
+# 逐机位数据见 work/spec_batch2.json 的 beanbag.*.silhouette。
+BAG_Y = (
+    (-0.9222, -1.2777, 0.2197, 0.0000, 0.0000),
+    (-0.9171, -1.2788, 0.2184, 0.0261, 0.0262),
+    (-0.9021, -1.2820, 0.2147, 0.0532, 0.0532),
+    (-0.8775, -1.2873, 0.2088, 0.0820, 0.0814),
+    (-0.8442, -1.2946, 0.2015, 0.1120, 0.1099),
+    (-0.8031, -1.3042, 0.1942, 0.1407, 0.1352),
+    (-0.7555, -1.3164, 0.1895, 0.1629, 0.1504),
+    (-0.7028, -1.3318, 0.1898, 0.1722, 0.1480),
+    (-0.6467, -1.3515, 0.1936, 0.1698, 0.1336),
+    (-0.5888, -1.3765, 0.1973, 0.1633, 0.1236),
+    (-0.5309, -1.4065, 0.1972, 0.1602, 0.1311),
+    (-0.4747, -1.4354, 0.1949, 0.1584, 0.1452),
+    (-0.4221, -1.4570, 0.1929, 0.1530, 0.1504),
+    (-0.3745, -1.4687, 0.1924, 0.1410, 0.1401),
+    (-0.3334, -1.4739, 0.1929, 0.1222, 0.1191),
+    (-0.3000, -1.4759, 0.1938, 0.0975, 0.0923),
+    (-0.2755, -1.4766, 0.1946, 0.0679, 0.0627),
+    (-0.2604, -1.4769, 0.1952, 0.0348, 0.0317),
+    (-0.2554, -1.4770, 0.1953, 0.0000, 0.0000),
+)
+BAG_R_ANGLE = -0.117809  # 俯视与多视角轮廓共同拟合的横截面朝向，单位 rad。
+# 红袋水平截面 (z, 中心 x, 中心 y, 长轴半径, 短轴半径)，世界系 m。
+BAG_R = (
+    (0.0140, 0.7500, 0.7947, 0.3337, 0.2715),
+    (0.0400, 0.7397, 0.8243, 0.3454, 0.3157),
+    (0.0541, 0.7379, 0.8367, 0.3510, 0.3342),
+    (0.0660, 0.7398, 0.8439, 0.3549, 0.3451),
+    (0.0921, 0.7488, 0.8523, 0.3599, 0.3552),
+    (0.1160, 0.7524, 0.8572, 0.3584, 0.3529),
+    (0.1181, 0.7521, 0.8577, 0.3580, 0.3523),
+    (0.1441, 0.7411, 0.8672, 0.3480, 0.3425),
+    (0.1701, 0.7278, 0.8820, 0.3324, 0.3275),
+    (0.1816, 0.7255, 0.8901, 0.3245, 0.3195),
+    (0.1961, 0.7277, 0.9018, 0.3141, 0.3083),
+    (0.2222, 0.7397, 0.9256, 0.2945, 0.2832),
+    (0.2482, 0.7491, 0.9516, 0.2730, 0.2485),
+    (0.2508, 0.7494, 0.9543, 0.2708, 0.2443),
+    (0.2742, 0.7452, 0.9773, 0.2487, 0.2021),
+    (0.3002, 0.7407, 0.9963, 0.2164, 0.1543),
+    (0.3091, 0.7427, 0.9999, 0.2025, 0.1403),
+    (0.3262, 0.7549, 1.0016, 0.1710, 0.1170),
+    (0.3523, 0.7886, 0.9925, 0.1190, 0.0755),
+    (0.3528, 0.7894, 0.9922, 0.1180, 0.0744),
+    (0.3783, 0.8311, 0.9735, 0.0714, 0.0091),
+)
 
 # ref_overview_nw / ref_south_desk 罩口三角化，转本地系。罩顶取 NW 深度，
 # 两个遮挡的罩顶沿相邻灯罩估算。每项为罩口中心、罩顶中心、罩口直径。
@@ -146,27 +192,52 @@ def _chair(box, name, col, zone):
     ], wood, col, zone)
 
 
-def _bag(box, name, mat_name, col, zone):
-    x0, x1, y0, y1, z0, z1 = box
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    rx, ry = (x1 - x0) / 2, (y1 - y0) / 2
-    # 保留 BAG_* 包围盒。黄袋按两视图轮廓在长轴中段略收腰。
-    angles = [tau * i / 16 for i in range(16)]
-    waist = 1.30 if mat_name == "toy.yellow" else 0.0
-    profile = [sin(angle) * (1.0 + waist * cos(angle) ** 2) for angle in angles]
-    widest = max(profile)
+def _yellow_bag(col, zone):
+    # 相机世界系转到 room 局部系，装配时 SCENE_ROOT 旋回 -1.2°。
+    c, s = cos(radians(1.2)), sin(radians(1.2))
+    count = 32
+    angles = [tau * i / count for i in range(count)]
     rings = []
-    for height, radius in ((0.0, 0.56), (0.17, 0.88), (0.41, 1.0),
-                           (0.67, 0.92), (0.88, 0.67), (1.0, 0.35)):
-        rings.append([
-            (cx + rx * radius * cos(angle),
-             cy + ry * radius * width / widest,
-             z0 + (z1 - z0) * height)
-            for angle, width in zip(angles, profile)
-        ])
+    for x, y, z, ry, rz in BAG_Y[1:-1]:
+        ring = []
+        for angle in angles:
+            yy = y + ry * cos(angle)
+            ring.append((c * x - s * yy, s * x + c * yy, z + rz * sin(angle)))
+        rings.append(ring)
+
     verts, faces = [], []
     _append_rings(verts, faces, rings)
-    ob = mesh_from(name, verts, faces, materials.get(mat_name), col, zone)
+    faces = faces[:-2]
+    for (x, y, z, _, _), start in ((BAG_Y[0], 0), (BAG_Y[-1], len(verts) - count)):
+        tip = len(verts)
+        verts.append((c * x - s * y, s * x + c * y, z))
+        faces.extend((tip, start + i, start + (i + 1) % count) for i in range(count))
+    ob = mesh_from("Floor_BeanbagYellow", verts, faces, materials.get("toy.yellow"), col, zone)
+    for face in ob.data.polygons:
+        face.use_smooth = True
+
+
+def _red_bag(col, zone):
+    # z=0.014 m 平底依据地毯和字母垫的 0.0125 m 装配顶面留缝。
+    yaw = radians(1.2)
+    c, s = cos(yaw), sin(yaw)
+    ca, sa = cos(BAG_R_ANGLE + yaw), sin(BAG_R_ANGLE + yaw)
+    angles = [tau * i / 32 for i in range(32)]
+    rings = []
+    for z, x, y, rx, ry in BAG_R:
+        cx, cy = c * x - s * y, s * x + c * y
+        ring = []
+        for a in angles:
+            xx = cx + ca * rx * cos(a) - sa * ry * sin(a)
+            yy = cy + sa * rx * cos(a) + ca * ry * sin(a)
+            # North_DeskFrame 前腿在局部 x=0.505..0.555、y≥1.180。
+            # 袋面在该处内凹，向两侧平滑过渡。
+            leg_clearance = 1.176 + 24 * max(0.0, abs(xx - 0.53) - 0.064) ** 2
+            ring.append((xx, min(yy, leg_clearance), z))
+        rings.append(ring)
+    verts, faces = [], []
+    _append_rings(verts, faces, rings)
+    ob = mesh_from("Floor_BeanbagRed", verts, faces, materials.get("toy.red"), col, zone)
     for face in ob.data.polygons:
         face.use_smooth = len(face.vertices) == 4
 
@@ -218,8 +289,8 @@ def build(root, cfg):
     _table(col, zone)
     _chair(CHAIR_A, "Floor_ChairA", col, zone)
     _chair(CHAIR_B, "Floor_ChairB", col, zone)
-    _bag(BAG_Y, "Floor_BeanbagYellow", "toy.yellow", col, zone)
-    _bag(BAG_R, "Floor_BeanbagRed", "toy.red", col, zone)
+    _yellow_bag(col, zone)
+    _red_bag(col, zone)
 
     _pendants(col, zone)
 
