@@ -154,16 +154,17 @@ python tools\bootstrap_env.py --check-only
 > HANDOFF 旧版写的 `y −1.44…−1.07` 实测是**挂画**的范围，不是门洞；门洞已按
 > `ref_east_window` 像素射线与 `x=1.71` 求交重测。
 
-### 5.2 逐张过 8 张参考图，出「遗漏清单」再动手
+### 5.2 逐张过 8 张参考图 —— ✅ 2026-12-04 已完成
 
-2026-12-04 已用当前 poses 重渲 8 张并看了 `ref_east_window` / `ref_north_door` /
-`ref_south_shelves` / `ref_north_stairs`；**还差 `ref_south_desk` / `ref_west_corner` /
-`ref_overview_se` / `ref_overview_nw`** 的系统过图。上一轮的教训是只看了 2 张就下结论，
-导致整扇门漏掉。这次先把 8 张逐张过完，列成清单，再按清单改代码。
+8 张全部过完（含之前没看的 `ref_south_desk` / `ref_west_corner` / `ref_overview_se` /
+`ref_overview_nw`），清单见 **`TASKS.md` §J**。结论：没有「整件漏建」，
+问题是大面积错误材质/内容（楼梯整块木色、两块垫子都建错、婴儿车是灰盒子、走廊纯黑）
++ 面层细节（无踢脚线/天花线脚、无贴纸和画框）。
 
 ### 5.3 按清单补细节
 
-已知待办：墙贴纸/画框（平面片）、显示器造型、桌面材质、儿童层架的 16cm 偏差（见 `TASKS.md` §H）。
+按 `TASKS.md` §J 的 J1 → J2 → J3 顺序；J4 里的量测先做完再建。
+注意 §J5：`shell` 的改动会同时改变边，必须每次实测指标，不能只凭「应该更好」。
 
 ### 5.4 收状态
 
