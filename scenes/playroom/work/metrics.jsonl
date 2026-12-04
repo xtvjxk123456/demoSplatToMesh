@@ -12,3 +12,7 @@
 {"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "stairs", "value": 29.3, "ts": "2026-12-04T02:35:28", "note": "stairs 同上"}
 {"wave": 0, "stage": "part", "metric": "model_to_ref_median_px", "part": "west_wall", "value": 5.261, "ts": "2026-12-04T01:13:59"}
 {"wave": 0, "stage": "part", "metric": "coverage_2px_pct", "part": "west_wall", "value": 29.3, "ts": "2026-12-04T01:13:59"}
+{"wave": 1, "stage": "part", "metric": "model_to_ref_median_px", "part": "floor_items", "value": 6.06, "ts": "2026-12-04T11:44:52", "note": "rug stripes + foam mat added, measured footprints"}
+{"wave": 1, "stage": "part", "metric": "coverage_2px_pct", "part": "floor_items", "value": 29.8, "ts": "2026-12-04T11:44:52", "note": "same"}
+{"wave": 1, "stage": "part", "metric": "model_to_ref_median_px", "part": "west_wall", "value": 4.3, "ts": "2026-12-04T11:44:52", "note": "stroller rebuilt from measured 0.59x0.80x0.94 box"}
+{"wave": 1, "stage": "part", "metric": "coverage_2px_pct", "part": "west_wall", "value": 33.1, "ts": "2026-12-04T11:44:52", "note": "same"}

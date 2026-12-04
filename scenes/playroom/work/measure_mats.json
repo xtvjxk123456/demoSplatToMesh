@@ -2,85 +2,59 @@
   "lens": "footprint_z0",
   "labels": [
     "rug",
-    "play mat"
+    "play_mat"
   ],
   "masks": [
     {
+      "file": "000_rug.png",
+      "view": "meas_floor_wide",
+      "label": "rug",
+      "px": 86628,
+      "points": 86628,
+      "area_m2": 2.347,
+      "angle_deg": 86.2,
+      "center": [
+        -0.37,
+        0.525
+      ]
+    },
+    {
       "file": "001_play_mat.png",
-      "view": "ref_west_corner",
-      "label": "play mat",
-      "px": 8295,
-      "points": 8295,
-      "area_m2": 0.111,
-      "angle_deg": 85.5,
+      "view": "meas_floor_wide",
+      "label": "play_mat",
+      "px": 67140,
+      "points": 67140,
+      "area_m2": 2.384,
+      "angle_deg": 85.2,
       "center": [
-        -1.221,
-        0.235
+        1.118,
+        0.638
       ]
     },
     {
-      "file": "002_play_mat.png",
-      "view": "ref_west_corner",
-      "label": "play mat",
-      "px": 5000,
-      "points": 5000,
-      "area_m2": 0.07,
-      "angle_deg": 12.5,
-      "center": [
-        -1.079,
-        0.134
-      ]
-    },
-    {
-      "file": "004_play_mat.png",
-      "view": "ref_overview_se",
-      "label": "play mat",
-      "px": 3018,
-      "points": 3018,
-      "area_m2": 0.087,
-      "angle_deg": 14.5,
-      "center": [
-        -1.044,
-        0.16
-      ]
-    },
-    {
-      "file": "005_play_mat.png",
-      "view": "ref_overview_se",
-      "label": "play mat",
-      "px": 73490,
-      "points": 73490,
-      "area_m2": 2.117,
+      "file": "002_rug.png",
+      "view": "meas_mats",
+      "label": "rug",
+      "px": 155528,
+      "points": 155528,
+      "area_m2": 2.263,
       "angle_deg": 86.0,
       "center": [
-        -0.43,
-        0.525
+        -0.409,
+        0.523
       ]
     },
     {
-      "file": "006_rug.png",
-      "view": "ref_overview_se",
-      "label": "rug",
-      "px": 73625,
-      "points": 73625,
-      "area_m2": 2.12,
-      "angle_deg": 86.0,
+      "file": "003_play_mat.png",
+      "view": "meas_mats",
+      "label": "play_mat",
+      "px": 115989,
+      "points": 115989,
+      "area_m2": 2.683,
+      "angle_deg": 88.5,
       "center": [
-        -0.429,
-        0.525
-      ]
-    },
-    {
-      "file": "007_rug.png",
-      "view": "ref_overview_nw",
-      "label": "rug",
-      "px": 34360,
-      "points": 34360,
-      "area_m2": 1.522,
-      "angle_deg": 86.5,
-      "center": [
-        1.074,
-        0.105
+        1.136,
+        0.617
       ]
     }
   ],
@@ -88,121 +62,82 @@
     {
       "id": "obj0",
       "views": [
-        "ref_overview_se",
-        "ref_west_corner"
+        "meas_floor_wide",
+        "meas_mats"
       ],
       "masks": [
-        "001_play_mat.png",
-        "005_play_mat.png",
-        "006_rug.png"
+        "000_rug.png",
+        "002_rug.png"
       ],
       "corners_xy": [
         [
-          0.25,
-          -0.175
+          0.427,
+          -0.188
         ],
         [
-          0.343,
-          1.153
+          0.516,
+          1.167
         ],
         [
-          -1.25,
-          1.265
+          -1.218,
+          1.281
         ],
         [
-          -1.343,
-          -0.064
+          -1.307,
+          -0.075
         ]
       ],
       "size_m": [
-        1.332,
-        1.597
+        1.358,
+        1.738
       ],
-      "area_m2": 2.126,
-      "angle_deg": 86.0,
+      "area_m2": 2.36,
+      "angle_deg": 86.2,
       "center_xy": [
-        -0.693,
-        0.428
+        -0.389,
+        0.524
       ],
       "views_agree": true
     },
     {
       "id": "obj1",
       "views": [
-        "ref_overview_se",
-        "ref_west_corner"
+        "meas_floor_wide",
+        "meas_mats"
       ],
       "masks": [
-        "002_play_mat.png",
-        "004_play_mat.png"
+        "001_play_mat.png",
+        "003_play_mat.png"
       ],
       "corners_xy": [
         [
-          -1.127,
-          -0.112
+          1.639,
+          -0.868
         ],
         [
-          -0.863,
-          -0.05
+          1.741,
+          1.739
         ],
         [
-          -0.96,
-          0.363
+          0.66,
+          1.782
         ],
         [
-          -1.224,
-          0.301
+          0.557,
+          -0.825
         ]
       ],
       "size_m": [
-        0.272,
-        0.424
+        2.609,
+        1.083
       ],
-      "area_m2": 0.115,
-      "angle_deg": 13.2,
+      "area_m2": 2.825,
+      "angle_deg": 87.8,
       "center_xy": [
-        -1.062,
-        0.147
+        1.127,
+        0.627
       ],
       "views_agree": true
-    },
-    {
-      "id": "obj2",
-      "views": [
-        "ref_overview_nw"
-      ],
-      "masks": [
-        "007_rug.png"
-      ],
-      "corners_xy": [
-        [
-          1.609,
-          -0.743
-        ],
-        [
-          1.703,
-          0.795
-        ],
-        [
-          0.718,
-          0.855
-        ],
-        [
-          0.624,
-          -0.683
-        ]
-      ],
-      "size_m": [
-        1.541,
-        0.988
-      ],
-      "area_m2": 1.522,
-      "angle_deg": 86.5,
-      "center_xy": [
-        1.074,
-        0.105
-      ],
-      "views_agree": false
     }
   ]
 }

@@ -40,6 +40,28 @@ MATERIALS = {
     "toy.purple": dict(color=(0.35, 0.12, 0.45), roughness=0.65, specular=0.25),
     "toy.pink": dict(color=(0.85, 0.45, 0.55), roughness=0.65, specular=0.25),
     "toy.grey": dict(color=(0.45, 0.45, 0.47), roughness=0.70, specular=0.20),
+    # 条纹地毯（10 条竖条纹）。颜色来源：2026-12-04 meas_floor_wide v=280 一行采样，
+    # 见 docs/TASKS.md §L；采样值是渲染后的观感，已按同一曝光下略微提亮。
+    "rug.edge": dict(color=(0.72, 0.55, 0.15), roughness=0.75, specular=0.22),
+    "rug.red": dict(color=(0.82, 0.14, 0.03), roughness=0.78, specular=0.20),
+    "rug.grey": dict(color=(0.45, 0.47, 0.45), roughness=0.78, specular=0.20),
+    "rug.black": dict(color=(0.05, 0.04, 0.035), roughness=0.78, specular=0.18),
+    "rug.salmon": dict(color=(0.88, 0.60, 0.42), roughness=0.78, specular=0.20),
+    "rug.tan": dict(color=(0.72, 0.50, 0.33), roughness=0.78, specular=0.20),
+    "rug.olive": dict(color=(0.53, 0.46, 0.23), roughness=0.78, specular=0.20),
+    "rug.green": dict(color=(0.19, 0.34, 0.02), roughness=0.78, specular=0.20),
+    "rug.orange": dict(color=(0.90, 0.40, 0.00), roughness=0.78, specular=0.20),
+    "rug.yellow": dict(color=(0.85, 0.64, 0.00), roughness=0.78, specular=0.20),
+    # 字母泡沫垫（粉/淡紫/浅蓝/蜜桃/米白）
+    "mat.pink": dict(color=(0.83, 0.52, 0.62), roughness=0.80, specular=0.18),
+    "mat.lavender": dict(color=(0.70, 0.60, 0.80), roughness=0.80, specular=0.18),
+    "mat.blue": dict(color=(0.55, 0.70, 0.80), roughness=0.80, specular=0.18),
+    "mat.peach": dict(color=(0.90, 0.62, 0.45), roughness=0.80, specular=0.18),
+    "mat.cream": dict(color=(0.88, 0.84, 0.72), roughness=0.80, specular=0.18),
+    # 婴儿车（navy 布面 + 浅蓝内衬 + 米白遮阳篷）；参考 ref_west_corner
+    "fabric.stroller_navy": dict(color=(0.09, 0.13, 0.22), roughness=0.88, specular=0.20),
+    "fabric.stroller_blue": dict(color=(0.42, 0.60, 0.70), roughness=0.88, specular=0.20),
+    "fabric.stroller_canopy": dict(color=(0.82, 0.80, 0.72), roughness=0.85, specular=0.20),
 }
 
 

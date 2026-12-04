@@ -8,9 +8,9 @@
 
 ## 0. 一句话现状
 
-`scenes/playroom` 已经**建出了一个完整的房间**：7 个 part 模块、78 个物体、
+`scenes/playroom` 已经**建出了一个完整的房间**：7 个 part 模块、113 个物体、
 `bvh_audit` 0 相交，闸门 `alignment / inventory / partition / assemble / audit / converge` 全过，
-**`part` 未过**（2/7 通过：north_wall、south_wall，见 §3）。
+**`part` 未过**（3/7 通过：north_wall、south_wall、west_wall，见 §3）。
 
 2026-12-04 补上了东墙南端的储物间平板门 + 门上挂画（代码由 codex MCP 实现），
 修好南门（世界系/本地系混用 + 参考图不存在的门套，15.03px → 1.50px），
@@ -42,7 +42,7 @@ python tools\bootstrap_env.py --check-only
   --unit-scale 0.3384 --floor-units -3.981096 `
   "--up-vector=-0.009154,-0.915860,-0.401393"
 
-# 5) 装配 + 审计，确认和交接时一致（应为 7 modules / 73 objects / 0 overlaps）
+# 5) 装配 + 审计，确认和交接时一致（应为 7 modules / 113 objects / 0 overlaps）
 & "<blender.exe>" -b --python template\assemble_scene.py -- --config scenes\playroom\scene_config.json --out scenes\playroom\scene.blend --report scenes\playroom\work\assemble_report.json --skip-pack
 & "<blender.exe>" -b scenes\playroom\scene.blend --python template\bvh_audit.py -- --json scenes\playroom\reviews\audit_geometry.json --shrink 0.002
 ```
@@ -77,16 +77,16 @@ python tools\bootstrap_env.py --check-only
 [PASS] partition
 [FAIL] part
    - part_east_wall.json  中位误差  6.00px > 5.00px，2px 覆盖 22.5% < 30.0%
-   - part_floor_items.json 中位误差 7.04px > 5.00px，2px 覆盖 26.1% < 30.0%
+   - part_floor_items.json 中位误差 6.06px > 5.00px，2px 覆盖 29.8% < 30.0%
    - part_shell.json      中位误差  5.42px > 5.00px，2px 覆盖 23.2% < 30.0%
    - part_stairs.json     2px 覆盖 29.3% < 30.0%
-   - part_west_wall.json  中位误差  5.26px > 5.00px，2px 覆盖 29.3% < 30.0%
 [PASS] assemble
 [PASS] audit
 [PASS] converge
 ```
 
-- 过 `part` 的已有两个：`north_wall` **1.71px / 58.8%**、`south_wall` **1.50px / 69.0%**。
+- 过 `part` 的三个：`north_wall` **1.71px / 58.8%**、`south_wall` **1.50px / 69.0%**、
+  `west_wall` **4.30px / 33.1%**（2026-12-04 婴儿车按实测 0.59×0.81×0.94 重建后从 5.26/29.3 升上来）。
 - `south_wall` 从 15.03px 降到 1.50px 的原因（2026-12-04）：
   1. 门扇整体偏 −0.036m —— 之前把**世界系**读数直接写进 part 的**本地系**，忽略了
      `SCENE_ROOT` 的 `room_yaw_deg=-1.2°`（差 `sin(1.2°)×1.69=0.0354m ≈ 12px`）。
@@ -112,7 +112,7 @@ python tools\bootstrap_env.py --check-only
 - **2026-12-04 之前的 part 指标全部作废**：`renders/ref` 里的 8 张图与当前 `poses.json` 不是同一批，
   旧数值（shell 5.83 / south 8.25 / stairs 4.06 / west 5.46 / floor 28.93）不可比。
 
-产物规模：`assemble_report` **78 objects**，`audit_geometry` 70 meshes / **0 findings**，
+产物规模：`assemble_report` **113 objects**，`audit_geometry` 70 meshes / **0 findings**，
 `inventory.json` 26 条（shell 6 / room 6 / south 5 / north 4 / west 2 / east 2 / east_wall 1）。
 参考机位 8 个：`ref_north_stairs`、`ref_north_door`、`ref_south_desk`、`ref_south_shelves`、
 `ref_west_corner`、`ref_east_window`、`ref_overview_se`、`ref_overview_nw`。
@@ -130,7 +130,7 @@ python tools\bootstrap_env.py --check-only
 | `parts/south_wall.py` | 主门、护墙板、黑色墙板、扶手 |
 | `parts/west_wall.py` | 衣柜、婴儿车 |
 | `parts/stairs.py` | 楼梯（三角化 45.5°，x −1.75…0.41，前脸 y=−1.64） |
-| `parts/floor_items.py` | 泡沫垫 0.25m 方格、儿童桌+2 椅、黄/红豆袋、3 盏吊灯 |
+| `parts/floor_items.py` | 10 条条纹地毯、字母泡沫垫（8×4 格）、儿童桌+2 椅、黄/红豆袋、3 盏吊灯 |
 | `parts/materials.py` | 全部材质（含 `toy.*` 色板） |
 
 关键常量：`unit_to_m=0.3384`、`floor z=0`、`ceiling z=2.714`、`room_yaw_deg=-1.2`、

@@ -1,0 +1,265 @@
+{
+  "lens": "structure",
+  "generator": "tools/structure_check.py",
+  "tol_px": 3.0,
+  "groups": {
+    "West_Stroller*": {
+      "aggregate": {
+        "poses_used": 2,
+        "explained_ref_pct": 19.5,
+        "unexplained_ref_pct": 80.5,
+        "explained_model_pct": 46.3,
+        "density_ratio": 0.42,
+        "boundary_ok_pct": 42.6,
+        "ref_edges": 9089,
+        "model_edges": 3852,
+        "worst_pose": "ref_overview_se",
+        "worst_explained_ref_pct": 18.2
+      },
+      "per_pose": {
+        "ref_north_stairs": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_north_door": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_south_desk": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_south_shelves": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_west_corner": {
+          "coverage_pct": 6.97,
+          "ref_edges_in": 5323,
+          "model_edges_in": 2361,
+          "boundary_px": 1731,
+          "ring_px": 58176,
+          "status": "ok",
+          "explained_ref_pct": 20.4,
+          "ref_to_model_median_px": 11.0,
+          "ref_to_model_p90_px": 36.11,
+          "explained_model_pct": 44.9,
+          "model_to_ref_median_px": 4.0,
+          "density_ratio": 0.44,
+          "boundary_median_px": 5.0,
+          "boundary_ok_pct": 40.8,
+          "boundary_grad_median": 10.3
+        },
+        "ref_east_window": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_overview_se": {
+          "coverage_pct": 5.34,
+          "ref_edges_in": 3766,
+          "model_edges_in": 1491,
+          "boundary_px": 926,
+          "ring_px": 44146,
+          "status": "ok",
+          "explained_ref_pct": 18.2,
+          "ref_to_model_median_px": 12.37,
+          "ref_to_model_p90_px": 37.0,
+          "explained_model_pct": 48.6,
+          "model_to_ref_median_px": 3.16,
+          "density_ratio": 0.4,
+          "boundary_median_px": 3.61,
+          "boundary_ok_pct": 46.0,
+          "boundary_grad_median": 14.1
+        },
+        "ref_overview_nw": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        }
+      }
+    },
+    "Floor_Rug*": {
+      "aggregate": {
+        "poses_used": 4,
+        "explained_ref_pct": 30.4,
+        "unexplained_ref_pct": 69.6,
+        "explained_model_pct": 50.0,
+        "density_ratio": 0.72,
+        "boundary_ok_pct": 81.7,
+        "ref_edges": 7994,
+        "model_edges": 5720,
+        "worst_pose": "ref_north_stairs",
+        "worst_explained_ref_pct": 21.1
+      },
+      "per_pose": {
+        "ref_north_stairs": {
+          "coverage_pct": 2.41,
+          "ref_edges_in": 769,
+          "model_edges_in": 980,
+          "boundary_px": 551,
+          "ring_px": 20096,
+          "status": "ok",
+          "explained_ref_pct": 21.1,
+          "ref_to_model_median_px": 7.0,
+          "ref_to_model_p90_px": 16.55,
+          "explained_model_pct": 35.8,
+          "model_to_ref_median_px": 4.74,
+          "density_ratio": 1.27,
+          "boundary_median_px": 3.0,
+          "boundary_ok_pct": 60.1,
+          "boundary_grad_median": 14.7
+        },
+        "ref_north_door": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_south_desk": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_south_shelves": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_west_corner": {
+          "coverage_pct": 1.97,
+          "ref_edges_in": 1798,
+          "model_edges_in": 561,
+          "boundary_px": 309,
+          "ring_px": 16276,
+          "status": "ok",
+          "explained_ref_pct": 31.8,
+          "ref_to_model_median_px": 8.54,
+          "ref_to_model_p90_px": 24.23,
+          "explained_model_pct": 88.9,
+          "model_to_ref_median_px": 1.0,
+          "density_ratio": 0.31,
+          "boundary_median_px": 1.0,
+          "boundary_ok_pct": 88.7,
+          "boundary_grad_median": 63.7
+        },
+        "ref_east_window": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_overview_se": {
+          "coverage_pct": 9.95,
+          "ref_edges_in": 4780,
+          "model_edges_in": 3356,
+          "boundary_px": 741,
+          "ring_px": 81368,
+          "status": "ok",
+          "explained_ref_pct": 27.9,
+          "ref_to_model_median_px": 7.07,
+          "ref_to_model_p90_px": 18.87,
+          "explained_model_pct": 46.4,
+          "model_to_ref_median_px": 4.0,
+          "density_ratio": 0.7,
+          "boundary_median_px": 1.41,
+          "boundary_ok_pct": 91.4,
+          "boundary_grad_median": 41.9
+        },
+        "ref_overview_nw": {
+          "coverage_pct": 1.96,
+          "ref_edges_in": 647,
+          "model_edges_in": 823,
+          "boundary_px": 293,
+          "ring_px": 16188,
+          "status": "ok",
+          "explained_ref_pct": 56.4,
+          "ref_to_model_median_px": 1.0,
+          "ref_to_model_p90_px": 10.0,
+          "explained_model_pct": 55.0,
+          "model_to_ref_median_px": 2.24,
+          "density_ratio": 1.27,
+          "boundary_median_px": 0.0,
+          "boundary_ok_pct": 90.4,
+          "boundary_grad_median": 202.6
+        }
+      }
+    },
+    "Floor_FoamMat*": {
+      "aggregate": {
+        "poses_used": 2,
+        "explained_ref_pct": 26.9,
+        "unexplained_ref_pct": 73.1,
+        "explained_model_pct": 63.1,
+        "density_ratio": 0.45,
+        "boundary_ok_pct": 61.6,
+        "ref_edges": 6213,
+        "model_edges": 2816,
+        "worst_pose": "ref_north_door",
+        "worst_explained_ref_pct": 21.5
+      },
+      "per_pose": {
+        "ref_north_stairs": {
+          "status": "not_in_view",
+          "coverage_pct": 0.23
+        },
+        "ref_north_door": {
+          "coverage_pct": 1.9,
+          "ref_edges_in": 1311,
+          "model_edges_in": 657,
+          "boundary_px": 753,
+          "ring_px": 16139,
+          "status": "ok",
+          "explained_ref_pct": 21.5,
+          "ref_to_model_median_px": 9.43,
+          "ref_to_model_p90_px": 35.11,
+          "explained_model_pct": 51.8,
+          "model_to_ref_median_px": 3.0,
+          "density_ratio": 0.5,
+          "boundary_median_px": 2.83,
+          "boundary_ok_pct": 57.4,
+          "boundary_grad_median": 20.6
+        },
+        "ref_south_desk": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_south_shelves": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_west_corner": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_east_window": {
+          "status": "not_in_view",
+          "coverage_pct": 0.0
+        },
+        "ref_overview_se": {
+          "status": "not_in_view",
+          "coverage_pct": 0.03
+        },
+        "ref_overview_nw": {
+          "coverage_pct": 4.4,
+          "ref_edges_in": 4902,
+          "model_edges_in": 2159,
+          "boundary_px": 1450,
+          "ring_px": 37131,
+          "status": "ok",
+          "explained_ref_pct": 28.4,
+          "ref_to_model_median_px": 8.49,
+          "ref_to_model_p90_px": 19.72,
+          "explained_model_pct": 66.6,
+          "model_to_ref_median_px": 2.0,
+          "density_ratio": 0.44,
+          "boundary_median_px": 2.0,
+          "boundary_ok_pct": 63.8,
+          "boundary_grad_median": 21.0
+        }
+      }
+    }
+  },
+  "poses": [
+    "ref_north_stairs",
+    "ref_north_door",
+    "ref_south_desk",
+    "ref_south_shelves",
+    "ref_west_corner",
+    "ref_east_window",
+    "ref_overview_se",
+    "ref_overview_nw"
+  ]
+}
