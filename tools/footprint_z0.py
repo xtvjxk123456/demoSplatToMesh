@@ -4,8 +4,8 @@ r"""平放地面物体的足迹测量：SAM2 掩膜 + 射线与 z=0 求交。
 （实测同一块地毯从 1.5m 变 2.8m）。地毯就在 z=0 上，用平面交点误差只有像素级。
 
 输入 = `segment_objects.py --dump-masks` 的产物（每掩膜一张 png + index.json）。
-每个掩膜单独量一次；跨机位的同一物体按足迹重叠合并——**不同机位量出的同一物体
-如果对不上，会在这里暴露**，这正是确认位姿链是否自洽的检查。
+每个掩膜单独量一次，按足迹重叠合并。views_agree 检查跨机位中心差。
+可用 --boundary-points 提供按掩膜文件名索引的原图外边界点，独立检查拟合外框。
 
 用法：
     python tools/footprint_z0.py --masks %TEMP%\opencode\masks_seg --labels rug,play \
@@ -13,15 +13,18 @@ r"""平放地面物体的足迹测量：SAM2 掩膜 + 射线与 z=0 求交。
         --evidence-dir reviews/evidence/measure
 """
 import argparse
+from itertools import combinations
 import json
 import math
 import os
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from scipy.spatial import ConvexHull
 
 COLORS = [(0, 255, 120), (255, 140, 0), (90, 170, 255), (255, 90, 200)]
+MAX_CENTER_DELTA_M = 0.05
+MAX_BOUNDARY_ERROR_M = 0.05
 
 
 def cam_arrays(cam):
@@ -105,6 +108,14 @@ def poly_iou(a, b, n=40):
     return inter / max(1, min(ia.sum(), ib.sum()))
 
 
+def boundary_errors(corners, points):
+    """Distance from each reference point to the fitted footprint perimeter."""
+    edges = np.roll(corners, -1, axis=0) - corners
+    delta = points[:, None, :] - corners
+    t = (delta * edges).sum(axis=2) / (edges * edges).sum(axis=1)
+    return np.linalg.norm(delta - np.clip(t, 0, 1)[..., None] * edges, axis=2).min(axis=1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--masks", required=True)
@@ -116,6 +127,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--evidence-dir", required=True)
     ap.add_argument("--merge-iou", type=float, default=0.30)
+    ap.add_argument("--boundary-points", help="按掩膜文件名索引的 JSON，值为原图外边界像素 [[u,v],...]")
     args = ap.parse_args()
 
     scene = os.path.abspath(args.scene)
@@ -124,6 +136,15 @@ def main():
     ref_dir = args.ref_dir or os.path.join(scene, "renders", "ref")
     index = json.load(open(os.path.join(args.masks, "index.json"), encoding="utf-8"))
     labels = [x.strip().lower() for x in args.labels.split(",") if x.strip()]
+    boundary_px = {}
+    if args.boundary_points:
+        with open(args.boundary_points, encoding="utf-8") as f:
+            boundary_px = json.load(f)
+        if not isinstance(boundary_px, dict):
+            ap.error("--boundary-points 需要 JSON 对象")
+        unknown = boundary_px.keys() - {meta["file"] for meta in index}
+        if unknown:
+            ap.error("外边界点对应的掩膜不在 index.json 中: " + ", ".join(sorted(unknown)))
 
     per_mask = []
     for meta in index:
@@ -131,21 +152,33 @@ def main():
             continue
         cid = os.path.splitext(meta["view"])[0]
         cam = cams[cid]
-        m = np.asarray(Image.open(os.path.join(args.masks, meta["file"])).convert("L")) > 127
+        filename = meta["file"]
+        m = np.asarray(Image.open(os.path.join(args.masks, filename)).convert("L")) > 127
         vs, us = np.nonzero(m)
         if len(us) < 500:
             continue
-        # 掩膜边缘可能吃到墙脚，取内部 60% 像素更稳（先腐蚀）
         pts, ok = unproject_z0(cam, us.astype(np.float64), vs.astype(np.float64))
         pts = pts[ok]
         if len(pts) < 200:
             continue
         corners, area, deg = min_area_rect(pts)
+        pixels = np.empty((0, 2))
+        boundary_xy = np.empty((0, 2))
+        if filename in boundary_px:
+            pixels = np.asarray(boundary_px[filename], dtype=float)
+            if (pixels.ndim != 2 or pixels.shape[1] != 2 or not len(pixels)
+                    or not np.isfinite(pixels).all() or (pixels < 0).any()
+                    or (pixels >= [m.shape[1], m.shape[0]]).any()):
+                ap.error(f"{filename} 的外边界点必须是原图范围内的 [u,v]")
+            boundary_xy, valid = unproject_z0(cam, *pixels.T)
+            if not valid.all():
+                ap.error(f"{filename} 的外边界点无法投影到 z=0")
         per_mask.append({
             "file": meta["file"], "view": cid, "label": meta["label"],
             "px": int(len(us)), "points": int(len(pts)),
             "corners": corners, "area_m2": round(area, 3), "angle_deg": round(deg, 1),
-            "center": [round(float(pts[:, 0].mean()), 3), round(float(pts[:, 1].mean()), 3)],
+            "center": pts.mean(axis=0).tolist(),
+            "boundary_px": pixels, "boundary_xy": boundary_xy,
         })
 
     if not per_mask:
@@ -161,14 +194,16 @@ def main():
         else:
             groups.append({"members": [m]})
 
-    doc = {"lens": "footprint_z0", "labels": labels, "masks": [], "objects": []}
+    print("measurement plane: z=0 in calibrated world coordinates (m)")
+    doc = {"lens": "footprint_z0", "labels": labels, "masks": [], "objects": [],
+           "max_center_delta_m": MAX_CENTER_DELTA_M, "max_boundary_error_m": MAX_BOUNDARY_ERROR_M}
     for m in per_mask:
         doc["masks"].append({k: m[k] for k in ("file", "view", "label", "px", "points", "area_m2", "angle_deg", "center")})
         print("%-18s %-14s px=%5d area=%5.2fm2 angle=%5.1f center=(%6.2f,%6.2f)"
               % (m["view"], m["label"], m["px"], m["area_m2"], m["angle_deg"], m["center"][0], m["center"][1]))
 
     for gi, g in enumerate(groups):
-        # 合并：取所有成员点在合并矩形内的像素质心加权——直接用成员矩形面积的并集近似
+        # 用成员矩形的角点拟合合并后的外框。
         pts_all = np.concatenate([np.array(m["corners"]) for m in g["members"]], 0)
         corners, area, deg = min_area_rect(pts_all)
         g["corners"] = corners
@@ -177,13 +212,34 @@ def main():
         g["size_m"] = [round(float(np.linalg.norm(corners[1] - corners[0])), 3),
                        round(float(np.linalg.norm(corners[2] - corners[1])), 3)]
         g["views"] = sorted(set(m["view"] for m in g["members"]))
+        center_delta = max(
+            (math.dist(a["center"], b["center"]) for a, b in combinations(g["members"], 2)
+             if a["view"] != b["view"]),
+            default=None,
+        )
+        boundary_checks = []
+        for m in g["members"]:
+            if not len(m["boundary_xy"]):
+                continue
+            errors = boundary_errors(corners, m["boundary_xy"])
+            boundary_checks.append({
+                "file": m["file"], "view": m["view"], "pixels_uv": m["boundary_px"].tolist(),
+                "distance_m": errors.tolist(), "within_tolerance": bool((errors <= MAX_BOUNDARY_ERROR_M).all()),
+            })
+        boundary_status = "unverified"
+        if any(not check["within_tolerance"] for check in boundary_checks):
+            boundary_status = "fail"
+        elif len({check["view"] for check in boundary_checks}) >= 2:
+            boundary_status = "pass"
         doc["objects"].append({
             "id": "obj%d" % gi, "views": g["views"], "masks": [m["file"] for m in g["members"]],
             "corners_xy": [[round(float(x), 3), round(float(y), 3)] for x, y in corners],
             "size_m": g["size_m"], "area_m2": g["area_m2"], "angle_deg": g["angle_deg"],
             "center_xy": [round(float(np.mean([m["center"][0] for m in g["members"]])), 3),
                           round(float(np.mean([m["center"][1] for m in g["members"]])), 3)],
-            "views_agree": len(g["views"]) > 1,
+            "max_cross_view_center_delta_m": center_delta,
+            "views_agree": center_delta is not None and center_delta <= MAX_CENTER_DELTA_M,
+            "boundary_status": boundary_status, "boundary_checks": boundary_checks,
         })
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
@@ -200,14 +256,25 @@ def main():
         im = Image.open(ref_path).convert("RGB")
         d = ImageDraw.Draw(im)
         for gi, g in enumerate(groups):
-            uv, ok = project(cams[cid], [[x, y, 0.002] for x, y in g["corners"]])
+            col = COLORS[gi % len(COLORS)]
+            for m in g["members"]:
+                if m["view"] != cid:
+                    continue
+                with Image.open(os.path.join(args.masks, m["file"])) as image:
+                    mask = image.convert("L").point(lambda v: 255 if v > 127 else 0)
+                contour = mask.filter(ImageFilter.FIND_EDGES)
+                im.paste((0, 210, 255), mask=contour)
+                for u, v in m["boundary_px"]:
+                    d.ellipse((u - 3, v - 3, u + 3, v + 3), outline="white", width=2)
+            uv, ok = project(cams[cid], [[x, y, 0.0] for x, y in g["corners"]])
             if not ok.all():
                 continue
-            col = COLORS[gi % len(COLORS)]
             d.line([tuple(map(float, p)) for p in uv] + [tuple(map(float, uv[0]))], fill=col, width=3)
             d.text((float(uv[:, 0].min()) + 4, float(uv[:, 1].min()) - 14),
                    "obj%d %.2fx%.2fm %.2fm2 (%.0fdeg)" % (gi, g["size_m"][0], g["size_m"][1], g["area_m2"], g["angle_deg"]),
                    fill=col)
+        d.rectangle((0, 0, 438, 22), fill="black")
+        d.text((5, 4), "Cyan: input mask   White: reference points   Color: fitted footprint", fill="white")
         out = os.path.join(args.evidence_dir, "%s_%s.jpg" % (tag, cid))
         im.save(out, quality=92)
         print("overlay ->", out)

@@ -455,14 +455,14 @@ Carveout 用不了（只支持 Ubuntu 原生 + 4090/5090），改用等价管线
 | 结构 | `structure_check.py --groups <改动物体>` | `ref_exp` / `bnd_ok` 比改前高，且不靠减内容换分 |
 | 回归 | `review_part.py --part <zone>` + `gate_check --stage all` | 不比改前差 |
 | 测量自检 | `measure_audit.py --spec work/spec_*.json` | 无 FAIL（`unverified` 需理由，主会话另判） |
-| 平放物互相验证 | `footprint_z0.py` 的 `views_agree` | ≥2 机位中心差 ≤5cm |
+| 平放物互相验证 | `footprint_z0.py` 的 `views_agree` 和 `boundary_status` | ≥2 机位中心差 ≤5cm，原图可见外边界也要核对（见 §M8） |
 
 ### M2 `measure_audit.py` 的能力边界（已经实测）
 
 它把测量几何投影回参考图，检查「投影线是否落在参考图上 4px 内的**彩色**边」。
 能抓：出界、>30cm 偏移、缺失（投影落到空处）。**抓不到**：条纹/拼块物体上平移一个条纹宽度
 （地毯条纹间距 0.18m）、或按比例缩放 18%（边落在内部条纹上）。
-→ **平放彩色物体一律用两机位一致当判据，不用它**；它只用于门/线脚/盒体这类边界唯一的特征。
+→ 平放彩色物体检查**跨机位中心差和原图可见外边界**（见 §M8）。通用落边检查适合门、线脚及盒体等边界唯一的特征。
 
 ### M3 每次派活的交付要求
 
@@ -563,6 +563,28 @@ codex 按「掩膜 + 深度反投影 → 分位数包围盒」重测：
 
 **注意**：这个数与以前的 shell 数**不可比**（口径变了，现在的分数里含家具边）。
 以后 shell 只看趋势，不要拿它和 wave ≤4 的 shell 行比。
+
+### M8 平放物定位复核
+
+两张俯视掩膜都漏掉了地毯东侧深色条纹，成品东缘向西缩约 18cm。
+字母泡沫垫的掩膜在东南侧圈入杂物，导致旧拟合和成品在可见段向南多伸约 17–18cm，
+西缘约向西多伸 5cm。泡沫垫东缘有桌椅遮挡，地毯东北角只能由可见边外推。
+字母拼板和积木盒的成品平面角点与原图角点测量差均小于 1cm。
+婴儿车的一张掩膜在画框边缘被裁切，两机位独立点云包围盒的水平中心差约 5.3cm。
+
+`views_agree` 现在按不同机位的掩膜质心最大距离判定（≤5cm）。独立的 `boundary_status`
+用原图可见外边界点到合并外框的距离判定（≤5cm），覆盖的地标至少来自两个机位才可通过。
+该结果只覆盖抽样边界点，遮挡部分保留不确定性。叠加图同时显示原掩膜、地标和拟合外框。
+`work/footprint_boundary_points.json` 记录了本次抽查在原始 900×900 图上取的地标。
+本地复现命令如下。
+
+```powershell
+$p = "$env:TEMP\opencode"
+python tools\footprint_z0.py --masks "$p\masks_pt" --labels "rug,play_mat" `
+  --poses scenes/playroom/work/poses_measure.json --ref-dir "$p\meas_ref" `
+  --boundary-points scenes/playroom/work/footprint_boundary_points.json `
+  --out "$p\footprint_boundary_review.json" --evidence-dir "$p\footprint_boundary_review"
+```
 
 ## E. 工程与文档
 

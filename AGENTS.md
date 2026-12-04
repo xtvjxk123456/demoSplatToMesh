@@ -115,7 +115,7 @@
 - 测量口径（按物体类型分开）：平放物 → 掩膜 + 射线∩平面；立体物 → 掩膜 + 深度点云；
   **两机位一致（中心差 ≤5cm）才算测到**。详见 `docs/HANDOFF.md §6`。
 - 主会话机检清单（`docs/TASKS.md §M1`）：`assemble` / `bvh_audit` / `structure_check` /
-  `review_part` + `gate_check` / `measure_audit` / `footprint_z0` 的 `views_agree`。
+  `review_part` + `gate_check` / `measure_audit` / `footprint_z0` 的 `views_agree` 和 `boundary_status`。
 - codex 允许跑：`assemble_scene.py --only`、`bvh_audit`、`measure_audit`、`review_part`（收敛必需）。
   不允许：git、`gate_check` 改门、改白名单外的 part。
 - **`codex_as_mcp` 会挂也会崩**（挂起数分钟 / MCP server 退出并消失）。派活拆小；崩了人工接手。
@@ -239,7 +239,9 @@
 1. **测量必须留下产物**：掩膜 png / 世界点云 npy（`segment_objects.py --dump-masks/--dump-points`
    或 `point_segment.py`）+ 机位 id + 方法说明。只交数字的测量不算测量。
 2. **两机位一致才算测到**：同一物体在 ≥2 个机位各自求出的中心差 ≤5cm；
-   平放物还可看 `footprint_z0.py` 的 `views_agree`。
+   平放物看 `footprint_z0.py` 的 `views_agree` 和实际中心差。两机位都可能漏掉同一段，
+   或圈入同一个邻物。还要在原图上选可见的物理外边界点，用 `--boundary-points` 检查合并外框，
+   并在叠加图中核对输入掩膜。超差或缺稳定可见证据的边先标出，遮挡部分保留不确定性。
 3. **机检**：`tools/measure_audit.py --spec <spec>.json`（投影回参考图判落边/出界/低对比）。
    它的能力边界见 `docs/HANDOFF.md §7`：条纹/拼块物体上抓不到平移一个条纹宽度，别拿它当判据。
 4. **低对比 = 没有证据**，判 `unverified` 并写明原因，不要判「对」也不要判「错」。

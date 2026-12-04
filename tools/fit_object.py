@@ -9,6 +9,7 @@ r"""把 `segment_objects.py --dump-points` 的 3D 点云拟合成可用的几何
         --evidence-dir reviews/evidence/measure
 """
 import argparse
+from itertools import combinations
 import json
 import math
 import os
@@ -34,7 +35,7 @@ def collect(points_dir, idx, labels):
         used.append(meta)
     if not pts:
         raise SystemExit("没有匹配 %r 的点云" % (labels,))
-    return np.concatenate(pts, 0).astype(np.float64), used
+    return pts, used
 
 
 def trim(pts, zmax=None, pct=(0.5, 99.5)):
@@ -97,7 +98,8 @@ def main():
     ref_dir = args.ref_dir or os.path.join(scene, "renders", "ref")
     labels = [x.strip() for x in args.labels.split(",") if x.strip()]
 
-    raw, used = collect(args.points, load_index(args.points), labels)
+    clouds, used = collect(args.points, load_index(args.points), labels)
+    raw = np.concatenate(clouds, axis=0).astype(np.float64)
     pts = trim(raw, args.zmax)
     corners, area, deg = min_area_rect(pts[:, :2])
     size = [float(np.linalg.norm(corners[1] - corners[0])), float(np.linalg.norm(corners[2] - corners[1]))]
@@ -119,6 +121,27 @@ def main():
         hi = np.percentile(pts, 99.5, axis=0)
         doc["aabb_world"] = [[round(float(v), 3) for v in lo], [round(float(v), 3) for v in hi]]
         doc["size_xyz_m"] = [round(float(h - l), 3) for l, h in zip(lo, hi)]
+        by_view = {}
+        for cloud, meta in zip(clouds, used):
+            by_view.setdefault(meta["view"], []).append((cloud, meta.get("mask_touches_image_border")))
+        view_boxes = []
+        for view, members in by_view.items():
+            points = trim(np.concatenate([cloud for cloud, _ in members]), args.zmax)
+            if not len(points):
+                continue
+            bounds = np.percentile(points, [0.5, 99.5], axis=0)
+            clipped = [flag for _, flag in members]
+            view_boxes.append({
+                "view": view,
+                "aabb_world": bounds.tolist(),
+                "center_world": bounds.mean(axis=0).tolist(),
+                "mask_touches_image_border": True if any(clipped) else None if None in clipped else False,
+            })
+        doc["view_boxes"] = view_boxes
+        doc["max_cross_view_center_delta_m"] = max(
+            (math.dist(a["center_world"], b["center_world"]) for a, b in combinations(view_boxes, 2)),
+            default=None,
+        )
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:

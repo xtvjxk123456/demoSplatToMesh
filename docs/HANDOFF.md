@@ -192,7 +192,9 @@ python tools\metrics_log.py --scene scenes\playroom --wave N --stage part --metr
 - **平放物体**（地毯/泡沫垫/拼板）：参考图掩膜像素 + 射线∩`z=0` → 最小面积矩形。
   **不要用深度反投影**：平放物会沿视线被拉长（实测同一块地毯 1.5m → 2.8m）。
 - **立体物体**（婴儿车/豆袋）：掩膜像素 + 深度反投影 → 分位数 3D 包围盒（±7cm）。
-- **两机位一致是唯一可信的验收**：同一物体两个机位量出的中心差 ≤5cm 才算测到。
+- 跨机位中心差须 ≤5cm。平放物还要检查原图可见外边界，两张掩膜可能共有相同的漏分或误分。
+  `footprint_z0.py --boundary-points` 用原图地标检查足迹。立体物的 `fit_object.py --box3d` 报告
+  各机位包围盒中心和跨机位差，新导出的点云另外记录掩膜是否触及画框。
 - 俯视测量机位：`work/poses_measure.json`（`meas_floor_wide` / `meas_mats`），**不进** 8 个评审机位。
 - 工具链：`segment_objects.py --dump-points/--dump-masks` → `point_segment.py`（SAM2 点/框提示）
   → `footprint_z0.py`（平放）/ `fit_object.py --box3d`（立体）→ `measure_audit.py`（机检）。
@@ -228,7 +230,7 @@ python tools\metrics_log.py --scene scenes\playroom --wave N --stage part --metr
     派活要拆小、把验收命令写进 prompt；崩了直接人工接手，别反复重试。
 13. **`measure_audit.py` 有明确能力边界**：它判「投影线是否落在 4px 内的**彩色**边」。
     条纹/拼块物体上平移一个条纹宽度、或整体缩 18% 都抓不到（边正好落在内部条纹上）。
-    这类物体一律用**两机位一致**当判据；它只适合门/线脚/盒体这类边界唯一的特征。
+    这类物体用**跨机位中心差 + 原图可见外边界地标**检查。通用落边检查适合门、线脚及盒体等边界唯一的特征。
 14. **验收指标不能是「单方向 模型边→最近参考边」的中位数**：缺内容不扣分、
     任意纹理边都能蒙对、阈值还会被同一批数据校准（循环）。双向 + 逐物体 + 掩膜才可信，
     见 `TASKS.md` §K。

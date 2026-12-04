@@ -171,7 +171,9 @@ def main():
                 fn = "%03d_%s.npy" % (len(masks_meta) - 1, slug)
                 np.save(os.path.join(args.dump_points, fn), pw.astype(np.float32))
                 dump_index.append({"file": fn, "label": label, "view": os.path.basename(img),
-                                   "conf": float(conf), "n": int(len(pw))})
+                                   "conf": float(conf), "n": int(len(pw)),
+                                   "mask_touches_image_border": bool(
+                                       mm[0].any() or mm[-1].any() or mm[:, 0].any() or mm[:, -1].any())})
             if args.dump_masks:
                 # 平放物体的可靠量法：掩膜像素 + 射线与 z=0 求交（深度有 ±7cm 噪声，
                 # 直接反投影会把 1.5m 的地毯沿视线方向拉成 2.8m，实测过）
