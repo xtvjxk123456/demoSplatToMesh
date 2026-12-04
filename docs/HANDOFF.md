@@ -146,6 +146,9 @@ python tools\bootstrap_env.py --check-only
 
 ### 5.2 当前状态：等人工审核 3D 模型
 
+已开始逐件对位复核。对象清单、证据和待核项见 `scenes/playroom/work/alignment_review.json`，
+地毯与泡沫垫修正及首批补测见 `TASKS.md` §M9–M10。
+
 - 场景：`scenes/playroom/scene.blend`（119 objects，0 相交）
 - 八机位对照：`%TEMP%\opencode\crops\c_final_ref_vs_model.png`
 - 审核时对照的「已知还没做」清单（贴纸、书架层数、衣柜门数、书桌腿、字母、走廊黑、

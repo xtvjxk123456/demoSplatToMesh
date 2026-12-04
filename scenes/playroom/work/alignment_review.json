@@ -1,0 +1,1010 @@
+{
+  "scene": "playroom",
+  "coordinate_frame": "calibrated world XYZ, metres",
+  "source": "scene.blend",
+  "status_counts": {
+    "pending": 22,
+    "partial": 5,
+    "offset": 1,
+    "checked": 3,
+    "unverified": 1
+  },
+  "point_cloud_method": "SAM2 box prompt on native reference, 3px erosion, camera-z back-projection; 0 < world Z < 1.25m; bounds at 0.5th and 99.5th percentiles. Bounds cover sampled visible surfaces.",
+  "objects": {
+    "floor": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Floor"
+      ],
+      "model_aabb_world_m": [
+        [
+          -2.2119,
+          -2.468,
+          -0.06
+        ],
+        [
+          1.7456,
+          1.7652,
+          0.0
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "ceiling": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Ceiling",
+        "Shell_Soffit"
+      ],
+      "model_aabb_world_m": [
+        [
+          -2.2119,
+          -1.7254,
+          2.45
+        ],
+        [
+          1.7456,
+          1.7652,
+          2.774
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "north_wall": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Wall_North"
+      ],
+      "model_aabb_world_m": [
+        [
+          -2.1405,
+          1.6838,
+          0.0
+        ],
+        [
+          1.7469,
+          1.8252,
+          2.714
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "south_wall": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Wall_South"
+      ],
+      "model_aabb_world_m": [
+        [
+          0.3733,
+          -1.7854,
+          0.0
+        ],
+        [
+          1.6742,
+          -1.6982,
+          2.714
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "west_wall": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Wall_West"
+      ],
+      "model_aabb_world_m": [
+        [
+          -2.2719,
+          -1.644,
+          0.0
+        ],
+        [
+          -2.1405,
+          1.7665,
+          2.714
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "east_wall": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Wall_East"
+      ],
+      "model_aabb_world_m": [
+        [
+          1.6742,
+          -1.7267,
+          0.0
+        ],
+        [
+          1.8056,
+          1.6838,
+          2.714
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "skirting": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Skirting"
+      ],
+      "model_aabb_world_m": [
+        [
+          -2.2011,
+          -1.7254,
+          0.0
+        ],
+        [
+          1.7456,
+          1.7652,
+          0.188
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "cornice": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Cornice"
+      ],
+      "model_aabb_world_m": [
+        [
+          -2.2119,
+          -1.7254,
+          2.625
+        ],
+        [
+          1.7456,
+          1.7652,
+          2.714
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "stairs_enclosure": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_StairBack",
+        "Shell_StairSide"
+      ],
+      "model_aabb_world_m": [
+        [
+          -1.8011,
+          -2.4693,
+          0.0
+        ],
+        [
+          0.4345,
+          -1.6982,
+          2.714
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "corridor": {
+      "collection": "shell",
+      "meshes": [
+        "Shell_Corridor",
+        "Shell_CorridorFloor"
+      ],
+      "model_aabb_world_m": [
+        [
+          -3.4117,
+          -1.644,
+          -0.06
+        ],
+        [
+          -2.2011,
+          -1.104,
+          2.61
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "stairs": {
+      "collection": "stairs",
+      "meshes": [
+        "Stairs_Flight",
+        "Stairs_TreadCaps",
+        "Stairs_Skirt",
+        "Stairs_StepFascia"
+      ],
+      "model_aabb_world_m": [
+        [
+          -1.7999,
+          -2.4081,
+          0.0
+        ],
+        [
+          0.3754,
+          -1.613,
+          2.2
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "railing": {
+      "collection": "stairs",
+      "meshes": [
+        "Stairs_Balustrade",
+        "Stairs_Handrail"
+      ],
+      "model_aabb_world_m": [
+        [
+          -1.777,
+          -1.7511,
+          0.0
+        ],
+        [
+          0.338,
+          -1.6282,
+          2.7102
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "bookcase": {
+      "collection": "north_wall",
+      "meshes": [
+        "North_Bookcase",
+        "North_BookcaseDoors",
+        "North_BookcaseHandles",
+        "North_BookcaseBooks",
+        "North_BookcaseBooks.001",
+        "North_BookcaseBooks.002",
+        "North_BookcaseBooks.003",
+        "North_BookcaseBooks.004",
+        "North_BookcaseBooks.005",
+        "North_BookcaseBooks.006"
+      ],
+      "model_aabb_world_m": [
+        [
+          -1.3787,
+          1.4474,
+          0.0
+        ],
+        [
+          -0.3343,
+          1.7292,
+          2.45
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "desk": {
+      "collection": "north_wall",
+      "meshes": [
+        "North_Desk",
+        "North_DeskFrame",
+        "North_DeskDark",
+        "North_DeskStand"
+      ],
+      "model_aabb_world_m": [
+        [
+          -0.3458,
+          1.1326,
+          0.0
+        ],
+        [
+          0.8554,
+          1.7074,
+          1.635
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "kids_shelves": {
+      "collection": "north_wall",
+      "meshes": [
+        "North_ShelvesKids",
+        "North_ShelvesKidsBooks",
+        "North_ShelvesKidsBooks.001",
+        "North_ShelvesKidsBooks.002",
+        "North_ShelvesKidsBooks.003",
+        "North_ShelvesKidsBooks.004",
+        "North_ShelvesKidsBooks.005",
+        "North_ShelvesKidsBooks.006"
+      ],
+      "model_aabb_world_m": [
+        [
+          0.9127,
+          1.5361,
+          0.31
+        ],
+        [
+          1.6353,
+          1.6812,
+          1.24
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "main_door": {
+      "collection": "south_wall",
+      "meshes": [
+        "South_Door",
+        "South_DoorMoulding",
+        "South_DoorLockRail",
+        "South_DoorHandle"
+      ],
+      "model_aabb_world_m": [
+        [
+          0.4465,
+          -1.7139,
+          0.02
+        ],
+        [
+          1.1238,
+          -1.6229,
+          1.981
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "wardrobe": {
+      "collection": "west_wall",
+      "meshes": [
+        "West_Wardrobe",
+        "West_WardrobeHandles"
+      ],
+      "model_aabb_world_m": [
+        [
+          -2.1692,
+          0.3797,
+          0.0
+        ],
+        [
+          -1.3772,
+          1.7452,
+          2.45
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "stroller": {
+      "collection": "west_wall",
+      "meshes": [
+        "West_StrollerWheels",
+        "West_StrollerChassis",
+        "West_StrollerBody",
+        "West_StrollerLiner",
+        "West_StrollerCanopy",
+        "West_StrollerHandle"
+      ],
+      "model_aabb_world_m": [
+        [
+          -2.0888,
+          -0.7758,
+          0.0
+        ],
+        [
+          -1.4683,
+          0.03,
+          1.0
+        ]
+      ],
+      "status": "partial",
+      "note": "??????????????????? 5.0 cm?a ???????b ??????????????????",
+      "evidence": [],
+      "observations": {
+        "stroller_a": {
+          "box_prompt_uv": [
+            207,
+            204,
+            934,
+            1046
+          ],
+          "bounds_world_m": [
+            [
+              -2.0701,
+              -0.8114,
+              0.0483
+            ],
+            [
+              -1.5484,
+              0.0133,
+              0.9968
+            ]
+          ],
+          "center_world_m": [
+            -1.8092,
+            -0.3991,
+            0.5225
+          ],
+          "points": 216051,
+          "evidence": "reviews/evidence/position/stroller_stroller_a.jpg",
+          "model_minus_observed_bounds_cm": [
+            [
+              -1.87,
+              3.56,
+              -4.83
+            ],
+            [
+              8.01,
+              1.67,
+              0.32
+            ]
+          ],
+          "visible_silhouette_iou": 0.396
+        },
+        "stroller_b": {
+          "box_prompt_uv": [
+            278,
+            209,
+            921,
+            1046
+          ],
+          "bounds_world_m": [
+            [
+              -1.9964,
+              -0.802,
+              0.0526
+            ],
+            [
+              -1.5496,
+              0.0725,
+              1.0059
+            ]
+          ],
+          "center_world_m": [
+            -1.773,
+            -0.3648,
+            0.5293
+          ],
+          "points": 214323,
+          "evidence": "reviews/evidence/position/stroller_stroller_b.jpg",
+          "model_minus_observed_bounds_cm": [
+            [
+              -9.24,
+              2.62,
+              -5.26
+            ],
+            [
+              8.13,
+              -4.25,
+              -0.59
+            ]
+          ],
+          "visible_silhouette_iou": 0.495
+        }
+      },
+      "cross_view_visible_box_center_delta_m": 0.0503
+    },
+    "hall_door": {
+      "collection": "east_wall",
+      "meshes": [
+        "East_Door",
+        "East_DoorGlass",
+        "East_DoorGlassFrame",
+        "East_DoorArchitrave"
+      ],
+      "model_aabb_world_m": [
+        [
+          1.7148,
+          0.4041,
+          0.0
+        ],
+        [
+          1.7889,
+          1.5639,
+          2.44
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "hall_curtain": {
+      "collection": "east_wall",
+      "meshes": [
+        "East_DoorCurtain"
+      ],
+      "model_aabb_world_m": [
+        [
+          1.6228,
+          0.5955,
+          0.1
+        ],
+        [
+          1.6708,
+          1.456,
+          2.04
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "storage_door": {
+      "collection": "east_wall",
+      "meshes": [
+        "East_StorageDoor",
+        "East_StorageDoorArchitrave",
+        "East_StorageDoorHandle"
+      ],
+      "model_aabb_world_m": [
+        [
+          1.6742,
+          -1.7258,
+          0.0
+        ],
+        [
+          1.7493,
+          -0.9606,
+          2.045
+        ]
+      ],
+      "status": "partial",
+      "note": "??????????? ?2 px????????? 30 px?????????? 6 cm?",
+      "evidence": [
+        "work/spec_batch2.json",
+        "work/position_review.json"
+      ]
+    },
+    "storage_picture": {
+      "collection": "east_wall",
+      "meshes": [
+        "East_StoragePictureFrame",
+        "East_StoragePictureFace"
+      ],
+      "model_aabb_world_m": [
+        [
+          1.6587,
+          -1.5155,
+          2.11
+        ],
+        [
+          1.6883,
+          -1.0553,
+          2.38
+        ]
+      ],
+      "status": "offset",
+      "note": "?????????? 66?73 px?????????? 0.6?5.7 px??????????????",
+      "evidence": [
+        "work/spec_batch2.json",
+        "work/position_review.json"
+      ]
+    },
+    "rug": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_RugEdge",
+        "Floor_Rug_black_0",
+        "Floor_Rug_black_1",
+        "Floor_Rug_grey_0",
+        "Floor_Rug_grey_1",
+        "Floor_Rug_yellow_0",
+        "Floor_Rug_orange_0",
+        "Floor_Rug_green_0",
+        "Floor_Rug_tan_0",
+        "Floor_Rug_salmon_0",
+        "Floor_Rug_red_0"
+      ],
+      "model_aabb_world_m": [
+        [
+          -1.3016,
+          -0.1938,
+          0.0
+        ],
+        [
+          0.6943,
+          1.2327,
+          0.0125
+        ]
+      ],
+      "status": "checked",
+      "note": "??????????????????? 0.3 cm???????",
+      "evidence": [
+        "work/position_review.json"
+      ]
+    },
+    "foam_mat": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_FoamMatBase",
+        "Floor_FoamMat_0_0",
+        "Floor_FoamMat_0_1",
+        "Floor_FoamMat_0_2",
+        "Floor_FoamMat_0_3",
+        "Floor_FoamMat_1_0",
+        "Floor_FoamMat_1_1",
+        "Floor_FoamMat_1_2",
+        "Floor_FoamMat_1_3",
+        "Floor_FoamMat_2_0",
+        "Floor_FoamMat_2_1",
+        "Floor_FoamMat_2_2",
+        "Floor_FoamMat_2_3",
+        "Floor_FoamMat_3_0",
+        "Floor_FoamMat_3_1",
+        "Floor_FoamMat_3_2",
+        "Floor_FoamMat_3_3",
+        "Floor_FoamMat_4_0",
+        "Floor_FoamMat_4_1",
+        "Floor_FoamMat_4_2",
+        "Floor_FoamMat_4_3",
+        "Floor_FoamMat_5_0",
+        "Floor_FoamMat_5_1",
+        "Floor_FoamMat_5_2",
+        "Floor_FoamMat_5_3",
+        "Floor_FoamMat_6_0",
+        "Floor_FoamMat_6_1",
+        "Floor_FoamMat_6_2",
+        "Floor_FoamMat_6_3",
+        "Floor_FoamMat_7_0",
+        "Floor_FoamMat_7_1",
+        "Floor_FoamMat_7_2",
+        "Floor_FoamMat_7_3"
+      ],
+      "model_aabb_world_m": [
+        [
+          0.5982,
+          -0.7273,
+          0.0
+        ],
+        [
+          1.7022,
+          1.6844,
+          0.0125
+        ]
+      ],
+      "status": "partial",
+      "note": "????????? 2.6 cm?????? 5?6 cm??????????",
+      "evidence": [
+        "work/position_review.json"
+      ]
+    },
+    "kids_table": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_KidsTable",
+        "Floor_KidsTableLegs"
+      ],
+      "model_aabb_world_m": [
+        [
+          0.9635,
+          -0.3318,
+          0.0
+        ],
+        [
+          1.5228,
+          0.1297,
+          0.535
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "chair_a": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_ChairAFrame",
+        "Floor_ChairALegs"
+      ],
+      "model_aabb_world_m": [
+        [
+          1.0362,
+          -0.6781,
+          0.0
+        ],
+        [
+          1.3424,
+          -0.3719,
+          0.56
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "chair_b": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_ChairBFrame",
+        "Floor_ChairBLegs"
+      ],
+      "model_aabb_world_m": [
+        [
+          1.0544,
+          0.1917,
+          0.0
+        ],
+        [
+          1.3606,
+          0.4979,
+          0.56
+        ]
+      ],
+      "status": "pending",
+      "note": "??????",
+      "evidence": []
+    },
+    "yellow_bag": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_BeanbagYellow"
+      ],
+      "model_aabb_world_m": [
+        [
+          -0.9222,
+          -1.61,
+          0.0391
+        ],
+        [
+          -0.2554,
+          -1.1535,
+          0.3433
+        ]
+      ],
+      "status": "partial",
+      "note": "????????????????????????????",
+      "evidence": [],
+      "observations": {
+        "bags_overhead": {
+          "box_prompt_uv": [
+            335,
+            900,
+            565,
+            1078
+          ],
+          "bounds_world_m": [
+            [
+              -0.8773,
+              -1.5453,
+              0.1617
+            ],
+            [
+              -0.2796,
+              -1.163,
+              0.3377
+            ]
+          ],
+          "center_world_m": [
+            -0.5785,
+            -1.3542,
+            0.2497
+          ],
+          "points": 18339,
+          "evidence": "reviews/evidence/position/yellow_bag_bags_overhead.jpg",
+          "model_minus_observed_bounds_cm": [
+            [
+              -4.49,
+              -6.47,
+              -12.26
+            ],
+            [
+              2.42,
+              0.95,
+              0.56
+            ]
+          ],
+          "visible_silhouette_iou": 0.94
+        }
+      },
+      "legacy_overhead_bounds_world_m": [
+        [
+          -0.876,
+          -1.555,
+          0.165
+        ],
+        [
+          -0.276,
+          -1.171,
+          0.324
+        ]
+      ],
+      "cross_view_visible_box_center_delta_m": 0.0105
+    },
+    "red_bag": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_BeanbagRed"
+      ],
+      "model_aabb_world_m": [
+        [
+          0.3862,
+          0.4981,
+          0.014
+        ],
+        [
+          1.1096,
+          1.2093,
+          0.3783
+        ]
+      ],
+      "status": "unverified",
+      "note": "????????mat_east ???????????? 1 m ????????????????",
+      "evidence": [],
+      "observations": {
+        "bags_overhead": {
+          "box_prompt_uv": [
+            734,
+            178,
+            968,
+            433
+          ],
+          "bounds_world_m": [
+            [
+              0.3883,
+              0.5075,
+              0.0896
+            ],
+            [
+              1.0418,
+              1.1331,
+              0.3798
+            ]
+          ],
+          "center_world_m": [
+            0.7151,
+            0.8203,
+            0.2347
+          ],
+          "points": 36089,
+          "evidence": "reviews/evidence/position/red_bag_bags_overhead.jpg",
+          "model_minus_observed_bounds_cm": [
+            [
+              -0.21,
+              -0.94,
+              -7.56
+            ],
+            [
+              6.78,
+              7.62,
+              -0.15
+            ]
+          ],
+          "visible_silhouette_iou": 0.948
+        },
+        "mat_east": {
+          "box_prompt_uv": [
+            319,
+            279,
+            638,
+            592
+          ],
+          "bounds_world_m": [
+            [
+              0.6507,
+              0.4951,
+              0.9481
+            ],
+            [
+              1.0458,
+              0.8171,
+              1.2487
+            ]
+          ],
+          "center_world_m": [
+            0.8483,
+            0.6561,
+            1.0984
+          ],
+          "points": 36588,
+          "evidence": "reviews/evidence/position/red_bag_mat_east.jpg",
+          "model_minus_observed_bounds_cm": [
+            [
+              -26.45,
+              0.3,
+              -93.41
+            ],
+            [
+              6.38,
+              39.22,
+              -87.04
+            ]
+          ],
+          "usable_depth": false
+        }
+      }
+    },
+    "pendants": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_PendantLights",
+        "Floor_PendantCords"
+      ],
+      "model_aabb_world_m": [
+        [
+          -0.4589,
+          -1.3992,
+          2.16
+        ],
+        [
+          -0.1456,
+          -0.94,
+          2.45
+        ]
+      ],
+      "status": "partial",
+      "note": "????????? 0.5?5.7 px???????????",
+      "evidence": [
+        "work/spec_batch2.json"
+      ]
+    },
+    "letter_puzzle": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_LetterPuzzle"
+      ],
+      "model_aabb_world_m": [
+        [
+          -1.1557,
+          -0.0373,
+          0.0125
+        ],
+        [
+          -0.8607,
+          0.3067,
+          0.027
+        ]
+      ],
+      "status": "checked",
+      "note": "????????????????? 1 cm????????",
+      "evidence": [
+        "work/spec_batch2.json"
+      ]
+    },
+    "block_box": {
+      "collection": "floor_items",
+      "meshes": [
+        "Floor_BlockBox"
+      ],
+      "model_aabb_world_m": [
+        [
+          -0.6902,
+          0.5206,
+          0.0125
+        ],
+        [
+          -0.4604,
+          0.7529,
+          0.068
+        ]
+      ],
+      "status": "checked",
+      "note": "????????????????? 1 cm????????",
+      "evidence": [
+        "work/spec_batch2.json"
+      ]
+    }
+  }
+}
