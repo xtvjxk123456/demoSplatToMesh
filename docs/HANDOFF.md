@@ -81,35 +81,31 @@ python tools\bootstrap_env.py --check-only
 [PASS] converge
 ```
 
-- 过 `part` 的六个：`north_wall` **1.71 / 58.8%**、`south_wall` **1.50 / 69.0%**、
-  `west_wall` **4.30 / 33.1%**（婴儿车实测重建）、`stairs` **3.80 / 31.9%**（白漆+木踏板+护墙板）、
-  `east_wall` **3.00 / 44.7%**（东墙两扇门端点重测）、`floor_items` **4.06 / 34.6%**（地毯/字母垫/豆袋实测）。
-- `south_wall` 从 15.03px 降到 1.50px 的原因（2026-12-04）：
-  1. 门扇整体偏 −0.036m —— 之前把**世界系**读数直接写进 part 的**本地系**，忽略了
-     `SCENE_ROOT` 的 `room_yaw_deg=-1.2°`（差 `sin(1.2°)×1.69=0.0354m ≈ 12px`）。
-     像素射线要在反向转 +1.2° 后的本地系里与 `y=-1.67` 平面求交。
-  2. 参考图这扇门**没有凸出门套**：45mm 的 +X 竖贴脸/上贴脸外缘在参考图里检测不到，
-     单条边就贡献 22~25px。删除后门扇本体中位误差 **1.0px**。
-- `stairs` 从 4.24px / 28.9% 降到 **4.06px / 29.3%**（2026-12-04）：
-  `Stairs_Skirt` 原来凸出墙面 3.5cm，+X 端面在 `ref_south_shelves` 里形成整高硬边
-  （模型 ~913 像素 vs 参考 ~51 像素的弱边）；改成 4mm 厚、离墙 5mm 的贴墙板后深度边消失。
-- `shell` 5.42px 的主因**不是几何位置错**：`Shell_Wall_South` 世界 x 从 0.37 起、
-  本地 `STAIR_X1=0.41`，反投影到参考图 u=740 恰是 local x=0.410（一致）。
-  真正原因是 **shell 单独渲染**（`part_aabb` 对 shell 用 `only="shell"`），它的地板远端边、
-  走廊短段端面、墙角在参考图里都被楼梯/家具挡住或对比太软 → 模型有硬边、参考没有。
-  它的中位数是 8 机位里第 4/5 个的平均（5.00 和 5.83），把 `ref_north_stairs` 从 5.83
-  降到 <5.0 就能过，但那条边是低对比地板线，不建议硬凑。
-- `west_wall` 5.26px 的最大误差是**婴儿车**：参考图是复杂推车，模型是一个灰盒子
-  （`ref_overview_se` 该区域 med≈40px）；衣柜本身对得很好。
-- `east_wall` 从 45px 降到 6.00px（补了第二扇门）。剩余误差是储物间门/贴脸的边沿
-  在 `ref_south_shelves` 里沿 y 向约差 5cm，需要按该机位重测端点。
-- `floor_items` 7.04px 是多物体 part 的裁剪口径问题（AABB 跨多个散落物体）。
-- 共同规律：过不了的基本是「模型硬边 vs 参考图被遮挡/对比很软的边」或「复杂物体简化为盒子」。
-  南门/楼梯裙板都是删掉或收薄多余硬边就过；复杂物体需要补真几何。
+- 七个 part 的最终数（2026-12-04，全部 PASS）：
+
+| part | 中位 | 2px 覆盖率 | 用什么修的 |
+|---|---|---|---|
+| south_wall | 1.50px | 69.0% | 世界系/本地系混用（−1.2°≈12px）+ 删掉参考图不存在的凸门套 |
+| north_wall | 1.71px | 58.8% | — |
+| shell | 2.53px | 46.5% | **换了评审口径**：shell 改整场景评审（见下） |
+| east_wall | 3.00px | 44.7% | 两扇门端点按两机位重测（储物间门洞 y[-1.69,-0.97]、门厅洞 y[0.55,1.44]） |
+| stairs | 3.80px | 31.9% | 踏步改白漆 + 10mm 木踏板 + 房间侧白护墙板（轮廓常量未动） |
+| floor_items | 4.06px | 34.6% | 地毯 10 条等距条纹、字母泡沫垫、豆袋按掩膜+深度实测重建 |
+| west_wall | 4.30px | 33.1% | 婴儿车按实测 0.59×0.81×0.94 重建（旧模型只有 0.31m 进深、贴墙灰盒） |
+
+- **`shell` 的口径变更是 2026-12-04 用户拍板的**：原来 `--only shell`（只渲自己），踢脚线/天花线脚
+  在参考图里被书架/书桌挡住、在 shell-only 渲染里整条露出来，变成参考图不存在的边
+  （加线脚后 `ref_north_stairs` 5.83→9.22、shell 5.42→8.11）。现在 shell 装配**整场景**再评，
+  遮挡关系与参考图一致。**新旧 shell 数字不可比**，详见 `TASKS §M7`。
+- 三条踩过的坑（以后别再犯）：
+  1. **世界系/本地系数值不能混写**：part 建在本地系，装配时 `SCENE_ROOT` 绕 Z 转 `room_yaw_deg=-1.2°`；
+     像素射线读数要反向转 +1.2° 再与墙面求交（差 12px 就是这么来的）。
+  2. **参考图没有的硬边不要建**：南门凸出门套、楼梯裙板凸出 3.5cm，都是"模型有、参考没有"的单条硬边。
+  3. **白贴白的物体在参考图里可能没有边**：这类自检结果只能记 `unverified`，不能当"测错了"。
 - **2026-12-04 之前的 part 指标全部作废**：`renders/ref` 里的 8 张图与当前 `poses.json` 不是同一批，
   旧数值（shell 5.83 / south 8.25 / stairs 4.06 / west 5.46 / floor 28.93）不可比。
 
-产物规模：`assemble_report` **119 objects**，`audit_geometry` 70 meshes / **0 findings**，
+产物规模：`assemble_report` **119 objects**，`audit_geometry` **119 meshes / 0 findings**，
 `inventory.json` 26 条（shell 6 / room 6 / south 5 / north 4 / west 2 / east 2 / east_wall 1）。
 参考机位 8 个：`ref_north_stairs`、`ref_north_door`、`ref_south_desk`、`ref_south_shelves`、
 `ref_west_corner`、`ref_east_window`、`ref_overview_se`、`ref_overview_nw`。
@@ -136,42 +132,35 @@ python tools\bootstrap_env.py --check-only
 
 ---
 
-## 5. 接下来做什么（按顺序）
+## 5. 现在在哪（2026-12-04 收尾）
 
-### 5.1 东墙第二扇门（储物间）——✅ 2026-12-04 已完成
+### 5.1 已完成（今天）
 
-东墙有**两扇门**：
-- 带亮窗 + 帘子的门厅门（`y 0.55…1.37`，顶 2.27）——`east_wall.py`；
-- 南端储物间平板门——`seams.EAST_STORAGE_DOOR_Y = (-1.69, -1.02)`、洞顶 2.08，
-  门扇顶 2.03，把手 `(y,z)=(-1.06,1.05)`，门上方挂画 `y -1.52…-0.98 / z 2.10…2.23`。
+1. 8 张参考图逐张过完，遗漏清单在 `TASKS.md` §J（没有整件漏建，问题是材质/内容/面层）。
+2. **测量口径换掉**：`footprint_z0` / `fit_object` / `point_segment` / `measure_audit`
+   （俯视机位 + SAM2 + 射线∩平面 / 深度点多视），见 `TASKS.md` §L。
+3. **结构检查**：`structure_check.py`（双向、逐物体、带证据图），见 §K。
+4. **交接 codex**：测量+建模由 codex 做，主会话只跑机检，口径在 §M。共 3 批：
+   楼梯白漆、踢脚线/线脚、东墙门端点、锥形吊灯、豆袋实测。
+5. **`shell` 评审换口径**（整场景评审），八项闸门全绿，见 §M7。
 
-实现方式：`seams.py` 加常量 → `shell.py` 东墙切第二洞 → `east_wall.py` 建门扇/门套/把手/挂画。
-建模代码由 codex MCP 子代理写（见 `AGENTS.md` §4.4），数值与参考图核对由主会话做。
+### 5.2 当前状态：等人工审核 3D 模型
 
-> HANDOFF 旧版写的 `y −1.44…−1.07` 实测是**挂画**的范围，不是门洞；门洞已按
-> `ref_east_window` 像素射线与 `x=1.71` 求交重测。
+- 场景：`scenes/playroom/scene.blend`（119 objects，0 相交）
+- 八机位对照：`%TEMP%\opencode\crops\c_final_ref_vs_model.png`
+- 审核时对照的「已知还没做」清单（贴纸、书架层数、衣柜门数、书桌腿、字母、走廊黑、
+  线脚凸出量不确定、门洞顶两机位差 6cm、体块化物体）在 `TASKS.md` §J / §M5 / §M7。
 
-### 5.2 逐张过 8 张参考图 —— ✅ 2026-12-04 已完成
+### 5.3 审核之后
 
-8 张全部过完（含之前没看的 `ref_south_desk` / `ref_west_corner` / `ref_overview_se` /
-`ref_overview_nw`），清单见 **`TASKS.md` §J**。结论：没有「整件漏建」，
-问题是大面积错误材质/内容（楼梯整块木色、两块垫子都建错、婴儿车是灰盒子、走廊纯黑）
-+ 面层细节（无踢脚线/天花线脚、无贴纸和画框）。
+按审核结论改；未审之前不要动 `parts/`。
 
-### 5.3 按清单补细节
-
-按 `TASKS.md` §J 的 J1 → J2 → J3 顺序；J4 里的量测先做完再建。
-注意 §J5：`shell` 的改动会同时改变边，必须每次实测指标，不能只凭「应该更好」。
-
-### 5.4 收状态
+### 5.4 收状态（每次改完都跑）
 
 ```powershell
-python tools\review_part.py ...   # 或按 part 逐个
 python tools\gate_check.py --scene scenes\playroom --stage all
-python tools\metrics_log.py --scene scenes\playroom --append ...
+python tools\metrics_log.py --scene scenes\playroom --wave N --stage part --metric model_to_ref_median_px --value X --part <id> --note "..."
 ```
-
-然后给用户看对比图（左参考 / 右模型）。
 
 ---
 
@@ -199,6 +188,16 @@ python tools\metrics_log.py --scene scenes\playroom --append ...
 - 精度 ±10–25cm；书架前脸 y 偏差可达 0.22m。
 - `splat_analyzer`（medium，90 视角）51s 出 13 物体，同样只作清单/初值。
 
+**测量（2026-12-04 落地，别再手量）**
+- **平放物体**（地毯/泡沫垫/拼板）：参考图掩膜像素 + 射线∩`z=0` → 最小面积矩形。
+  **不要用深度反投影**：平放物会沿视线被拉长（实测同一块地毯 1.5m → 2.8m）。
+- **立体物体**（婴儿车/豆袋）：掩膜像素 + 深度反投影 → 分位数 3D 包围盒（±7cm）。
+- **两机位一致是唯一可信的验收**：同一物体两个机位量出的中心差 ≤5cm 才算测到。
+- 俯视测量机位：`work/poses_measure.json`（`meas_floor_wide` / `meas_mats`），**不进** 8 个评审机位。
+- 工具链：`segment_objects.py --dump-points/--dump-masks` → `point_segment.py`（SAM2 点/框提示）
+  → `footprint_z0.py`（平放）/ `fit_object.py --box3d`（立体）→ `measure_audit.py`（机检）。
+- YOLO-World 在**俯视图**上是分布外样本（900px 俯视图只出一个 0.04 置信度小框）→ 俯视测量用 SAM2 框提示。
+
 ---
 
 ## 7. 坑（会咬人的）
@@ -223,6 +222,16 @@ python tools\metrics_log.py --scene scenes\playroom --append ...
 11. **量 y/z 用「射线与墙面求交」，不要直接用 splat 深度反投影**：该 ply 的期望深度有
     ±7cm 系统偏差（墙面应 x=1.71，实测 1.47–1.65）；射线与 `x=1.71` 平面求交后，
     门洞/挂画的 y、z 误差在 3–5cm 内，和 splat 本身模糊同量级。
+12. **`codex_as_mcp` 会挂也会崩**：`spawn_agent` 可能几分钟无输出（返回
+    `Tool execution interrupted`），也可能整个 MCP server 退出
+    （`Connection closed ... exited with code 1`）并被从工具目录移除。
+    派活要拆小、把验收命令写进 prompt；崩了直接人工接手，别反复重试。
+13. **`measure_audit.py` 有明确能力边界**：它判「投影线是否落在 4px 内的**彩色**边」。
+    条纹/拼块物体上平移一个条纹宽度、或整体缩 18% 都抓不到（边正好落在内部条纹上）。
+    这类物体一律用**两机位一致**当判据；它只适合门/线脚/盒体这类边界唯一的特征。
+14. **验收指标不能是「单方向 模型边→最近参考边」的中位数**：缺内容不扣分、
+    任意纹理边都能蒙对、阈值还会被同一批数据校准（循环）。双向 + 逐物体 + 掩膜才可信，
+    见 `TASKS.md` §K。
 
 ---
 
@@ -247,6 +256,39 @@ python tools\metrics_log.py --scene scenes\playroom --append ...
 # 像素 + 深度 → 世界坐标（测尺寸首选）
 & "<s2m310 python>" tools\measure_px.py --help
 
+# 俯视测量参考图 + 深度（平放物体专用，不进评审机位）
+& "<s2m310 python>" tools\splat_render_gpu.py --ply scenes\playroom\data\splat.ply `
+  --cameras scenes\playroom\work\poses_measure.json --out-dir "$env:TEMP\opencode\meas_ref" `
+  --unit-scale 0.3384 --floor-units -3.981096 "--up-vector=-0.009154,-0.915860,-0.401393" --depth
+
+# 参考图侧分割（YOLO 在俯视图失效 → 用 SAM2 点/框提示）
+& "<s2m310 python>" tools\segment_objects.py --scene scenes\playroom --poses scenes\playroom\work\poses.json `
+  --renders-dir "$env:TEMP\opencode\depth_ref" --depth-dir "$env:TEMP\opencode\depth_ref" `
+  --prompt "rug,stroller,play mat" --conf 0.10 --min-support 1 `
+  --out "$env:TEMP\opencode\segments.json" --dump-points "$env:TEMP\opencode\pts" --dump-masks "$env:TEMP\opencode\masks_seg"
+& "<s2m310 python>" tools\point_segment.py --poses scenes\playroom\work\poses_measure.json --view meas_floor_wide `
+  --image "$env:TEMP\opencode\meas_ref\meas_floor_wide.png" --box-world=-1.45,-0.30,0.45,1.35 `
+  --label rug --out-dir "$env:TEMP\opencode\masks_pt"
+
+# 平放物：掩膜 + 射线∩z=0 → 世界矩形（交叉合并多机位）
+python tools\footprint_z0.py --masks "$env:TEMP\opencode\masks_pt" --labels "rug,play_mat" `
+  --poses scenes\playroom\work\poses_measure.json --views meas_floor_wide,meas_mats `
+  --out scenes\playroom\work\measure_mats.json --evidence-dir scenes\playroom\reviews\evidence\measure
+
+# 立体物：深度点云 → 最小面积矩形 + 3D 盒
+python tools\fit_object.py --points "$env:TEMP\opencode\pts" --labels "stroller" --box3d `
+  --views ref_west_corner,ref_overview_se --out scenes\playroom\work\measure_stroller.json `
+  --evidence-dir scenes\playroom\reviews\evidence\measure
+
+# 测量/建成几何的机检（投影回参考图，判断落边/出界/低对比）
+python tools\measure_audit.py --scene scenes\playroom --spec scenes\playroom\work\spec_trim.json
+
+# 逐物体双向结构检查（带证据图）
+& "<blender>" -b scenes\playroom\scene.blend --python tools\render_obj_mask.py -- `
+  --cameras scenes\playroom\work\poses.json --objects "Floor_Rug*" --tag Floor_Rugstar --out-dir "$env:TEMP\opencode\masks"
+python tools\structure_check.py --scene scenes\playroom --model-dir "$env:TEMP\opencode\model" `
+  --mask-dir "$env:TEMP\opencode\masks" --groups "Floor_Rug*,West_Stroller*"
+
 # 闸门 / 指标
 python tools\gate_check.py --scene scenes\playroom --stage all
 python tools\metrics_log.py --scene scenes\playroom --show
@@ -256,12 +298,13 @@ python tools\metrics_log.py --scene scenes\playroom --show
 
 ## 9. 待确认（需要人决定）
 
-| # | 事项 | 默认 |
+| # | 事项 | 状态 / 默认 |
 |---|---|---|
-| 1 | 东墙储物间门要不要建 | 建（参考图里明确有） |
-| 2 | `part` 闸门的 5px/30% 阈值是否放宽 | 不放宽，先按现在的结果找原因 |
+| 1 | 东墙储物间门要不要建 | ✅ 已建（2026-12-04） |
+| 2 | `part` 闸门的 5px/30% 阈值是否放宽 | ✅ 已定：阈值不动，**改 `shell` 评审口径**（整场景评审，§M7） |
 | 3 | 是否继续用 playroom 夹具 | 是；真 Brush ply 到手再复验 |
-| 4 | 什么时候开始写 skill | 场景补到「能拿出去看」之后再写 |
+| 4 | 什么时候开始写 skill | **等人工审核 3D 模型之后**；流程已端到端跑通（八项闸门全绿），可以进入 skill 封装 |
+| 5 | 审核结论：哪些必须改 / 哪些可以接受 | **待用户给**（当前唯一阻塞项） |
 
 ---
 

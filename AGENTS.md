@@ -104,17 +104,22 @@
 - `work/ownership.json` 是「谁该负责哪个物体」的唯一权威，审计与修复分派都靠它。
 - skill 之间**不互相调用**，只通过磁盘产物交接；每个 skill 开头先校验上游产物是否存在。
 
-### 4.4 Blender 建模由 codex MCP 执行（2026-12-04 用户要求）
+### 4.4 测量与建模交给 codex，主会话只做机检（2026-12-04 用户决定）
 
-- `scenes/*/parts/*.py` 的几何实现交给 codex（Code Mode 的 `tools.codex.spawn_agent`），
-  利用其 3D 建模能力；主会话负责**测量、上下文、验证、提交**。
-- 派发前必须给足：工作目录、要读的文件清单（邻近 part / seams / shell / _geom / materials）、
-  精确世界坐标与来源、参考图与深度图路径、禁止改动清单、**一条**验证命令。
-- **不要让 codex 猜尺寸**。尺寸先由主会话测（射线与平面求交优先，splat 深度有 ±7cm 系统偏差），
-  写进 prompt；参考图只用于确认语义（门/画/把手）。
-- codex 不跑 git、不跑 `review_part`（慢），只跑一次 `assemble_scene.py --only <zone>` 自检；
-  渲染对比、指标、bvh_audit 由主会话做。
-- 已执行案例：东墙储物间门（`feat(east_wall)`，2026-12-04）。
+- **测量和建模都交 codex**（`tools.codex_as_mcp.spawn_agent`）。用户理由：主会话逐件测量耗时且收敛慢。
+  主会话职责改成**机检 + 上下文 + 提交**，不再逐件手量。
+- 派发前必须给足：工作目录、要读的文件清单、**已知常量**（墙位/洞口/标高）、参考图与深度图路径、
+  允许改动的文件白名单、禁止改动清单、**验收命令**（写进 prompt，让 codex 自己收敛）。
+- **测量必须交产物**，不许只交数字：掩膜/点云（`--dump-masks` / `--dump-points`）+ 机位 + 两视图差。
+  没有产物的数字不算测量（这条比「不要猜尺寸」更强，因为 agent 会给出漂亮但错误的数）。
+- 测量口径（按物体类型分开）：平放物 → 掩膜 + 射线∩平面；立体物 → 掩膜 + 深度点云；
+  **两机位一致（中心差 ≤5cm）才算测到**。详见 `docs/HANDOFF.md §6`。
+- 主会话机检清单（`docs/TASKS.md §M1`）：`assemble` / `bvh_audit` / `structure_check` /
+  `review_part` + `gate_check` / `measure_audit` / `footprint_z0` 的 `views_agree`。
+- codex 允许跑：`assemble_scene.py --only`、`bvh_audit`、`measure_audit`、`review_part`（收敛必需）。
+  不允许：git、`gate_check` 改门、改白名单外的 part。
+- **`codex_as_mcp` 会挂也会崩**（挂起数分钟 / MCP server 退出并消失）。派活拆小；崩了人工接手。
+- 已执行案例：东墙储物间门（2026-12-04）、楼梯白漆+踢脚线/线脚、东墙门端点、锥形吊灯、豆袋实测。
 
 ---
 
@@ -155,19 +160,23 @@
 
 ## 8. 已知缺口（别当成已完成）
 
+- **场景当前状态（2026-12-04）**：`scenes/playroom` 八项闸门全绿（119 objects / 0 相交），
+  **正在等人工审核 3D 模型**；审核结论出来之前不要动 `parts/`。详见 `docs/HANDOFF.md §5`。
+- **还没做的内容**（不是 bug，是没轮到）：墙面贴纸与黑画框（3 处只建 1 个）、书架 5 层只建 4 层、
+  衣柜 4 门只建 2 门、书桌腿颜色、字母垫的字母、走廊洞口后面是黑的、婴儿车/豆袋/吊灯仍是体块近似。
+- **测量不确定**：西墙走廊洞口后的短段、天花线脚 13cm 凸出量（只由棱边估）、
+  储物间门洞顶两机位差 6cm、挂画角点差 0.5m。
 - **上方向与尺度**：已实现「主导平面法向 → 任意旋转」和「地面-天花高度 → 缩放候选」，
   但实测在该夹具上不可靠：RANSAC 命中地面还是墙面取决于点云子集；且该 ply 的
   **天花板在 7k iteration 时未被重建**（只找到 1 个平面），所以无法从高度定尺度。
   → 已落地：多锚点尺度共识（`detect_scale.py`）+「候选朝向出图 + 机检 + 人工选择」
-  （`orient_candidates.py` / `set_up.py`）。本机对 playroom 复跑：`cand_00` PASS（1 水平 / 6 垂直 / 81% 在平面上方），
-  与旧机结论一致。
+  （`orient_candidates.py` / `set_up.py`）。本机对 playroom 复跑：`cand_00` PASS。
 - `tools/detect_scale.py`：`chosen` 仍需人回填（这是设计，不是缺陷）；无可信锚点时只告警不给数字。
-- ~~上游 5 个工具尚未抄入~~ **已完成**（`template/`）：`assemble_scene --only` + 每个 part 的
-  try/except 隔离、`bvh_audit --json`、`edge_compare --batch` 均已打补丁。
-  仅剩 `assemble_scene` 的语义问题：`parts_dir` 缺失会被记成「1 个模块装配失败」，应改为「配置错误」。
+- `assemble_scene` 的语义问题：`parts_dir` 缺失会被记成「1 个模块装配失败」，应改为「配置错误」。
 - `opencode.json`（builder / reviewer agent 与权限）未建。
 - 无 `transforms.json` 时，原计划的「匹配机位渲染」要改为「自定机位 + 尺度推定」，
   对应的 `matchcam_render.py` 定位需重新定义。
+- **旧 `part` 口径的局限已确认**（§K）：单方向「模型边→最近参考边」；新证据看 `structure_check.py`。
 
 ---
 
@@ -207,10 +216,22 @@
 
 ### 9.6 能读深度就不假设平面
 
-若能从 splat 渲出**每像素深度**，直接用像素 + 深度得到 3D 点，不再用 `y=const` 反投影。
-（当前 `splat_render_gpu.py` 尚未输出深度，见 `docs/TASKS.md`。）
+若能从 splat 渲出**每像素深度**（`splat_render_gpu.py --depth`，单位米），直接用像素 + 深度得到 3D 点。
+**但平放物体例外**（2026-12-04 实测）：地毯/垫子这类贴在 `z=0` 上的东西，深度噪声会沿视线把它拉长
+（同一块地毯 1.5m → 2.8m）。平放物一律用「掩膜像素 + 射线∩平面」；立体物才用深度点云。
 
 ### 9.7 视觉判断交给人，一次一个
 
 叠加图 / 局部放大图**先给路径再问**（用户看不到工具返回里的图）。一次只问一个特征，
 给 2–4 个具体选项。这一轮里用户对每个视觉判断都是对的，机器的自判多次出错。
+
+### 9.8 测量的产物与验收（2026-12-04 起，强制）
+
+1. **测量必须留下产物**：掩膜 png / 世界点云 npy（`segment_objects.py --dump-masks/--dump-points`
+   或 `point_segment.py`）+ 机位 id + 方法说明。只交数字的测量不算测量。
+2. **两机位一致才算测到**：同一物体在 ≥2 个机位各自求出的中心差 ≤5cm；
+   平放物还可看 `footprint_z0.py` 的 `views_agree`。
+3. **机检**：`tools/measure_audit.py --spec <spec>.json`（投影回参考图判落边/出界/低对比）。
+   它的能力边界见 `docs/HANDOFF.md §7`：条纹/拼块物体上抓不到平移一个条纹宽度，别拿它当判据。
+4. **低对比 = 没有证据**，判 `unverified` 并写明原因，不要判「对」也不要判「错」。
+5. 允许把测量交给 codex；但它交回来的必须是「产物 + 两视图差 + 机检结果」，缺一退回。
