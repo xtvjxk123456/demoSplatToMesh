@@ -448,12 +448,12 @@
    "support": "wall",
    "kind": "prop",
    "bbox_m": [
-    -2.1,
-    -0.95,
-    0.1,
-    -1.55,
-    -0.1,
-    1.05
+    -2.09,
+    -0.8,
+    0.0,
+    -1.52,
+    0.08,
+    1.0
    ],
    "confidence": "high",
    "ref_poses": [
@@ -470,7 +470,28 @@
     0.081,
     1.026
    ],
-   "detected_source": "segments_prompt5.json (segmentation, support=6, overlap=100%)"
+   "detected_source": "segments_prompt5.json (segmentation, support=6, overlap=100%)",
+   "bbox_revision": {
+    "date": "2026-12-05",
+    "by": "human-visual-3views",
+    "old_bbox_m": [
+     -2.1,
+     -0.95,
+     0.1,
+     -1.55,
+     -0.1,
+     1.05
+    ],
+    "new_bbox_m": [
+     -2.09,
+     -0.8,
+     0.0,
+     -1.52,
+     0.08,
+     1.0
+    ],
+    "reason": "用户看 meas_stroller_front：黄框没框住婴儿车，向右移 15-20cm。front 机位图像右=世界 +Y；模型 AABB 的 y 比清单大 15/18cm，与判断一致。z 同步落地 0..1.0（旧框底部悬空 10cm）。"
+   }
   },
   {
    "id": "north.wall_decals",
