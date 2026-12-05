@@ -212,11 +212,15 @@ def main():
         g["size_m"] = [round(float(np.linalg.norm(corners[1] - corners[0])), 3),
                        round(float(np.linalg.norm(corners[2] - corners[1])), 3)]
         g["views"] = sorted(set(m["view"] for m in g["members"]))
-        center_delta = max(
-            (math.dist(a["center"], b["center"]) for a, b in combinations(g["members"], 2)
-             if a["view"] != b["view"]),
-            default=None,
-        )
+
+        # 跨视图中心差分析
+        cross_view_deltas = [
+            (a["view"], b["view"], math.dist(a["center"], b["center"]))
+            for a, b in combinations(g["members"], 2)
+            if a["view"] != b["view"]
+        ]
+        center_delta = max((d for _, _, d in cross_view_deltas), default=None)
+
         boundary_checks = []
         for m in g["members"]:
             if not len(m["boundary_xy"]):
@@ -224,13 +228,19 @@ def main():
             errors = boundary_errors(corners, m["boundary_xy"])
             boundary_checks.append({
                 "file": m["file"], "view": m["view"], "pixels_uv": m["boundary_px"].tolist(),
-                "distance_m": errors.tolist(), "within_tolerance": bool((errors <= MAX_BOUNDARY_ERROR_M).all()),
+                "distance_m": [round(float(e), 4) for e in errors],
+                "distance_stats_m": {
+                    "mean": round(float(np.mean(errors)), 4),
+                    "max": round(float(np.max(errors)), 4),
+                },
+                "within_tolerance": bool((errors <= MAX_BOUNDARY_ERROR_M).all()),
             })
         boundary_status = "unverified"
         if any(not check["within_tolerance"] for check in boundary_checks):
             boundary_status = "fail"
         elif len({check["view"] for check in boundary_checks}) >= 2:
             boundary_status = "pass"
+
         doc["objects"].append({
             "id": "obj%d" % gi, "views": g["views"], "masks": [m["file"] for m in g["members"]],
             "corners_xy": [[round(float(x), 3), round(float(y), 3)] for x, y in corners],
@@ -238,9 +248,49 @@ def main():
             "center_xy": [round(float(np.mean([m["center"][0] for m in g["members"]])), 3),
                           round(float(np.mean([m["center"][1] for m in g["members"]])), 3)],
             "max_cross_view_center_delta_m": center_delta,
+            "cross_view_deltas_m": [(a, b, round(d, 4)) for a, b, d in cross_view_deltas],
             "views_agree": center_delta is not None and center_delta <= MAX_CENTER_DELTA_M,
             "boundary_status": boundary_status, "boundary_checks": boundary_checks,
         })
+
+    # 输出诊断信息
+    print("\n" + "="*80)
+    print("FOOTPRINT MEASUREMENT REPORT")
+    print("="*80)
+    for obj in doc["objects"]:
+        print(f"\n📦 {obj['id']} ({', '.join(obj['views'])})")
+        print(f"   Size: {obj['size_m'][0]:.3f} × {obj['size_m'][1]:.3f} m (area {obj['area_m2']:.2f} m²)")
+        print(f"   Center: ({obj['center_xy'][0]:+.3f}, {obj['center_xy'][1]:+.3f})")
+
+        if obj['cross_view_deltas_m']:
+            print(f"   Cross-view center deltas:")
+            for v1, v2, delta in obj['cross_view_deltas_m']:
+                status = "✓" if delta <= MAX_CENTER_DELTA_M else "✗"
+                print(f"      {status} {v1} ↔ {v2}: {delta:.4f} m")
+
+        if obj['boundary_checks']:
+            print(f"   Boundary validation:")
+            for check in obj['boundary_checks']:
+                status = "✓" if check['within_tolerance'] else "✗"
+                print(f"      {status} {check['view']}: max {check['distance_stats_m']['max']:.4f} m (mean {check['distance_stats_m']['mean']:.4f} m)")
+
+        status_icon = "✓" if obj['views_agree'] else ("⚠" if obj['boundary_status'] == 'unverified' else "✗")
+        print(f"   Verdict: {status_icon} views_agree={obj['views_agree']}, boundary={obj['boundary_status']}")
+
+    # 总体诊断
+    all_agree = all(obj['views_agree'] for obj in doc['objects'])
+    any_boundary_fail = any(obj['boundary_status'] == 'fail' for obj in doc['objects'])
+    print("\n" + "="*80)
+    if all_agree and not any_boundary_fail:
+        print("✓ All objects passed measurement validation")
+    else:
+        if not all_agree:
+            failed = [obj['id'] for obj in doc['objects'] if not obj['views_agree']]
+            print(f"✗ Cross-view agreement failed for: {', '.join(failed)}")
+        if any_boundary_fail:
+            failed = [obj['id'] for obj in doc['objects'] if obj['boundary_status'] == 'fail']
+            print(f"✗ Boundary validation failed for: {', '.join(failed)}")
+    print("="*80 + "\n")
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
