@@ -1,0 +1,44 @@
+{
+  "version": "measurement_plan/1",
+  "timestamp": "2026-12-05",
+  "scene": "playroom",
+  "tasks": [
+    {
+      "phase": 1,
+      "tool": "segment_objects.py",
+      "command": "segment_objects.py --ply splat.ply --dump-masks --labels floor_rug,play_mat"
+    },
+    {
+      "phase": 1,
+      "tool": "segment_objects.py",
+      "command": "segment_objects.py --ply splat.ply --dump-points --labels west.wardrobe_closed,west.stroller"
+    },
+    {
+      "phase": 2,
+      "tool": "extract_boundary_points.py",
+      "command": "extract_boundary_points.py --masks masks_seg --labels floor_rug,play_mat --out footprint_boundary_points.json"
+    },
+    {
+      "phase": 2,
+      "tool": "footprint_z0.py",
+      "command": "footprint_z0.py --masks masks_seg --labels floor_rug,play_mat --boundary-points footprint_boundary_points.json"
+    },
+    {
+      "phase": 3,
+      "tool": "fit_object.py",
+      "object": "west_wardrobe",
+      "command": "fit_object.py --points pts_seg --labels west.wardrobe_closed --box3d --out measure_west_wardrobe.json"
+    },
+    {
+      "phase": 3,
+      "tool": "fit_object.py",
+      "object": "west_stroller",
+      "command": "fit_object.py --points pts_seg --labels west.stroller --box3d --out measure_west_stroller.json"
+    },
+    {
+      "phase": 4,
+      "tool": "measure_audit.py",
+      "command": "measure_audit.py --scene scenes/playroom --spec work/measurement_spec.json (需 --spec 文件)"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "version": "measurement_spec/1",
+  "scene": "playroom",
+  "metadata": {
+    "created": "2026-12-05",
+    "purpose": "Systematize measurement procedure for all objects",
+    "note": "Complete this spec before running segmentation and measurement"
+  },
+  "reference_cameras": [
+    {
+      "id": "ref_overview_se",
+      "purpose": "整体俯视（东南角）"
+    },
+    {
+      "id": "ref_overview_nw",
+      "purpose": "整体俯视（西北角）"
+    },
+    {
+      "id": "ref_north_stairs",
+      "purpose": "北侧楼梯细节"
+    },
+    {
+      "id": "ref_south_shelves",
+      "purpose": "南侧书架细节"
+    },
+    {
+      "id": "ref_west_corner",
+      "purpose": "西侧衣柜细节"
+    },
+    {
+      "id": "ref_east_corner",
+      "purpose": "东侧细节"
+    },
+    {
+      "id": "ref_west_view",
+      "purpose": "西侧全景"
+    },
+    {
+      "id": "ref_south_view",
+      "purpose": "南侧全景"
+    }
+  ],
+  "measurement_cameras": [
+    {
+      "id": "meas_floor_wide",
+      "purpose": "俯视全景（平放物体）"
+    },
+    {
+      "id": "meas_mats",
+      "purpose": "俯视地垫"
+    },
+    {
+      "id": "meas_wardrobe_front",
+      "purpose": "衣柜正面"
+    },
+    {
+      "id": "meas_wardrobe_side",
+      "purpose": "衣柜侧面"
+    },
+    {
+      "id": "meas_stroller_front",
+      "purpose": "婴儿车正面"
+    }
+  ],
+  "objects": [
+    {
+      "id": "floor_mats",
+      "names": [
+        "floor_rug",
+        "play_mat"
+      ],
+      "category": "flat",
+      "placement": "z=0 on ground",
+      "measurement_method": "footprint_z0 (mask + ray-plane intersection)",
+      "required_cameras": [
+        "meas_floor_wide"
+      ],
+      "optional_cameras": [
+        "meas_mats"
+      ],
+      "num_views_min": 2,
+      "cross_view_center_tolerance_m": 0.05,
+      "boundary_error_tolerance_m": 0.05,
+      "notes": "两个独立物体，须在 2 个俯视机位分别量并对齐"
+    },
+    {
+      "id": "west_wardrobe",
+      "names": [
+        "west.wardrobe_closed"
+      ],
+      "category": "3d",
+      "placement": "standing against west wall",
+      "measurement_method": "3view_landmarks (front + side + overview)",
+      "required_cameras": [
+        "meas_wardrobe_front",
+        "meas_wardrobe_side",
+        "ref_overview_se"
+      ],
+      "optional_cameras": [],
+      "num_views_min": 3,
+      "cross_view_center_tolerance_m": 0.05,
+      "landmark_reprojection_error_px": 5.0,
+      "notes": "12 条 bbox 边投影到 3 机位并视觉对齐；用 triangulate_landmarks 验收"
+    },
+    {
+      "id": "west_stroller",
+      "names": [
+        "west.stroller"
+      ],
+      "category": "3d",
+      "placement": "standing in northwest corner",
+      "measurement_method": "3view_landmarks + depth (if visible)",
+      "required_cameras": [
+        "ref_overview_nw",
+        "ref_west_view",
+        "ref_west_corner"
+      ],
+      "optional_cameras": [],
+      "num_views_min": 3,
+      "cross_view_center_tolerance_m": 0.08,
+      "notes": "复杂形状，可用点云 + 深度验证；优先用三视图对齐"
+    }
+  ],
+  "measurement_plan": {
+    "phase_1_segmentation": {
+      "description": "运行 segment_objects.py 得掩膜和点云",
+      "inputs": [
+        "splat.ply",
+        "ref 参考图"
+      ],
+      "outputs": [
+        "masks_seg/index.json + *.png",
+        "pts_seg/index.json + *.npy"
+      ],
+      "tools": [
+        "segment_objects.py"
+      ]
+    },
+    "phase_2_flat_objects": {
+      "description": "平放物体足迹测量（使用 footprint_z0.py）",
+      "objects": [
+        "floor_mats"
+      ],
+      "steps": [
+        "1. extract_boundary_points.py 自动提取候选边界点",
+        "2. 人工在小图上验证/修正边界点 (footprint_boundary_points.json)",
+        "3. footprint_z0.py --boundary-points 运行测量 + 视图一致性检查",
+        "4. measure_audit.py 验证投影落边（可选）"
+      ],
+      "outputs": [
+        "work/measure_flat_*.json",
+        "reviews/evidence/measure/*.jpg"
+      ]
+    },
+    "phase_3_3d_objects": {
+      "description": "立体物体测量（点云 bbox 或三视图对齐）",
+      "objects": [
+        "west_wardrobe",
+        "west_stroller"
+      ],
+      "steps": [
+        "1. fit_object.py --box3d 从点云拟合，输出 3 机位叠加证据",
+        "2. 人工在 3 张证据图上查看 bbox 是否贴合，修正 bbox",
+        "3. bbox_editor.py 在 Blender 中细调（可选）",
+        "4. 运行 structure_check.py 对比模型剪影与参考边"
+      ],
+      "outputs": [
+        "work/measure_3d_*.json",
+        "reviews/evidence/measure/*.jpg"
+      ]
+    },
+    "phase_4_audit": {
+      "description": "整体审计",
+      "steps": [
+        "1. measure_audit.py 对所有测量结果做投影机检",
+        "2. measure_runner.py --verify-only 生成汇总报告",
+        "3. 诊断缺失产物和不一致项，按优先级返工"
+      ]
+    }
+  },
+  "quality_gates": {
+    "flat_objects": {
+      "views_agree_m": 0.05,
+      "boundary_status": "pass",
+      "edge_hit_pct": 60.0
+    },
+    "3d_objects": {
+      "cross_view_center_m": 0.05,
+      "num_views_min": 3,
+      "edge_hit_pct": 55.0
+    }
+  }
+}
