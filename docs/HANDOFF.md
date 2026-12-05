@@ -323,3 +323,4 @@ python tools\metrics_log.py --scene scenes\playroom --show
 5. 常量必须带溯源（哪张图、哪个特征、是否人工判读）。
 6. 能读深度就不假设平面（`measure_px.py`）。
 7. 视觉判断交给人，一次一个，先给图路径。
+8. **对位置/体积至少 3 个完整视角**（正面+侧面+总览），3 张框都贴合才算过；见 `AGENTS.md §9.9`。

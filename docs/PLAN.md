@@ -347,11 +347,13 @@ splat_to_model/
 
 - **输入**：ref_views、zone_frame、seams、materials
 - **每 part 一个 builder 会话，内部循环**
-  1. 读 ref_views → 写 `parts/_outline_<zone>.md`：真实子部件清单 + **明确丢弃的 artefacts 清单**。
-  2. 写 `build(root, cfg)`，用 `make_zone_root(..., frame_name)` 挂父级。
-  3. `assemble_scene.py --only <zone> --out work/preview_<zone>.blend` → 渲 2~3 个机位 → `edge_compare`。
-  4. 交 reviewer（新上下文、禁写）→ `reviews/part_<zone>.json`。
-  5. 改 → 重渲 → 循环。
+  1. **先做 bbox 3 视角对位**：正面/侧面/总览三张参考图，同一个 bbox 的 12 条边都贴合才进建模；
+     见 `AGENTS.md §9.9`。没过不改 `parts/`。
+  2. 读 ref_views → 写 `parts/_outline_<zone>.md`：真实子部件清单 + **明确丢弃的 artefacts 清单**。
+  3. 写 `build(root, cfg)`，用 `make_zone_root(..., frame_name)` 挂父级。
+  4. `assemble_scene.py --only <zone> --out work/preview_<zone>.blend` → 渲 2~3 个机位 → `edge_compare`。
+  5. 交 reviewer（新上下文、禁写）→ `reviews/part_<zone>.json`。
+  6. 改 → 重渲 → 循环。
 - **产物**：`parts/<zone>.py`、`work/preview_<zone>.blend`、`renders/parts/<zone>/`、`reviews/part_<zone>.json`
 - **闸门**：`median_edge_err ≤ 1.5px`、`match ≥ 85%`、`block = 0`、outline 里每个 artefact 都有「不建模」的记录
 - **自动化**：30%（主要人力）

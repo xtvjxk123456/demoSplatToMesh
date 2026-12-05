@@ -250,7 +250,25 @@
    物理特征，用 `triangulate_landmarks.py` 报告视差、射线偏差和回投误差，并从最终 Blender 场景
    读回同名特征复验。误差归到具体特征，并保留遮挡侧的测量不确定性。
 
+### 9.9 多视角对位：每个物体至少 3 个完整视角（2026-12-05 立）
+
+单视角只能定二维投影，厚度/深度靠猜。衣柜实测：位置看对了，厚度多 9.1cm
+（框用了门把手最外点，不是柜体前脸）。以后对位置/体积一律用 3 个能完整看到该物体的机位：
+
+1. **机位**：至少 1 个正面/斜正面 + 1 个侧面 + 1 个总览斜视角；写入
+   `work/poses_measure.json`（`meas_<object>_front` / `meas_<object>_side`），**不进** 8 个评审机位。
+2. **同一个 3D bbox** 的 12 条边分别投影到 3 张参考图并画框，三张并排看。
+3. **3 个视角都贴合才算过**；任一视角明显不贴 → 改 bbox，不改 `parts/`。
+4. **单视角/遮挡/白贴白** → 记 `unverified`，不判对。
+5. 产物：`work/measure_<object>.json`（bbox、3 视角、来源、delta）+ 证据图
+   `reviews/evidence/blockout/` 或 `reviews/evidence/position/`。
+6. 顺序：先用 3 视角把 bbox 对好，再进参数化 mesh；bbox 没过不进建模。
+
+案例：衣柜 2026-12-05，`meas_wardrobe_front` + `meas_wardrobe_side` + `ref_overview_se`，
+bbox `[-2.172, 0.253, 0, -1.545, 1.745, 2.47]`，深度 0.627m；旧框 0.718m。
+
 ---
+
 
 ## 10. 测量与评审工具链（速查，2026-12-04 落地）
 
