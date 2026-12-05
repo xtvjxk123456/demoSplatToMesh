@@ -154,7 +154,34 @@
   1. `reviews/evidence/alignment/probe_crop/door_east_north_ref_north_door.jpg`（东门洞北边，最可疑）
   2. `reviews/evidence/alignment/probe_crop/floor_north_ref_north_stairs.jpg`（北墙地交线）
 
-## 7. 证据与重跑
+## 7. bbox 草模（2026-12-05）
+
+> 工具 `tools/bbox_blockout.py`：从 `inventory.json` 的 `bbox_m` 一物一方块，挂 `SCENE_ROOT`（yaw=-1.2°），
+> 输出 `blockout.blend` + `work/blockout_report.json`。盒子按 confidence 上色（绿=high、黄=medium、红=low）。
+> 盒子只用于整体位置/体积对位，不是交付几何。
+
+- 盒子数：26；8 机位渲染（16 samples EEVEE）。
+- 图：`reviews/evidence/blockout/blockout_sheet_1_structures.jpg`、`_2_overviews.jpg`
+  （左=参考+边，中=草模+边，右=黄色≤1px）。
+- 报告：`work/blockout_report.json`。
+
+**初步差异（先只列可能是真错的；范围定义不同的另列）**
+
+| 项 | 差异 | 判断 |
+|---|---|---|
+| 西墙 | 清单 x=-2.10，当前 `seams.WEST_WALL_X=-2.177`，草模偏东 7.7cm | 清单是旧值，应改清单 |
+| 衣柜 | 宽/深差 3.8 / 14.2cm，中心差 7.5 / 6.3cm | 可能真错，优先看 |
+| 婴儿车 | y 中心差 12.4cm，高差 5cm | 可能真错，优先看 |
+| 门厅门 | 宽差 34cm、高差 17cm | 清单旧值，优先看 |
+| 泡沫垫 | x 中心差 1.64m | 清单与模型不是同一块/范围，先确认对象 |
+
+**不算错的（范围定义不同）**：地板/南墙（清单写全宽，模型按楼梯间分段）、书桌（清单只写台面以上）、
+吊灯（清单单个，模型含多个）。
+
+**下一步**：按 8 机位图逐项确认；先修差异最大的 3 个（衣柜、婴儿车、门厅门），改的是 bbox/清单，
+不动 `parts/`。
+
+## 8. 证据与重跑
 
 - 对位三联图（参考+边 / 模型+边 / 黄色≤1px）：
   `reviews/evidence/alignment/align_sheet_1_structures.jpg`（楼梯、北门、南桌、南书架）
