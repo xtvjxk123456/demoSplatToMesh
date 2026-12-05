@@ -137,7 +137,7 @@
 | `floor.east` | PASS | `ref_overview_nw` | 99.6% / 0.0px | 两门之间段；单机位 |
 | `floor.west` | PASS | `ref_west_corner` | 100% / 1.0px | 婴儿车南侧短段；单机位 |
 | `door.east.south` | unverified | `ref_east_window` 99.8%/1.0px；`ref_north_door` 0%/21.4px | 两机位矛盾 | 东窗图强证据但对比低；需确认哪张是门边 |
-| `door.east.north` | unverified | `ref_north_door` | 21.9% / 15.8px | 可能偏 15px，或被帘子/白墙挡住 |
+| `door.east.north` | verified（门厅侧复核） | `ref_north_door` 21.9%/15.8px；`meas_hall_side` y≈1.42 | 门厅侧主群中位 1.42m，模型 1.44m，差 ≤2cm；保留 1.44 |
 | `opening.west.head` | unverified | `ref_west_corner` | 13.1% / 15.2px | 可能偏 15px，或暗走廊无可见边 |
 | `stair.edge` | PASS | `ref_south_desk`, `ref_west_corner`, `ref_overview_nw` | 88.2/90.7/98.8%，0–1px | 三机位一致，最可信 |
 
@@ -147,6 +147,8 @@
 - 但 `floor.south/east/west` 都只有 1 个有效机位，按项目“两机位一致”标准还不够，只能算初步信号；
   `stair.edge` 是三机位一致，可信度最高。
 - 4 条 `unverified` 不是“对”，是“看不清/没证据”：北墙地交线、东门洞两边、西洞口顶。
+  其中 `door.east.north` 已用门厅侧机位 `meas_hall_side` 复核：主群中位 1.42m vs 模型 1.44m，
+  差 ≤2cm，保留 1.44（见 `work/measure_east_door_north.json`）。
   不能拿它们当通过，也不能判错。
 - 下一步只看两张局部图，一次一个特征：
   1. `reviews/evidence/alignment/probe_crop/door_east_north_ref_north_door.jpg`（东门洞北边，最可疑）
