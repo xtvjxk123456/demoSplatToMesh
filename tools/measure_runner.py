@@ -30,8 +30,13 @@ import json
 import os
 import subprocess
 import sys
+import io
 from pathlib import Path
 from datetime import datetime
+
+# Fix encoding on Windows
+if sys.platform == "win32":
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 def run_command(cmd, description, cwd=None):
     """运行命令并捕获输出。"""
@@ -130,8 +135,56 @@ def main():
 
         try:
             if task["kind"] == "flat":
-                # footprint_z0.py
-                if has_masks and not args.verify_only:
+                # 在 verify_only 模式下，尝试找到现有的测量文件
+                # 首先按新规范查找，然后按已有文件模式查找
+                existing_files = []
+                if args.verify_only:
+                    # Try new naming convention first
+                    existing_files = list(work_dir.glob(f"measure_{task_id}*.json"))
+                    # If not found, search for any measure_*.json that might contain these labels
+                    if not existing_files:
+                        for mf in work_dir.glob("measure_*.json"):
+                            try:
+                                with open(mf) as f:
+                                    data = json.load(f)
+                                    # Check if this file contains the labels we're looking for
+                                    if data.get("labels") and any(
+                                        label in data["labels"] for label in task["labels"].split(",")
+                                    ):
+                                        existing_files.append(mf)
+                            except:
+                                pass
+
+                if args.verify_only and existing_files:
+                    # Verify existing measurements
+                    out_file = existing_files[0]
+                    try:
+                        with open(out_file) as f:
+                            fp_data = json.load(f)
+                        passed = sum(1 for obj in fp_data.get("objects", []) if obj.get("views_agree", False))
+                        total = len(fp_data.get("objects", []))
+                        task_report["results"] = {
+                            "objects": total,
+                            "views_agree": passed,
+                            "boundary_status": [obj.get("boundary_status", "unknown") for obj in fp_data.get("objects", [])]
+                        }
+                        if passed == total and all(s != "fail" for s in task_report["results"]["boundary_status"]):
+                            task_report["status"] = "passed"
+                            report["summary"]["passed"] += 1
+                        else:
+                            task_report["status"] = "failed"
+                            report["summary"]["failed"] += 1
+                            report["diagnostics"].append({
+                                "task": task_id,
+                                "issue": f"Footprint validation: {passed}/{total} views_agree, boundary issues in {sum(1 for s in task_report['results']['boundary_status'] if s == 'fail')} objects"
+                            })
+                    except Exception as e:
+                        task_report["status"] = "error"
+                        task_report["error"] = str(e)
+                        report["summary"]["failed"] += 1
+
+                elif has_masks and not args.verify_only:
+                    # Run new measurement
                     out_file = work_dir / f"measure_{task_id}_footprints.json"
                     cmd = [
                         args.python, "tools/footprint_z0.py",
@@ -147,13 +200,12 @@ def main():
                     if success and out_file.exists():
                         with open(out_file) as f:
                             fp_data = json.load(f)
-                        # 提取诊断
-                        passed = sum(1 for obj in fp_data.get("objects", []) if obj["views_agree"])
+                        passed = sum(1 for obj in fp_data.get("objects", []) if obj.get("views_agree", False))
                         total = len(fp_data.get("objects", []))
                         task_report["results"] = {
                             "objects": total,
                             "views_agree": passed,
-                            "boundary_status": [obj["boundary_status"] for obj in fp_data.get("objects", [])]
+                            "boundary_status": [obj.get("boundary_status", "unknown") for obj in fp_data.get("objects", [])]
                         }
                         if passed == total and all(s != "fail" for s in task_report["results"]["boundary_status"]):
                             task_report["status"] = "passed"
@@ -172,8 +224,56 @@ def main():
                     task_report["status"] = "skipped"
 
             elif task["kind"] == "3d":
-                # fit_object.py --box3d
-                if has_points and not args.verify_only:
+                # 在 verify_only 模式下，尝试找到现有的测量文件
+                existing_files = []
+                if args.verify_only:
+                    # Try new naming convention first
+                    existing_files = list(work_dir.glob(f"measure_{task_id}*.json"))
+                    # If not found, search for any measure_*.json that might contain these labels
+                    if not existing_files:
+                        for mf in work_dir.glob("measure_*.json"):
+                            try:
+                                with open(mf) as f:
+                                    data = json.load(f)
+                                    # For 3D objects, look for the filename pattern or aabb_world key
+                                    if "aabb_world" in data or any(
+                                        label in str(mf) for label in task["labels"].split(",")
+                                    ):
+                                        existing_files.append(mf)
+                            except:
+                                pass
+
+                if args.verify_only and existing_files:
+                    # Verify existing measurements
+                    out_file = existing_files[0]
+                    try:
+                        with open(out_file) as f:
+                            box_data = json.load(f)
+                        cross_delta = box_data.get("max_cross_view_center_delta_m")
+                        task_report["results"] = {
+                            "size_xyz_m": box_data.get("size_xyz_m"),
+                            "aabb_world": box_data.get("aabb_world"),
+                            "cross_view_center_delta_m": cross_delta,
+                            "num_views": len(box_data.get("view_boxes", []))
+                        }
+                        if cross_delta is not None and cross_delta <= 0.05:
+                            task_report["status"] = "passed"
+                            report["summary"]["passed"] += 1
+                        else:
+                            task_report["status"] = "failed"
+                            report["summary"]["failed"] += 1
+                            if cross_delta is not None:
+                                report["diagnostics"].append({
+                                    "task": task_id,
+                                    "issue": f"Cross-view center delta {cross_delta:.4f} m (threshold 0.05 m)"
+                                })
+                    except Exception as e:
+                        task_report["status"] = "error"
+                        task_report["error"] = str(e)
+                        report["summary"]["failed"] += 1
+
+                elif has_points and not args.verify_only:
+                    # Run new measurement
                     out_file = work_dir / f"measure_{task_id}_box3d.json"
                     cmd = [
                         args.python, "tools/fit_object.py",

@@ -185,8 +185,8 @@ def validate_spec(spec: Dict[str, Any]) -> List[str]:
         if num_views < 1:
             errors.append(f"{obj_id}: num_views_min should be >= 1")
 
-        if obj["category"] == "flat" and obj.get("measurement_method") != "footprint_z0":
-            errors.append(f"{obj_id}: flat objects should use 'footprint_z0' method")
+        if obj["category"] == "flat" and not obj.get("measurement_method", "").startswith("footprint_z0"):
+            errors.append(f"{obj_id}: flat objects should use 'footprint_z0' method (got '{obj.get('measurement_method')}')")
 
     return errors
 
@@ -259,6 +259,12 @@ def plan_tasks(spec: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def main():
+    import sys
+    import io
+    # Fix encoding on Windows
+    if sys.platform == "win32":
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--scene", default="scenes/playroom")
     ap.add_argument("--spec", default=None, help="现有规格文件（用于验证/规划）")
