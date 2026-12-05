@@ -102,11 +102,18 @@ def main():
     ap.add_argument("--ref-dir", default=None)
     ap.add_argument("--min-hit-pct", type=float, default=60.0)
     ap.add_argument("--tol-px", type=float, default=4.0)
+    ap.add_argument("--room", default=None,
+                    help="房间包围盒 x0,x1,y0,y1,z0,z1；默认内置 ROOM")
     ap.add_argument("--evidence-dir", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
     scene = os.path.abspath(args.scene)
+    room = ROOM
+    if args.room:
+        room = tuple(float(v) for v in args.room.split(","))
+        if len(room) != 6:
+            raise SystemExit("--room 需要 6 个数：x0,x1,y0,y1,z0,z1")
     poses = load_json(args.poses or os.path.join(scene, "work", "poses.json"))
     cams = {c["id"]: c for c in (poses.get("cameras") or poses)}
     ref_dir = args.ref_dir or os.path.join(scene, "renders", "ref")
@@ -129,8 +136,8 @@ def main():
         iid = item.get("id", "item")
         pts = np.array(item["points"], float)
         tol = float(item.get("tol_px", args.tol_px))
-        lo = np.array([ROOM[0], ROOM[2], ROOM[4]])
-        hi = np.array([ROOM[1], ROOM[3], ROOM[5]])
+        lo = np.array([room[0], room[2], room[4]])
+        hi = np.array([room[1], room[3], room[5]])
         inside = bool(np.all(pts >= lo) and np.all(pts <= hi))
         row = {"id": iid, "kind": item.get("kind"), "inside_room": inside, "views": {}}
         segs = item_segments(item.get("kind", "polyline"), pts)

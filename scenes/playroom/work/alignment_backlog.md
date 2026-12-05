@@ -124,7 +124,35 @@
 - `ref→model` 中位 **6.3–30px**，说明参考图的边大量没被模型解释；这与 26 项未对位/部分对位一致。
 - 这组数字**只用于同一批机位的前后对比**；不要拿 3.30px 证明“整体对好了”。
 
-## 6. 证据与重跑
+## 6. 结构线机检（2026-12-05，第一版 8 条）
+
+> 工具 `tools/measure_audit.py`，spec `work/spec_alignment.json`，结果 `work/alignment_probe.json`。
+> 判据：投影线 ≥60% 落在参考边 4px 内算 PASS；低对比（grad<0.06）记 `unverified`，不判对错。
+> **0 FAIL 不等于全对**：只说明这 8 条线没有明确落在空处。
+
+| 结构线 | 结论 | 有效机位 | hit / 中位 | 读法 |
+|---|---|---|---|---|
+| `floor.south` | PASS | `ref_south_desk` | 100% / 0.0px | 门右侧段落边；单机位 |
+| `floor.north` | unverified | `ref_north_stairs`, `ref_overview_se` | 27.5%/14.2px, 23.8%/11.0px | 低对比；可能偏 11–14px，需看图 |
+| `floor.east` | PASS | `ref_overview_nw` | 99.6% / 0.0px | 两门之间段；单机位 |
+| `floor.west` | PASS | `ref_west_corner` | 100% / 1.0px | 婴儿车南侧短段；单机位 |
+| `door.east.south` | unverified | `ref_east_window` 99.8%/1.0px；`ref_north_door` 0%/21.4px | 两机位矛盾 | 东窗图强证据但对比低；需确认哪张是门边 |
+| `door.east.north` | unverified | `ref_north_door` | 21.9% / 15.8px | 可能偏 15px，或被帘子/白墙挡住 |
+| `opening.west.head` | unverified | `ref_west_corner` | 13.1% / 15.2px | 可能偏 15px，或暗走廊无可见边 |
+| `stair.edge` | PASS | `ref_south_desk`, `ref_west_corner`, `ref_overview_nw` | 88.2/90.7/98.8%，0–1px | 三机位一致，最可信 |
+
+**读法**：
+
+- 4 条 PASS（南/东/西墙地交线 + 楼梯斜边）说明**没有明显的全局系统性偏移**。
+- 但 `floor.south/east/west` 都只有 1 个有效机位，按项目“两机位一致”标准还不够，只能算初步信号；
+  `stair.edge` 是三机位一致，可信度最高。
+- 4 条 `unverified` 不是“对”，是“看不清/没证据”：北墙地交线、东门洞两边、西洞口顶。
+  不能拿它们当通过，也不能判错。
+- 下一步只看两张局部图，一次一个特征：
+  1. `reviews/evidence/alignment/probe_crop/door_east_north_ref_north_door.jpg`（东门洞北边，最可疑）
+  2. `reviews/evidence/alignment/probe_crop/floor_north_ref_north_stairs.jpg`（北墙地交线）
+
+## 7. 证据与重跑
 
 - 对位三联图（参考+边 / 模型+边 / 黄色≤1px）：
   `reviews/evidence/alignment/align_sheet_1_structures.jpg`（楼梯、北门、南桌、南书架）
