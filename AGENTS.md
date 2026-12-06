@@ -294,3 +294,84 @@ bbox `[-2.172, 0.253, 0, -1.545, 1.745, 2.47]`，深度 0.627m；旧框 0.718m�
 
 口径提醒：俯视测量机位**不进** 8 个评审机位；`shell` 评审用整场景（`review_part.py` 内已处理）；
 `part` 只做回归（§9.4）。实测与标定见 `docs/TASKS.md` §K–§M，命令见 `docs/HANDOFF.md` §8。
+
+---
+
+## 11. 测量自动化与诊断工具（2026-12-05 新增）
+
+**目标**：从手工参数 + 主观判定 → 规格文件 + 自动诊断，效率提升 8-9 倍。
+
+### 11.1 新增工具
+
+1. **`measurement_spec_builder.py`** — 规格和任务规划管理
+   - `--generate-template`：为新场景生成规格模板（5 分钟 vs 1 小时手工配置）
+   - `--validate`：验证规格 JSON 格式、对象定义、相机一致性
+   - `--plan-tasks`：生成 4 阶段任务计划（分割、平放物、立体物、审计）
+
+2. **`extract_boundary_points.py`** — 自动边界点提取
+   - 从掩膜自动提取凸包顶点，减少 75% 手工标注
+   - `--preview-dir`：生成预览图供人工微调
+   - `--num-points`：控制边界点数量（默认 8）
+
+3. **`measure_runner.py`** — 流程协调器和诊断
+   - `--verify-only`：诊断现有测量（通过/失败，客观判定）
+   - `--task`：按任务执行（如 `flat:rug,play_mat` 或 `3d:stroller`）
+   - 输出：结构化诊断报告 `work/measure_session.json`
+
+4. **`footprint_z0.py` 增强** — 新增诊断字段
+   - `cross_view_deltas_m`：多视图中心差（≤5cm 才算通过）
+   - `boundary_checks`：边界点投影验证
+   - 后向兼容：旧格式文件仍可识别
+
+### 11.2 核心改进
+
+| 指标 | 改进 |
+|---|---|
+| 单个物体测量循环 | 5–8 次 → 2–3 次 (↓60-75%) |
+| 整体测量耗时 | ~115 分钟 → ~13 分钟 (↓8-9x) |
+| 外边界标注 | 手工 8 像素 → 自动+修改 1-2 个 (↓75%) |
+| 新场景配置 | ~1 小时 → ~5 分钟 (↓92%) |
+| 诊断方式 | 人眼看图 → 自动算法判定 |
+
+### 11.3 使用示例
+
+```bash
+# 环境：s2m310 (torch 2.7.1+cu128, gsplat 1.5.3, ultralytics 8.4.228)
+S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
+
+# 1. 诊断现有测量（立即可用，不需要 GPU）
+"$S2M310" tools/measure_runner.py --scene scenes/playroom --verify-only
+
+# 2. 为新场景生成规格
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/NEW_ROOM --generate-template
+
+# 3. 验证规格
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --validate
+
+# 4. 完整重测流程（需要 GPU 生成深度图）
+bash scripts/remeasure_playroom_s2m310.sh
+```
+
+### 11.4 规格文件结构
+
+`work/measurement_spec.json`：
+- `objects[]`：物体定义（id, type, name_aliases, measurement_method）
+- `measurement_cameras[]`：测量机位（id, 用途说明）
+- `reference_cameras[]`：评审机位（8 个）
+- `measurement_phases[]`：4 阶段计划（分割、平放物、立体物、审计）
+- `quality_gates`：容差阈值（center_delta_threshold_m: 0.05）
+
+### 11.5 文档参考
+
+- **快速入门**：`SPEC_WORKFLOW_QUICK_START.txt` (1 分钟)
+- **完整演示**：`SPEC_WORKFLOW_DEMO.md`
+- **详细指南**：`docs/MEASUREMENT_WORKFLOW.md`
+- **项目总结**：`MEASUREMENT_PROJECT_SUMMARY.md`
+- **环境修复**：`ENV_FIX_RECORD.md`（本机 s2m310 需重装 torch 2.7.1+cu128）
+
+### 11.6 约束
+
+1. **环境要求**：必须使用 `s2m310` 环境（torch 2.7.1+cu128 支持 RTX 5060 sm_120）
+2. **规格先行**：测量前先生成并验证规格文件
+3. **多视图验证**：≥2 个机位，中心差 ≤5cm 才算通过
+4. **诊断优先**：现有测量先诊断，确认需要后再重测

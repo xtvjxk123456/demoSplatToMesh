@@ -1,0 +1,70 @@
+{
+  "labels": [
+    "stroller"
+  ],
+  "masks_used": [
+    {
+      "file": "000_stroller.npy",
+      "view": "ref_west_corner.png",
+      "n": 3990
+    },
+    {
+      "file": "003_stroller.npy",
+      "view": "ref_overview_se.png",
+      "n": 3324
+    }
+  ],
+  "points_raw": 7314,
+  "points_used": 7098,
+  "footprint": {
+    "corners_xy": [
+      [
+        -2.088,
+        -0.797
+      ],
+      [
+        -1.478,
+        -0.797
+      ],
+      [
+        -1.478,
+        0.052
+      ],
+      [
+        -2.088,
+        0.052
+      ]
+    ],
+    "size_m": [
+      0.61,
+      0.85
+    ],
+    "area_m2": 0.519,
+    "angle_deg": 0.0,
+    "center_xy": [
+      -1.685,
+      -0.39
+    ]
+  },
+  "z_range": [
+    0.064,
+    0.988
+  ],
+  "aabb_world": [
+    [
+      -2.073,
+      -0.765,
+      0.058
+    ],
+    [
+      -1.484,
+      0.039,
+      0.997
+    ]
+  ],
+  "size_xyz_m": [
+    0.589,
+    0.804,
+    0.939
+  ]
+}

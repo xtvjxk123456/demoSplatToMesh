@@ -1,0 +1,43 @@
+{
+ "schema": "measure/1",
+ "scene": "playroom",
+ "object": "west.wardrobe_closed",
+ "feature": "衣柜柜体（不含门把手凸出）",
+ "bbox_m": [
+  -2.172,
+  0.253,
+  0.0,
+  -1.545,
+  1.745,
+  2.47
+ ],
+ "size_m": [
+  0.627,
+  1.492,
+  2.47
+ ],
+ "views": [
+  "meas_wardrobe_front",
+  "meas_wardrobe_side",
+  "ref_overview_se"
+ ],
+ "method": "同一个 3D bbox 的 12 条边投影到 3 张参考图并画框；3 张都贴合才通过（AGENTS.md 9.9）。",
+ "landmarks": "work/wardrobe_landmarks.json",
+ "landmark_error_cm": "0.2-4.0",
+ "old_bbox_m": [
+  -2.1,
+  0.35,
+  0.0,
+  -1.42,
+  1.7,
+  2.45
+ ],
+ "corrections": [
+  "x0 -2.10 -> -2.172：旧值用了旧墙位；实际墙 seams.WEST_WALL_X=-2.177",
+  "x1 -1.42 -> -1.545：旧值把门把手当柜体前脸；柜体前脸实测 -1.545",
+  "y 0.35..1.70 -> 0.253..1.745：按地标/模型展开，旧范围窄 10cm/4.5cm",
+  "z 0..2.45 -> 0..2.47：按地标 south_top 2.47"
+ ],
+ "verdict": "verified_3views",
+ "evidence": "reviews/evidence/blockout/human_wardrobe_3views_final.jpg"
+}

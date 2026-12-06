@@ -1,0 +1,143 @@
+{
+  "lens": "footprint_z0",
+  "labels": [
+    "rug",
+    "play_mat"
+  ],
+  "masks": [
+    {
+      "file": "000_rug.png",
+      "view": "meas_floor_wide",
+      "label": "rug",
+      "px": 86628,
+      "points": 86628,
+      "area_m2": 2.347,
+      "angle_deg": 86.2,
+      "center": [
+        -0.37,
+        0.525
+      ]
+    },
+    {
+      "file": "001_play_mat.png",
+      "view": "meas_floor_wide",
+      "label": "play_mat",
+      "px": 67140,
+      "points": 67140,
+      "area_m2": 2.384,
+      "angle_deg": 85.2,
+      "center": [
+        1.118,
+        0.638
+      ]
+    },
+    {
+      "file": "002_rug.png",
+      "view": "meas_mats",
+      "label": "rug",
+      "px": 155528,
+      "points": 155528,
+      "area_m2": 2.263,
+      "angle_deg": 86.0,
+      "center": [
+        -0.409,
+        0.523
+      ]
+    },
+    {
+      "file": "003_play_mat.png",
+      "view": "meas_mats",
+      "label": "play_mat",
+      "px": 115989,
+      "points": 115989,
+      "area_m2": 2.683,
+      "angle_deg": 88.5,
+      "center": [
+        1.136,
+        0.617
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj0",
+      "views": [
+        "meas_floor_wide",
+        "meas_mats"
+      ],
+      "masks": [
+        "000_rug.png",
+        "002_rug.png"
+      ],
+      "corners_xy": [
+        [
+          0.427,
+          -0.188
+        ],
+        [
+          0.516,
+          1.167
+        ],
+        [
+          -1.218,
+          1.281
+        ],
+        [
+          -1.307,
+          -0.075
+        ]
+      ],
+      "size_m": [
+        1.358,
+        1.738
+      ],
+      "area_m2": 2.36,
+      "angle_deg": 86.2,
+      "center_xy": [
+        -0.389,
+        0.524
+      ],
+      "views_agree": true
+    },
+    {
+      "id": "obj1",
+      "views": [
+        "meas_floor_wide",
+        "meas_mats"
+      ],
+      "masks": [
+        "001_play_mat.png",
+        "003_play_mat.png"
+      ],
+      "corners_xy": [
+        [
+          1.639,
+          -0.868
+        ],
+        [
+          1.741,
+          1.739
+        ],
+        [
+          0.66,
+          1.782
+        ],
+        [
+          0.557,
+          -0.825
+        ]
+      ],
+      "size_m": [
+        2.609,
+        1.083
+      ],
+      "area_m2": 2.825,
+      "angle_deg": 87.8,
+      "center_xy": [
+        1.127,
+        0.627
+      ],
+      "views_agree": true
+    }
+  ]
+}
