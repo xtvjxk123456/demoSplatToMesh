@@ -249,7 +249,21 @@ def main():
                     try:
                         with open(out_file) as f:
                             box_data = json.load(f)
+                        # Support both old and new format
                         cross_delta = box_data.get("max_cross_view_center_delta_m")
+                        # For old format without cross_delta, check if we have view_boxes
+                        if cross_delta is None and "view_boxes" in box_data:
+                            # Calculate cross-view center delta from view_boxes
+                            view_boxes = box_data.get("view_boxes", {})
+                            if len(view_boxes) >= 2:
+                                centers = []
+                                for view_name, vb in view_boxes.items():
+                                    if "center_xyz" in vb:
+                                        centers.append(vb["center_xyz"])
+                                if len(centers) >= 2:
+                                    import math
+                                    deltas = [math.dist(centers[0], c) for c in centers[1:]]
+                                    cross_delta = max(deltas) if deltas else None
                         task_report["results"] = {
                             "size_xyz_m": box_data.get("size_xyz_m"),
                             "aabb_world": box_data.get("aabb_world"),
