@@ -1,0 +1,79 @@
+{
+  "assets": [
+    {
+      "path": "scenes/playroom/data/detail_pbr/bi_stretch_diff_1k.jpg",
+      "bytes": 631561,
+      "sha256": "435dbe90312a9666bdacd37a564c8f6938c3a0f2b31288d4ad2581c2aa1304c1",
+      "license": "CC0-1.0",
+      "produced_by": "Poly Haven bi_stretch / 1K JPG",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bi_stretch/bi_stretch_diff_1k.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_pbr/bi_stretch_nor_gl_1k.jpg",
+      "bytes": 640580,
+      "sha256": "b282a065f0fc027e375c2cfe35a6344b18d9e7154f3f7b3604ab9c7fdf6e6b1a",
+      "license": "CC0-1.0",
+      "produced_by": "Poly Haven bi_stretch / 1K JPG",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bi_stretch/bi_stretch_nor_gl_1k.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_pbr/bi_stretch_rough_1k.jpg",
+      "bytes": 696831,
+      "sha256": "06ade3abeb3c08c6dd96c396757ca18d2e0cd1e5d6819ae4a585dc265ae9f3ee",
+      "license": "CC0-1.0",
+      "produced_by": "Poly Haven bi_stretch / 1K JPG",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bi_stretch/bi_stretch_rough_1k.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_pbr/Metal032_1K-JPG_Color.jpg",
+      "bytes": 701900,
+      "sha256": "49493d6ade78ccbbbd270c6a15e4b4c9b1a097e66ddf28a1073de3e85712d9af",
+      "license": "CC0-1.0",
+      "produced_by": "ambientCG Metal 032 / 1K-JPG",
+      "source_url": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip",
+      "archive_entry": "Metal032_1K-JPG_Color.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_pbr/Metal032_1K-JPG_NormalGL.jpg",
+      "bytes": 341948,
+      "sha256": "8537c1015de5cc33d20231e5b6aa27309edcb983e1c37e608d08bb00f733747d",
+      "license": "CC0-1.0",
+      "produced_by": "ambientCG Metal 032 / 1K-JPG",
+      "source_url": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip",
+      "archive_entry": "Metal032_1K-JPG_NormalGL.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_pbr/Metal032_1K-JPG_Roughness.jpg",
+      "bytes": 404875,
+      "sha256": "55d3eee2b69008ad3701b18977495531d0e3515105102e56f40a4d1098d10bce",
+      "license": "CC0-1.0",
+      "produced_by": "ambientCG Metal 032 / 1K-JPG",
+      "source_url": "https://ambientcg.com/get?file=Metal032_1K-JPG.zip",
+      "archive_entry": "Metal032_1K-JPG_Roughness.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_pbr/white_maple_veneer_diff_1k.jpg",
+      "bytes": 443279,
+      "sha256": "0cdcb6d726ca7e6039ab0eeb2b1828a0ef188b43c2370972cf6eebeaff76aaa0",
+      "license": "CC0-1.0",
+      "produced_by": "Poly Haven white_maple_veneer / 1K JPG",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_maple_veneer/white_maple_veneer_diff_1k.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_pbr/white_maple_veneer_nor_gl_1k.jpg",
+      "bytes": 275968,
+      "sha256": "fb63ac49ab9a8f1e650a7886e570bfb46a1970d73b9a943c29015f3f111078fc",
+      "license": "CC0-1.0",
+      "produced_by": "Poly Haven white_maple_veneer / 1K JPG",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_maple_veneer/white_maple_veneer_nor_gl_1k.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_pbr/white_maple_veneer_rough_1k.jpg",
+      "bytes": 721797,
+      "sha256": "6bacc0bae40c52759e91d77555baad27f9e8cb2bec471d755726262539e6df02",
+      "license": "CC0-1.0",
+      "produced_by": "Poly Haven white_maple_veneer / 1K JPG",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_maple_veneer/white_maple_veneer_rough_1k.jpg"
+    }
+  ]
+}
