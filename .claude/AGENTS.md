@@ -2,85 +2,85 @@
 
 本文档记录项目的 Python 环境和工具配置。
 
+> **注意**: 本文档是测量工具专用的简化版本。完整的项目环境配置见 `AGENTS.md` 和 `docs/ENV_NOTES.md`。
+
 ---
 
 ## Python 环境
 
 ### 主要环境
 
-#### 1. py310 (推荐用于渲染和 3DGS)
-**路径**: `/c/Users/zxq/miniconda3/envs/py310/python.exe`
+#### 1. s2m310 (主环境 - 渲染和测量) ⭐
+**路径**: `C:\Users\zxq\miniconda3\envs\s2m310\python.exe`
 
 **关键包**:
-- `torch`: 2.4.1+cu124 (CUDA 支持)
-- `gsplat`: 1.5.3
-- Python: 3.10
-
-**用途**:
-- 3DGS 渲染 (splat_render_gpu.py)
-- 深度图生成
-- GPU 加速任务
-
-**限制**:
-- RTX 5060 (sm_120) 超出当前 PyTorch 支持，需要更新 PyTorch 或使用 CPU
-
-#### 2. s2m310 (用于分割和测量)
-**路径**: `/c/Users/zxq/miniconda3/envs/s2m310/python.exe`
-
-**关键包**:
+- `torch`: 2.7.1+cu128 (CUDA 支持)
+- `gsplat`: 1.5.3 (源码编译，支持 RTX 5060 sm_120)
 - `scipy`: 1.15.3
 - `ultralytics`: 8.4.228 (YOLOv8, SAM, FastSAM)
-- `torch`: 2.14.1 (CPU only)
-- Python: 3.10
+- Python: 3.10.22
 
 **用途**:
-- 物体分割 (segment_objects.py)
-- 测量工具 (footprint_z0.py, fit_object.py)
-- 边界点提取 (extract_boundary_points.py)
-- 规格和诊断 (measurement_spec_builder.py, measure_runner.py)
+- ✅ 3DGS 渲染 (splat_render_gpu.py) - **已验证可用**
+- ✅ 深度图生成 - **支持 RTX 5060**
+- ✅ 物体分割 (segment_objects.py)
+- ✅ 测量工具 (footprint_z0.py, fit_object.py)
+- ✅ 边界点提取 (extract_boundary_points.py)
+- ✅ 规格和诊断 (measurement_spec_builder.py, measure_runner.py)
 
-#### 3. .venv (项目本地环境)
-**路径**: `.venv/Scripts/python.exe`
+**状态**: ✅ 完全配置，生产就绪
+
+#### 2. .venv (工具链环境)
+**路径**: `D:\Code\demoSplatToMesh\.venv\Scripts\python.exe`
 
 **关键包**:
 - `scipy`: 1.15.3
+- `numpy`: 2.2.6
+- `pillow`: 12.3.0
+- `numba`: 0.68.1
 - Python: 3.10.9
 
 **用途**:
-- 轻量级任务
-- 不需要 torch/gsplat 的工具
+- 图像工具、点云切片、闸门检查
+- 不需要 torch/gsplat 的轻量级任务
 
 **缺少**: torch, gsplat, ultralytics
 
 ---
 
-## 其他可用环境
+## 重要说明
 
-### kimodo
-**路径**: `/c/Users/zxq/miniconda3/envs/kimodo/python.exe`
-- `torch`: 2.11.0+cu130 (CUDA 支持)
-- 缺少: gsplat
+### RTX 5060 支持
+**s2m310 环境已经支持 RTX 5060 (sm_120)**，通过：
+- torch 2.7.1+cu128
+- gsplat 1.5.3 源码编译
 
-### py3109, py311, py38, wss
-缺少 torch，不推荐用于本项目
+详见 `docs/ENV_NOTES.md` 第 5 节的完整验证记录。
+
+### 之前的错误
+本测量项目开发期间错误地使用了：
+- py310 环境 (torch 2.4.1+cu124) - **不支持 sm_120**
+- 导致 GPU 渲染失败
+
+**正确做法**: 直接使用 **s2m310** 环境即可完成所有任务（渲染、分割、测量）。
 
 ---
 
 ## 工具对应的环境
 
-| 工具 | 推荐环境 | 备选环境 |
-|---|---|---|
-| `splat_render_gpu.py` | py310 | - |
-| `splat_render.py` | 任意 (CPU) | .venv, s2m310 |
-| `segment_objects.py` | s2m310 | py310* |
-| `footprint_z0.py` | s2m310 | .venv |
-| `fit_object.py` | s2m310 | .venv |
-| `extract_boundary_points.py` | s2m310 | .venv |
-| `measurement_spec_builder.py` | 任意 | .venv, s2m310 |
-| `measure_runner.py` | s2m310 | .venv |
-| Blender 相关工具 | 系统 Blender | - |
+**所有工具都应该使用 s2m310 环境**（已完整配置）：
 
-*py310 需要先安装 ultralytics 和 scipy
+| 工具 | 环境 | 状态 |
+|---|---|---|
+| `splat_render_gpu.py` | s2m310 | ✅ 支持 RTX 5060 |
+| `splat_render.py` | s2m310 或 .venv | ✅ CPU 渲染 |
+| `segment_objects.py` | s2m310 | ✅ |
+| `footprint_z0.py` | s2m310 | ✅ |
+| `fit_object.py` | s2m310 | ✅ |
+| `extract_boundary_points.py` | s2m310 | ✅ |
+| `measurement_spec_builder.py` | s2m310 或 .venv | ✅ |
+| `measure_runner.py` | s2m310 | ✅ |
+| Blender 相关工具 | 系统 Blender 5.3.0 | ✅ |
 
 ---
 
@@ -88,78 +88,59 @@
 
 | 脚本 | 环境 | 状态 |
 |---|---|---|
-| `scripts/remeasure_playroom_py310.sh` | py310 | ⚠️ GPU 限制 |
-| `scripts/remeasure_playroom_gitbash.sh` | 交互式选择 | ✅ 推荐 |
-| `scripts/remeasure_playroom.sh` | s2m310 | ✅ |
+| `scripts/remeasure_playroom.sh` | s2m310 | ✅ 推荐 |
+| `scripts/remeasure_playroom_gitbash.sh` | s2m310 | ✅ 推荐 |
 | `scripts/phase1_continue.sh` | s2m310 | ✅ |
-
----
-
-## 环境安装命令
-
-### 创建新环境（如需要）
-
-```bash
-# 创建 s2m310 环境
-conda create -n s2m310 python=3.10
-conda activate s2m310
-pip install scipy ultralytics
-
-# 创建 py310 环境（CUDA）
-conda create -n py310 python=3.10
-conda activate py310
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
-pip install gsplat
-```
-
-### 验证环境
-
-```bash
-# 验证 py310
-/c/Users/zxq/miniconda3/envs/py310/python.exe -c "import torch, gsplat; print('torch:', torch.__version__, 'CUDA:', torch.cuda.is_available(), 'gsplat:', gsplat.__version__)"
-
-# 验证 s2m310
-/c/Users/zxq/miniconda3/envs/s2m310/python.exe -c "import scipy, ultralytics; print('scipy:', scipy.__version__, 'ultralytics:', ultralytics.__version__)"
-```
-
----
-
-## 已知问题
-
-### RTX 5060 兼容性
-**问题**: RTX 5060 (sm_120) 超出 PyTorch 2.4.1 支持范围
-
-**影响**: 
-- `splat_render_gpu.py` 无法使用 GPU
-- 无法生成深度图
-
-**解决方案**:
-1. 等待 PyTorch 更新支持 RTX 50 系列
-2. 使用 CPU 渲染（修改代码 `device="cpu"`）
-3. 使用其他 GPU 机器
-
-**不影响**:
-- 规格管理工具
-- 诊断工具
-- CPU 渲染
+| `scripts/remeasure_playroom_py310.sh` | ~~py310~~ | ❌ 废弃（环境错误）|
 
 ---
 
 ## 快速参考
 
+### 使用 s2m310 完整重测（正确方式）
+
+```bash
+# 设置环境变量
+S2M310_PYTHON="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
+SCENE="scenes/playroom"
+
+# Step 1: 生成深度图 (支持 RTX 5060)
+"$S2M310_PYTHON" tools/splat_render_gpu.py \
+    --ply "$SCENE/data/splat.ply" \
+    --cameras "$SCENE/work/poses.json" \
+    --out-dir "$SCENE/work/depth_renders" \
+    --depth
+
+# Step 2-7: 分割、测量、诊断
+bash scripts/remeasure_playroom.sh
+```
+
 ### 运行诊断（立即可用）
 ```bash
-/c/Users/zxq/miniconda3/envs/s2m310/python.exe tools/measure_runner.py --scene scenes/playroom --verify-only
+"C:/Users/zxq/miniconda3/envs/s2m310/python.exe" tools/measure_runner.py --scene scenes/playroom --verify-only
 ```
 
 ### 验证规格
 ```bash
-/c/Users/zxq/miniconda3/envs/s2m310/python.exe tools/measurement_spec_builder.py --scene scenes/playroom --validate
+"C:/Users/zxq/miniconda3/envs/s2m310/python.exe" tools/measurement_spec_builder.py --scene scenes/playroom --validate
 ```
 
-### Git Bash 交互式重测
+---
+
+## 验证环境
+
 ```bash
-bash scripts/remeasure_playroom_gitbash.sh
+# 验证 s2m310 (应该全部成功)
+S2M310_PYTHON="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
+
+"$S2M310_PYTHON" -c "import torch; print('torch:', torch.__version__, '| CUDA:', torch.cuda.is_available())"
+# 预期: torch: 2.7.1+cu128 | CUDA: True
+
+"$S2M310_PYTHON" -c "import gsplat; print('gsplat:', gsplat.__version__)"
+# 预期: gsplat: 1.5.3
+
+"$S2M310_PYTHON" -c "import scipy, ultralytics; print('scipy:', scipy.__version__, '| ultralytics:', ultralytics.__version__)"
+# 预期: scipy: 1.15.3 | ultralytics: 8.4.228
 ```
 
 ---
