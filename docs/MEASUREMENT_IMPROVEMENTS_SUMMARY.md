@@ -326,7 +326,7 @@ A: 是的，但可以作为模板复制（规格有 ~80% 的共通部分）。
 ## 参考资源
 
 - **完整工作流**：`docs/MEASUREMENT_WORKFLOW.md`
-- **测量规程**：`docs/AGENTS.md` §9–9.9
+- **测量规程**：`AGENTS.md` §9–9.9
 - **环境设置**：`docs/ENV_NOTES.md`
 - **工具帮助**：`python tools/<tool>.py --help`
 

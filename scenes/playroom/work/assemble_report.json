@@ -1,5 +1,5 @@
 {
-  "parts_dir": "C:\\code\\splat_to_model\\scenes\\playroom\\parts",
+  "parts_dir": "<repo>\\scenes\\playroom\\parts",
   "only": null,
   "built": [
     "east_wall",
@@ -14,5 +14,5 @@
   "skipped": [],
   "objects": 127,
   "device": "GPU",
-  "output": "C:\\code\\splat_to_model\\scenes\\playroom\\scene.blend"
+  "output": "<repo>\\scenes\\playroom\\scene.blend"
 }

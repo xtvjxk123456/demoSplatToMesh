@@ -5,7 +5,7 @@
 
 用法（系统 python 跑；内部会调 Blender 与 edge_compare）:
     python tools/review_part.py --scene scenes/playroom --part north_wall \
-        --blender "C:\\software\\blender-5.2.2-windows-x64\\blender.exe"
+        --blender "D:\\software\\blender-5.3.0-windows-x64\\blender.exe"
 
 前置：参考图必须已存在（P2-C 产物）
     python tools/splat_render_gpu.py --ply ... --cameras work/poses.json \

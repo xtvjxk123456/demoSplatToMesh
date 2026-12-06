@@ -22,7 +22,7 @@
 | `scenes/<scene>/scene_config.json` | `render.*` | 引擎 / 采样 / 分辨率 / 色彩管理 |
 | `scenes/<scene>/work/poses.json` | 机位 | 评审 8 机位 + 测量机位 |
 | `template/gates.json` | 各闸门阈值 | 改一处全局生效，`gate_check.py --policy` 可覆盖 |
-| `requirements.txt` | torch / torchvision 两行 | 换机时按 GPU 代数改 cu124 / cu128 |
+| `requirements.txt` | torch / torchvision 两行 | 重建到不同 GPU 代数时改 cu124 / cu128 |
 
 ## 离线依赖携带清单
 

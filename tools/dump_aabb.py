@@ -2,12 +2,13 @@
 import json
 import os
 import sys
+import tempfile
 
 import bpy
 from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-out = argv[0] if argv else r"C:\Users\net02\AppData\Local\Temp\opencode\model_aabb.json"
+out = argv[0] if argv else os.path.join(tempfile.gettempdir(), "opencode", "model_aabb.json")
 
 data = {}
 for o in bpy.data.objects:

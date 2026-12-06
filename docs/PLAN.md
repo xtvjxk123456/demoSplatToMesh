@@ -25,15 +25,14 @@
 
 | 项 | 实测值 | 影响 |
 |---|---|---|
-| Blender | 5.2.2 LTS，build 2026-09-15，`C:\software\blender-5.2.2-windows-x64\blender.exe` | **< 5.3，无原生 3DGS `.ply` 导入** |
-| Blender 内置 Python | 3.13.13，numpy 2.3.4 | 所有 `bpy` 脚本在此运行，不要再往这里装第三方包 |
-| 系统 Python | numpy 2.4.6 | **缺 scipy、缺 Pillow**，`edge_compare.py` 会直接 ImportError |
-| 工作目录 | `C:\code\splat_to_model`（空） | 全新搭建，无历史包袱 |
+| Blender | 5.3.0 LTS，`D:\software\blender-5.3.0-windows-x64\blender.exe` | 无原生 3DGS `.ply` 导入（5.3.0 实测仍无） |
+| Blender 内置 Python | 3.13.13，numpy 2.3.4 | 所有 `bpy` 脚本在此运行；**不往这里装第三方包**（Blender 只负责建模） |
+| 项目 Python | conda `s2m310`（唯一环境，见 `AGENTS.md` §3） | 所有 `tools/*.py` 都跑这里；禁止跨环境 |
+| 工作目录 | `D:\Code\demoSplatToMesh` | 仓库根 |
 
-> 本表是 2026-12-03 立项时的 C 盘快照。本仓当前机（D 盘，RTX 5060）**只有一个环境**
-> conda `s2m310`；「系统 Python」一行已失效，见 `AGENTS.md` §3 与 `docs/ENV_NOTES.md` §2。
+> 环境口径以 `AGENTS.md` §3 与 `docs/ENV_NOTES.md` §2 为准。
 
-### 1.1 Blender 5.2 没有 3DGS 导入，怎么办
+### 1.1 Blender 没有 3DGS 导入，怎么办
 
 先明确一点：**管线的自动化路径根本不加载 `splat.ply`**。`assemble_scene.py` / `bvh_audit.py` / `edge_compare.py` 都不碰它；`scene_config.json` 里的 `splat_preview` 块是可选的。
 
@@ -42,7 +41,7 @@
 1. **参考图 = 原始拍摄照片**，不是重渲的 splat。照片与该帧位姿天然对齐，质量最高，也正好是 `edge_compare` 需要的 reference 侧。
 2. **量化看几何**用 `ply_tomography.py`（点云切片/stats），不依赖 3D 渲染。
 3. **肉眼看 splat** 移到 Blender 外的查看器（SuperSplat / antimatter15 的 web viewer / Brush 自带 viewer），需要并排看时把截图贴进评审材料。
-4. 可选：后续找到与 5.2 兼容的第三方 3DGS 导入插件再补回 Blender 内并排查看。**不作为关键路径**，失败也不影响交付。
+4. 可选：后续找到支持 3DGS 的第三方导入插件，再补回 Blender 内并排查看。**不作为关键路径**，失败也不影响交付。
 5. 如果哪天能拿到 5.3+ 离线包，只需恢复 `splat_preview` 与并排对照，其余不变。
 
 > 这条要写进 `DEPLOY_NOTES.md` 式的说明里：**「Blender ≥5.3」不是本管线的硬要求，只是原始仓库的并排查看要求。**
@@ -79,7 +78,7 @@ Blender 侧不装包，只用 `bpy` + `mathutils` + 内置 numpy。
 
 | 候选 | 实测结果 | 结论 |
 |---|---|---|
-| Blender 原生导入 | 5.2 无此能力；PLY 导入返回 `FINISHED` 却得到 0 面空壳 | 不可用 |
+| Blender 原生导入 | 5.3.0 仍无此能力；PLY 导入返回 `FINISHED` 却得到 0 面空壳 | 不可用 |
 | Brush 自带渲染 | CLI 源码写死「only training is supported」 | 不可用 |
 | gsplat PyPI 包 | 源码包，运行时需 nvcc，本机没有 | 不可用 |
 | **gsplat 预编译 wheel + Python 3.10 环境** | 渲出真实场景，149 万高斯/900px 约 5 秒 | **主路线** |
@@ -102,7 +101,7 @@ Blender 侧不装包，只用 `bpy` + `mathutils` + 内置 numpy。
 ## 3. 目录结构
 
 ```text
-splat_to_model/
+demoSplatToMesh/
 ├── opencode.json                     # agents（builder / reviewer）+ permissions + skills 源
 ├── .gitignore                        # 场景数据/渲染出库，代码与契约入库
 ├── .gitattributes                    # 统一 LF + 图片二进制标记
@@ -142,7 +141,7 @@ splat_to_model/
 │       └── renders/                  # survey / parts / assembly / converge / anim
 └── docs/
     ├── PLAN.md                       # 本计划的仓库内权威副本
-    └── ENV_NOTES.md                  # Blender 5.2 限制、依赖、已知差异
+    └── ENV_NOTES.md                  # Blender 无 3DGS 导入、依赖、已知差异
 ```
 
 **入库边界**：`template/`、`tools/`、`.opencode/`、`docs/`、`opencode.json`，以及每个场景的 `scene_config.json`、`parts/`、`work/*.json`、`reviews/`（含证据小图）入库；`data/`、`renders/` 原始大图、`*.blend`、`*.ply` 出库。详见 §11。
@@ -546,7 +545,7 @@ run       → state.json（唯一可变的状态指针）
 | 风险 | 影响 | 对策 |
 |---|---|---|
 | `transforms.json` 坐标系/内参搞错 | 所有对齐指标全废，且看起来「差不多」 | `calib_verify` 重投影回归，<1px 才放行；先于一切建模 |
-| Blender 5.2 无 3DGS 导入 | 无法在 Blender 内并排看 | 参考图用原图 + 外部 viewer + 点云切片；写进 ENV_NOTES，不阻塞 |
+| Blender 无 3DGS 导入 | 无法在 Blender 内并排看 | 参考图由 splat 渲染（gsplat）+ 外部 viewer + 点云切片；写进 ENV_NOTES，不阻塞 |
 | 缺 scipy/Pillow | `edge_compare` 直接崩 | M0 装好并写进 setup 脚本 |
 | `edge_compare` 假边（木纹/反光/贴纸） | match% 虚高或虚低 | 阈值可调 + 只在材质干净度相近时横向比较；指标当趋势不当精度 |
 | LLM 看图判断不稳 | findings 忽多忽少、爱编 | evidence 必填；无图降级 note；同一 lens 双 reviewer 交叉；schema 强校验 |
@@ -562,7 +561,7 @@ run       → state.json（唯一可变的状态指针）
 
 ### 11.1 仓库形态
 
-- 单仓库，`git init -b main`（本机 git 2.54.0，已配置 user `w002` / `xtvjxk123456maya@163.com`；`init.defaultBranch` 未设，所以必须显式 `-b main`）。
+- 单仓库，`git init -b main`（`init.defaultBranch` 未设，所以必须显式 `-b main`）。
 - **trunk-based**：`main` 始终可跑；长工作走短分支，合并即删。
 - 原则：**代码与契约入库，大件与渲染出库**。
 
@@ -626,7 +625,7 @@ Windows 上统一 LF，避免 Blender 脚本因 CRLF 产生的 diff 噪音。
                "source_images": "capture_2026-11-28 (4123 frames)" }] }
 ```
 
-这样换机、重跑、追溯都能对上，仓库也不被撑爆。若将来确实要版本化 splat，再单独引入 LFS（`git lfs track "*.ply"`），不改其他约定。
+这样重跑、追溯都能对上，仓库也不被撑爆。若将来确实要版本化 splat，再单独引入 LFS（`git lfs track "*.ply"`），不改其他约定。
 
 ### 11.5 分支与标签
 
@@ -676,7 +675,7 @@ findings 引用 `renders/...png`，但 renders 不入库 → PR 里看不到图�
 | git 仓库 | ✅ 完成 | `git init -b main`，首个提交 `9ae7ecd` |
 | `.gitignore` / `.gitattributes` | ✅ 完成 | 入库边界已用 `git check-ignore` 实测 |
 | `docs/PLAN.md` | ✅ 完成 | 仓库内权威版本 |
-| `docs/ENV_NOTES.md` | ✅ 完成 | Blender 5.2 限制、双环境、gsplat 坑、ply 约定 |
+| `docs/ENV_NOTES.md` | 完成 | Blender 无 3DGS 导入、单环境 s2m310、gsplat 坑、ply 约定 |
 | `AGENTS.md` | ✅ 完成 | 硬约束与已确立决定，供后续会话直接读 |
 | 渲染链路（M1 前置） | ✅ 完成 | gsplat 出图 + 双渲染器构图一致性已验证 |
 | `tools/` | 🟡 部分 | ply_io / preview / render_gpu / render_cpu / blender_cam_render / detect_scale / bootstrap_env；缺 refview、gate、metrics、matchcam |

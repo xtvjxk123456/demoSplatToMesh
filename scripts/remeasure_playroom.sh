@@ -5,7 +5,7 @@
 
 set -e  # 遇到错误立即退出
 
-# 项目唯一解释器（AGENTS.md §3）；本机路径，换机只改这一行
+# 项目唯一解释器（AGENTS.md §3）；路径只在这里写一次
 S2M310_PYTHON="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
 [ -x "$S2M310_PYTHON" ] || {
     echo "❌ 未找到项目解释器: $S2M310_PYTHON（见 AGENTS.md §3）" >&2

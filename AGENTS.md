@@ -58,6 +58,7 @@
 
 ## 3. 环境事实（会改变行为的部分，完整细节见 `docs/ENV_NOTES.md`）
 
+**本项目只在一台开发机上维护，不做跨机同步**；文档里的路径一律以本机为准。
 **本项目只有一个 Python 环境：conda `s2m310`（Python 3.10）。所有 `tools/*.py` 一律用它执行，
 禁止跨环境执行代码。** 不要用项目 `.venv`（已废弃）、不要用系统 `python`（Windows 上是应用商店
 存根，不可用）、不要用 conda `py310`（cu124 内核在 sm_120 上跑不起来）。跨环境正是 2026-12-06
@@ -77,22 +78,21 @@ S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
 
 `--require` 是硬守卫：当前解释器不是 s2m310 时直接退出 3，脚本开头可以随手加。
 
-| 项 | 本机（D 盘，`D:\Code\demoSplatToMesh`） | 另一台机（C 盘） |
-|---|---|---|
-| Blender | 5.3.0 `D:\software\blender-5.3.0-windows-x64\blender.exe` | 5.2.2 `C:\software\...`（路径不同，用 `--blender` 传） |
-| Python（唯一） | `C:\Users\zxq\miniconda3\envs\s2m310\python.exe` | C 盘的 conda `s2m310`，路径不同 |
-| 版本 | Python 3.10.22 / torch 2.7.1+cu128 / torchvision 0.22.1+cu128 / gsplat 1.5.3（源码编译）/ ultralytics 8.4.228 | 同代次，torch 2.4.1+cu124 / gsplat 1.5.3+pt24cu124 |
-| GPU | RTX 5060 **8GB**（sm_120 / Blackwell，driver 621.01） | RTX 3060 12GB（sm_86） |
-| 依赖清单 | `requirements.txt`（pin 住）+ `tools/bootstrap_env.py` | 同左，torch/torchvision 两行改 cu124 |
+| 项 | 本机（`D:\Code\demoSplatToMesh`） |
+|---|---|
+| Blender | 5.3.0 `D:\software\blender-5.3.0-windows-x64\blender.exe`（用 `--blender` 传，代码里没有默认值） |
+| Python（唯一） | `C:\Users\zxq\miniconda3\envs\s2m310\python.exe`（Python 3.10.22） |
+| 版本 | torch 2.7.1+cu128 / torchvision 0.22.1+cu128 / gsplat 1.5.3（源码编译）/ ultralytics 8.4.228 |
+| GPU | RTX 5060 **8GB**（sm_120 / Blackwell，driver 621.01） |
+| 依赖清单 | `requirements.txt`（pin 住）+ `tools/bootstrap_env.py` |
 
-- **两台机的 Blender 都没有 3DGS 导入**：拖 ply 进去不报错，但得到 0 面空壳。
-  5.3.0 实测也没有 splat 算子、没有高斯语义的 `wm.ply_import` 参数，
-  别指望升级 Blender 解决（详见 ENV_NOTES §1）。
+- **Blender 没有 3DGS 导入**：拖 ply 进去不报错，但得到 0 面空壳。5.3.0 实测也没有
+  splat 算子、没有高斯语义的 `wm.ply_import` 参数，别指望升级 Blender 解决（详见 ENV_NOTES §1）。
 - **gsplat 只能源码编译**：Windows 没有 cp310+cu128 的预编译 wheel，Blackwell 又跑不了 cu124，
   所以按 ENV_NOTES §2.1 用 vcvars64 编一次；`bootstrap_env.py` 会打印可复现的批处理。
 - **装包只进 s2m310，装完必须重跑自检**：`pip install ultralytics` 会把 torch 换成 CPU 版；
   torchvision 必须与 torch 同代（2.7.1 ↔ 0.22.x），否则 `torchvision::nms` 直接崩。
-- **Blender 路径每机不同**：通过 `--blender` 传，代码里没有默认值，不要写死。
+- **Blender 路径不在代码里**：通过 `--blender` 传，不要写死。
 - **Brush CLI 只能训练，不能离线渲染**。
 - **环境由脚本自动初始化**（`tools/bootstrap_env.py`），支持在线直装与离线 `--wheels DIR`
   两种模式；skill 调用它，不要求使用者手工照文档敲命令。
@@ -136,7 +136,7 @@ S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
 - **测量必须交产物**，不许只交数字：掩膜/点云（`--dump-masks` / `--dump-points`）+ 机位 + 两视图差。
   没有产物的数字不算测量（这条比「不要猜尺寸」更强，因为 agent 会给出漂亮但错误的数）。
 - 测量口径（按物体类型分开）：平放物 → 掩膜 + 射线∩平面；立体物 → 掩膜 + 深度点云；
-  **两机位一致（中心差 ≤5cm）才算测到**。详见 `docs/HANDOFF.md §6`。
+  **两机位一致（中心差 ≤5cm）才算测到**。口径见 §9.8。
 - 主会话机检清单（`docs/TASKS.md §M1`）：`assemble` / `bvh_audit` / `structure_check` /
   `review_part` + `gate_check` / `measure_audit` / `footprint_z0` 的 `views_agree` 和 `boundary_status`。
 - codex 允许跑：`assemble_scene.py --only`、`bvh_audit`、`measure_audit`、`review_part`（收敛必需）。
@@ -184,7 +184,7 @@ S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
 ## 8. 已知缺口（别当成已完成）
 
 - **场景当前状态（2026-12-04）**：`scenes/playroom` 八项闸门全绿（119 objects / 0 相交），
-  **正在等人工审核 3D 模型**；审核结论出来之前不要动 `parts/`。详见 `docs/HANDOFF.md §5`。
+  **正在等人工审核 3D 模型**；审核结论出来之前不要动 `parts/`。
 - **还没做的内容**（不是 bug，是没轮到）：墙面贴纸与黑画框（3 处只建 1 个）、书架 5 层只建 4 层、
   衣柜 4 门只建 2 门、书桌腿颜色、字母垫的字母、走廊洞口后面是黑的、婴儿车/豆袋/吊灯仍是体块近似。
 - **测量不确定**：西墙走廊洞口后的短段、天花线脚 13cm 凸出量（只由棱边估）、
@@ -267,7 +267,7 @@ S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
    或圈入同一个邻物。还要在原图上选可见的物理外边界点，用 `--boundary-points` 检查合并外框，
    并在叠加图中核对输入掩膜。超差或缺稳定可见证据的边先标出，遮挡部分保留不确定性。
 3. **机检**：`tools/measure_audit.py --spec <spec>.json`（投影回参考图判落边/出界/低对比）。
-   它的能力边界见 `docs/HANDOFF.md §7`：条纹/拼块物体上抓不到平移一个条纹宽度，别拿它当判据。
+   它的能力边界：条纹/拼块物体上抓不到平移一个条纹宽度，别拿它当判据。
 4. **低对比 = 没有证据**，判 `unverified` 并写明原因，不要判「对」也不要判「错」。
 5. 允许把测量交给 codex；但它交回来的必须是「产物 + 两视图差 + 机检结果」，缺一退回。
 6. 整车或家具的可见包围盒只用于估计整体范围。轮毂、桌腿和门框等局部对位要跨机位标记同一个
@@ -313,7 +313,7 @@ bbox `[-2.172, 0.253, 0, -1.545, 1.745, 2.47]`，深度 0.627m；旧框 0.718m�
    `review_part.py` + `gate_check.py`（回归闸门）
 
 口径提醒：俯视测量机位**不进** 8 个评审机位；`shell` 评审用整场景（`review_part.py` 内已处理）；
-`part` 只做回归（§9.4）。实测与标定见 `docs/TASKS.md` §K–§M，命令见 `docs/HANDOFF.md` §8。
+`part` 只做回归（§9.4）。实测与标定见 `docs/TASKS.md` §K–§M。
 
 ---
 

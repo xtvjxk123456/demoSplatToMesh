@@ -7,7 +7,7 @@
 #   唯一例外：需要 bpy 的 Blender 脚本，必须由 Blender 内置 Python 执行。
 #
 # 本机（RTX 5060 = sm_120 / Blackwell）必须 cu128 轮子：cu124 没有 sm_120 内核。
-# 换到 sm_86（RTX 3060）的机器时，只改下面 torch / torchvision 两行：
+# 若在非 Blackwell（sm_86 及以下）的 GPU 上重建，只改下面 torch / torchvision 两行：
 #   torch==2.4.1+cu124
 #   torchvision==0.19.1+cu124
 # 并把安装命令的索引换成 cu124。

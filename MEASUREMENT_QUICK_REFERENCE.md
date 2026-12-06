@@ -275,7 +275,7 @@ git commit -m "docs(measurement): diagnostic report and pass/fail summary"
 ## 链接
 
 - 📖 完整文档：`docs/MEASUREMENT_WORKFLOW.md`
-- 📋 测量规程：`docs/AGENTS.md` §9–9.9
+- 📋 测量规程：`AGENTS.md` §9–9.9
 - 🔧 工具帮助：`"$S2M310" tools/<tool>.py --help`
 - 🏠 环境设置：`docs/ENV_NOTES.md`
 

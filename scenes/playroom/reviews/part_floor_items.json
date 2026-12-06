@@ -44,7 +44,7 @@
         "ref_to_model_median_px": 224.891,
         "ref_edges": 45189,
         "model_edges": 3006,
-        "image": "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_north_stairs_edges_small.jpg",
+        "image": "<TEMP>/opencode/position_next/floor_review/floor_items/ref_north_stairs_edges_small.jpg",
         "used": true,
         "skipped": null
       },
@@ -59,7 +59,7 @@
         "ref_to_model_median_px": 170.751,
         "ref_edges": 30267,
         "model_edges": 2032,
-        "image": "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_north_door_edges_small.jpg",
+        "image": "<TEMP>/opencode/position_next/floor_review/floor_items/ref_north_door_edges_small.jpg",
         "used": true,
         "skipped": null
       },
@@ -74,7 +74,7 @@
         "ref_to_model_median_px": 113.0,
         "ref_edges": 22361,
         "model_edges": 3423,
-        "image": "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_south_desk_edges_small.jpg",
+        "image": "<TEMP>/opencode/position_next/floor_review/floor_items/ref_south_desk_edges_small.jpg",
         "used": true,
         "skipped": null
       },
@@ -89,7 +89,7 @@
         "ref_to_model_median_px": 129.271,
         "ref_edges": 9712,
         "model_edges": 1092,
-        "image": "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_south_shelves_edges_small.jpg",
+        "image": "<TEMP>/opencode/position_next/floor_review/floor_items/ref_south_shelves_edges_small.jpg",
         "used": true,
         "skipped": null
       },
@@ -104,7 +104,7 @@
         "ref_to_model_median_px": 59.034,
         "ref_edges": 23142,
         "model_edges": 3368,
-        "image": "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_west_corner_edges_small.jpg",
+        "image": "<TEMP>/opencode/position_next/floor_review/floor_items/ref_west_corner_edges_small.jpg",
         "used": true,
         "skipped": null
       },
@@ -119,7 +119,7 @@
         "ref_to_model_median_px": 54.0,
         "ref_edges": 12850,
         "model_edges": 2177,
-        "image": "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_east_window_edges_small.jpg",
+        "image": "<TEMP>/opencode/position_next/floor_review/floor_items/ref_east_window_edges_small.jpg",
         "used": true,
         "skipped": null
       },
@@ -134,7 +134,7 @@
         "ref_to_model_median_px": 113.653,
         "ref_edges": 40438,
         "model_edges": 5392,
-        "image": "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_overview_se_edges_small.jpg",
+        "image": "<TEMP>/opencode/position_next/floor_review/floor_items/ref_overview_se_edges_small.jpg",
         "used": true,
         "skipped": null
       },
@@ -149,7 +149,7 @@
         "ref_to_model_median_px": 22.804,
         "ref_edges": 38501,
         "model_edges": 9330,
-        "image": "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_overview_nw_edges_small.jpg",
+        "image": "<TEMP>/opencode/position_next/floor_review/floor_items/ref_overview_nw_edges_small.jpg",
         "used": true,
         "skipped": null
       }
@@ -162,8 +162,8 @@
       "owner_part": "floor_items",
       "summary": "2px 内覆盖率 36.9%（阈值 40%）",
       "evidence": [
-        "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_east_window_edges_small.jpg",
-        "../../../../Users/net02/AppData/Local/Temp/opencode/position_next/floor_review/floor_items/ref_north_door_edges_small.jpg"
+        "<TEMP>/opencode/position_next/floor_review/floor_items/ref_east_window_edges_small.jpg",
+        "<TEMP>/opencode/position_next/floor_review/floor_items/ref_north_door_edges_small.jpg"
       ],
       "metric": {
         "coverage_2px_pct": 36.905,

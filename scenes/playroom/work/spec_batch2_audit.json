@@ -1,6 +1,6 @@
 {
   "lens": "measure_audit",
-  "spec": "C:\\code\\splat_to_model\\scenes\\playroom\\work\\spec_batch2.json",
+  "spec": "<repo>\\scenes\\playroom\\work\\spec_batch2.json",
   "min_hit_pct": 60.0,
   "tol_px": 4.0,
   "items": [

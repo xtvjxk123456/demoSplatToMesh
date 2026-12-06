@@ -429,7 +429,7 @@ git commit -m "docs(measurement): diagnostic report and pass/fail summary"
 
 ## 参考
 
-- 测量规程细节：`docs/AGENTS.md` §9–9.9
+- 测量规程细节：`AGENTS.md` §9–9.9
 - 工具使用：各工具的 `--help` 或 docstring
 - 阶段规格：`docs/PLAN.md` §2–3
-- 已确定决策：`docs/HANDOFF.md` §3
+- 已确定决策：`AGENTS.md` §4
