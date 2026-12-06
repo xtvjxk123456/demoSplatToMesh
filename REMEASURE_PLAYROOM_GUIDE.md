@@ -1,5 +1,9 @@
 # playroom 重新测量和建模 - 操作指南
 
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
+
 **目标**: 使用新的测量工具重新测量 playroom，并根据结果更新 3D 模型
 
 **时间**: 预计 1-2 小时
@@ -167,16 +171,16 @@ def build_rug(root, cfg):
 
 ```bash
 # 1. 重新装配
-python tools/assemble_scene.py --scene scenes/playroom
+"$S2M310" tools/assemble_scene.py --scene scenes/playroom
 
 # 2. 检查装配报告
 cat scenes/playroom/work/assemble_report.json | python -m json.tool
 
 # 3. 验证闸门
-python tools/gate_check.py --scene scenes/playroom
+"$S2M310" tools/gate_check.py --scene scenes/playroom
 
 # 4. 检查 BVH（碰撞检测）
-python tools/bvh_audit.py --scene scenes/playroom
+"$S2M310" tools/bvh_audit.py --scene scenes/playroom
 ```
 
 **预期结果**:

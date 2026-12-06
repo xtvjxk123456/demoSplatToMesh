@@ -1,0 +1,28 @@
+# =============================================================================
+# 本项目唯一 Python 环境：conda s2m310（Windows, x64, CPython 3.10）
+#
+# 规则（见 AGENTS.md §3 / docs/ENV_NOTES.md §2）：
+#   所有 tools/*.py 一律用这个解释器执行，禁止再用 .venv / 系统 python / conda py310
+#   跑本项目代码。跨环境会导致 torch / torchvision / gsplat 版本错配。
+#   唯一例外：需要 bpy 的 Blender 脚本，必须由 Blender 内置 Python 执行。
+#
+# 本机（RTX 5060 = sm_120 / Blackwell）必须 cu128 轮子：cu124 没有 sm_120 内核。
+# 换到 sm_86（RTX 3060）的机器时，只改下面 torch / torchvision 两行：
+#   torch==2.4.1+cu124
+#   torchvision==0.19.1+cu124
+# 并把安装命令的索引换成 cu124。
+# =============================================================================
+
+numpy==2.2.6
+scipy==1.15.3
+pillow==12.3.0
+numba==0.68.1
+llvmlite==0.50.0
+torch==2.7.1+cu128
+torchvision==0.22.1+cu128
+ultralytics==8.4.228
+opencv-python==5.1.0.95
+
+# gsplat 故意不写进安装列表：
+# Windows 没有 cp310 + cu128 的预编译 wheel，必须用 vcvars64 源码编译 gsplat==1.5.3
+# （步骤见 docs/ENV_NOTES.md §2.1）。pip 若强行安装会去编 sdist 并大概率失败。

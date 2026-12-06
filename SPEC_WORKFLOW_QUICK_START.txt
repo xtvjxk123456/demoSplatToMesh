@@ -1,4 +1,8 @@
 ================================================================================
+
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
 使用规格定义和诊断功能 - 快速开始指南
 ================================================================================
 
@@ -7,20 +11,20 @@
 
 1️⃣ 生成规格模板（新场景）
 
-   python tools/measurement_spec_builder.py --scene scenes/YOUR_ROOM --generate-template
+   "$S2M310" tools/measurement_spec_builder.py --scene scenes/YOUR_ROOM --generate-template
 
    生成: scenes/YOUR_ROOM/work/measurement_spec.json
    修改: 编辑规格定义相机和物体
 
 2️⃣ 验证规格
 
-   python tools/measurement_spec_builder.py --scene scenes/playroom --validate
+   "$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --validate
 
    检查: JSON 合法性、相机 ID、物体定义
 
 3️⃣ 诊断测量
 
-   python tools/measure_runner.py --scene scenes/playroom --verify-only
+   "$S2M310" tools/measure_runner.py --scene scenes/playroom --verify-only
 
    输出: measure_session.json (通过/失败/原因)
 
@@ -128,8 +132,8 @@ Diagnostic (诊断)
    - docs/MEASUREMENT_IMPROVEMENTS_SUMMARY.md (改进说明)
 
 🛠 工具帮助
-   - python tools/measurement_spec_builder.py --help
-   - python tools/measure_runner.py --help
+   - "$S2M310" tools/measurement_spec_builder.py --help
+   - "$S2M310" tools/measure_runner.py --help
 
 ================================================================================
 下一步行动
@@ -159,16 +163,16 @@ Diagnostic (诊断)
 cat scenes/playroom/work/measurement_spec.json | head -50
 
 # 生成规格
-python tools/measurement_spec_builder.py --scene scenes/playroom --generate-template
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --generate-template
 
 # 验证规格
-python tools/measurement_spec_builder.py --scene scenes/playroom --validate
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --validate
 
 # 生成计划
-python tools/measurement_spec_builder.py --scene scenes/playroom --plan-tasks
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --plan-tasks
 
 # 诊断测量
-python tools/measure_runner.py --scene scenes/playroom --verify-only
+"$S2M310" tools/measure_runner.py --scene scenes/playroom --verify-only
 
 # 查看诊断结果
 cat scenes/playroom/work/measure_session.json | python -m json.tool

@@ -58,22 +58,41 @@
 
 ## 3. 环境事实（会改变行为的部分，完整细节见 `docs/ENV_NOTES.md`）
 
-**有两台开发机，环境不同。先跑 `python tools/bootstrap_env.py --check-only` 探测，别照抄路径。**
+**本项目只有一个 Python 环境：conda `s2m310`（Python 3.10）。所有 `tools/*.py` 一律用它执行，
+禁止跨环境执行代码。** 不要用项目 `.venv`（已废弃）、不要用系统 `python`（Windows 上是应用商店
+存根，不可用）、不要用 conda `py310`（cu124 内核在 sm_120 上跑不起来）。跨环境正是 2026-12-06
+那次 torchvision/torch 版本错配、FastSAM 推理崩溃的根因。
 
-| 项 | 当前机（C 盘） | 另一台机（D 盘） |
+唯一例外：需要 `bpy` 的 Blender 脚本（`tools/` 下 8 个：`bbox_blockout` / `bbox_editor` /
+`bbox_export` / `blender_cam_render` / `dump_aabb` / `orient_candidates` / `render_obj_mask` /
+`splat_preview`）由 Blender 内置 Python 执行。**Blender 不在本项目环境管理范围内**（它只负责建模），
+不要往 Blender 里装任何第三方包；确实需要时再单独处理。
+
+**接手先自检（退出码 0 才算环境可用；它会真跑 CUDA kernel，不看 `is_available()`）：**
+
+```bash
+S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
+"$S2M310" tools/bootstrap_env.py --check-only
+```
+
+`--require` 是硬守卫：当前解释器不是 s2m310 时直接退出 3，脚本开头可以随手加。
+
+| 项 | 本机（D 盘，`D:\Code\demoSplatToMesh`） | 另一台机（C 盘） |
 |---|---|---|
-| 仓库 | `C:\code\splat_to_model` | `D:\Code\demoSplatToMesh` |
-| Blender | 5.2.2 `C:\software\blender-5.2.2-windows-x64\blender.exe` | 5.3.0 `D:\software\blender-5.3.0-windows-x64\blender.exe` |
-| 图像/闸门 | 系统 `python` 3.13 | 项目 `.venv` 3.10 |
-| 渲染 | conda `s2m310`：torch 2.4.1+cu124 / gsplat 1.5.3+pt24cu124 | conda `s2m310`：torch 2.7.1+cu128 / gsplat 1.5.3 源码编译 |
-| GPU | RTX 3060 12GB（sm_86） | RTX 5060（sm_120 / Blackwell） |
+| Blender | 5.3.0 `D:\software\blender-5.3.0-windows-x64\blender.exe` | 5.2.2 `C:\software\...`（路径不同，用 `--blender` 传） |
+| Python（唯一） | `C:\Users\zxq\miniconda3\envs\s2m310\python.exe` | C 盘的 conda `s2m310`，路径不同 |
+| 版本 | Python 3.10.22 / torch 2.7.1+cu128 / torchvision 0.22.1+cu128 / gsplat 1.5.3（源码编译）/ ultralytics 8.4.228 | 同代次，torch 2.4.1+cu124 / gsplat 1.5.3+pt24cu124 |
+| GPU | RTX 5060 **8GB**（sm_120 / Blackwell，driver 621.01） | RTX 3060 12GB（sm_86） |
+| 依赖清单 | `requirements.txt`（pin 住）+ `tools/bootstrap_env.py` | 同左，torch/torchvision 两行改 cu124 |
 
 - **两台机的 Blender 都没有 3DGS 导入**：拖 ply 进去不报错，但得到 0 面空壳。
   5.3.0 实测也没有 splat 算子、没有高斯语义的 `wm.ply_import` 参数，
   别指望升级 Blender 解决（详见 ENV_NOTES §1）。
-- **两套解释器，不能混用**：图像/切片/闸门用系统 Python 或 `.venv`；
-  渲染必须用 conda `s2m310`。原因：gsplat 的 Windows 预编译 wheel 只到 cu124 且只有 cp310，
-  Blackwell 跑不了 cu124 内核，必须 cu128 + 源码编译（ENV_NOTES §2.1）。
+- **gsplat 只能源码编译**：Windows 没有 cp310+cu128 的预编译 wheel，Blackwell 又跑不了 cu124，
+  所以按 ENV_NOTES §2.1 用 vcvars64 编一次；`bootstrap_env.py` 会打印可复现的批处理。
+- **装包只进 s2m310，装完必须重跑自检**：`pip install ultralytics` 会把 torch 换成 CPU 版；
+  torchvision 必须与 torch 同代（2.7.1 ↔ 0.22.x），否则 `torchvision::nms` 直接崩。
+- **Blender 路径每机不同**：通过 `--blender` 传，代码里没有默认值，不要写死。
 - **Brush CLI 只能训练，不能离线渲染**。
 - **环境由脚本自动初始化**（`tools/bootstrap_env.py`），支持在线直装与离线 `--wheels DIR`
   两种模式；skill 调用它，不要求使用者手工照文档敲命令。
@@ -229,7 +248,8 @@
 
 ### 9.6 能读深度就不假设平面
 
-若能从 splat 渲出**每像素深度**（`splat_render_gpu.py --depth`，单位米），直接用像素 + 深度得到 3D 点。
+若能从 splat 渲出**每像素深度**（`splat_render_gpu.py --depth`，单位米；必须带
+`--up-vector/--unit-scale/--floor-units`，命令见 ENV_NOTES §2.2），直接用像素 + 深度得到 3D 点。
 **但平放物体例外**（2026-12-04 实测）：地毯/垫子这类贴在 `z=0` 上的东西，深度噪声会沿视线把它拉长
 （同一块地毯 1.5m → 2.8m）。平放物一律用「掩膜像素 + 射线∩平面」；立体物才用深度点云。
 

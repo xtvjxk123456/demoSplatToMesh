@@ -1,4 +1,11 @@
 #!/bin/bash
+# ⚠ 已废弃（2026-12-06）：本项目单环境策略，只允许 conda s2m310 执行代码。
+# 本脚本用的 conda py310（torch 2.4.1+cu124）在 RTX 5060（sm_120）上跑不了 CUDA 内核。
+# 替代：scripts/remeasure_playroom_s2m310.sh
+echo "错误：本项目禁止使用 conda py310（cu124 无 sm_120 内核）。" >&2
+echo "请改用：bash scripts/remeasure_playroom_s2m310.sh" >&2
+exit 1
+
 # 使用 py310 环境（CUDA + gsplat）完成 playroom 完整重测
 # 方案 A: 生成深度图 → 分割 → 测量 → 诊断
 

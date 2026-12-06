@@ -1,10 +1,20 @@
 #!/bin/bash
 # playroom 重新测量和建模 - 完整流程脚本
-# 使用方法:
-#   conda activate s2m310
+# 使用方法（本项目单环境策略：只用 conda s2m310，不要先 conda activate 别的环境）:
 #   bash scripts/remeasure_playroom.sh
 
 set -e  # 遇到错误立即退出
+
+# 项目唯一解释器（AGENTS.md §3）；本机路径，换机只改这一行
+S2M310_PYTHON="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
+[ -x "$S2M310_PYTHON" ] || {
+    echo "❌ 未找到项目解释器: $S2M310_PYTHON（见 AGENTS.md §3）" >&2
+    exit 3
+}
+"$S2M310_PYTHON" tools/bootstrap_env.py --require >/dev/null || {
+    echo "❌ 项目环境不满足要求，先跑: \"$S2M310_PYTHON\" tools/bootstrap_env.py --check-only" >&2
+    exit 3
+}
 
 SCENE="scenes/playroom"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
@@ -28,7 +38,7 @@ echo "Step 1.1: 生成分割数据..."
 echo "命令: segment_objects.py --dump-masks --dump-points"
 echo ""
 
-python tools/segment_objects.py \
+"$S2M310_PYTHON" tools/segment_objects.py \
     --ply $SCENE/data/splat.ply \
     --refs $SCENE/renders/ref/*.png \
     --dump-masks --dump-points \
@@ -53,7 +63,7 @@ echo "Step 1.2: 自动提取边界点..."
 echo "命令: extract_boundary_points.py"
 echo ""
 
-python tools/extract_boundary_points.py \
+"$S2M310_PYTHON" tools/extract_boundary_points.py \
     --masks $SCENE/work/masks_seg \
     --labels "rug,play_mat" \
     --out $SCENE/work/footprint_boundary_points_new.json \
@@ -74,7 +84,7 @@ echo "Step 1.3: 平放物体测量..."
 echo "命令: footprint_z0.py"
 echo ""
 
-python tools/footprint_z0.py \
+"$S2M310_PYTHON" tools/footprint_z0.py \
     --masks $SCENE/work/masks_seg \
     --labels "rug,play_mat" \
     --boundary-points $SCENE/work/footprint_boundary_points_new.json \
@@ -97,7 +107,7 @@ echo "命令: fit_object.py --box3d"
 echo ""
 
 # 婴儿车
-python tools/fit_object.py \
+"$S2M310_PYTHON" tools/fit_object.py \
     --points $SCENE/work/pts_seg \
     --labels "stroller" \
     --scene $SCENE \
@@ -112,7 +122,7 @@ else
 fi
 
 # 衣柜
-python tools/fit_object.py \
+"$S2M310_PYTHON" tools/fit_object.py \
     --points $SCENE/work/pts_seg \
     --labels "wardrobe" \
     --scene $SCENE \
@@ -132,7 +142,7 @@ echo "Step 1.5: 诊断新测量..."
 echo "命令: measure_runner.py --verify-only"
 echo ""
 
-python tools/measure_runner.py \
+"$S2M310_PYTHON" tools/measure_runner.py \
     --scene $SCENE \
     --verify-only
 

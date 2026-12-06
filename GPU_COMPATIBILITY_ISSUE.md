@@ -1,5 +1,10 @@
 # playroom 重测执行总结 - GPU 兼容性问题
 
+> **历史记录（2026-12-06）。环境口径已变更**：本项目现在只允许一个环境 conda `s2m310`
+> （torch 2.7.1+cu128 / torchvision 0.22.1+cu128 / gsplat 1.5.3 源码编译）。
+> 文中出现的 `.venv`、conda `py310`、cu124 方案均已废弃，以 `docs/ENV_NOTES.md` §2 与
+> `AGENTS.md` §3 为准。
+
 **执行时间**: 2026-12-06  
 **状态**: ⚠️ 受阻于 GPU/PyTorch 兼容性
 

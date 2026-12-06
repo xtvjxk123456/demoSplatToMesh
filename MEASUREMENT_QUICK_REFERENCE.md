@@ -1,5 +1,9 @@
 # 测量工作流速查表（Cheat Sheet）
 
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
+
 > 保存此文件到书签或桌面快捷方式，下次测量时参考。
 
 ## 一次性准备（新场景）
@@ -8,12 +12,12 @@
 cd D:\Code\demoSplatToMesh
 
 # 1. 生成规格模板
-python tools/measurement_spec_builder.py --scene scenes/playroom --generate-template
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --generate-template
 
 # 2. 编辑 work/measurement_spec.json（指定要测的物体、相机、精度）
 
 # 3. 验证规格
-python tools/measurement_spec_builder.py --scene scenes/playroom --validate
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --validate
 ```
 
 ---
@@ -27,7 +31,7 @@ python tools/measurement_spec_builder.py --scene scenes/playroom --validate
 conda activate s2m310
 
 # 运行分割
-python tools/segment_objects.py \
+"$S2M310" tools/segment_objects.py \
     --ply scenes/playroom/data/splat.ply \
     --refs scenes/playroom/renders/ref/*.png \
     --dump-masks --dump-points \
@@ -42,7 +46,7 @@ python tools/segment_objects.py \
 
 ```bash
 # 1. 自动提取边界候选点
-python tools/extract_boundary_points.py \
+"$S2M310" tools/extract_boundary_points.py \
     --masks scenes/playroom/work/masks_seg \
     --labels "rug,play_mat" \
     --out work/footprint_boundary_points.json \
@@ -52,7 +56,7 @@ python tools/extract_boundary_points.py \
 #    如果对了，直接下一步；否则编辑 work/footprint_boundary_points.json
 
 # 3. 运行测量
-python tools/footprint_z0.py \
+"$S2M310" tools/footprint_z0.py \
     --masks scenes/playroom/work/masks_seg \
     --labels "rug,play_mat" \
     --boundary-points work/footprint_boundary_points.json \
@@ -71,7 +75,7 @@ python tools/footprint_z0.py \
 
 ```bash
 # 方案 A：自动拟合 3D 包围盒
-python tools/fit_object.py \
+"$S2M310" tools/fit_object.py \
     --points scenes/playroom/work/pts_seg \
     --labels "stroller" \
     --scene scenes/playroom \
@@ -93,10 +97,10 @@ python tools/fit_object.py \
 
 ```bash
 # 验证所有测量产物
-python tools/measure_runner.py --scene scenes/playroom --verify-only
+"$S2M310" tools/measure_runner.py --scene scenes/playroom --verify-only
 
 # 或者一条命令完整跑测 (如果未分割过)
-python tools/measure_runner.py --scene scenes/playroom \
+"$S2M310" tools/measure_runner.py --scene scenes/playroom \
     --task flat:rug,play_mat \
     --task 3d:stroller \
     --verbose
@@ -124,7 +128,7 @@ nano work/footprint_boundary_points.json
 # （找到失败物体对应的掩膜文件，调整坐标）
 
 # 4. 重新测量
-python tools/footprint_z0.py \
+"$S2M310" tools/footprint_z0.py \
     --masks scenes/playroom/work/masks_seg \
     --labels "rug,play_mat" \
     --boundary-points work/footprint_boundary_points.json \
@@ -154,16 +158,16 @@ nano work/measurement_spec.json
 # }
 
 # 2. 验证规格
-python tools/measurement_spec_builder.py --scene scenes/playroom --validate
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --validate
 
 # 3. 分割（如果还未分割过）
-python tools/segment_objects.py --dump-masks --dump-points ...
+"$S2M310" tools/segment_objects.py --dump-masks --dump-points ...
 
 # 4. 测量
-python tools/measure_runner.py --scene scenes/playroom --task 3d:new_furniture
+"$S2M310" tools/measure_runner.py --scene scenes/playroom --task 3d:new_furniture
 
 # 5. 检查结果
-python tools/measure_runner.py --scene scenes/playroom --verify-only
+"$S2M310" tools/measure_runner.py --scene scenes/playroom --verify-only
 ```
 
 ---
@@ -230,7 +234,7 @@ max_cross_view_center_delta_m ≥ 0.05  → 失败，需修调 bbox
 
 ```bash
 # 1. 检查环境
-python tools/bootstrap_env.py --check-only
+"$S2M310" tools/bootstrap_env.py --check-only
 
 # 2. 获得 s2m310 路径（用于分割/渲染）
 where conda
@@ -272,7 +276,7 @@ git commit -m "docs(measurement): diagnostic report and pass/fail summary"
 
 - 📖 完整文档：`docs/MEASUREMENT_WORKFLOW.md`
 - 📋 测量规程：`docs/AGENTS.md` §9–9.9
-- 🔧 工具帮助：`python tools/<tool>.py --help`
+- 🔧 工具帮助：`"$S2M310" tools/<tool>.py --help`
 - 🏠 环境设置：`docs/ENV_NOTES.md`
 
 ---

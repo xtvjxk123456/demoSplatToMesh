@@ -1,5 +1,9 @@
 # 测量与建模改进方案（2026-12-05）
 
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
+
 ## 概览
 
 本次改进围绕**测量流程自动化和诊断**展开，目标是减少人工返工、提升数据一致性。
@@ -21,7 +25,7 @@
 **工作流**：
 ```bash
 # 定义任务：平放物体（地垫）+ 立体物体（衣柜、婴儿车）
-python tools/measure_runner.py --scene scenes/playroom \
+"$S2M310" tools/measure_runner.py --scene scenes/playroom \
     --task flat:rug,mat \
     --task 3d:stroller,wardrobe \
     --run-audit \
@@ -66,7 +70,7 @@ python tools/measure_runner.py --scene scenes/playroom \
 **用法**：
 ```bash
 # 1. 自动提取候选点
-python tools/extract_boundary_points.py \
+"$S2M310" tools/extract_boundary_points.py \
     --masks scenes/playroom/work/masks_seg \
     --labels "rug,mat" \
     --out work/footprint_boundary_points.json \
@@ -77,7 +81,7 @@ python tools/extract_boundary_points.py \
 #    编辑 work/footprint_boundary_points.json
 
 # 3. 用修正后的点运行测量
-python tools/footprint_z0.py \
+"$S2M310" tools/footprint_z0.py \
     --masks scenes/playroom/work/masks_seg \
     --labels "rug,mat" \
     --boundary-points work/footprint_boundary_points.json \
@@ -107,18 +111,18 @@ python tools/footprint_z0.py \
 **工作流**：
 ```bash
 # 1. 生成默认规格模板
-python tools/measurement_spec_builder.py --scene scenes/playroom --generate-template
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --generate-template
 # → work/measurement_spec.json
 
 # 2. 编辑规格（指定要测的物体、机位、精度阈值）
 # （用文本编辑器修改 work/measurement_spec.json）
 
 # 3. 验证规格合法性
-python tools/measurement_spec_builder.py --scene scenes/playroom \
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom \
     --spec work/measurement_spec.json --validate
 
 # 4. 生成任务清单
-python tools/measurement_spec_builder.py --scene scenes/playroom \
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom \
     --spec work/measurement_spec.json --plan-tasks \
     --out work/measurement_plan.json
 ```
@@ -212,18 +216,18 @@ python tools/measurement_spec_builder.py --scene scenes/playroom \
 cd D:\Code\demoSplatToMesh
 
 # 1. 生成规格模板
-python tools/measurement_spec_builder.py --scene scenes/playroom --generate-template
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --generate-template
 
 # 2. 检查并编辑 work/measurement_spec.json
 #    - 确认要测的物体、机位、精度阈值
 #    - 对于新物体，补充到 objects[] 数组
 
 # 3. 验证
-python tools/measurement_spec_builder.py --scene scenes/playroom \
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom \
     --spec work/measurement_spec.json --validate
 
 # 4. 生成任务清单
-python tools/measurement_spec_builder.py --scene scenes/playroom \
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom \
     --spec work/measurement_spec.json --plan-tasks \
     --out work/measurement_plan.json
 ```
@@ -240,7 +244,7 @@ where conda
 conda activate s2m310
 
 # 分割图像 → 掩膜 + 点云
-python tools/segment_objects.py \
+"$S2M310" tools/segment_objects.py \
     --ply scenes/playroom/data/splat.ply \
     --refs scenes/playroom/renders/ref/*.png \
     --dump-masks --dump-points \
@@ -251,7 +255,7 @@ python tools/segment_objects.py \
 
 ```bash
 # 1. 自动提取边界候选点
-python tools/extract_boundary_points.py \
+"$S2M310" tools/extract_boundary_points.py \
     --masks scenes/playroom/work/masks_seg \
     --labels "rug,play_mat" \
     --out work/footprint_boundary_points.json \
@@ -261,7 +265,7 @@ python tools/extract_boundary_points.py \
 #    如无需修改，直接下一步；否则编辑 JSON
 
 # 3. 运行足迹测量
-python tools/footprint_z0.py \
+"$S2M310" tools/footprint_z0.py \
     --masks scenes/playroom/work/masks_seg \
     --labels "rug,play_mat" \
     --boundary-points work/footprint_boundary_points.json \
@@ -274,7 +278,7 @@ python tools/footprint_z0.py \
 
 ```bash
 # 方案 A：用点云 + 3D 包围盒
-python tools/fit_object.py \
+"$S2M310" tools/fit_object.py \
     --points scenes/playroom/work/pts_seg \
     --labels "stroller" \
     --scene scenes/playroom \
@@ -291,10 +295,10 @@ python tools/fit_object.py \
 
 ```bash
 # 单次运行总结
-python tools/measure_runner.py --scene scenes/playroom --verify-only
+"$S2M310" tools/measure_runner.py --scene scenes/playroom --verify-only
 
 # 或者运行完整测量流程
-python tools/measure_runner.py --scene scenes/playroom \
+"$S2M310" tools/measure_runner.py --scene scenes/playroom \
     --task flat:rug,mat \
     --task 3d:stroller \
     --verbose
@@ -335,7 +339,7 @@ cat work/measure_mats.json | python -m json.tool | head -100
 #    移动对应文件的点坐标
 
 # 5. 重新运行
-python tools/footprint_z0.py ...  # 同上
+"$S2M310" tools/footprint_z0.py ...  # 同上
 
 # 6. 迭代到 views_agree=true
 ```

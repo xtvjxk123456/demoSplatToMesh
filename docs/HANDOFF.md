@@ -1,5 +1,9 @@
 # 交接文档（HANDOFF）
 
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
+
 > 用途：换机器继续时**先读这一份**，再按需读 `AGENTS.md` / `docs/PLAN.md` / `docs/ENV_NOTES.md` / `docs/TASKS.md`。
 > 最后更新：2026-12-03，提交 `aac5770`（已推到 `origin/main`，工作区干净）。
 > 本文件只记「现状、下一步、坑」；阶段规格在 PLAN，环境实测在 ENV_NOTES。
@@ -31,7 +35,7 @@ git pull
 curl.exe -L --fail -o scenes\playroom\data\splat.ply "https://huggingface.co/datasets/Voxel51/gaussian_splatting/resolve/main/FO_dataset/playroom/point_cloud/iteration_7000/point_cloud.ply"
 
 # 3) 体检环境
-python tools\bootstrap_env.py --check-only
+"$S2M310" tools\bootstrap_env.py --check-only
 #    缺什么补什么；离线机加 --wheels D:\wheels
 
 # 4) 重生成 8 张参考图（renders/ 被 gitignore，必须重建）
@@ -52,20 +56,24 @@ python tools\bootstrap_env.py --check-only
 
 ---
 
-## 2. 两台机器的差异（照 `AGENTS.md` §3，先探测不要照抄）
+## 2. 环境（单环境策略，照 `AGENTS.md` §3，先自检不要照抄）
 
-| 项 | 当前机（C 盘） | 另一台（D 盘） |
+| 项 | 本机（D 盘） | 另一台（C 盘） |
 |---|---|---|
-| 仓库 | `C:\code\splat_to_model` | `D:\Code\demoSplatToMesh` |
-| Blender | 5.2.2 `C:\software\blender-5.2.2-windows-x64\blender.exe` | 5.3.0 `D:\software\blender-5.3.0-windows-x64\blender.exe` |
-| 图像/闸门 Python | Anaconda 3.13（PATH 上的 `python`） | 项目 `.venv` 3.10 |
-| 渲染/分割 Python | `C:\Users\net02\AppData\Local\miniconda3\envs\s2m310\python.exe` | 同样是 conda `s2m310`，路径不同 |
-| GPU | RTX 3060 12GB（sm_86） | RTX 5060（sm_120） |
-| torch / gsplat | 2.4.1+cu124 / 1.5.3+pt24cu124 | 2.7.1+cu128 / 1.5.3 源码编译 |
+| 仓库 | `D:\Code\demoSplatToMesh` | `C:\code\splat_to_model` |
+| Blender | 5.3.0 `D:\software\blender-5.3.0-windows-x64\blender.exe` | 5.2.2（路径不同，用 `--blender` 传） |
+| Python（唯一） | conda `s2m310`（Python 3.10.22） | C 盘的 conda `s2m310`，路径不同 |
+| torch / torchvision / gsplat | 2.7.1+cu128 / 0.22.1+cu128 / 1.5.3 源码编译 | 2.4.1+cu124 / 0.19.1+cu124 / 1.5.3+pt24cu124 |
+| GPU | RTX 5060 **8GB**（sm_120） | RTX 3060 12GB（sm_86） |
 
-**两套解释器不能混用**：`tools/*.py`（切片、闸门、像素测量）用系统 Python / `.venv`；
-`splat_render_gpu.py`、`segment_objects.py` 必须用 `s2m310`（gsplat 只在 cp310 + CUDA 里）。
+**只有一个解释器**：所有 `tools/*.py` 一律用 s2m310 跑；`.venv`、系统 `python`、conda `py310`
+都已废弃，禁止跨环境执行代码（需要 `bpy` 的脚本除外，那是 Blender 内置 Python）。
 两台 Blender 都**没有 3DGS 导入**，别浪费时间升级。
+
+```bash
+S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
+"$S2M310" tools/bootstrap_env.py --check-only   # 退出码 0 才算环境可用
+```
 
 ---
 
@@ -161,8 +169,8 @@ python tools\bootstrap_env.py --check-only
 ### 5.4 收状态（每次改完都跑）
 
 ```powershell
-python tools\gate_check.py --scene scenes\playroom --stage all
-python tools\metrics_log.py --scene scenes\playroom --wave N --stage part --metric model_to_ref_median_px --value X --part <id> --note "..."
+"$S2M310" tools\gate_check.py --scene scenes\playroom --stage all
+"$S2M310" tools\metrics_log.py --scene scenes\playroom --wave N --stage part --metric model_to_ref_median_px --value X --part <id> --note "..."
 ```
 
 ---
@@ -276,27 +284,27 @@ python tools\metrics_log.py --scene scenes\playroom --wave N --stage part --metr
   --label rug --out-dir "$env:TEMP\opencode\masks_pt"
 
 # 平放物：掩膜 + 射线∩z=0 → 世界矩形（交叉合并多机位）
-python tools\footprint_z0.py --masks "$env:TEMP\opencode\masks_pt" --labels "rug,play_mat" `
+"$S2M310" tools\footprint_z0.py --masks "$env:TEMP\opencode\masks_pt" --labels "rug,play_mat" `
   --poses scenes\playroom\work\poses_measure.json --views meas_floor_wide,meas_mats `
   --out scenes\playroom\work\measure_mats.json --evidence-dir scenes\playroom\reviews\evidence\measure
 
 # 立体物：深度点云 → 最小面积矩形 + 3D 盒
-python tools\fit_object.py --points "$env:TEMP\opencode\pts" --labels "stroller" --box3d `
+"$S2M310" tools\fit_object.py --points "$env:TEMP\opencode\pts" --labels "stroller" --box3d `
   --views ref_west_corner,ref_overview_se --out scenes\playroom\work\measure_stroller.json `
   --evidence-dir scenes\playroom\reviews\evidence\measure
 
 # 测量/建成几何的机检（投影回参考图，判断落边/出界/低对比）
-python tools\measure_audit.py --scene scenes\playroom --spec scenes\playroom\work\spec_trim.json
+"$S2M310" tools\measure_audit.py --scene scenes\playroom --spec scenes\playroom\work\spec_trim.json
 
 # 逐物体双向结构检查（带证据图）
 & "<blender>" -b scenes\playroom\scene.blend --python tools\render_obj_mask.py -- `
   --cameras scenes\playroom\work\poses.json --objects "Floor_Rug*" --tag Floor_Rugstar --out-dir "$env:TEMP\opencode\masks"
-python tools\structure_check.py --scene scenes\playroom --model-dir "$env:TEMP\opencode\model" `
+"$S2M310" tools\structure_check.py --scene scenes\playroom --model-dir "$env:TEMP\opencode\model" `
   --mask-dir "$env:TEMP\opencode\masks" --groups "Floor_Rug*,West_Stroller*"
 
 # 闸门 / 指标
-python tools\gate_check.py --scene scenes\playroom --stage all
-python tools\metrics_log.py --scene scenes\playroom --show
+"$S2M310" tools\gate_check.py --scene scenes\playroom --stage all
+"$S2M310" tools\metrics_log.py --scene scenes\playroom --show
 ```
 
 ---

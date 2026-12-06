@@ -1,5 +1,9 @@
 # 规格定义和诊断功能 — 完整工作流演示
 
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
+
 **时间**: 2026-12-05 19:50  
 **场景**: playroom  
 **目标**: 演示如何使用规格工具和诊断功能
@@ -142,7 +146,7 @@ scenes/playroom/work/measurement_spec.json
 ## Step 2: 验证规格
 
 ```bash
-python tools/measurement_spec_builder.py --scene scenes/playroom --validate
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --validate
 ```
 
 **输出**:
@@ -167,7 +171,7 @@ Objects defined: 3
 ## Step 3: 生成任务计划
 
 ```bash
-python tools/measurement_spec_builder.py --scene scenes/playroom --plan-tasks \
+"$S2M310" tools/measurement_spec_builder.py --scene scenes/playroom --plan-tasks \
     --out scenes/playroom/work/measurement_plan.json
 ```
 
@@ -203,7 +207,7 @@ Task 7: measure_audit.py --scene scenes/playroom --spec work/measurement_spec.js
 ## Step 4: 诊断现有测量
 
 ```bash
-python tools/measure_runner.py --scene scenes/playroom --verify-only
+"$S2M310" tools/measure_runner.py --scene scenes/playroom --verify-only
 ```
 
 **输出**: measure_session.json
@@ -273,7 +277,7 @@ python tools/measure_runner.py --scene scenes/playroom --verify-only
 ### 5.1 生成规格模板
 
 ```bash
-python tools/measurement_spec_builder.py \
+"$S2M310" tools/measurement_spec_builder.py \
     --scene scenes/bedroom \
     --generate-template
 ```
@@ -297,7 +301,7 @@ nano scenes/bedroom/work/measurement_spec.json
 ### 5.3 验证新规格
 
 ```bash
-python tools/measurement_spec_builder.py \
+"$S2M310" tools/measurement_spec_builder.py \
     --scene scenes/bedroom \
     --validate
 ```
@@ -305,7 +309,7 @@ python tools/measurement_spec_builder.py \
 ### 5.4 生成任务计划
 
 ```bash
-python tools/measurement_spec_builder.py \
+"$S2M310" tools/measurement_spec_builder.py \
     --scene scenes/bedroom \
     --plan-tasks
 ```
@@ -315,19 +319,19 @@ python tools/measurement_spec_builder.py \
 ```bash
 # Phase 1: 分割
 conda activate s2m310
-python tools/segment_objects.py \
+"$S2M310" tools/segment_objects.py \
     --ply scenes/bedroom/data/splat.ply \
     --refs scenes/bedroom/renders/ref/*.png \
     --dump-masks --dump-points
 
 # Phase 2-3: 测量
-python tools/measure_runner.py \
+"$S2M310" tools/measure_runner.py \
     --scene scenes/bedroom \
     --task flat:carpet,rug \
     --task 3d:bed,wardrobe
 
 # Phase 4: 诊断
-python tools/measure_runner.py \
+"$S2M310" tools/measure_runner.py \
     --scene scenes/bedroom \
     --verify-only
 ```

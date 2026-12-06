@@ -1,5 +1,9 @@
 # playroom 重测 - Git Bash 执行指南
 
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
+
 **目的**: 在 Git Bash 中运行完整的 playroom 重测流程
 
 ---

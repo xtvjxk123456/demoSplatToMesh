@@ -1,5 +1,9 @@
 # 任务清单
 
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
+
 > 规则：**做一个标记一个**。完成任务时把 `[ ]` 改成 `[x]`，行尾记提交号与日期。
 > 来源：2026-12-03 本机状态核对（两个卡点：模型南北贴反、part 闸门口径不可达）。
 > 阶段规格见 `docs/PLAN.md`；已确认事实见 `AGENTS.md` / `docs/HANDOFF.md`。
@@ -580,7 +584,7 @@ codex 按「掩膜 + 深度反投影 → 分位数包围盒」重测：
 
 ```powershell
 $p = "$env:TEMP\opencode"
-python tools\footprint_z0.py --masks "$p\masks_pt" --labels "rug,play_mat" `
+"$S2M310" tools\footprint_z0.py --masks "$p\masks_pt" --labels "rug,play_mat" `
   --poses scenes/playroom/work/poses_measure.json --ref-dir "$p\meas_ref" `
   --boundary-points scenes/playroom/work/footprint_boundary_points.json `
   --out "$p\footprint_boundary_review.json" --evidence-dir "$p\footprint_boundary_review"
@@ -630,7 +634,7 @@ python tools\footprint_z0.py --masks "$p\masks_pt" --labels "rug,play_mat" `
 用留出的机位或另一独立特征核对位置，避免把同一批输入的拟合残差当成绝对精度。
 
 ```powershell
-python tools/triangulate_landmarks.py --poses scenes/playroom/work/poses_position_review.json --spec scenes/playroom/work/stroller_landmarks.json --out "$env:TEMP/stroller_triangulation.json"
+"$S2M310" tools/triangulate_landmarks.py --poses scenes/playroom/work/poses_position_review.json --spec scenes/playroom/work/stroller_landmarks.json --out "$env:TEMP/stroller_triangulation.json"
 ```
 
 ### M12 西墙衣柜柜体与门面

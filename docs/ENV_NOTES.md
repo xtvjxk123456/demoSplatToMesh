@@ -28,21 +28,42 @@
 
 ---
 
-## 2. 两套 Python 环境（不是冗余，是必需的）
+## 2. 唯一 Python 环境（单环境策略，2026-12-06 起）
 
-| 环境 | 路径 | 用途 | 关键版本 |
-|---|---|---|---|
-| 工具链 Python | `D:\Code\demoSplatToMesh\.venv\Scripts\python.exe`（Python 3.10.9） | 图像工具、点云切片、闸门检查 | numpy 2.2.6、scipy 1.15.3、pillow 12.3.0、numba 0.68.1 |
-| 渲染环境 | `C:\Users\zxq\miniconda3\envs\s2m310\python.exe` | 3DGS 渲染 | Python 3.10.22、torch 2.7.1+cu128、gsplat 1.5.3（**源码编译**） |
+**本项目只允许一个 Python 环境：conda `s2m310`。禁止跨环境执行代码。**
+图像、切片、闸门、渲染、分割、测量全部用同一个解释器；不要再起 `.venv`、系统 `python`
+或 conda `py310` 跑本项目代码。唯一例外是需要 `bpy` 的 Blender 脚本，由 Blender 内置 Python 执行。
 
-**为什么渲染环境必须有独立解释器**：gsplat 的预编译 wheel 只有 **cp310**，装不进别的 Python。
+| 项 | 值 |
+|---|---|
+| 解释器 | `C:\Users\zxq\miniconda3\envs\s2m310\python.exe`（Python 3.10.22） |
+| 依赖 | numpy 2.2.6 / scipy 1.15.3 / pillow 12.3.0 / numba 0.68.1 / torch 2.7.1+cu128 / torchvision 0.22.1+cu128 / ultralytics 8.4.228 / opencv-python 5.1.0.95 / gsplat 1.5.3（**源码编译**） |
+| 锁文件 | `requirements.txt`（gsplat 不在里面，必须源码编译） |
+| 自检 | `"$S2M310" tools/bootstrap_env.py --check-only`（退出码 0 才算可用） |
+| 守卫 | `"$S2M310" tools/bootstrap_env.py --require`（解释器不对直接退出 3） |
 
-**为什么本机必须 cu128 + 源码编译**（换机实测，和旧机结论不同）：
-本机显卡是 **RTX 5060 = Blackwell, compute capability (12, 0)**。torch 2.4.1+cu124 的 `torch.cuda.is_available()`
-仍返回 `True`，但一跑 kernel 就报 `CUDA error: no kernel image is available for execution on the device`——
-cu124 的 SASS/PTX 不含 sm_120。而 gsplat 官方 **Windows 预编译 wheel 最高只到 `pt24cu124`**（已核对 GitHub Releases
-v1.5.3 的资产列表：`win_amd64` 只有 pt24cu124 一个），所以只能装 cu128 的 torch 再源码编译 gsplat。
-`bootstrap_env.py` 现在会按显卡代数选版本（sm_120+ 走 cu128），但 gsplat 的源码编译仍需按上面的批处理手工做一次。
+**已废弃，不要再使用**：
+
+- 项目 `.venv`（3.10.9）——旧文档把它当「工具链环境」；单环境后所有工具改用 s2m310，
+  `.venv` 不再扩展。它缺 torch/ultralytics/opencv，本身也跑不了分割。
+- conda `py310`（3.10.15，torch 2.4.1+cu124）——cu124 没有 sm_120 内核，本机跑不了；
+  对应脚本 `scripts/remeasure_playroom_py310.sh` 已加拒绝运行的守卫。
+- 系统 `python`——Windows 应用商店存根，不可用。
+
+**为什么 gsplat 必须 cp310 + cu128 源码编译**（换机实测，和旧机结论不同）：
+gsplat 的 Windows 预编译 wheel 只有 **cp310**，且官方 **最高只到 `pt24cu124`**
+（已核对 GitHub Releases v1.5.3 的资产列表：`win_amd64` 只有 pt24cu124 一个）。本机是
+**RTX 5060 = Blackwell, compute capability (12, 0)**，cu124 的 SASS/PTX 不含 sm_120：
+`torch.cuda.is_available()` 仍返回 `True`，但一跑 kernel 就报
+`CUDA error: no kernel image is available for execution on the device`。
+所以只能装 cu128 的 torch，再按 §2.1 源码编译 gsplat。
+
+**装包铁律**（2026-12-06 两次实测翻车）：
+
+- `pip install ultralytics` 会把 torch 换成 CPU 版 → 用 `--no-deps`，或装完立刻把 cu128 的 torch 装回；
+- torchvision 必须与 torch 同代（2.7.1 ↔ 0.22.x）。实测 0.29.2 配 2.7.1 时 `import torchvision`
+  就报 `operator torchvision::nms does not exist`，FastSAM 推理直接崩；
+- 装完必须跑一次 `bootstrap_env.py --check-only`，它会真跑 CUDA kernel，不看 `is_available()`。
 
 ### 2.1 安装步骤（本机已验证）
 
@@ -86,7 +107,50 @@ cd /d <gsplat-1.5.3 源码目录>
 
 再用真实 ply 跑一次 `tools/splat_render_gpu.py`（会跑 gsplat 光栅化内核），能出图才算通。
 
-### 2.2 gsplat API 踩坑（1.5.3 实测）
+### 2.2 RTX 5060（Blackwell / sm_120）适配清单 —— 2026-12-06 实测
+
+**结论：需要专门适配，且已适配完毕。** 照搬旧机的 cu124 组合会「看起来能用、一跑就废」。
+
+| 项 | 本机实测值 | 适配动作 |
+|---|---|---|
+| GPU | RTX 5060，**8151 MiB ≈ 8GB**，compute capability (12, 0)，driver 621.01 | 8GB 显存：多机位批量渲染必须串行，别并发 4 个 900px |
+| CUDA toolkit | 12.8（`nvcc` V12.8.93；12.6 也在） | gsplat 用 `CUDA_HOME=...\v12.8` 编译 |
+| torch | 2.7.1+cu128 | **不能装 cu124**：`is_available()` 会假阳性，kernel 报 `no kernel image is available` |
+| torchvision | 0.22.1+cu128 | 必须与 torch 同代，否则 `torchvision::nms` 崩（FastSAM 分割不可用） |
+| gsplat | 1.5.3 源码编译（`TORCH_CUDA_ARCH_LIST=12.0`） | Windows 无 cp310+cu128 wheel，只能编 |
+
+**功能验收（都跑过，不是只看 import）：**
+
+- torch CUDA kernel：`matmul` 真算，`get_device_capability(0) == (12, 0)`；
+- torchvision：`from torchvision.ops import nms` 通过；
+- FastSAM：`FastSAM-s.pt` 对 `ref_east_window.png` 推理出 29 个掩膜；
+- gsplat：playroom（149 万高斯，353MB）渲 400×400 **5.2 秒**、coverage 100%，画面正常；
+  900×900 约 5.4 秒（见 §5）。
+
+**8GB 显存的实操建议**：深度图 / 参考图批量渲染按机位串行；`--res` 超过 900 前先估显存；
+多个 Blender 渲染进程不要与 gsplat 同时跑。
+
+**深度图生成（`--depth`）—— 已实测可用，但必须带齐标定参数：**
+
+```bash
+"$S2M310" tools/splat_render_gpu.py \
+    --ply scenes/playroom/data/splat.ply \
+    --cameras scenes/playroom/work/poses.json \
+    --out-dir <dir> --depth \
+    --up-vector 0.009154,0.915860,0.401393 \
+    --unit-scale 0.3384 --floor-units -3.9811
+```
+
+输出 `<id>_depth.npy`（float32，H×W），**单位米**，与 `poses.json` 的 `unit: "m"` 一致。
+实测（2026-12-06）：`ref_north_stairs` 深度 **1.88–2.98 m**（中位 2.49），coverage 100%，出图正常。
+
+三个参数缺一不可：`--up-vector`（scene_config 的 `up_rotation` 第三行）、`--unit-scale`
+（= `unit_to_m`）、`--floor-units`（旋转后 ply 单位下的地面 z）。**只给 `--cameras` 而不给它们时**，
+模型停在 ply 原始朝向/尺度，和米制相机对不上：成图错位、深度落在 3.2–8.1 的 ply 单位上。
+`scripts/remeasure_playroom_s2m310.sh` 的 Step 1 目前漏了这三个参数（2026-12-06 发现），
+修好之前不要拿它产出的 `depth_renders/` 做米制测量。
+
+### 2.3 gsplat API 踩坑（1.5.3 实测）
 
 - `viewmats` 必须是 **4×4**，传 3×4 会断言失败；
 - `backgrounds` 的形状断言很别扭（`image_dims = means2d.shape[:-2]`）。**不要传 backgrounds**，渲完用 alpha 自己合成：`img + (1 - alpha) * bg`；
@@ -149,16 +213,26 @@ cd /d <gsplat-1.5.3 源码目录>
 ## 7. 待补的已知缺陷
 
 - `tools/splat_preview.py` 的上轴仍需人工指定（自动化判定未实现）；巨型高斯已定位为「糊图主因」，`drop_large` 需设为默认开启；
-- `bootstrap_env.py` 在 Blackwell（sm_120+）上只做「装 torch cu128 + 诊断」，**不会自动源码编译 gsplat**，
-  这一步要按 §2.1 的批处理手动跑一次（用 `--check-only` 可确认是否已就绪）；
+- `bootstrap_env.py` 在 Blackwell（sm_120+）上只做「装 torch cu128 / 自检 / 打印源码编译批处理」，
+  **不会自动编译 gsplat**，这一步要按 §2.1 手工跑一次（`--check-only` 可确认是否已就绪）；
 - `ply_tomography.py` 与 `splat_preview.py` 各自复制了一份 ply 头解析，后续可抽公共模块（当前刻意保留独立，避免模板代码与工具耦合）。
+- 遗留的跨环境资产：项目 `.venv` 与 conda `py310` 仍留在磁盘上但已废弃；`scripts/remeasure_playroom_py310.sh`
+  已改成拒绝运行。是否物理删除由使用者决定（删除不影响 git 历史）。
 
 
-### s2m310 环境坑：装 ultralytics 会换掉 torch
+### s2m310 环境坑：装包会换掉 torch / torchvision
 
-pip install ultralytics 会把 	orch 升级成 **CPU 版**（实测 2.14.1+cpu），gsplat/CUDA 直接失效。
-修法：
-`
-pip install --force-reinstall torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cu124
-`
-以后装 ultralytics 用 pip install --no-deps ultralytics，或装完立刻把 torch 装回 cu124。
+`pip install ultralytics` 会把 torch 换成 **CPU 版**（实测 `2.14.1+cpu`），gsplat/CUDA 直接失效。
+torchvision 被单独升级也会翻车：0.29.x 配 torch 2.7.1 时 `operator torchvision::nms does not exist`。
+
+修法（本机 cu128）：
+
+```bash
+S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
+"$S2M310" -m pip install --no-deps --force-reinstall "torch==2.7.1+cu128" "torchvision==0.22.1+cu128" \
+    -f https://mirrors.aliyun.com/pytorch-wheels/cu128/
+"$S2M310" tools/bootstrap_env.py --check-only   # 真跑 kernel 的验收
+```
+
+以后装 ultralytics 用 `pip install --no-deps ultralytics`，或装完立刻把 torch 装回 cu128；
+换到 sm_86 的机器时对应 `torch==2.4.1+cu124` / `torchvision==0.19.1+cu124`。

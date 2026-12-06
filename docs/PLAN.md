@@ -1,5 +1,9 @@
 # Splat-to-Model：Phase 2 半自动管线（opencode skills 版）
 
+> 环境：本项目唯一解释器 `S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"`；
+> 文中每个 `"$S2M310"` 都指它。禁止跨环境执行代码（AGENTS.md §3）。
+
+
 > 起因：`hinderling/splat-to-model` 提供的是「方法论 + 5 个零散工具」，没有 agent 编排、没有示例 part、没有匹配机位渲染器。本计划把它补成一条以文件契约为骨架、多个 opencode skill 分工协作的半自动管线。
 
 ---
@@ -26,6 +30,9 @@
 | 系统 Python | numpy 2.4.6 | **缺 scipy、缺 Pillow**，`edge_compare.py` 会直接 ImportError |
 | 工作目录 | `C:\code\splat_to_model`（空） | 全新搭建，无历史包袱 |
 
+> 本表是 2026-12-03 立项时的 C 盘快照。本仓当前机（D 盘，RTX 5060）**只有一个环境**
+> conda `s2m310`；「系统 Python」一行已失效，见 `AGENTS.md` §3 与 `docs/ENV_NOTES.md` §2。
+
 ### 1.1 Blender 5.2 没有 3DGS 导入，怎么办
 
 先明确一点：**管线的自动化路径根本不加载 `splat.ply`**。`assemble_scene.py` / `bvh_audit.py` / `edge_compare.py` 都不碰它；`scene_config.json` 里的 `splat_preview` 块是可选的。
@@ -42,18 +49,24 @@
 
 ### 1.2 依赖安装（M0 一次性，已落地）
 
-**两套环境，不是冗余**（原因与踩坑详见 `docs/ENV_NOTES.md`）。**用脚本初始化，不手工敲命令**：
+**本项目只有一个 Python 环境：conda `s2m310`（Python 3.10）。禁止跨环境执行代码**
+（2026-12-06 定；原因与踩坑详见 `docs/ENV_NOTES.md` §2）。**用脚本初始化，不手工敲命令**：
 
 ```bash
-python tools/bootstrap_env.py                  # 在线：缺什么补什么（幂等）
-python tools/bootstrap_env.py --check-only      # 只体检
-python tools/bootstrap_env.py --wheels D:\wheels  # 离线：只从本地 wheel 目录装
+S2M310="C:/Users/zxq/miniconda3/envs/s2m310/python.exe"
+"$S2M310" tools/bootstrap_env.py                   # 在线：缺什么补什么（幂等）
+"$S2M310" tools/bootstrap_env.py --check-only       # 只体检（退出码 0 才算可用）
+"$S2M310" tools/bootstrap_env.py --wheels D:\wheels   # 离线：只从本地 wheel 目录装
 ```
 
 脚本做的事：
-- 系统 Python 3.13：numpy / scipy / pillow / numba（图像、切片、闸门）
-- conda `s2m310`（Python 3.10）：torch 2.4.1+cu124 + gsplat 1.5.3+pt24cu124（渲染）
-- 结束时校验 `torch.cuda.is_available()`，并打印渲染调用示例
+- 自检/创建 conda `s2m310`（Python 3.10），按 `requirements.txt` 装依赖：
+  numpy / scipy / pillow / numba / torch 2.7.1+cu128 / torchvision 0.22.1+cu128 /
+  ultralytics / opencv-python（渲染、分割、测量、闸门同一个解释器）
+- gsplat 1.5.3 不通过 pip 安装（Windows 无 cp310+cu128 wheel），按 ENV_NOTES §2.1 源码编译；
+  脚本会打印可复现的 vcvars64 批处理
+- 结束时真跑一次 CUDA kernel 并检查 `torchvision.ops.nms`（`is_available()` 可能是假阳性）
+- 已废弃的 `.venv` / 系统 Python / conda `py310` 不再参与执行
 
 Blender 侧不装包，只用 `bpy` + `mathutils` + 内置 numpy。
 
@@ -500,16 +513,16 @@ run       → state.json（唯一可变的状态指针）
 |---|---|---|
 | `matchcam_render.py` | Blender `-b --python` | **暂缓**：依赖 `transforms.json` 的原始位姿，纯 ply 形态用不上（见 P2-C） |
 | `splat_render_gpu.py` | conda `s2m310`（torch+gsplat） | **参考图主路线**；COLMAP 相机约定；`--ply-up` 必须显式；不传 backgrounds，用 alpha 自合成 |
-| `splat_render.py` | 系统 Python（numba） | 无 GPU 时的兜底；含解析自检（投影/单高斯峰值/遮挡顺序） |
+| `splat_render.py` | `s2m310`（numba CPU） | 无 GPU 时的兜底；含解析自检（投影/单高斯峰值/遮挡顺序） |
 | `blender_cam_render.py` | Blender `-b --python` | 用同一组相机参数在 Blender 里渲代理图，做双渲染器一致性交叉验证 |
 | `splat_preview.py` | Blender `-b --python` | 3DGS ply → 八面体代理 + 俯视正交图，用于粗对齐 |
-| `calib_verify.py` | 系统 Python | **暂缓**：3D→2D 重投影回归需要原图对应点，纯 ply 形态无参考像素 |
-| `refview_pick.py` | 系统 Python | **暂缓**：挑帧需要原图；改用自定机位集 `work/poses.json` |
-| `batch_edge_compare.py` | 系统 Python | **不需要**：`template/edge_compare.py` 已内建 `--batch` |
+| `calib_verify.py` | `s2m310` | **暂缓**：3D→2D 重投影回归需要原图对应点，纯 ply 形态无参考像素 |
+| `refview_pick.py` | `s2m310` | **暂缓**：挑帧需要原图；改用自定机位集 `work/poses.json` |
+| `batch_edge_compare.py` | `s2m310` | **不需要**：`template/edge_compare.py` 已内建 `--batch` |
 | `seam_check.py` | Blender `-b --python` | 顶点到 seam 平面的有符号距离；分 side A/B 统计 |
-| `slab_overlay.py` | 系统 Python | bbox 投影到 XY 切片，覆盖检测 |
-| `gate_check.py` | 系统 Python | 阈值策略集中在 `gates.yaml`（一处改，全部生效） |
-| `metrics_log.py` | 系统 Python | 追加 jsonl，去重 key = (wave, stage, lens, metric) |
+| `slab_overlay.py` | `s2m310` | bbox 投影到 XY 切片，覆盖检测 |
+| `gate_check.py` | `s2m310` | 阈值策略集中在 `gates.json`（一处改，全部生效） |
+| `metrics_log.py` | `s2m310` | 追加 jsonl，去重 key = (wave, stage, lens, metric) |
 
 ---
 
@@ -639,7 +652,7 @@ docs(plan): sync docs/PLAN.md from working draft
 ```
 
 - 一个提交只做一件事；**工具修补与 skill 正文分开提**。
-- 提交前跑 `python tools/gate_check.py --stage <stage>`（M4 起），闸门不过不提交。
+- 提交前跑 `"$S2M310" tools/gate_check.py --stage <stage>`（M4 起），闸门不过不提交。
 - 禁止提交 `*.ply` / `*.blend`；`.gitattributes` + `.gitignore` 双保险还不够，M5 加 `tools/check_repo.py` 做入库前体检（>5MB 拒、大件拒、`work/*.json` schema 校验）。
 
 ### 11.7 让证据可评审
