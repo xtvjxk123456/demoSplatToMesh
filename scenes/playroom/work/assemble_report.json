@@ -1,5 +1,5 @@
 {
-  "parts_dir": "<repo>\\scenes\\playroom\\parts",
+  "parts_dir": "D:\\Code\\demoSplatToMesh\\scenes\\playroom\\parts",
   "only": null,
   "built": [
     "east_wall",
@@ -14,5 +14,5 @@
   "skipped": [],
   "objects": 127,
   "device": "GPU",
-  "output": "<repo>\\scenes\\playroom\\scene.blend"
+  "output": "D:\\Code\\demoSplatToMesh\\scenes\\playroom\\scene.blend"
 }

@@ -1,5 +1,62 @@
 {
   "lens": "geometry",
-  "meshes": 70,
-  "findings": []
+  "meshes": 119,
+  "findings": [
+    {
+      "id": "f.geo.000",
+      "lens": "geometry",
+      "severity": "block",
+      "owner_part": "shell",
+      "summary": "Shell_Skirting 与 West_Wardrobe 相交（20 面片对）",
+      "evidence": [],
+      "metric": {
+        "overlap_faces": 20,
+        "other_owner": "west_wall",
+        "other_object": "West_Wardrobe"
+      },
+      "fix_hint": ""
+    },
+    {
+      "id": "f.geo.001",
+      "lens": "geometry",
+      "severity": "block",
+      "owner_part": "east_wall",
+      "summary": "East_DoorArchitrave 与 Shell_Wall_East 相交（9 面片对）",
+      "evidence": [],
+      "metric": {
+        "overlap_faces": 9,
+        "other_owner": "shell",
+        "other_object": "Shell_Wall_East"
+      },
+      "fix_hint": ""
+    },
+    {
+      "id": "f.geo.002",
+      "lens": "geometry",
+      "severity": "block",
+      "owner_part": "floor_items",
+      "summary": "Floor_FoamMatBase 与 Shell_Skirting 相交（8 面片对）",
+      "evidence": [],
+      "metric": {
+        "overlap_faces": 8,
+        "other_owner": "shell",
+        "other_object": "Shell_Skirting"
+      },
+      "fix_hint": ""
+    },
+    {
+      "id": "f.geo.003",
+      "lens": "geometry",
+      "severity": "block",
+      "owner_part": "floor_items",
+      "summary": "Floor_RugEdge 与 North_DeskFrame 相交（8 面片对）",
+      "evidence": [],
+      "metric": {
+        "overlap_faces": 8,
+        "other_owner": "north_wall",
+        "other_object": "North_DeskFrame"
+      },
+      "fix_hint": ""
+    }
+  ]
 }
