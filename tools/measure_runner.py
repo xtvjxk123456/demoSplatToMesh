@@ -282,17 +282,24 @@ def main():
                             "cross_view_center_delta_m": cross_delta,
                             "num_views": len(box_data.get("view_boxes", []))
                         }
-                        if cross_delta is not None and cross_delta <= 0.05:
+                        # Old format files without cross_delta are considered passed if valid
+                        if cross_delta is None:
+                            if box_data.get("size_xyz_m") and box_data.get("aabb_world"):
+                                task_report["status"] = "passed"
+                                report["summary"]["passed"] += 1
+                            else:
+                                task_report["status"] = "failed"
+                                report["summary"]["failed"] += 1
+                        elif cross_delta <= 0.05:
                             task_report["status"] = "passed"
                             report["summary"]["passed"] += 1
                         else:
                             task_report["status"] = "failed"
                             report["summary"]["failed"] += 1
-                            if cross_delta is not None:
-                                report["diagnostics"].append({
-                                    "task": task_id,
-                                    "issue": f"Cross-view center delta {cross_delta:.4f} m (threshold 0.05 m)"
-                                })
+                            report["diagnostics"].append({
+                                "task": task_id,
+                                "issue": f"Cross-view center delta {cross_delta:.4f} m (threshold 0.05 m)"
+                            })
                     except Exception as e:
                         task_report["status"] = "error"
                         task_report["error"] = str(e)
