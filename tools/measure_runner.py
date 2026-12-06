@@ -227,19 +227,31 @@ def main():
                 # 在 verify_only 模式下，尝试找到现有的测量文件
                 existing_files = []
                 if args.verify_only:
-                    # Try new naming convention first
-                    existing_files = list(work_dir.glob(f"measure_{task_id}*.json"))
-                    # If not found, search for any measure_*.json that might contain these labels
+                    # Prefer old format files (measure_<name>.json) over new format (measure_3d_*_box3d.json)
+                    # First look for specific named files that match task labels
+                    for label in task["labels"].split(","):
+                        label_clean = label.strip().replace(".", "_")
+                        for mf in work_dir.glob(f"measure_{label_clean}.json"):
+                            try:
+                                with open(mf) as f:
+                                    data = json.load(f)
+                                if "aabb_world" in data or "view_boxes" in data:
+                                    existing_files.append(mf)
+                            except:
+                                pass
+                        if existing_files:
+                            break
+                    # If not found, try new naming convention
+                    if not existing_files:
+                        existing_files = list(work_dir.glob(f"measure_{task_id}*.json"))
+                    # If still not found, search for any measure_*.json with aabb_world
                     if not existing_files:
                         for mf in work_dir.glob("measure_*.json"):
                             try:
                                 with open(mf) as f:
                                     data = json.load(f)
-                                    # For 3D objects, look for the filename pattern or aabb_world key
-                                    if "aabb_world" in data or any(
-                                        label in str(mf) for label in task["labels"].split(",")
-                                    ):
-                                        existing_files.append(mf)
+                                if "aabb_world" in data and mf not in existing_files:
+                                    existing_files.append(mf)
                             except:
                                 pass
 
