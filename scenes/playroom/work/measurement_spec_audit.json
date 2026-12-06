@@ -1,0 +1,8 @@
+{
+  "lens": "measure_audit",
+  "spec": "D:\\Code\\demoSplatToMesh\\scenes\\playroom\\work\\measurement_spec.json",
+  "min_hit_pct": 60.0,
+  "tol_px": 4.0,
+  "items": [],
+  "failed": 0
+}

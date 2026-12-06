@@ -1,0 +1,54 @@
+{
+  "timestamp": "2026-12-05T19:49:29.783924",
+  "scene": "D:\\Code\\demoSplatToMesh\\scenes\\playroom",
+  "tasks": {
+    "flat_rug_play_mat": {
+      "kind": "flat",
+      "labels": "rug,play_mat",
+      "status": "passed",
+      "steps": {},
+      "results": {
+        "objects": 2,
+        "views_agree": 2,
+        "boundary_status": [
+          "unknown",
+          "unknown"
+        ]
+      }
+    },
+    "3d_stroller_wardrobe": {
+      "kind": "3d",
+      "labels": "stroller,wardrobe",
+      "status": "failed",
+      "steps": {},
+      "results": {
+        "size_xyz_m": [
+          0.589,
+          0.804,
+          0.939
+        ],
+        "aabb_world": [
+          [
+            -2.073,
+            -0.765,
+            0.058
+          ],
+          [
+            -1.484,
+            0.039,
+            0.997
+          ]
+        ],
+        "cross_view_center_delta_m": null,
+        "num_views": 0
+      }
+    }
+  },
+  "diagnostics": [],
+  "summary": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "incomplete": 0
+  }
+}

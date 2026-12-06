@@ -1,0 +1,142 @@
+{
+  "scene": "D:\\Code\\demoSplatToMesh\\scenes\\playroom",
+  "pass": true,
+  "stages": {
+    "alignment": {
+      "pass": true,
+      "reasons": [],
+      "metrics": {
+        "horizontal_planes": 1,
+        "vertical_planes": 6,
+        "horizontal_support": 0.24145487964370294,
+        "mass_above_floor": 0.8137570252023612
+      }
+    },
+    "inventory": {
+      "pass": true,
+      "reasons": [],
+      "metrics": {
+        "objects": 26,
+        "low_confidence": 2,
+        "low_ratio": 0.077,
+        "artefacts": 5
+      }
+    },
+    "partition": {
+      "pass": true,
+      "reasons": [],
+      "metrics": {
+        "parts": 7,
+        "objects": 26,
+        "seams": 7,
+        "zone_frames": 7
+      }
+    },
+    "part": {
+      "pass": true,
+      "reasons": [],
+      "metrics": {
+        "part_east_wall.json": {
+          "counts": {
+            "block": 0,
+            "flag": 0,
+            "note": 0
+          },
+          "model_to_ref_median_px": 3.0,
+          "coverage_2px_pct": 44.7,
+          "median_edge_px_ref_only": null
+        },
+        "part_floor_items.json": {
+          "counts": {
+            "block": 0,
+            "flag": 1,
+            "note": 0
+          },
+          "model_to_ref_median_px": 3.803,
+          "coverage_2px_pct": 36.9,
+          "median_edge_px_ref_only": null
+        },
+        "part_north_wall.json": {
+          "counts": {
+            "block": 0,
+            "flag": 0,
+            "note": 0
+          },
+          "model_to_ref_median_px": 1.707,
+          "coverage_2px_pct": 61.1,
+          "median_edge_px_ref_only": null
+        },
+        "part_shell.json": {
+          "counts": {
+            "block": 0,
+            "flag": 0,
+            "note": 0
+          },
+          "model_to_ref_median_px": 2.532,
+          "coverage_2px_pct": 46.5,
+          "median_edge_px_ref_only": null
+        },
+        "part_south_wall.json": {
+          "counts": {
+            "block": 0,
+            "flag": 0,
+            "note": 0
+          },
+          "model_to_ref_median_px": 1.5,
+          "coverage_2px_pct": 69.0,
+          "median_edge_px_ref_only": null
+        },
+        "part_stairs.json": {
+          "counts": {
+            "block": 0,
+            "flag": 1,
+            "note": 0
+          },
+          "model_to_ref_median_px": 3.803,
+          "coverage_2px_pct": 31.9,
+          "median_edge_px_ref_only": null
+        },
+        "part_west_wall.json": {
+          "counts": {
+            "block": 0,
+            "flag": 1,
+            "note": 0
+          },
+          "model_to_ref_median_px": 4.0,
+          "coverage_2px_pct": 38.5,
+          "median_edge_px_ref_only": null
+        }
+      }
+    },
+    "assemble": {
+      "pass": true,
+      "reasons": [],
+      "metrics": {
+        "built": 7,
+        "failed": 0,
+        "objects": 127,
+        "device": "GPU"
+      }
+    },
+    "audit": {
+      "pass": true,
+      "reasons": [],
+      "metrics": {
+        "audit_geometry.json": {
+          "block": 0,
+          "flag": 0,
+          "note": 0
+        }
+      }
+    },
+    "converge": {
+      "pass": true,
+      "reasons": [],
+      "metrics": {
+        "waves": 6,
+        "rows": 30,
+        "latest_wave": 5
+      }
+    }
+  }
+}
