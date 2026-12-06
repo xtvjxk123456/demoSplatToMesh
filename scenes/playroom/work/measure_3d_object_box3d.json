@@ -1,0 +1,2306 @@
+{
+  "labels": [
+    "object"
+  ],
+  "masks_used": [
+    {
+      "file": "000_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 107
+    },
+    {
+      "file": "001_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 187
+    },
+    {
+      "file": "002_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 516
+    },
+    {
+      "file": "003_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 304
+    },
+    {
+      "file": "004_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 210
+    },
+    {
+      "file": "005_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 108
+    },
+    {
+      "file": "006_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 282
+    },
+    {
+      "file": "007_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 177
+    },
+    {
+      "file": "008_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 389
+    },
+    {
+      "file": "009_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 997
+    },
+    {
+      "file": "010_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 255
+    },
+    {
+      "file": "011_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 233
+    },
+    {
+      "file": "012_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 6899
+    },
+    {
+      "file": "013_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 252
+    },
+    {
+      "file": "014_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 7345
+    },
+    {
+      "file": "015_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 606
+    },
+    {
+      "file": "016_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 258
+    },
+    {
+      "file": "017_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 302
+    },
+    {
+      "file": "018_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 114
+    },
+    {
+      "file": "019_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 141
+    },
+    {
+      "file": "020_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 614
+    },
+    {
+      "file": "021_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 207
+    },
+    {
+      "file": "022_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 601
+    },
+    {
+      "file": "023_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 2523
+    },
+    {
+      "file": "024_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 293
+    },
+    {
+      "file": "025_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 170
+    },
+    {
+      "file": "026_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 1371
+    },
+    {
+      "file": "027_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 6663
+    },
+    {
+      "file": "028_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 210
+    },
+    {
+      "file": "029_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 18724
+    },
+    {
+      "file": "030_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 445
+    },
+    {
+      "file": "031_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 13555
+    },
+    {
+      "file": "032_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 921
+    },
+    {
+      "file": "033_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 8195
+    },
+    {
+      "file": "034_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 535
+    },
+    {
+      "file": "035_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 136
+    },
+    {
+      "file": "036_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 16654
+    },
+    {
+      "file": "037_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 1149
+    },
+    {
+      "file": "038_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 276
+    },
+    {
+      "file": "039_object.npy",
+      "view": "ref_north_stairs.png",
+      "n": 98
+    },
+    {
+      "file": "040_object.npy",
+      "view": "ref_north_door.png",
+      "n": 267
+    },
+    {
+      "file": "041_object.npy",
+      "view": "ref_north_door.png",
+      "n": 168
+    },
+    {
+      "file": "042_object.npy",
+      "view": "ref_north_door.png",
+      "n": 1194
+    },
+    {
+      "file": "043_object.npy",
+      "view": "ref_north_door.png",
+      "n": 319
+    },
+    {
+      "file": "044_object.npy",
+      "view": "ref_north_door.png",
+      "n": 311
+    },
+    {
+      "file": "045_object.npy",
+      "view": "ref_north_door.png",
+      "n": 161
+    },
+    {
+      "file": "046_object.npy",
+      "view": "ref_north_door.png",
+      "n": 255
+    },
+    {
+      "file": "047_object.npy",
+      "view": "ref_north_door.png",
+      "n": 300
+    },
+    {
+      "file": "048_object.npy",
+      "view": "ref_north_door.png",
+      "n": 449
+    },
+    {
+      "file": "049_object.npy",
+      "view": "ref_north_door.png",
+      "n": 295
+    },
+    {
+      "file": "050_object.npy",
+      "view": "ref_north_door.png",
+      "n": 2257
+    },
+    {
+      "file": "051_object.npy",
+      "view": "ref_north_door.png",
+      "n": 395
+    },
+    {
+      "file": "052_object.npy",
+      "view": "ref_north_door.png",
+      "n": 114
+    },
+    {
+      "file": "053_object.npy",
+      "view": "ref_north_door.png",
+      "n": 529
+    },
+    {
+      "file": "054_object.npy",
+      "view": "ref_north_door.png",
+      "n": 411
+    },
+    {
+      "file": "055_object.npy",
+      "view": "ref_north_door.png",
+      "n": 18019
+    },
+    {
+      "file": "056_object.npy",
+      "view": "ref_north_door.png",
+      "n": 334
+    },
+    {
+      "file": "057_object.npy",
+      "view": "ref_north_door.png",
+      "n": 420
+    },
+    {
+      "file": "058_object.npy",
+      "view": "ref_north_door.png",
+      "n": 339
+    },
+    {
+      "file": "059_object.npy",
+      "view": "ref_north_door.png",
+      "n": 441
+    },
+    {
+      "file": "060_object.npy",
+      "view": "ref_north_door.png",
+      "n": 449
+    },
+    {
+      "file": "061_object.npy",
+      "view": "ref_north_door.png",
+      "n": 344
+    },
+    {
+      "file": "062_object.npy",
+      "view": "ref_north_door.png",
+      "n": 139
+    },
+    {
+      "file": "063_object.npy",
+      "view": "ref_north_door.png",
+      "n": 974
+    },
+    {
+      "file": "064_object.npy",
+      "view": "ref_north_door.png",
+      "n": 331
+    },
+    {
+      "file": "065_object.npy",
+      "view": "ref_north_door.png",
+      "n": 295
+    },
+    {
+      "file": "066_object.npy",
+      "view": "ref_north_door.png",
+      "n": 176
+    },
+    {
+      "file": "067_object.npy",
+      "view": "ref_north_door.png",
+      "n": 19717
+    },
+    {
+      "file": "068_object.npy",
+      "view": "ref_north_door.png",
+      "n": 410
+    },
+    {
+      "file": "069_object.npy",
+      "view": "ref_north_door.png",
+      "n": 500
+    },
+    {
+      "file": "070_object.npy",
+      "view": "ref_north_door.png",
+      "n": 20591
+    },
+    {
+      "file": "071_object.npy",
+      "view": "ref_north_door.png",
+      "n": 346
+    },
+    {
+      "file": "072_object.npy",
+      "view": "ref_north_door.png",
+      "n": 193
+    },
+    {
+      "file": "073_object.npy",
+      "view": "ref_north_door.png",
+      "n": 438
+    },
+    {
+      "file": "074_object.npy",
+      "view": "ref_north_door.png",
+      "n": 1490
+    },
+    {
+      "file": "075_object.npy",
+      "view": "ref_north_door.png",
+      "n": 961
+    },
+    {
+      "file": "076_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 306
+    },
+    {
+      "file": "077_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 1498
+    },
+    {
+      "file": "078_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 2397
+    },
+    {
+      "file": "079_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 103
+    },
+    {
+      "file": "080_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 114
+    },
+    {
+      "file": "081_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 435
+    },
+    {
+      "file": "082_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 330
+    },
+    {
+      "file": "083_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 305
+    },
+    {
+      "file": "084_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 64
+    },
+    {
+      "file": "085_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 510
+    },
+    {
+      "file": "086_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 168
+    },
+    {
+      "file": "087_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 458
+    },
+    {
+      "file": "088_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 282
+    },
+    {
+      "file": "089_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 61
+    },
+    {
+      "file": "090_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 2654
+    },
+    {
+      "file": "091_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 108
+    },
+    {
+      "file": "092_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 924
+    },
+    {
+      "file": "093_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 124
+    },
+    {
+      "file": "094_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 9356
+    },
+    {
+      "file": "095_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 110
+    },
+    {
+      "file": "096_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 85
+    },
+    {
+      "file": "097_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 698
+    },
+    {
+      "file": "098_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 482
+    },
+    {
+      "file": "099_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 2478
+    },
+    {
+      "file": "100_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 172
+    },
+    {
+      "file": "101_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 267
+    },
+    {
+      "file": "102_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 760
+    },
+    {
+      "file": "103_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 93
+    },
+    {
+      "file": "104_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 284
+    },
+    {
+      "file": "105_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 75
+    },
+    {
+      "file": "106_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 586
+    },
+    {
+      "file": "107_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 492
+    },
+    {
+      "file": "108_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 185
+    },
+    {
+      "file": "109_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 915
+    },
+    {
+      "file": "110_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 58
+    },
+    {
+      "file": "111_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 281
+    },
+    {
+      "file": "112_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 157
+    },
+    {
+      "file": "113_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 463
+    },
+    {
+      "file": "114_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 124
+    },
+    {
+      "file": "115_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 1646
+    },
+    {
+      "file": "116_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 123
+    },
+    {
+      "file": "117_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 1395
+    },
+    {
+      "file": "118_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 75
+    },
+    {
+      "file": "119_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 4671
+    },
+    {
+      "file": "120_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 200
+    },
+    {
+      "file": "121_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 282
+    },
+    {
+      "file": "122_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 159
+    },
+    {
+      "file": "123_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 145
+    },
+    {
+      "file": "124_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 293
+    },
+    {
+      "file": "125_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 95
+    },
+    {
+      "file": "126_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 542
+    },
+    {
+      "file": "127_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 336
+    },
+    {
+      "file": "128_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 2554
+    },
+    {
+      "file": "129_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 73
+    },
+    {
+      "file": "130_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 114
+    },
+    {
+      "file": "131_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 978
+    },
+    {
+      "file": "132_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 277
+    },
+    {
+      "file": "133_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 61
+    },
+    {
+      "file": "134_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 269
+    },
+    {
+      "file": "135_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 240
+    },
+    {
+      "file": "136_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 161
+    },
+    {
+      "file": "137_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 194
+    },
+    {
+      "file": "138_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 139
+    },
+    {
+      "file": "139_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 418
+    },
+    {
+      "file": "140_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 165
+    },
+    {
+      "file": "141_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 312
+    },
+    {
+      "file": "142_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 402
+    },
+    {
+      "file": "143_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 180
+    },
+    {
+      "file": "144_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 467
+    },
+    {
+      "file": "145_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 132
+    },
+    {
+      "file": "146_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 200
+    },
+    {
+      "file": "147_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 912
+    },
+    {
+      "file": "148_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 286
+    },
+    {
+      "file": "149_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 2443
+    },
+    {
+      "file": "150_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 89
+    },
+    {
+      "file": "151_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 117
+    },
+    {
+      "file": "152_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 265
+    },
+    {
+      "file": "153_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 2065
+    },
+    {
+      "file": "154_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 752
+    },
+    {
+      "file": "155_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 211
+    },
+    {
+      "file": "156_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 273
+    },
+    {
+      "file": "157_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 112
+    },
+    {
+      "file": "158_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 68
+    },
+    {
+      "file": "159_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 69
+    },
+    {
+      "file": "160_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 336
+    },
+    {
+      "file": "161_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 99
+    },
+    {
+      "file": "162_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 2392
+    },
+    {
+      "file": "163_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 322
+    },
+    {
+      "file": "164_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 271
+    },
+    {
+      "file": "165_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 1781
+    },
+    {
+      "file": "166_object.npy",
+      "view": "ref_south_desk.png",
+      "n": 209
+    },
+    {
+      "file": "167_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 3285
+    },
+    {
+      "file": "168_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 1834
+    },
+    {
+      "file": "169_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 606
+    },
+    {
+      "file": "170_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 221
+    },
+    {
+      "file": "171_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 416
+    },
+    {
+      "file": "172_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 715
+    },
+    {
+      "file": "173_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 383
+    },
+    {
+      "file": "174_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 1462
+    },
+    {
+      "file": "175_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 182
+    },
+    {
+      "file": "176_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 250
+    },
+    {
+      "file": "177_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 5528
+    },
+    {
+      "file": "178_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 3124
+    },
+    {
+      "file": "179_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 133
+    },
+    {
+      "file": "180_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 331
+    },
+    {
+      "file": "181_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 17986
+    },
+    {
+      "file": "182_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 1169
+    },
+    {
+      "file": "183_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 1392
+    },
+    {
+      "file": "184_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 64
+    },
+    {
+      "file": "185_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 462
+    },
+    {
+      "file": "186_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 158
+    },
+    {
+      "file": "187_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 2299
+    },
+    {
+      "file": "188_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 779
+    },
+    {
+      "file": "189_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 284
+    },
+    {
+      "file": "190_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 243
+    },
+    {
+      "file": "191_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 473
+    },
+    {
+      "file": "192_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 97
+    },
+    {
+      "file": "193_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 5465
+    },
+    {
+      "file": "194_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 706
+    },
+    {
+      "file": "195_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 486
+    },
+    {
+      "file": "196_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 20214
+    },
+    {
+      "file": "197_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 1723
+    },
+    {
+      "file": "198_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 253
+    },
+    {
+      "file": "199_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 3854
+    },
+    {
+      "file": "200_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 680
+    },
+    {
+      "file": "201_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 112
+    },
+    {
+      "file": "202_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 729
+    },
+    {
+      "file": "203_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 919
+    },
+    {
+      "file": "204_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 918
+    },
+    {
+      "file": "205_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 199
+    },
+    {
+      "file": "206_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 130
+    },
+    {
+      "file": "207_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 80
+    },
+    {
+      "file": "208_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 99
+    },
+    {
+      "file": "209_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 124
+    },
+    {
+      "file": "210_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 587
+    },
+    {
+      "file": "211_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 3255
+    },
+    {
+      "file": "212_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 952
+    },
+    {
+      "file": "213_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 1101
+    },
+    {
+      "file": "214_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 281
+    },
+    {
+      "file": "215_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 901
+    },
+    {
+      "file": "216_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 180
+    },
+    {
+      "file": "217_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 686
+    },
+    {
+      "file": "218_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 120
+    },
+    {
+      "file": "219_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 218
+    },
+    {
+      "file": "220_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 115
+    },
+    {
+      "file": "221_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 731
+    },
+    {
+      "file": "222_object.npy",
+      "view": "ref_south_shelves.png",
+      "n": 501
+    },
+    {
+      "file": "223_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 156
+    },
+    {
+      "file": "224_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 133
+    },
+    {
+      "file": "225_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 63
+    },
+    {
+      "file": "226_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 83
+    },
+    {
+      "file": "227_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 155
+    },
+    {
+      "file": "228_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 68
+    },
+    {
+      "file": "229_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 131
+    },
+    {
+      "file": "230_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 88
+    },
+    {
+      "file": "231_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 202
+    },
+    {
+      "file": "232_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 83
+    },
+    {
+      "file": "233_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 154
+    },
+    {
+      "file": "234_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 152
+    },
+    {
+      "file": "235_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 146
+    },
+    {
+      "file": "236_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 2186
+    },
+    {
+      "file": "237_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 119
+    },
+    {
+      "file": "238_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 97
+    },
+    {
+      "file": "239_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 125
+    },
+    {
+      "file": "240_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 75
+    },
+    {
+      "file": "241_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 90
+    },
+    {
+      "file": "242_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 89
+    },
+    {
+      "file": "243_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 80
+    },
+    {
+      "file": "244_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 38087
+    },
+    {
+      "file": "245_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 162
+    },
+    {
+      "file": "246_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 1028
+    },
+    {
+      "file": "247_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 274
+    },
+    {
+      "file": "248_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 4090
+    },
+    {
+      "file": "249_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 97
+    },
+    {
+      "file": "250_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 655
+    },
+    {
+      "file": "251_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 69
+    },
+    {
+      "file": "252_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 96
+    },
+    {
+      "file": "253_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 31661
+    },
+    {
+      "file": "254_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 249
+    },
+    {
+      "file": "255_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 1296
+    },
+    {
+      "file": "256_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 357
+    },
+    {
+      "file": "257_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 172
+    },
+    {
+      "file": "258_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 84
+    },
+    {
+      "file": "259_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 331
+    },
+    {
+      "file": "260_object.npy",
+      "view": "ref_west_corner.png",
+      "n": 373
+    },
+    {
+      "file": "261_object.npy",
+      "view": "ref_east_window.png",
+      "n": 2702
+    },
+    {
+      "file": "262_object.npy",
+      "view": "ref_east_window.png",
+      "n": 357
+    },
+    {
+      "file": "263_object.npy",
+      "view": "ref_east_window.png",
+      "n": 1018
+    },
+    {
+      "file": "264_object.npy",
+      "view": "ref_east_window.png",
+      "n": 117
+    },
+    {
+      "file": "265_object.npy",
+      "view": "ref_east_window.png",
+      "n": 231
+    },
+    {
+      "file": "266_object.npy",
+      "view": "ref_east_window.png",
+      "n": 357
+    },
+    {
+      "file": "267_object.npy",
+      "view": "ref_east_window.png",
+      "n": 1902
+    },
+    {
+      "file": "268_object.npy",
+      "view": "ref_east_window.png",
+      "n": 104
+    },
+    {
+      "file": "269_object.npy",
+      "view": "ref_east_window.png",
+      "n": 109
+    },
+    {
+      "file": "270_object.npy",
+      "view": "ref_east_window.png",
+      "n": 407
+    },
+    {
+      "file": "271_object.npy",
+      "view": "ref_east_window.png",
+      "n": 132
+    },
+    {
+      "file": "272_object.npy",
+      "view": "ref_east_window.png",
+      "n": 2529
+    },
+    {
+      "file": "273_object.npy",
+      "view": "ref_east_window.png",
+      "n": 962
+    },
+    {
+      "file": "274_object.npy",
+      "view": "ref_east_window.png",
+      "n": 105
+    },
+    {
+      "file": "275_object.npy",
+      "view": "ref_east_window.png",
+      "n": 53
+    },
+    {
+      "file": "276_object.npy",
+      "view": "ref_east_window.png",
+      "n": 74
+    },
+    {
+      "file": "277_object.npy",
+      "view": "ref_east_window.png",
+      "n": 72
+    },
+    {
+      "file": "278_object.npy",
+      "view": "ref_east_window.png",
+      "n": 341
+    },
+    {
+      "file": "279_object.npy",
+      "view": "ref_east_window.png",
+      "n": 82
+    },
+    {
+      "file": "280_object.npy",
+      "view": "ref_east_window.png",
+      "n": 98
+    },
+    {
+      "file": "281_object.npy",
+      "view": "ref_east_window.png",
+      "n": 1672
+    },
+    {
+      "file": "282_object.npy",
+      "view": "ref_east_window.png",
+      "n": 582
+    },
+    {
+      "file": "283_object.npy",
+      "view": "ref_east_window.png",
+      "n": 55
+    },
+    {
+      "file": "284_object.npy",
+      "view": "ref_east_window.png",
+      "n": 2292
+    },
+    {
+      "file": "285_object.npy",
+      "view": "ref_east_window.png",
+      "n": 59
+    },
+    {
+      "file": "286_object.npy",
+      "view": "ref_east_window.png",
+      "n": 126
+    },
+    {
+      "file": "287_object.npy",
+      "view": "ref_east_window.png",
+      "n": 613
+    },
+    {
+      "file": "288_object.npy",
+      "view": "ref_east_window.png",
+      "n": 56
+    },
+    {
+      "file": "289_object.npy",
+      "view": "ref_east_window.png",
+      "n": 92
+    },
+    {
+      "file": "290_object.npy",
+      "view": "ref_east_window.png",
+      "n": 91
+    },
+    {
+      "file": "291_object.npy",
+      "view": "ref_east_window.png",
+      "n": 117
+    },
+    {
+      "file": "292_object.npy",
+      "view": "ref_east_window.png",
+      "n": 143
+    },
+    {
+      "file": "293_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 124
+    },
+    {
+      "file": "294_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 207
+    },
+    {
+      "file": "295_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 159
+    },
+    {
+      "file": "296_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 64
+    },
+    {
+      "file": "297_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 887
+    },
+    {
+      "file": "298_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 51
+    },
+    {
+      "file": "299_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 178
+    },
+    {
+      "file": "300_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 89
+    },
+    {
+      "file": "301_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 201
+    },
+    {
+      "file": "302_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 879
+    },
+    {
+      "file": "303_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 574
+    },
+    {
+      "file": "304_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 187
+    },
+    {
+      "file": "305_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 227
+    },
+    {
+      "file": "306_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 211
+    },
+    {
+      "file": "307_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 135
+    },
+    {
+      "file": "308_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 129
+    },
+    {
+      "file": "309_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 246
+    },
+    {
+      "file": "310_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 148
+    },
+    {
+      "file": "311_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 12346
+    },
+    {
+      "file": "312_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 167
+    },
+    {
+      "file": "313_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 818
+    },
+    {
+      "file": "314_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 51
+    },
+    {
+      "file": "315_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 53
+    },
+    {
+      "file": "316_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 143
+    },
+    {
+      "file": "317_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 270
+    },
+    {
+      "file": "318_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 173
+    },
+    {
+      "file": "319_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 1520
+    },
+    {
+      "file": "320_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 220
+    },
+    {
+      "file": "321_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 525
+    },
+    {
+      "file": "322_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 1679
+    },
+    {
+      "file": "323_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 348
+    },
+    {
+      "file": "324_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 51
+    },
+    {
+      "file": "325_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 1024
+    },
+    {
+      "file": "326_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 5164
+    },
+    {
+      "file": "327_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 865
+    },
+    {
+      "file": "328_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 1059
+    },
+    {
+      "file": "329_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 361
+    },
+    {
+      "file": "330_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 3003
+    },
+    {
+      "file": "331_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 12097
+    },
+    {
+      "file": "332_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 85
+    },
+    {
+      "file": "333_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 57
+    },
+    {
+      "file": "334_object.npy",
+      "view": "ref_overview_se.png",
+      "n": 159
+    },
+    {
+      "file": "335_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 1245
+    },
+    {
+      "file": "336_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 3547
+    },
+    {
+      "file": "337_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 526
+    },
+    {
+      "file": "338_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 212
+    },
+    {
+      "file": "339_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 589
+    },
+    {
+      "file": "340_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 298
+    },
+    {
+      "file": "341_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 589
+    },
+    {
+      "file": "342_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 135
+    },
+    {
+      "file": "343_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 372
+    },
+    {
+      "file": "344_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 74
+    },
+    {
+      "file": "345_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 2396
+    },
+    {
+      "file": "346_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 59
+    },
+    {
+      "file": "347_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 744
+    },
+    {
+      "file": "348_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 1486
+    },
+    {
+      "file": "349_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 76
+    },
+    {
+      "file": "350_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 226
+    },
+    {
+      "file": "351_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 1065
+    },
+    {
+      "file": "352_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 76
+    },
+    {
+      "file": "353_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 89
+    },
+    {
+      "file": "354_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 65
+    },
+    {
+      "file": "355_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 1071
+    },
+    {
+      "file": "356_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 63
+    },
+    {
+      "file": "357_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 317
+    },
+    {
+      "file": "358_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 54
+    },
+    {
+      "file": "359_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 622
+    },
+    {
+      "file": "360_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 110
+    },
+    {
+      "file": "361_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 1788
+    },
+    {
+      "file": "362_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 1300
+    },
+    {
+      "file": "363_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 299
+    },
+    {
+      "file": "364_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 114
+    },
+    {
+      "file": "365_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 264
+    },
+    {
+      "file": "366_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 97
+    },
+    {
+      "file": "367_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 145
+    },
+    {
+      "file": "368_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 230
+    },
+    {
+      "file": "369_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 185
+    },
+    {
+      "file": "370_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 3678
+    },
+    {
+      "file": "371_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 129
+    },
+    {
+      "file": "372_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 50
+    },
+    {
+      "file": "373_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 293
+    },
+    {
+      "file": "374_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 55
+    },
+    {
+      "file": "375_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 74
+    },
+    {
+      "file": "376_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 124
+    },
+    {
+      "file": "377_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 83
+    },
+    {
+      "file": "378_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 1394
+    },
+    {
+      "file": "379_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 2394
+    },
+    {
+      "file": "380_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 71
+    },
+    {
+      "file": "381_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 736
+    },
+    {
+      "file": "382_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 274
+    },
+    {
+      "file": "383_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 112
+    },
+    {
+      "file": "384_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 180
+    },
+    {
+      "file": "385_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 143
+    },
+    {
+      "file": "386_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 114
+    },
+    {
+      "file": "387_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 202
+    },
+    {
+      "file": "388_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 415
+    },
+    {
+      "file": "389_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 703
+    },
+    {
+      "file": "390_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 103
+    },
+    {
+      "file": "391_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 313
+    },
+    {
+      "file": "392_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 2576
+    },
+    {
+      "file": "393_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 57
+    },
+    {
+      "file": "394_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 51
+    },
+    {
+      "file": "395_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 9419
+    },
+    {
+      "file": "396_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 237
+    },
+    {
+      "file": "397_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 58
+    },
+    {
+      "file": "398_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 306
+    },
+    {
+      "file": "399_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 204
+    },
+    {
+      "file": "400_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 547
+    },
+    {
+      "file": "401_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 349
+    },
+    {
+      "file": "402_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 210
+    },
+    {
+      "file": "403_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 56
+    },
+    {
+      "file": "404_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 90
+    },
+    {
+      "file": "405_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 572
+    },
+    {
+      "file": "406_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 57
+    },
+    {
+      "file": "407_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 58
+    },
+    {
+      "file": "408_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 335
+    },
+    {
+      "file": "409_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 79
+    },
+    {
+      "file": "410_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 88
+    },
+    {
+      "file": "411_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 73
+    },
+    {
+      "file": "412_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 50
+    },
+    {
+      "file": "413_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 196
+    },
+    {
+      "file": "414_object.npy",
+      "view": "ref_overview_nw.png",
+      "n": 226
+    }
+  ],
+  "points_raw": 513083,
+  "points_used": 498887,
+  "footprint": {
+    "corners_xy": [
+      [
+        -6.184,
+        -6.034
+      ],
+      [
+        4.841,
+        -6.034
+      ],
+      [
+        4.841,
+        6.622
+      ],
+      [
+        -6.184,
+        6.622
+      ]
+    ],
+    "size_m": [
+      11.025,
+      12.656
+    ],
+    "area_m2": 139.53,
+    "angle_deg": 0.0,
+    "center_xy": [
+      -0.165,
+      -0.283
+    ]
+  },
+  "z_range": [
+    -2.441,
+    4.11
+  ],
+  "aabb_world": [
+    [
+      -6.08,
+      -5.945,
+      -2.865
+    ],
+    [
+      4.736,
+      6.484,
+      4.284
+    ]
+  ],
+  "size_xyz_m": [
+    10.816,
+    12.429,
+    7.149
+  ],
+  "view_boxes": [
+    {
+      "view": "ref_north_stairs.png",
+      "aabb_world": [
+        [
+          -3.375373601913452,
+          3.4277454233169555,
+          -1.8805770874023438
+        ],
+        [
+          4.197574055194846,
+          6.798585891723633,
+          4.109062101840973
+        ]
+      ],
+      "center_world": [
+        0.4111002266406971,
+        5.113165657520295,
+        1.1142425072193145
+      ],
+      "mask_touches_image_border": true
+    },
+    {
+      "view": "ref_north_door.png",
+      "aabb_world": [
+        [
+          -1.5840748357772827,
+          3.568000078201294,
+          -1.3591437578201293
+        ],
+        [
+          4.403408584594726,
+          6.401643600463879,
+          3.539153575897217
+        ]
+      ],
+      "center_world": [
+        1.4096668744087217,
+        4.984821839332586,
+        1.0900049090385437
+      ],
+      "mask_touches_image_border": true
+    },
+    {
+      "view": "ref_south_desk.png",
+      "aabb_world": [
+        [
+          -2.8699479150772094,
+          -5.977274136543274,
+          -2.265867683887482
+        ],
+        [
+          3.731382131576538,
+          -2.914712028503418,
+          2.9210770297050472
+        ]
+      ],
+      "center_world": [
+        0.43071710824966436,
+        -4.445993082523346,
+        0.3276046729087827
+      ],
+      "mask_touches_image_border": true
+    },
+    {
+      "view": "ref_south_shelves.png",
+      "aabb_world": [
+        [
+          -0.9379137647151947,
+          -6.105080575942993,
+          -0.6265998947620391
+        ],
+        [
+          3.382881059646606,
+          -2.80355411529541,
+          2.99335853099823
+        ]
+      ],
+      "center_world": [
+        1.2224836474657057,
+        -4.454317345619201,
+        1.1833793181180954
+      ],
+      "mask_touches_image_border": true
+    },
+    {
+      "view": "ref_west_corner.png",
+      "aabb_world": [
+        [
+          -6.189839839935303,
+          -5.009651184082031,
+          -2.071695899963379
+        ],
+        [
+          -2.6335754680633543,
+          0.7431678605079653,
+          3.364698534011841
+        ]
+      ],
+      "center_world": [
+        -4.411707653999328,
+        -2.133241661787033,
+        0.6465013170242311
+      ],
+      "mask_touches_image_border": true
+    },
+    {
+      "view": "ref_east_window.png",
+      "aabb_world": [
+        [
+          3.0496559917926787,
+          -3.2491872310638428,
+          -0.6958726871013642
+        ],
+        [
+          4.980130195617676,
+          1.7392700910568237,
+          3.32524085521698
+        ]
+      ],
+      "center_world": [
+        4.014893093705178,
+        -0.7549585700035095,
+        1.3146840840578078
+      ],
+      "mask_touches_image_border": true
+    },
+    {
+      "view": "ref_overview_se.png",
+      "aabb_world": [
+        [
+          -7.76311845779419,
+          -0.19993970096111296,
+          -3.641411991119385
+        ],
+        [
+          0.19622664511203758,
+          5.3284125328063965,
+          5.439922332763672
+        ]
+      ],
+      "center_world": [
+        -3.783445906341076,
+        2.564236415922642,
+        0.8992551708221435
+      ],
+      "mask_touches_image_border": true
+    },
+    {
+      "view": "ref_overview_nw.png",
+      "aabb_world": [
+        [
+          -0.3326278528571129,
+          -5.898606469631195,
+          -3.4889197659492495
+        ],
+        [
+          5.077180986404419,
+          0.12750882007181652,
+          3.785718843936922
+        ]
+      ],
+      "center_world": [
+        2.372276566773653,
+        -2.8855488247796894,
+        0.14839953899383618
+      ],
+      "mask_touches_image_border": true
+    }
+  ],
+  "max_cross_view_center_delta_m": 9.6020755032219
+}

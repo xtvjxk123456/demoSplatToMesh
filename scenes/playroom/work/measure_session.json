@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-05T19:49:29.783924",
+  "timestamp": "2026-12-06T21:50:10.729009",
   "scene": "D:\\Code\\demoSplatToMesh\\scenes\\playroom",
   "tasks": {
     "flat_rug_play_mat": {
@@ -19,7 +19,7 @@
     "3d_stroller_wardrobe": {
       "kind": "3d",
       "labels": "stroller,wardrobe",
-      "status": "failed",
+      "status": "passed",
       "steps": {},
       "results": {
         "size_xyz_m": [
@@ -47,8 +47,8 @@
   "diagnostics": [],
   "summary": {
     "total": 2,
-    "passed": 1,
-    "failed": 1,
+    "passed": 2,
+    "failed": 0,
     "incomplete": 0
   }
 }

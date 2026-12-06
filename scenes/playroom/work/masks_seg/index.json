@@ -1,0 +1,2492 @@
+[
+  {
+    "file": "000_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "001_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "002_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "003_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "004_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "005_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "006_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "007_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "008_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "009_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "010_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "011_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "012_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "013_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "014_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "015_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "016_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "017_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "018_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "019_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "020_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "021_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "022_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "023_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "024_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "025_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "026_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "027_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "028_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "029_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "030_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "031_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "032_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "033_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "034_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "035_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "036_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "037_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "038_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "039_object.png",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0
+  },
+  {
+    "file": "040_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "041_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "042_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "043_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "044_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "045_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "046_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "047_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "048_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "049_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "050_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "051_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "052_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "053_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "054_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "055_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "056_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "057_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "058_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "059_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "060_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "061_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "062_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "063_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "064_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "065_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "066_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "067_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "068_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "069_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "070_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "071_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "072_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "073_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "074_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "075_object.png",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0
+  },
+  {
+    "file": "076_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "077_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "078_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "079_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "080_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "081_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "082_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "083_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "084_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "085_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "086_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "087_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "088_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "089_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "090_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "091_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "092_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "093_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "094_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "095_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "096_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "097_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "098_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "099_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "100_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "101_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "102_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "103_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "104_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "105_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "106_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "107_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "108_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "109_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "110_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "111_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "112_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "113_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "114_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "115_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "116_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "117_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "118_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "119_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "120_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "121_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "122_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "123_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "124_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "125_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "126_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "127_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "128_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "129_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "130_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "131_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "132_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "133_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "134_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "135_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "136_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "137_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "138_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "139_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "140_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "141_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "142_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "143_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "144_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "145_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "146_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "147_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "148_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "149_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "150_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "151_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "152_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "153_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "154_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "155_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "156_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "157_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "158_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "159_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "160_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "161_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "162_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "163_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "164_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "165_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "166_object.png",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0
+  },
+  {
+    "file": "167_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "168_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "169_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "170_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "171_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "172_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "173_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "174_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "175_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "176_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "177_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "178_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "179_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "180_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "181_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "182_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "183_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "184_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "185_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "186_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "187_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "188_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "189_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "190_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "191_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "192_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "193_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "194_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "195_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "196_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "197_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "198_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "199_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "200_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "201_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "202_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "203_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "204_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "205_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "206_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "207_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "208_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "209_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "210_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "211_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "212_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "213_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "214_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "215_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "216_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "217_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "218_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "219_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "220_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "221_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "222_object.png",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0
+  },
+  {
+    "file": "223_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "224_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "225_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "226_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "227_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "228_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "229_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "230_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "231_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "232_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "233_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "234_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "235_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "236_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "237_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "238_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "239_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "240_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "241_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "242_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "243_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "244_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "245_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "246_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "247_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "248_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "249_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "250_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "251_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "252_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "253_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "254_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "255_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "256_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "257_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "258_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "259_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "260_object.png",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0
+  },
+  {
+    "file": "261_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "262_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "263_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "264_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "265_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "266_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "267_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "268_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "269_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "270_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "271_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "272_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "273_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "274_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "275_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "276_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "277_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "278_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "279_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "280_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "281_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "282_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "283_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "284_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "285_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "286_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "287_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "288_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "289_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "290_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "291_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "292_object.png",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0
+  },
+  {
+    "file": "293_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "294_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "295_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "296_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "297_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "298_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "299_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "300_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "301_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "302_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "303_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "304_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "305_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "306_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "307_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "308_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "309_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "310_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "311_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "312_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "313_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "314_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "315_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "316_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "317_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "318_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "319_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "320_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "321_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "322_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "323_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "324_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "325_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "326_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "327_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "328_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "329_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "330_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "331_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "332_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "333_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "334_object.png",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0
+  },
+  {
+    "file": "335_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "336_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "337_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "338_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "339_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "340_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "341_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "342_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "343_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "344_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "345_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "346_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "347_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "348_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "349_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "350_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "351_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "352_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "353_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "354_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "355_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "356_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "357_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "358_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "359_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "360_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "361_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "362_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "363_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "364_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "365_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "366_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "367_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "368_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "369_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "370_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "371_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "372_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "373_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "374_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "375_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "376_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "377_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "378_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "379_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "380_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "381_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "382_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "383_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "384_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "385_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "386_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "387_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "388_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "389_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "390_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "391_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "392_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "393_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "394_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "395_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "396_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "397_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "398_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "399_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "400_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "401_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "402_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "403_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "404_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "405_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "406_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "407_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "408_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "409_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "410_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "411_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "412_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "413_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  },
+  {
+    "file": "414_object.png",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0
+  }
+]

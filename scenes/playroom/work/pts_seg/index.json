@@ -1,0 +1,3322 @@
+[
+  {
+    "file": "000_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 107,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "001_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 187,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "002_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 516,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "003_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 304,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "004_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 210,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "005_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 108,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "006_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 282,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "007_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 177,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "008_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 389,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "009_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 997,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "010_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 255,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "011_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 233,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "012_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 6899,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "013_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 252,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "014_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 7345,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "015_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 606,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "016_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 258,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "017_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 302,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "018_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 114,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "019_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 141,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "020_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 614,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "021_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 207,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "022_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 601,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "023_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 2523,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "024_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 293,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "025_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 170,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "026_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 1371,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "027_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 6663,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "028_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 210,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "029_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 18724,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "030_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 445,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "031_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 13555,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "032_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 921,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "033_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 8195,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "034_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 535,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "035_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 136,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "036_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 16654,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "037_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 1149,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "038_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 276,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "039_object.npy",
+    "label": "object",
+    "view": "ref_north_stairs.png",
+    "conf": 1.0,
+    "n": 98,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "040_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 267,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "041_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 168,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "042_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 1194,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "043_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 319,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "044_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 311,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "045_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 161,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "046_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 255,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "047_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 300,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "048_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 449,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "049_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 295,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "050_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 2257,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "051_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 395,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "052_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 114,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "053_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 529,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "054_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 411,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "055_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 18019,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "056_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 334,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "057_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 420,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "058_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 339,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "059_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 441,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "060_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 449,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "061_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 344,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "062_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 139,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "063_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 974,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "064_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 331,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "065_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 295,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "066_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 176,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "067_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 19717,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "068_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 410,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "069_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 500,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "070_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 20591,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "071_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 346,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "072_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 193,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "073_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 438,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "074_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 1490,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "075_object.npy",
+    "label": "object",
+    "view": "ref_north_door.png",
+    "conf": 1.0,
+    "n": 961,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "076_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 306,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "077_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 1498,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "078_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 2397,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "079_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 103,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "080_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 114,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "081_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 435,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "082_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 330,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "083_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 305,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "084_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 64,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "085_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 510,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "086_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 168,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "087_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 458,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "088_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 282,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "089_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 61,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "090_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 2654,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "091_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 108,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "092_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 924,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "093_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 124,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "094_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 9356,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "095_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 110,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "096_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 85,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "097_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 698,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "098_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 482,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "099_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 2478,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "100_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 172,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "101_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 267,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "102_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 760,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "103_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 93,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "104_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 284,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "105_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 75,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "106_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 586,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "107_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 492,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "108_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 185,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "109_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 915,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "110_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 58,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "111_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 281,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "112_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 157,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "113_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 463,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "114_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 124,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "115_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 1646,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "116_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 123,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "117_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 1395,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "118_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 75,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "119_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 4671,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "120_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 200,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "121_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 282,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "122_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 159,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "123_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 145,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "124_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 293,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "125_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 95,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "126_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 542,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "127_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 336,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "128_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 2554,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "129_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 73,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "130_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 114,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "131_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 978,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "132_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 277,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "133_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 61,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "134_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 269,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "135_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 240,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "136_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 161,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "137_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 194,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "138_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 139,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "139_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 418,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "140_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 165,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "141_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 312,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "142_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 402,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "143_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 180,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "144_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 467,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "145_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 132,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "146_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 200,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "147_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 912,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "148_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 286,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "149_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 2443,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "150_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 89,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "151_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 117,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "152_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 265,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "153_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 2065,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "154_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 752,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "155_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 211,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "156_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 273,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "157_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 112,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "158_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 68,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "159_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 69,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "160_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 336,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "161_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 99,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "162_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 2392,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "163_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 322,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "164_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 271,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "165_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 1781,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "166_object.npy",
+    "label": "object",
+    "view": "ref_south_desk.png",
+    "conf": 1.0,
+    "n": 209,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "167_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 3285,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "168_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 1834,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "169_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 606,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "170_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 221,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "171_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 416,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "172_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 715,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "173_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 383,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "174_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 1462,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "175_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 182,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "176_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 250,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "177_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 5528,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "178_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 3124,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "179_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 133,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "180_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 331,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "181_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 17986,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "182_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 1169,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "183_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 1392,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "184_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 64,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "185_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 462,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "186_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 158,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "187_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 2299,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "188_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 779,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "189_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 284,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "190_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 243,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "191_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 473,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "192_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 97,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "193_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 5465,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "194_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 706,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "195_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 486,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "196_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 20214,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "197_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 1723,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "198_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 253,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "199_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 3854,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "200_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 680,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "201_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 112,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "202_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 729,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "203_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 919,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "204_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 918,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "205_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 199,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "206_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 130,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "207_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 80,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "208_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 99,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "209_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 124,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "210_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 587,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "211_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 3255,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "212_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 952,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "213_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 1101,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "214_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 281,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "215_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 901,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "216_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 180,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "217_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 686,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "218_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 120,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "219_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 218,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "220_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 115,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "221_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 731,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "222_object.npy",
+    "label": "object",
+    "view": "ref_south_shelves.png",
+    "conf": 1.0,
+    "n": 501,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "223_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 156,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "224_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 133,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "225_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 63,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "226_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 83,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "227_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 155,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "228_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 68,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "229_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 131,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "230_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 88,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "231_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 202,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "232_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 83,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "233_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 154,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "234_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 152,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "235_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 146,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "236_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 2186,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "237_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 119,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "238_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 97,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "239_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 125,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "240_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 75,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "241_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 90,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "242_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 89,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "243_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 80,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "244_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 38087,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "245_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 162,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "246_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 1028,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "247_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 274,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "248_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 4090,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "249_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 97,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "250_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 655,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "251_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 69,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "252_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 96,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "253_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 31661,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "254_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 249,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "255_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 1296,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "256_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 357,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "257_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 172,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "258_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 84,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "259_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 331,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "260_object.npy",
+    "label": "object",
+    "view": "ref_west_corner.png",
+    "conf": 1.0,
+    "n": 373,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "261_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 2702,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "262_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 357,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "263_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 1018,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "264_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 117,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "265_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 231,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "266_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 357,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "267_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 1902,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "268_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 104,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "269_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 109,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "270_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 407,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "271_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 132,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "272_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 2529,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "273_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 962,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "274_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 105,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "275_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 53,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "276_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 74,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "277_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 72,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "278_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 341,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "279_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 82,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "280_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 98,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "281_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 1672,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "282_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 582,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "283_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 55,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "284_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 2292,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "285_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 59,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "286_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 126,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "287_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 613,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "288_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 56,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "289_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 92,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "290_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 91,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "291_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 117,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "292_object.npy",
+    "label": "object",
+    "view": "ref_east_window.png",
+    "conf": 1.0,
+    "n": 143,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "293_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 124,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "294_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 207,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "295_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 159,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "296_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 64,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "297_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 887,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "298_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 51,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "299_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 178,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "300_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 89,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "301_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 201,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "302_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 879,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "303_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 574,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "304_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 187,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "305_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 227,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "306_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 211,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "307_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 135,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "308_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 129,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "309_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 246,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "310_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 148,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "311_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 12346,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "312_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 167,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "313_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 818,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "314_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 51,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "315_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 53,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "316_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 143,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "317_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 270,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "318_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 173,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "319_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 1520,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "320_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 220,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "321_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 525,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "322_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 1679,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "323_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 348,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "324_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 51,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "325_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 1024,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "326_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 5164,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "327_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 865,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "328_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 1059,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "329_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 361,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "330_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 3003,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "331_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 12097,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "332_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 85,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "333_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 57,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "334_object.npy",
+    "label": "object",
+    "view": "ref_overview_se.png",
+    "conf": 1.0,
+    "n": 159,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "335_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 1245,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "336_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 3547,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "337_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 526,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "338_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 212,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "339_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 589,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "340_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 298,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "341_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 589,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "342_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 135,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "343_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 372,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "344_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 74,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "345_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 2396,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "346_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 59,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "347_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 744,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "348_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 1486,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "349_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 76,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "350_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 226,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "351_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 1065,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "352_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 76,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "353_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 89,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "354_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 65,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "355_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 1071,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "356_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 63,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "357_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 317,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "358_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 54,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "359_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 622,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "360_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 110,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "361_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 1788,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "362_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 1300,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "363_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 299,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "364_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 114,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "365_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 264,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "366_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 97,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "367_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 145,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "368_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 230,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "369_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 185,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "370_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 3678,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "371_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 129,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "372_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 50,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "373_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 293,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "374_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 55,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "375_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 74,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "376_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 124,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "377_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 83,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "378_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 1394,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "379_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 2394,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "380_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 71,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "381_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 736,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "382_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 274,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "383_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 112,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "384_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 180,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "385_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 143,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "386_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 114,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "387_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 202,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "388_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 415,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "389_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 703,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "390_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 103,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "391_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 313,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "392_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 2576,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "393_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 57,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "394_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 51,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "395_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 9419,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "396_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 237,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "397_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 58,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "398_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 306,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "399_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 204,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "400_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 547,
+    "mask_touches_image_border": true
+  },
+  {
+    "file": "401_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 349,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "402_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 210,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "403_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 56,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "404_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 90,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "405_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 572,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "406_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 57,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "407_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 58,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "408_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 335,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "409_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 79,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "410_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 88,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "411_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 73,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "412_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 50,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "413_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 196,
+    "mask_touches_image_border": false
+  },
+  {
+    "file": "414_object.npy",
+    "label": "object",
+    "view": "ref_overview_nw.png",
+    "conf": 1.0,
+    "n": 226,
+    "mask_touches_image_border": false
+  }
+]
