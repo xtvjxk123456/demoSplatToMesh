@@ -258,23 +258,23 @@ def main():
     print("FOOTPRINT MEASUREMENT REPORT")
     print("="*80)
     for obj in doc["objects"]:
-        print(f"\n📦 {obj['id']} ({', '.join(obj['views'])})")
-        print(f"   Size: {obj['size_m'][0]:.3f} × {obj['size_m'][1]:.3f} m (area {obj['area_m2']:.2f} m²)")
+        print(f"\n[OBJ] {obj['id']} ({', '.join(obj['views'])})")
+        print(f"   Size: {obj['size_m'][0]:.3f} x {obj['size_m'][1]:.3f} m (area {obj['area_m2']:.2f} m2)")
         print(f"   Center: ({obj['center_xy'][0]:+.3f}, {obj['center_xy'][1]:+.3f})")
 
         if obj['cross_view_deltas_m']:
             print(f"   Cross-view center deltas:")
             for v1, v2, delta in obj['cross_view_deltas_m']:
-                status = "✓" if delta <= MAX_CENTER_DELTA_M else "✗"
-                print(f"      {status} {v1} ↔ {v2}: {delta:.4f} m")
+                status = "[OK]" if delta <= MAX_CENTER_DELTA_M else "[FAIL]"
+                print(f"      {status} {v1} -> {v2}: {delta:.4f} m")
 
         if obj['boundary_checks']:
             print(f"   Boundary validation:")
             for check in obj['boundary_checks']:
-                status = "✓" if check['within_tolerance'] else "✗"
+                status = "[OK]" if check['within_tolerance'] else "[FAIL]"
                 print(f"      {status} {check['view']}: max {check['distance_stats_m']['max']:.4f} m (mean {check['distance_stats_m']['mean']:.4f} m)")
 
-        status_icon = "✓" if obj['views_agree'] else ("⚠" if obj['boundary_status'] == 'unverified' else "✗")
+        status_icon = "[OK]" if obj['views_agree'] else ("[UNVERIFIED]" if obj['boundary_status'] == 'unverified' else "[FAIL]")
         print(f"   Verdict: {status_icon} views_agree={obj['views_agree']}, boundary={obj['boundary_status']}")
 
     # 总体诊断
