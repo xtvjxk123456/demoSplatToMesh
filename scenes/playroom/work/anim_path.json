@@ -1,0 +1,66 @@
+{
+  "description": "P3 动画相机路径",
+  "camera_path": {
+    "type": "circle",
+    "center": [0.0, 0.0, 1.6],
+    "radius": 3.0,
+    "up": [0.0, 0.0, 1.0],
+    "frames": 120,
+    "fps": 24,
+    "start_frame": 1,
+    "easing": "smoothstep"
+  },
+  "key_poses": [
+    {
+      "name": "intro",
+      "camera": "ref_overview_se",
+      "duration_frames": 30
+    },
+    {
+      "name": "Pan left to north",
+      "camera": "ref_north_door",
+      "duration_frames": 20
+    },
+    {
+      "name": " Pan down to stairs",
+      "camera": "ref_north_stairs",
+      "duration_frames": 20
+    },
+    {
+      "name": " Pan right to south",
+      "camera": "ref_south_desk",
+      "duration_frames": 20
+    },
+    {
+      "name": " Pan to shelves",
+      "camera": "ref_south_shelves",
+      "duration_frames": 20
+    },
+    {
+      "name": " Pan to west",
+      "camera": "ref_west_corner",
+      "duration_frames": 20
+    },
+    {
+      "name": " Pan to window",
+      "camera": "ref_east_window",
+      "duration_frames": 15
+    },
+    {
+      "name": " Outro",
+      "camera": "ref_overview_nw",
+      "duration_frames": 30
+    }
+  ],
+  "output": {
+    "dir": "scenes/playroom/renders/anim",
+    "format": "PNG",
+    "resolution": [1080, 1080],
+    "samples": 64
+  },
+  "验收": {
+    "首帧": "ref_overview_se",
+    "尾帧": "ref_overview_nw",
+    "亮度差": "<3%"
+  }
+}

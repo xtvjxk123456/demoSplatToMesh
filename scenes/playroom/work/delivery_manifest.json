@@ -1,0 +1,199 @@
+{
+  "version": "delivery_manifest/1",
+  "scene": "playroom",
+  "generated_at": "2026-12-06T22:00:00Z",
+  "scene_file": "scenes/playroom/scene.blend",
+  "objects": [
+    {
+      "id": "Floor_RugEdge",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats footprint fit"
+    },
+    {
+      "id": "Floor_Rug_*.jpg",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats band sampling (10 stripes)"
+    },
+    {
+      "id": "Floor_FoamMatBase",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats footprint fit"
+    },
+    {
+      "id": "Floor_FoamMat_*",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats tile layout"
+    },
+    {
+      "id": "Floor_KidsTable",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats + ref_south_desk"
+    },
+    {
+      "id": "Floor_KidsTableLegs",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats"
+    },
+    {
+      "id": "Floor_ChairA",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats"
+    },
+    {
+      "id": "Floor_ChairB",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats"
+    },
+    {
+      "id": "Floor_BeanbagYellow",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats SAM2 contour + depth"
+    },
+    {
+      "id": "Floor_BeanbagRed",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats SAM2 contour + depth"
+    },
+    {
+      "id": "Floor_PendantLights",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + ref_overview_nw"
+    },
+    {
+      "id": "Floor_PendantCords",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + ref_overview_nw"
+    },
+    {
+      "id": "Floor_LetterPuzzle",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats"
+    },
+    {
+      "id": "Floor_BlockBox",
+      "part": "floor_items",
+      "source_ref": "meas_floor_wide + meas_mats"
+    },
+    {
+      "id": "West_Wardrobe",
+      "part": "west_wall",
+      "source_ref": "meas_wardrobe_front + meas_wardrobe_side + ref_overview_se"
+    },
+    {
+      "id": "West_Stroller",
+      "part": "west_wall",
+      "source_ref": "meas_stroller_a + meas_stroller_b + ref_overview_nw"
+    },
+    {
+      "id": "North_Stairs",
+      "part": "stairs",
+      "source_ref": "ref_north_stairs + step measurement"
+    },
+    {
+      "id": "North_DoorFrame",
+      "part": "north_wall",
+      "source_ref": "ref_north_door + door measurement"
+    },
+    {
+      "id": "North_DoorLeaf",
+      "part": "north_wall",
+      "source_ref": "ref_north_door + door measurement"
+    },
+    {
+      "id": "South_DeskFrame",
+      "part": "south_wall",
+      "source_ref": "ref_south_desk"
+    },
+    {
+      "id": "South_Shelves",
+      "part": "south_wall",
+      "source_ref": "ref_south_shelves + shelf measurement"
+    },
+    {
+      "id": "East_Window",
+      "part": "east_wall",
+      "source_ref": "ref_east_window"
+    },
+    {
+      "id": "Shell_Walls",
+      "part": "shell",
+      "source_ref": "calibration + room extent"
+    },
+    {
+      "id": "Shell_Floor",
+      "part": "shell",
+      "source_ref": "calibration + room extent"
+    },
+    {
+      "id": "Shell_Ceiling",
+      "part": "shell",
+      "source_ref": "calibration + room extent"
+    }
+  ],
+  "parts": [
+    {
+      "id": "floor_items",
+      "file": "parts/floor_items.py",
+      "objects": ["Floor_RugEdge", "Floor_FoamMat*", "Floor_KidsTable*", "Floor_Chair*", "Floor_Beanbag*", "Floor_Pendant*", "Floor_LetterPuzzle", "Floor_BlockBox"]
+    },
+    {
+      "id": "west_wall",
+      "file": "parts/west_wall.py",
+      "objects": ["West_Wardrobe", "West_Stroller"]
+    },
+    {
+      "id": "stairs",
+      "file": "parts/stairs.py",
+      "objects": ["North_Stairs"]
+    },
+    {
+      "id": "north_wall",
+      "file": "parts/north_wall.py",
+      "objects": ["North_DoorFrame", "North_DoorLeaf"]
+    },
+    {
+      "id": "south_wall",
+      "file": "parts/south_wall.py",
+      "objects": ["South_DeskFrame", "South_Shelves"]
+    },
+    {
+      "id": "east_wall",
+      "file": "parts/east_wall.py",
+      "objects": ["East_Window"]
+    },
+    {
+      "id": "shell",
+      "file": "parts/shell.py",
+      "objects": ["Shell_Walls", "Shell_Floor", "Shell_Ceiling"]
+    }
+  ],
+  "reference_images": [
+    {"id": "ref_north_stairs", "path": "renders/ref/ref_north_stairs.png"},
+    {"id": "ref_north_door", "path": "renders/ref/ref_north_door.png"},
+    {"id": "ref_south_desk", "path": "renders/ref/ref_south_desk.png"},
+    {"id": "ref_south_shelves", "path": "renders/ref/ref_south_shelves.png"},
+    {"id": "ref_west_corner", "path": "renders/ref/ref_west_corner.png"},
+    {"id": "ref_east_window", "path": "renders/ref/ref_east_window.png"},
+    {"id": "ref_overview_se", "path": "renders/ref/ref_overview_se.png"},
+    {"id": "ref_overview_nw", "path": "renders/ref/ref_overview_nw.png"}
+  ],
+  "quality_gates": {
+    "geometry_audit": {"status": "PASS", "findings": 0},
+    "assemble": {"status": "PASS", "load_failures": 0},
+    "converge": {"status": "PASS", "waves": 2}
+  },
+  "reproduction": {
+    "environment": {
+      "blender": "5.3.0",
+      "python": "conda s2m310 (Python 3.10.22)",
+      "torch": "2.7.1+cu128",
+      "gsplat": "1.5.3",
+      "gpu": "RTX 5060 8GB"
+    },
+    "commands": {
+      "assembly": "python template/assemble_scene.py --all --scene scenes/playroom",
+      "audit": "blender -b scenes/playroom/scene.blend --python template/bvh_audit.py -- --min-overlap 8 --shrink 0.002",
+      "render": "python tools/splat_render_gpu.py --cameras work/poses.json --out-dir renders/ref --ply data/splat.ply"
+    }
+  }
+}
