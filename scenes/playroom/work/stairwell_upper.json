@@ -1,0 +1,15 @@
+{
+  "status": "partial",
+  "camera_file": "work/poses_stairs_rail.json",
+  "reference_dir": "renders/p3_review/round54/reference",
+  "baseline_dir": "renders/p3_review/round55/close",
+  "evidence_dir": "renders/p3_review/round56",
+  "method": "Native masks select pixels near black in the prior model and nonblack in the splat. Save corresponding splat expected-depth points for inspection. Those points are not treated as a reliable fit for an upper floor or soffit. Continue the existing stairwell walls at their existing x/y planes up to an inferred height, preserving the stair opening.",
+  "changed_meshes": [
+    "Shell_StairBack",
+    "Shell_StairSide"
+  ],
+  "inferred_extension_height_m": 0.85,
+  "verified": "Blender base mesh coordinate comparison: only the two named meshes changed, only at their top vertices. The stair flight, handrail and bounding surfaces of the opening are unchanged.",
+  "limitations": "The wall top is inferred and the ceiling/upper landing is not reconstructed. Residual model background is visible from two tested angles."
+}

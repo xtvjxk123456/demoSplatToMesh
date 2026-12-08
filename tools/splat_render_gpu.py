@@ -16,7 +16,7 @@
 
     # 米制 + 地板归零（模型以米建模时必给，否则参考图与模型整体错位）
     python tools/splat_render_gpu.py --ply data/splat.ply --out ref.png \
-        --up-vector=0.009154,0.915860,0.401393 --unit-scale 0.3384 --floor-units=-3.9811 \
+        --up-vector=-0.009154,-0.915860,-0.401393 --unit-scale 0.3384 --floor-units=-3.9811 \
         --eye 0,-2.2,1.6 --target 0,1.5,1.2 --fov-deg 65 --res 900
 
     # 相机清单批量

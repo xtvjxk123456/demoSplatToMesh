@@ -1,0 +1,85 @@
+{
+  "method": "Native pixel correspondences from the matching reference stills. Keyboard rear edge is partially obscured and excluded from the shape claim. Right desk nose is cropped in ref_overview_se; use the full visible front edge there to verify the desk profile.",
+  "landmarks": {
+    "desk_nose_right": {
+      "reference_uv": {
+        "ref_north_stairs": [
+          786,
+          531
+        ],
+        "ref_north_door": [
+          412,
+          556
+        ]
+      },
+      "new_world_m": [
+        0.8369964957237244,
+        1.1852518320083618,
+        1.0779999494552612
+      ]
+    },
+    "keyboard_front_left": {
+      "reference_uv": {
+        "ref_north_stairs": [
+          567,
+          519
+        ],
+        "ref_north_door": [
+          142,
+          538
+        ],
+        "ref_overview_se": [
+          716,
+          493
+        ]
+      },
+      "new_world_m": [
+        0.10136330872774124,
+        1.4631211757659912,
+        1.0989999771118164
+      ]
+    },
+    "keyboard_front_right": {
+      "reference_uv": {
+        "ref_north_stairs": [
+          663,
+          516
+        ],
+        "ref_north_door": [
+          293,
+          534
+        ],
+        "ref_overview_se": [
+          836,
+          510
+        ]
+      },
+      "new_world_m": [
+        0.5164560675621033,
+        1.490580439567566,
+        1.097000002861023
+      ]
+    },
+    "mouse_front": {
+      "reference_uv": {
+        "ref_north_stairs": [
+          638,
+          520
+        ],
+        "ref_north_door": [
+          239,
+          540
+        ],
+        "ref_overview_se": [
+          788,
+          511
+        ]
+      },
+      "new_world_m": [
+        0.3738931715488434,
+        1.4234822988510132,
+        1.1019999980926514
+      ]
+    }
+  }
+}

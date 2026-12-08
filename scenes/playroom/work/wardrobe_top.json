@@ -1,0 +1,538 @@
+{
+  "method": "Three hand-traced native red silhouettes and gsplat expected camera-z depth; common marks independently triangulated in 3?4 views. Visible band lofts follow height samples from the low native view on separate vertical planes through the corresponding triangulated anchors.",
+  "camera_file": "work/poses_wardrobe_top.json",
+  "evidence_dir": "renders/p3_review/wardrobe_top_measure/evidence",
+  "depth_centers_world_m": {
+    "meas_wardrobe_top_low": [
+      -1.4376377746348732,
+      1.237837186773295,
+      2.547604499364403
+    ],
+    "meas_wardrobe_top_south_low": [
+      -1.4501192117764818,
+      1.2195039619724626,
+      2.539134375694995
+    ],
+    "ref_overview_se": [
+      -1.4429106271165708,
+      1.2244965555613918,
+      2.5448659365811004
+    ]
+  },
+  "center_deltas_m": {
+    "meas_wardrobe_top_low vs meas_wardrobe_top_south_low": 0.023741027772462748,
+    "meas_wardrobe_top_low vs ref_overview_se": 0.014603942636967512,
+    "meas_wardrobe_top_south_low vs ref_overview_se": 0.010475708746163968
+  },
+  "center_threshold_m": 0.05,
+  "landmarks": {
+    "cream_top_left": {
+      "reference_uv": {
+        "ref_overview_se": [
+          410,
+          190
+        ],
+        "meas_wardrobe_top_low": [
+          468,
+          366
+        ],
+        "meas_wardrobe_top_south_low": [
+          567,
+          378
+        ],
+        "meas_wardrobe_top_front_low": [
+          524,
+          362
+        ]
+      },
+      "world_m": [
+        -1.4583506096680177,
+        1.2158614865728206,
+        2.517632069022941
+      ],
+      "room_m": [
+        -1.4834938510516589,
+        1.185053437251699,
+        2.517632069022941
+      ],
+      "ray_distance_m": [
+        0.00569506698985495,
+        0.0016327481194125491,
+        0.0029982206314948436,
+        0.006861853246089367
+      ],
+      "max_ray_angle_deg": 45.52868289394926,
+      "reprojection_px": {
+        "ref_overview_se": 1.183308571359166,
+        "meas_wardrobe_top_low": 0.8371146221868206,
+        "meas_wardrobe_top_south_low": 1.898115017365242,
+        "meas_wardrobe_top_front_low": 6.611616199141208
+      }
+    },
+    "cream_top_right": {
+      "reference_uv": {
+        "ref_overview_se": [
+          434,
+          194
+        ],
+        "meas_wardrobe_top_low": [
+          540,
+          378
+        ],
+        "meas_wardrobe_top_south_low": [
+          650,
+          390
+        ],
+        "meas_wardrobe_top_front_low": [
+          673,
+          350
+        ]
+      },
+      "world_m": [
+        -1.4368735051258414,
+        1.3715436604173892,
+        2.51856677653783
+      ],
+      "room_m": [
+        -1.465281818246428,
+        1.3411512499640725,
+        2.51856677653783
+      ],
+      "ray_distance_m": [
+        0.0033019762840051313,
+        0.0028063827039295727,
+        0.0005719037912729367,
+        0.003620162487986629
+      ],
+      "max_ray_angle_deg": 42.955693281795824,
+      "reprojection_px": {
+        "ref_overview_se": 0.6282983220839724,
+        "meas_wardrobe_top_low": 1.3899263693698787,
+        "meas_wardrobe_top_south_low": 0.35281158227405374,
+        "meas_wardrobe_top_front_low": 3.5405113671220283
+      }
+    },
+    "cream_bottom_left": {
+      "reference_uv": {
+        "ref_overview_se": [
+          412,
+          197
+        ],
+        "meas_wardrobe_top_low": [
+          470,
+          386
+        ],
+        "meas_wardrobe_top_south_low": [
+          572,
+          398
+        ],
+        "meas_wardrobe_top_front_low": [
+          534,
+          400
+        ]
+      },
+      "world_m": [
+        -1.4606694779268345,
+        1.2264039965633273,
+        2.4818602753142938
+      ],
+      "room_m": [
+        -1.4860329964151926,
+        1.1955450723828178,
+        2.4818602753142938
+      ],
+      "ray_distance_m": [
+        0.00381485473551926,
+        0.003053783656674433,
+        0.002988133437452761,
+        0.0008299473265451918
+      ],
+      "max_ray_angle_deg": 45.46110494964681,
+      "reprojection_px": {
+        "ref_overview_se": 0.7633878849137837,
+        "meas_wardrobe_top_low": 1.5723107812583599,
+        "meas_wardrobe_top_south_low": 1.892975473303921,
+        "meas_wardrobe_top_front_low": 0.8059795878777511
+      }
+    },
+    "cream_bottom_right": {
+      "reference_uv": {
+        "ref_overview_se": [
+          433,
+          201
+        ],
+        "meas_wardrobe_top_low": [
+          535,
+          396
+        ],
+        "meas_wardrobe_top_south_low": [
+          644,
+          411
+        ],
+        "meas_wardrobe_top_front_low": [
+          666,
+          394
+        ]
+      },
+      "world_m": [
+        -1.4425309929507675,
+        1.3639068710324422,
+        2.4798113366947625
+      ],
+      "room_m": [
+        -1.4707781324409228,
+        1.3333976539677221,
+        2.4798113366947625
+      ],
+      "ray_distance_m": [
+        0.0013935231253033437,
+        0.0020096529025353353,
+        0.0034917130997758733,
+        0.003929627579435572
+      ],
+      "max_ray_angle_deg": 43.17149081259189,
+      "reprojection_px": {
+        "ref_overview_se": 0.26680132053513156,
+        "meas_wardrobe_top_low": 1.0002765472992199,
+        "meas_wardrobe_top_south_low": 2.160940419708246,
+        "meas_wardrobe_top_front_low": 3.867390791404494
+      }
+    },
+    "tab_center": {
+      "reference_uv": {
+        "ref_overview_se": [
+          439,
+          181
+        ],
+        "meas_wardrobe_top_low": [
+          559,
+          349
+        ],
+        "meas_wardrobe_top_south_low": [
+          668,
+          355
+        ],
+        "meas_wardrobe_top_front_low": [
+          765,
+          301
+        ]
+      },
+      "world_m": [
+        -1.5028060845577191,
+        1.4722146938046463,
+        2.6135426255374026
+      ],
+      "room_m": [
+        -1.5333082326253775,
+        1.4404194167676483,
+        2.6135426255374026
+      ],
+      "ray_distance_m": [
+        0.002497148703825195,
+        0.0006090850860234302,
+        0.001869102422477591,
+        0.0007508898670858601
+      ],
+      "max_ray_angle_deg": 40.25858062214541,
+      "reprojection_px": {
+        "ref_overview_se": 0.4850970644913789,
+        "meas_wardrobe_top_low": 0.28416684279250803,
+        "meas_wardrobe_top_south_low": 1.1018222602280128,
+        "meas_wardrobe_top_front_low": 0.7011583059897446
+      }
+    },
+    "red_near_tip": {
+      "reference_uv": {
+        "ref_overview_se": [
+          374,
+          191
+        ],
+        "meas_wardrobe_top_low": [
+          388,
+          379
+        ],
+        "meas_wardrobe_top_south_low": [
+          452,
+          386
+        ],
+        "meas_wardrobe_top_front_low": [
+          470,
+          423
+        ]
+      },
+      "world_m": [
+        -1.652026070161952,
+        1.1382252801663428,
+        2.531946607309472
+      ],
+      "room_m": [
+        -1.6755009452838747,
+        1.10337822493347,
+        2.531946607309472
+      ],
+      "ray_distance_m": [
+        0.00610532847737094,
+        0.010693273444102341,
+        0.006413592835997329,
+        0.015340920817989342
+      ],
+      "max_ray_angle_deg": 44.22743141161484,
+      "reprojection_px": {
+        "ref_overview_se": 1.1670061313742495,
+        "meas_wardrobe_top_low": 5.241436375945355,
+        "meas_wardrobe_top_south_low": 3.932356873836224,
+        "meas_wardrobe_top_front_low": 13.491135285472527
+      }
+    },
+    "red_far_tip": {
+      "reference_uv": {
+        "ref_overview_se": [
+          481,
+          199
+        ],
+        "meas_wardrobe_top_low": [
+          668,
+          382
+        ],
+        "meas_wardrobe_top_south_low": [
+          809,
+          401
+        ]
+      },
+      "world_m": [
+        -1.3095209540402106,
+        1.6063795456472438,
+        2.514998075761019
+      ],
+      "room_m": [
+        -1.3428752293919344,
+        1.5786027024016491,
+        2.514998075761019
+      ],
+      "ray_distance_m": [
+        0.004737039881004304,
+        0.004893473071253209,
+        0.0021443281629646583
+      ],
+      "max_ray_angle_deg": 5.083834938678225,
+      "reprojection_px": {
+        "ref_overview_se": 0.9182570798809682,
+        "meas_wardrobe_top_low": 2.3813216362325673,
+        "meas_wardrobe_top_south_low": 1.3107099794177912
+      }
+    },
+    "red_upper_left": {
+      "reference_uv": {
+        "ref_overview_se": [
+          371,
+          179
+        ],
+        "meas_wardrobe_top_low": [
+          384,
+          353
+        ],
+        "meas_wardrobe_top_south_low": [
+          448,
+          361
+        ]
+      },
+      "world_m": [
+        -1.727782088816429,
+        1.1748656669977353,
+        2.6037894564690878
+      ],
+      "room_m": [
+        -1.7520076877572923,
+        1.138424061571189,
+        2.6037894564690878
+      ],
+      "ray_distance_m": [
+        0.006799208130728948,
+        0.0008970479074101553,
+        0.007054849757135799
+      ],
+      "max_ray_angle_deg": 10.516810454536314,
+      "reprojection_px": {
+        "ref_overview_se": 1.3713859200704228,
+        "meas_wardrobe_top_low": 0.4248470074692532,
+        "meas_wardrobe_top_south_low": 4.182616095517932
+      }
+    },
+    "red_crown": {
+      "reference_uv": {
+        "ref_overview_se": [
+          397,
+          172
+        ],
+        "meas_wardrobe_top_low": [
+          461,
+          326
+        ],
+        "meas_wardrobe_top_south_low": [
+          535,
+          326
+        ]
+      },
+      "world_m": [
+        -1.7222790583776877,
+        1.3596857492507821,
+        2.693007573121901
+      ],
+      "room_m": [
+        -1.7503764439894847,
+        1.3233188565000962,
+        2.693007573121901
+      ],
+      "ray_distance_m": [
+        0.00893790694114748,
+        0.007695522895501703,
+        0.0012570560041374084
+      ],
+      "max_ray_angle_deg": 8.899888363441702,
+      "reprojection_px": {
+        "ref_overview_se": 1.7150485506972468,
+        "meas_wardrobe_top_low": 3.4102640668652744,
+        "meas_wardrobe_top_south_low": 0.7145100609212025
+      }
+    }
+  },
+  "section_schema": [
+    "front_edge_x_m",
+    "front_edge_y_m",
+    "center_z_m",
+    "assumed_hidden_depth_m",
+    "half_height_m"
+  ],
+  "upper_sections": [
+    [
+      -1.74804,
+      1.1439,
+      2.531,
+      0.035,
+      0.016
+    ],
+    [
+      -1.72869,
+      1.17062,
+      2.5939900000000002,
+      0.125,
+      0.03544
+    ],
+    [
+      -1.70162,
+      1.208,
+      2.6288,
+      0.165,
+      0.02251
+    ],
+    [
+      -1.65779,
+      1.26853,
+      2.64244,
+      0.177,
+      0.02032
+    ],
+    [
+      -1.60732,
+      1.33823,
+      2.63695,
+      0.167,
+      0.02143
+    ],
+    [
+      -1.56063,
+      1.40269,
+      2.6202,
+      0.151,
+      0.02247
+    ],
+    [
+      -1.53295,
+      1.44091,
+      2.6068,
+      0.13,
+      0.02016
+    ],
+    [
+      -1.50788,
+      1.47553,
+      2.58673,
+      0.09,
+      0.01561
+    ],
+    [
+      -1.49291,
+      1.4962,
+      2.57116,
+      0.028,
+      0.00889
+    ]
+  ],
+  "lower_sections": [
+    [
+      -1.67177,
+      1.10871,
+      2.54134,
+      0.035,
+      0.011
+    ],
+    [
+      -1.64488,
+      1.14712,
+      2.53578,
+      0.13,
+      0.0181
+    ],
+    [
+      -1.60425,
+      1.20518,
+      2.55581,
+      0.192,
+      0.0193
+    ],
+    [
+      -1.5691,
+      1.25539,
+      2.57123,
+      0.225,
+      0.01723
+    ],
+    [
+      -1.52293,
+      1.32135,
+      2.55776,
+      0.218,
+      0.01611
+    ],
+    [
+      -1.47567,
+      1.38888,
+      2.54218,
+      0.185,
+      0.01713
+    ],
+    [
+      -1.42731,
+      1.45797,
+      2.53093,
+      0.155,
+      0.01603
+    ],
+    [
+      -1.38491,
+      1.51854,
+      2.51963,
+      0.103,
+      0.01706
+    ],
+    [
+      -1.34361,
+      1.57756,
+      2.51789,
+      0.028,
+      0.0064
+    ]
+  ],
+  "uncertainty": "Product identity, depth and shape of hidden back, and contents behind the cream face are unresolved. The red crown is an apparent silhouette point. Camera depth is biased shallow on the near end and in the front-low view; identifiable front landmarks use triangulation.",
+  "loft_adjustments": "Same-pose render review lowered the near end of the upper fold to meet the lower fold, raised the lower lip and tapered the hidden backing. The small cream patch is placed flush with the observed red face."
+}

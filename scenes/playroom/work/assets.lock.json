@@ -74,6 +74,104 @@
       "license": "CC0-1.0",
       "produced_by": "Poly Haven white_maple_veneer / 1K JPG",
       "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_maple_veneer/white_maple_veneer_rough_1k.jpg"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/north.png",
+      "bytes": 21757,
+      "sha256": "891c7260087149c530bb0d023754269c14ad01d092c355b52ce6a0277085a303",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_decals.py from calibrated renders/ref and work/wall_decals.json"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/east.png",
+      "bytes": 10580,
+      "sha256": "83a9040d5d3377015167b2412e245afd1ca940c66f663360fee17c3c6612b4c0",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_decals.py from calibrated renders/ref and work/wall_decals.json"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/storage_picture.png",
+      "bytes": 17156,
+      "sha256": "b6ced5f3108f0f1baae50a04e40cd7ad755bf7ceab2baecc40cd19f917fd6cce",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_decals.py from measured frame corners in work/spec_batch2.json and renders/ref/ref_east_window.png"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/kids_activity.png",
+      "bytes": 31783,
+      "sha256": "e7d809d2c710482d35af1e98507b68a78f83fa7ac0966c4eae6537d4daee700b",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_decals.py from renders/ref/ref_overview_nw.png"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/east_lower_picture.png",
+      "bytes": 21131,
+      "sha256": "e594fd7418a430744401b8ff0bf63cdea3aea462d634cad88d39ec56c48a0a8c",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_decals.py from work/east_lower_picture.json and renders/ref/ref_east_window.png"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/cushion_lion.png",
+      "bytes": 157014,
+      "sha256": "13cb9676b8d0d00cf73ed561a83590472fc167ab1b79e32aa133c7441740da41",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_cushions.py from the calibrated front splat image and SAM2 masks"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/cushion_sun.png",
+      "bytes": 125401,
+      "sha256": "06bbbfa2b64894384f09dae3ec4ce5339132c953c8973ed8f718ff402bd2732d",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_cushions.py from the calibrated front splat image and SAM2 masks"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/kid_shelf_books.png",
+      "bytes": 573378,
+      "sha256": "b6601a89273a899b7927b15031665faa988e512c175ea390d3b2852e99834d2b",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_books.py from calibrated meas_kid_shelf_front splat reference"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/cushion_cloud.png",
+      "bytes": 30632,
+      "sha256": "95089c3c575c8226b2c4c07a1e826a88b547501200d355955badac66f6ad3212",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_cloud.py from calibrated meas_desk_support_front splat and SAM2 mask"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/floor_grain.png",
+      "bytes": 295282,
+      "sha256": "d66ddda0b5f2af1341bfe3b69640b2d317babaa9175fa4dc050714f52010561d",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_floor_grain.py from calibrated splat frames, depth and visible floor masks"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/rug_block_box.png",
+      "bytes": 64542,
+      "sha256": "80bba49d42a59a6be80436f600a225d90b4acfa4f3dbbda26bdb353a68584b42",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_decals.py --mats-reference from calibrated overhead splat and spec_batch2.json box bounds"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/main_bookcase.png",
+      "bytes": 1405164,
+      "sha256": "6f22f24351702e66acb6cbcbfab8b12aa87652eaec36d3a7ce56660d8507aee0",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_main_bookcase.py from calibrated bookcase close-up and native-pixel content annotations"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/west.png",
+      "bytes": 25532,
+      "sha256": "0e09aebdb59cb494095ea14b1e076b10f73e41c634b63d5a10f62fa23ba7e1d8",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_decals.py, west wall with two calibrated splat views"
+    },
+    {
+      "path": "scenes/playroom/data/detail_decals/desk_handprint.png",
+      "bytes": 21994,
+      "sha256": "9b45381b7d0f2dacc7a84b6ea7f39357e0ea1d32187cbc1ac342b287f9c2d2db",
+      "license": "Local playroom fixture evaluation only",
+      "produced_by": "tools/extract_playroom_desk_top.py using calibrated front desk reference"
     }
   ]
 }

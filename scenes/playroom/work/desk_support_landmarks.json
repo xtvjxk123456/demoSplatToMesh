@@ -1,0 +1,92 @@
+{
+  "method": "Three native-pixel views constrain the upper room-facing rail edge. Supplementary camera-z depth samples along the uprights establish their front-to-back placement. Foot rear ends are obscured.",
+  "pose_file": "work/poses_desk_support.json",
+  "landmarks": {
+    "rail_left": {
+      "reference_uv": {
+        "meas_desk_support_front": [
+          421,
+          584
+        ],
+        "meas_desk_support_west": [
+          361,
+          630
+        ],
+        "meas_desk_support_east": [
+          527,
+          548
+        ]
+      },
+      "world_m": [
+        -0.09866878060314258,
+        1.6184408165569701,
+        0.47205819787112324
+      ],
+      "room_local_m": [
+        -0.13254120804573863,
+        1.616019502708145,
+        0.47205819787112324
+      ],
+      "max_ray_gap_mm": 8.230451145285983,
+      "max_ray_angle_deg": 78.05777402658171,
+      "reference_reprojection_px": {
+        "meas_desk_support_front": 3.8282467493821533,
+        "meas_desk_support_west": 3.045105258870994,
+        "meas_desk_support_east": 3.2439649239330293
+      },
+      "new_world_m": [
+        -0.09914983808994293,
+        1.6173824071884155,
+        0.4710485339164734
+      ],
+      "readback_reprojection_px": {
+        "meas_desk_support_front": 3.6784690973211145,
+        "meas_desk_support_west": 2.8382479991105365,
+        "meas_desk_support_east": 3.8904230600294314
+      }
+    },
+    "rail_right": {
+      "reference_uv": {
+        "meas_desk_support_front": [
+          735,
+          584
+        ],
+        "meas_desk_support_west": [
+          618,
+          585
+        ],
+        "meas_desk_support_east": [
+          863,
+          628
+        ]
+      },
+      "world_m": [
+        0.5757418844001823,
+        1.6003875349063454,
+        0.47070844196679307
+      ],
+      "room_local_m": [
+        0.5420996269586104,
+        1.6120939717608331,
+        0.47070844196679307
+      ],
+      "max_ray_gap_mm": 4.452569129306595,
+      "max_ray_angle_deg": 73.57898156324627,
+      "reference_reprojection_px": {
+        "meas_desk_support_front": 2.0500089759730615,
+        "meas_desk_support_west": 1.8086141594337317,
+        "meas_desk_support_east": 0.5453727001354939
+      },
+      "new_world_m": [
+        0.5757020711898804,
+        1.6032463312149048,
+        0.471048504114151
+      ],
+      "readback_reprojection_px": {
+        "meas_desk_support_front": 1.6304219960730841,
+        "meas_desk_support_west": 2.372495345983105,
+        "meas_desk_support_east": 1.7580273222363807
+      }
+    }
+  }
+}

@@ -1,0 +1,445 @@
+{
+  "method": "SAM2 native-image masks and eroded expected-depth point clouds from four calibrated views. Fit a rounded envelope on the common floor datum and compare leave-one-view-out centers. Parts, wheel sizes and unseen surface detail are approximated.",
+  "pose_file": "work/poses_south_toys.json",
+  "evidence_dir": "renders/p3_review/south_toy_evidence",
+  "objects": {
+    "loader": {
+      "room_local_center_xy_m": [
+        0.2894326745292227,
+        -1.5187048797092304
+      ],
+      "length_width_height_m": [
+        0.1475726598859059,
+        0.03843425287032708,
+        0.08962778541091827
+      ],
+      "yaw_rad": 3.4051033475663064,
+      "support_error_px": {
+        "meas_south_toys_front": 6.738431699306685,
+        "meas_south_toys_west": 6.134317110158378,
+        "meas_south_toys_east": 6.271923600819741,
+        "meas_south_toys_overhead": 6.49964549674944
+      },
+      "cross_fit_center_delta_m": 0.004323211462390273,
+      "measurement_views": {
+        "meas_south_toys_front": {
+          "local_percentiles_m": [
+            [
+              0.23704706658707622,
+              -1.5333912958077027,
+              0.046449997372964666
+            ],
+            [
+              0.2975246667659246,
+              -1.4962630327153386,
+              0.07106327660485656
+            ],
+            [
+              0.3415576795716775,
+              -1.46350909706534,
+              0.08901674596676681
+            ]
+          ],
+          "point_count": 1457
+        },
+        "meas_south_toys_west": {
+          "local_percentiles_m": [
+            [
+              0.21916812822444637,
+              -1.518890396053618,
+              0.049393028985249665
+            ],
+            [
+              0.27964880318690627,
+              -1.4965749574549005,
+              0.07503761623344052
+            ],
+            [
+              0.3206686358619186,
+              -1.461590851332736,
+              0.09281743056713156
+            ]
+          ],
+          "point_count": 1567
+        },
+        "meas_south_toys_east": {
+          "local_percentiles_m": [
+            [
+              0.25078934581277296,
+              -1.5159384096488127,
+              0.0575866272707807
+            ],
+            [
+              0.3235816665379764,
+              -1.4817492263774317,
+              0.08111503273103793
+            ],
+            [
+              0.3604056438788318,
+              -1.4575593613575832,
+              0.0967793677485859
+            ]
+          ],
+          "point_count": 1285
+        },
+        "meas_south_toys_overhead": {
+          "local_percentiles_m": null,
+          "point_count": 0
+        }
+      },
+      "mesh_refit": {
+        "origin_local_m": [
+          0.29600441848511155,
+          -1.5082473730741084,
+          0.08995552015619195
+        ],
+        "yaw_pitch_roll_rad": [
+          3.4022156683577744,
+          -0.07649159490836675,
+          3.256812216291158
+        ],
+        "scale_xyz": [
+          1.0248414465886755,
+          0.9706956482323402,
+          0.9622745516675205
+        ],
+        "contour_support_mae_px_before": 5.928873033536988,
+        "contour_support_mae_px_after": 4.474654509297607
+      }
+    },
+    "tractor": {
+      "room_local_center_xy_m": [
+        0.20454016206771528,
+        -1.358294073883011
+      ],
+      "length_width_height_m": [
+        0.13863942880656194,
+        0.08361919931432499,
+        0.10035645616076802
+      ],
+      "yaw_rad": 0.029967573258271485,
+      "support_error_px": {
+        "meas_south_toys_front": 5.988799688552218,
+        "meas_south_toys_west": 8.045363488474646,
+        "meas_south_toys_east": 6.455413264408702,
+        "meas_south_toys_overhead": 4.172540438657849
+      },
+      "cross_fit_center_delta_m": 0.008473552362443442,
+      "measurement_views": {
+        "meas_south_toys_front": {
+          "local_percentiles_m": [
+            [
+              0.15452331952793885,
+              -1.3639599062011645,
+              0.037877670610690986
+            ],
+            [
+              0.20260384103466875,
+              -1.3391534731163195,
+              0.0737541609872977
+            ],
+            [
+              0.2617767789194573,
+              -1.3216962135486936,
+              0.11809672149046062
+            ]
+          ],
+          "point_count": 2487
+        },
+        "meas_south_toys_west": {
+          "local_percentiles_m": [
+            [
+              0.13770326171495967,
+              -1.3712555897939929,
+              0.046843649590547286
+            ],
+            [
+              0.18086802191814116,
+              -1.333575695089797,
+              0.08191939940743254
+            ],
+            [
+              0.24905310873807923,
+              -1.3170746882707183,
+              0.12082109675711257
+            ]
+          ],
+          "point_count": 2734
+        },
+        "meas_south_toys_east": {
+          "local_percentiles_m": [
+            [
+              0.16499264686034956,
+              -1.378697462192231,
+              0.04110844430706663
+            ],
+            [
+              0.2129602952899851,
+              -1.3401648388314569,
+              0.07071638825786875
+            ],
+            [
+              0.27132929704081443,
+              -1.3225581634040449,
+              0.11433656825083358
+            ]
+          ],
+          "point_count": 2204
+        },
+        "meas_south_toys_overhead": {
+          "local_percentiles_m": null,
+          "point_count": 0
+        }
+      },
+      "mesh_refit": {
+        "origin_local_m": [
+          0.20058844212375532,
+          -1.3497377631037377,
+          0.018406750725287108
+        ],
+        "yaw_pitch_roll_rad": [
+          -0.061658685733958066,
+          0.2261148195305028,
+          0.23999999963417118
+        ],
+        "scale_xyz": [
+          1.0042559762902679,
+          0.8507327464893149,
+          0.9109228871006824
+        ],
+        "contour_support_mae_px_before": 8.920764155931694,
+        "contour_support_mae_px_after": 3.6388512598003384
+      }
+    },
+    "trailer": {
+      "room_local_center_xy_m": [
+        -0.008250410113601853,
+        -1.4861883993849545
+      ],
+      "length_width_height_m": [
+        0.14338772504909422,
+        0.07207749059021205,
+        0.12555640066472937
+      ],
+      "yaw_rad": 2.4524778568349412,
+      "support_error_px": {
+        "meas_south_toys_front": 6.751771969237228,
+        "meas_south_toys_west": 9.746165009257869,
+        "meas_south_toys_east": 8.20305041039589,
+        "meas_south_toys_overhead": 4.058967585143849
+      },
+      "cross_fit_center_delta_m": 0.007572584828201192,
+      "measurement_views": {
+        "meas_south_toys_front": {
+          "local_percentiles_m": [
+            [
+              -0.05203412875584003,
+              -1.518742317602391,
+              0.04171383690676696
+            ],
+            [
+              -0.0005540208131893361,
+              -1.4696051162904613,
+              0.09134882867025096
+            ],
+            [
+              0.048903991638466586,
+              -1.4306391667622889,
+              0.11310816837729894
+            ]
+          ],
+          "point_count": 2633
+        },
+        "meas_south_toys_west": {
+          "local_percentiles_m": [
+            [
+              -0.06902250602792254,
+              -1.5047631377612205,
+              0.0669962457857611
+            ],
+            [
+              -0.02605264618661333,
+              -1.4490444402289118,
+              0.10667798950799057
+            ],
+            [
+              0.031216601088453522,
+              -1.4163569827058458,
+              0.124905289124628
+            ]
+          ],
+          "point_count": 3297
+        },
+        "meas_south_toys_east": {
+          "local_percentiles_m": [
+            [
+              -0.053824304119250745,
+              -1.5216393429264479,
+              0.03703278503075029
+            ],
+            [
+              0.0008101932054316619,
+              -1.477178004497422,
+              0.08811354814516636
+            ],
+            [
+              0.05444649210201166,
+              -1.434074133695508,
+              0.10900769262610971
+            ]
+          ],
+          "point_count": 2240
+        },
+        "meas_south_toys_overhead": {
+          "local_percentiles_m": null,
+          "point_count": 0
+        }
+      },
+      "mesh_refit": {
+        "origin_local_m": [
+          -0.02090926741222468,
+          -1.4949610184118114,
+          0.008556050750013101
+        ],
+        "yaw_pitch_roll_rad": [
+          2.4352450692463976,
+          -0.04010574539745888,
+          0.23999999999995764
+        ],
+        "scale_xyz": [
+          0.9873310339421263,
+          0.9151399608386607,
+          0.8481446971101348
+        ],
+        "contour_support_mae_px_before": 8.801443802553012,
+        "contour_support_mae_px_after": 3.643292838744569
+      }
+    },
+    "truck": {
+      "room_local_center_xy_m": [
+        0.007502886518820617,
+        -1.277026992280398
+      ],
+      "length_width_height_m": [
+        0.18456289708746956,
+        0.09648187794592838,
+        0.07854743108896403
+      ],
+      "yaw_rad": 1.111046819504352,
+      "support_error_px": {
+        "meas_south_toys_front": 5.61994815458724,
+        "meas_south_toys_west": 12.176547293363807,
+        "meas_south_toys_east": 10.161651458760906,
+        "meas_south_toys_overhead": 6.151992712376231
+      },
+      "cross_fit_center_delta_m": 0.0050136762300861774,
+      "measurement_views": {
+        "meas_south_toys_front": {
+          "local_percentiles_m": [
+            [
+              -0.012562629487126305,
+              -1.2917989026730998,
+              0.04954116211633153
+            ],
+            [
+              0.025770679547270674,
+              -1.213701913243145,
+              0.08507040814037997
+            ],
+            [
+              0.06623185648782781,
+              -1.1925752784420387,
+              0.12773951142309886
+            ]
+          ],
+          "point_count": 2552
+        },
+        "meas_south_toys_west": {
+          "local_percentiles_m": [
+            [
+              -0.041556828253810726,
+              -1.3206829755749583,
+              0.04841522568937929
+            ],
+            [
+              -0.0009646639511629016,
+              -1.2390720861447795,
+              0.07848906894149654
+            ],
+            [
+              0.058458040123599106,
+              -1.196680180062795,
+              0.11914117869895786
+            ]
+          ],
+          "point_count": 5304
+        },
+        "meas_south_toys_east": {
+          "local_percentiles_m": [
+            [
+              0.0020633787701373205,
+              -1.3270435546972348,
+              0.037843572854982424
+            ],
+            [
+              0.03290190917430871,
+              -1.2268160351224968,
+              0.07102875422964805
+            ],
+            [
+              0.06918901861261191,
+              -1.1962260740325272,
+              0.12006876617214564
+            ]
+          ],
+          "point_count": 2374
+        },
+        "meas_south_toys_overhead": {
+          "local_percentiles_m": [
+            [
+              0.052175050490580153,
+              -1.303062741358269,
+              0.15718983709812173
+            ],
+            [
+              0.0733725984231076,
+              -1.2630647078851336,
+              0.17317438721656808
+            ],
+            [
+              0.08242687727233214,
+              -1.252679498678941,
+              0.1794893056154252
+            ]
+          ],
+          "point_count": 126
+        }
+      },
+      "mesh_refit": {
+        "origin_local_m": [
+          0.01635249400197996,
+          -1.2656729833980964,
+          0.011467785964229921
+        ],
+        "yaw_pitch_roll_rad": [
+          4.237580534541046,
+          0.17923370040033612,
+          0.06585154814118141
+        ],
+        "scale_xyz": [
+          1.0558388438223372,
+          0.7426241587675592,
+          1.3601342817253852
+        ],
+        "contour_support_mae_px_before": 10.809143936362217,
+        "contour_support_mae_px_after": 2.6607446419238894
+      }
+    }
+  },
+  "mesh_refit_method": "Fit the evaluated Blender mesh extent to the four measured silhouettes. Allow small position, orientation and scale adjustments while constraining the minimum model height to the floor. The loader is overturned in all three oblique references.",
+  "depth_limitations": "Expected depth in the overhead view returns no usable points in the expected toy height interval. The overhead mask is used for the silhouette fit.",
+  "validation": {
+    "mask_and_region_metrics": "renders/p3_review/round49/south_toy_metrics.json",
+    "mesh_clearance": "renders/p3_review/round50/toy_mesh_validation.json"
+  }
+}

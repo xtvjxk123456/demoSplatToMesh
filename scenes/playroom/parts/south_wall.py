@@ -19,6 +19,7 @@
 宽度不足 5cm，不建板 —— 之前从 0.20 起建，结果穿进楼梯（bvh_audit 报 12 对面相交）。
 """
 import scene_helpers
+from _detail import bevel, tubes
 from _geom import boxes, mesh_from
 
 import materials
@@ -54,11 +55,25 @@ def build(root, cfg):
     my = -1.670
     _prism("South_Door", DOOR_PROFILE, my, mat_door, col, zone)
 
-    # 贴脸（门套）**不建**：参考图里门扇边缘直接贴墙，没有可见凸出门套（见文件头说明）。
+    # ref_south_desk 门扇外有浅边带。宽度来自局部 y=-1.67 的像素射线，
+    # 与 2026-12-04 被撤掉的 45 mm 深凸套不同，边带只比墙面高 2 mm。
+    casing_profile = ((0.416, 0.002), (1.201, 0.002), (1.201, 2.050),
+                      (0.555, 2.050), (0.416, 1.907))
+    inner_profile = ((0.482, 0.002), (1.159, 0.002), (1.159, 1.981),
+                     (0.586, 1.981), (0.482, 1.872))
+    verts, faces = [], []
+    for i, j in ((1, 2), (2, 3), (3, 4), (4, 0)):
+        strip = (casing_profile[i], casing_profile[j], inner_profile[j], inner_profile[i])
+        start = len(verts)
+        verts.extend((x, y, z) for y in (Y, Y + 0.002) for x, z in strip)
+        faces.extend(tuple(start + v for v in face) for face in ((0, 3, 2, 1), (4, 5, 6, 7),
+                     (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)))
+    trim = mesh_from("South_DoorEdgeTrim", verts, faces, mat_door, col, zone)
+    bevel(trim, 0.0008)
 
     # 同组实测线脚，框宽 10 mm，凸出门扇前脸 8 mm。
     moulding_y = -1.662
-    boxes("South_DoorMoulding", [
+    moulding = boxes("South_DoorMoulding", [
         ((0.592, my, 0.775), (1.147, moulding_y, 0.785)),
         ((0.592, my, 0.224), (1.147, moulding_y, 0.234)),
         ((0.592, my, 0.234), (0.602, moulding_y, 0.775)),
@@ -66,20 +81,27 @@ def build(root, cfg):
         ((1.137, my, 0.234), (1.147, moulding_y, 0.775)),
     ], mat_door, col, zone)
 
+    bevel(moulding, 0.0018)
+
     # z≈0.92 的横向高光对应锁档，凸出门扇前脸 3 mm。
     boxes("South_DoorLockRail", [
         ((0.495, my, 0.907), (1.159, -1.667, 0.937)),
     ], mat_door, col, zone)
 
     mat_metal = materials.get("metal.hardware_satin")
-    # 把手：玫瑰底座 + 颈 + 平行门面的杠杆。
-    # 参考图：铰链在 +X，把手在 −X 侧，杠杆朝 +X 指；玫瑰中心本地 x≈0.547。
-    hx = 0.547
-    boxes("South_DoorHandle", [
-        ((hx - 0.030, my, 0.862), (hx + 0.030, my + 0.012, 0.928)),          # 玫瑰
-        ((hx - 0.011, my + 0.012, 0.886), (hx + 0.011, my + 0.045, 0.904)),  # 颈
-        ((hx - 0.010, my + 0.040, 0.882), (hx + 0.110, my + 0.058, 0.908)),  # 杠杆
-    ], mat_metal, col, zone)
+    # ref_south_desk：杠杆、底座与独立锁芯。前后尺寸按可见轮廓近似。
+    hx, hz = 0.540, 0.920
+    tubes("South_DoorHandle", [
+        ([(hx, my, hz), (hx, my + .011, hz)], .023),
+        ([(hx, my + .010, hz), (hx, my + .039, hz), (hx + .015, my + .050, hz - .004),
+          (hx + .075, my + .052, hz - .008), (hx + .107, my + .045, hz - .013)], .009),
+        ([(hx, my, .861), (hx, my + .009, .861)], .020),
+    ], mat_metal, col, zone, sides=16)
+    # 上、下两枚铰链由原图可见，中心 z=1.811 / 0.261。
+    tubes("South_DoorHinges", [
+        ([(1.162, my, z - .035), (1.162, my, z + .035)], .0065)
+        for z in (0.261, 1.811)
+    ], mat_metal, col, zone, sides=12)
 
     # 护墙板：**不建**。参考图门两侧是黄墙（门东侧 1.25..1.45 也是墙），
     # 白色护墙板只在楼梯下方，那是 stairs 的裙板。之前在这里建了一块 0.2m 宽的白板，

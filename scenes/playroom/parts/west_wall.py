@@ -18,12 +18,15 @@
 """
 from math import cos, pi, sin, tau
 
-import bpy
+import json
+from pathlib import Path
+
 from mathutils import Vector
 
 import scene_helpers
 from _detail import add_rings, bevel, face_uv, pbr, rounded_boxes, subdiv, tube, tubes
 from _geom import boxes, mesh_from
+from _stroller_seat import build_stroller_seat
 
 import materials
 import seams
@@ -104,10 +107,18 @@ def _stroller_handle(metal, rubber, col, zone):
     bend = (grip_end - joint).normalized() * 0.027
     cross = width.normalized()
     verts, faces = [], []
-    grip = [joint, grip_end - bend, grip_end - 0.30 * bend + 0.006 * cross,
-            grip_end + 0.027 * cross, grip_end + width - 0.027 * cross,
-            grip_end + width - 0.30 * bend - 0.006 * cross,
-            grip_end + width - bend, joint + width]
+    # Rounded bend of the grip keeps the two measured strut joints fixed.
+    direction = bend.normalized()
+    corner = .066
+    grip = [joint, grip_end - corner*direction]
+    for i in range(1, 9):
+        angle = (pi/2)*i/8
+        grip.append(grip_end + corner*((sin(angle)-1)*direction + (1-cos(angle))*cross))
+    grip.append(grip_end + width - corner*cross)
+    for i in range(1, 9):
+        angle = (pi/2)*i/8
+        grip.append(grip_end + width + corner*((cos(angle)-1)*direction + (sin(angle)-1)*cross))
+    grip.append(joint + width)
     for start, end in ((socket, joint), (socket + width, joint + width)):
         tube(verts, faces, (start, end), 0.016, 16)
     first_grip_face = len(faces)
@@ -117,6 +128,53 @@ def _stroller_handle(metal, rubber, col, zone):
     for face in handle.data.polygons:
         face.material_index = int(face.index >= first_grip_face)
         face.use_smooth = len(face.vertices) == 4
+
+
+def _wardrobe_top(col, zone):
+    """柜顶红色折叠物及浅色露面，见 work/wardrobe_top.json 的同名地标。"""
+    spec = Path(__file__).resolve().parents[1] / "work/wardrobe_top.json"
+    data = json.loads(spec.read_text(encoding="utf-8"))
+    red = pbr("fabric.wardrobe_top_red", "cloth", 0.22)
+    dark = scene_helpers.make_pbr_material("wardrobe_top.backing", (0.051, 0.013, 0.009), 0.66)
+    cream = scene_helpers.make_pbr_material("wardrobe_top.cream", (0.69, 0.54, 0.32), 0.70)
+    for name, key in (("Upper", "upper_sections"), ("Lower", "lower_sections")):
+        rings = []
+        for x, y, z, depth, half_height in data[key]:
+            rings.append([(x - 0.5 * depth * (1 - cos(tau * i / 16)), y,
+                           z + half_height * sin(tau * i / 16)) for i in range(16)])
+        verts, faces = [], []
+        add_rings(verts, faces, rings)
+        fold = mesh_from("West_WardrobeTopFold" + name, verts, faces, red, col, zone)
+        subdiv(face_uv(fold))
+
+    # 奶白色的四角为同名像素的三角化结果，背后的深色承托深度为遮挡区近似。
+    landmark = data["landmarks"]
+    rim = [tuple(landmark[key]["room_m"]) for key in
+           ("cream_bottom_left", "cream_bottom_right", "cream_top_right", "cream_top_left")]
+    near, far = rim[0][1] - 0.028, rim[1][1] + 0.131
+    z0, z1 = WARD_Z[1] + 0.0005, min(rim[2][2], rim[3][2]) - 0.001
+    base = [(-1.781, near, z0), (rim[0][0] - .010, near, z0),
+            (rim[1][0] - .008, far, z0), (-1.756, far, z0)]
+    rings = [base, [(x, y, z1) for x, y, _ in base]]
+    verts, faces = [], []
+    add_rings(verts, faces, rings)
+    backing = mesh_from("West_WardrobeTopBacking", verts, faces, dark, col, zone)
+    bevel(face_uv(backing), 0.003)
+
+    verts, faces = [], []
+    add_rings(verts, faces, [[(x - offset, y, z) for x, y, z in rim] for offset in (0.030, 0)])
+    insert = mesh_from("West_WardrobeTopCream", verts, faces, cream, col, zone)
+    bevel(face_uv(insert), 0.0016)
+
+    x, y, z = landmark["tab_center"]["room_m"]
+    verts = [(x + dy * .72 - .002 + dx, y + dy, z + dz - .004)
+             for dx in (0, .0028)
+             for dy, dz in ((-.014, -.008), (.014, -.008), (.014, .008), (-.014, .008))]
+    faces = []
+    tag_verts = []
+    add_rings(tag_verts, faces, [verts[:4], verts[4:]])
+    tag = mesh_from("West_WardrobeTopTag", tag_verts, faces, cream, col, zone)
+    bevel(face_uv(tag), 0.0012)
 
 
 def _wardrobe(col, zone):
@@ -210,96 +268,89 @@ def _wardrobe(col, zone):
         door.location = pivot
 
 
-def _stroller_canopy(mat, piping, metal, col, zone):
-    x0, x1 = STROLLER_X
-    _, y1 = STROLLER_Y
-    cx = (x0 + x1) / 2
-    # Profile at the crown with a transverse fabric arch and a free front opening.
-    profile = [(y1 - 0.399, 0.84, 0.192, 0.165), (y1 - 0.383, 0.884, 0.20, 0.190),
-               (y1 - 0.326, 0.969, 0.212, 0.235), (y1 - 0.258, 0.999, 0.219, 0.264),
-               (y1 - 0.154, 0.966, 0.222, 0.275), (y1 - 0.064, 0.850, 0.224, 0.211),
-               (y1 - 0.024, 0.715, 0.208, 0.090)]
-    rows = []
-    for y, z, half, depth in profile:
-        rows.append([(cx + half * sin(a), y, z - depth * (1 - cos(a)))
-                     for a in (pi * (i / 16 - 0.5) for i in range(17))])
-    verts = [v for row in rows for v in row]
-    faces = [(i * 17 + j, i * 17 + j + 1, (i + 1) * 17 + j + 1, (i + 1) * 17 + j)
-             for i in range(len(rows) - 1) for j in range(16)]
-    canopy = subdiv(face_uv(mesh_from("West_StrollerCanopy", verts, faces, mat, col, zone)))
-    solid = canopy.modifiers.new("Fabric thickness", "SOLIDIFY")
-    solid.thickness = 0.0022
-    # Place the hems on the subdivided surface instead of on the wider cage.
-    evaluated = canopy.evaluated_get(bpy.context.evaluated_depsgraph_get())
-    boundary = [tuple(evaluated.closest_point_on_mesh(Vector(v))[1]) for v in rows[0]]
-    seams = [(boundary, 0.0028)]
-    for row in (rows[2], rows[4]):
-        aligned = [tuple(evaluated.closest_point_on_mesh(Vector(v))[1]) for v in row]
-        seams.append((aligned, 0.0014))
-    tubes("West_StrollerCanopyWelt", seams, piping, col, zone, sides=8)
-    pivots = []
-    for sign, point in zip((-1, 1), (rows[4][0], rows[4][-1])):
-        x, y, z = evaluated.closest_point_on_mesh(Vector(point))[1]
-        pivots.append(([(x + 0.008 * sign, y, 0.53), (x + 0.008 * sign, y, z - 0.01),
-                        (x - 0.004 * sign, y, z)], 0.008))
-        pivots.append(([(x - 0.003 * sign, y, 0.537), (x + 0.014 * sign, y, 0.537)], 0.015))
-    tubes("West_StrollerCanopyPivots", pivots, metal, col, zone, sides=12)
+def _wall_controls(col, zone):
+    path = Path(__file__).resolve().parents[1] / "work/west_controls.json"
+    controls = json.loads(path.read_text(encoding="utf8"))["objects"]
+    metal = scene_helpers.make_pbr_material("west.controls.brushed_metal", (.29, .265, .222),
+                                              .43, metallic=.61)
+    plastic = scene_helpers.make_pbr_material("west.controls.cream", (.75, .69, .58), .59)
+    screen = scene_helpers.make_pbr_material("west.controls.lcd", (.065, .081, .042), .40)
+    x, y0, y1, z0, z1 = controls["switch"]["front_bounds_local_m"]
+    bevel(boxes("West_SwitchPlate", [((X + .0005, y0, z0), (x, y1, z1))],
+                metal, col, zone), .0012)
+    z_mid = (z0 + z1) / 2
+    levers = []
+    for fraction in (.31, .70):
+        y = y0 + fraction * (y1 - y0)
+        levers.append(([(x, y, z_mid), (x + .0075, y, z_mid - .004)], .0055))
+    tubes("West_SwitchLevers", levers, metal, col, zone, sides=16)
+
+    x, y0, y1, z0, z1 = controls["thermostat"]["front_bounds_local_m"]
+    bezel = .003
+    sy0, sy1 = y0 + .013, y1 - .014
+    sz0, sz1 = z1 - .053, z1 - .013
+    # A recessed display sits within the light-colored housing.
+    bounds = [((X + .0005, y0, z0), (x - bezel, y1, z1)),
+              ((x - bezel, y0, z0), (x, sy0, z1)),
+              ((x - bezel, sy1, z0), (x, y1, z1)),
+              ((x - bezel, sy0, z0), (x, sy1, sz0)),
+              ((x - bezel, sy0, sz1), (x, sy1, z1))]
+    bevel(boxes("West_ThermostatHousing", bounds, plastic, col, zone), .0016)
+    boxes("West_ThermostatScreen", [((x - .0029, sy0 + .0005, sz0 + .0005),
+                                     (x - .0014, sy1 - .0005, sz1 - .0005))],
+          screen, col, zone)
+    center_y, center_z = (y0 + y1) / 2, z0 + .030
+    dial = tubes("West_ThermostatDial", [([(x, center_y, center_z),
+                                        (x + .006, center_y, center_z)], .016)],
+                 plastic, col, zone, sides=32)
+    bevel(dial, .0013)
 
 
 def build(root, cfg):
     col = scene_helpers.get_or_create_collection("west_wall")
     zone = scene_helpers.make_zone_root("west_wall", col, cfg, "west_wall", parent=root)
     _wardrobe(col, zone)
+    _wardrobe_top(col, zone)
+    _wall_controls(col, zone)
 
-    metal = pbr("metal.hardware_satin", "metal", 0.50)
-    navy = pbr("fabric.stroller_navy", "cloth", 0.33)
-    blue = pbr("fabric.stroller_blue", "cloth", 0.31)
-    canopy = pbr("fabric.stroller_canopy", "cloth", 0.25)
-    rim = pbr("paint.joinery_eggshell", "cloth", 0.25)
+    metal = scene_helpers.make_pbr_material("stroller.aluminium", (.68, .63, .52), .34, metallic=.72)
+    navy = pbr("fabric.stroller_navy", "cloth", .33, color=(.023,.025,.034))
+    blue = pbr("fabric.stroller_blue", "cloth", .31, color=(.22,.37,.41))
+    canopy = pbr("fabric.stroller_canopy", "cloth", .25, color=(.68,.57,.39))
     rubber = materials.get("plastic.black_matte")
-    _stroller_wheels(rubber, metal, col, zone)
+    wheels = scene_helpers.make_pbr_material("stroller.wheel.spokes", (.021,.020,.017), .47, metallic=.12)
+    _stroller_wheels(rubber, wheels, col, zone)
 
-    x0, x1 = STROLLER_X
-    y0, y1 = STROLLER_Y
-    paths = [
-        ([(x0 + 0.055, y0 + 0.10, 0.22), (x0 + 0.048, y1 - 0.05, 0.22)], 0.021),
-        ([(-1.627, -0.663, 0.22), (-1.628, -0.046, 0.22)], 0.021),
-        ([(-2.033, -0.079, 0.09), (-2.033, -0.079, 0.20)], 0.013),
-        ([(-1.662, -0.046, 0.09), (-1.662, -0.046, 0.22)], 0.013),
-        ([(-1.608, -0.630, 0.15), (-1.608, -0.630, 0.22)], 0.013),
-        ([(-2.041, -0.662, 0.15), (-2.025, -0.662, 0.22)], 0.013),
-        ([(-2.025, -0.593, 0.22), (-1.627, -0.593, 0.22)], 0.014),
-        ([(-2.025, -0.14, 0.22), (-1.627, -0.14, 0.22)], 0.014),
-    ]
-    for x in (-2.015, -1.636):
-        for y in (-0.593, -0.14):
-            paths.append(([(x, y, 0.22), (x, y, 0.274)], 0.015))
-    socket = Vector(STROLLER_HANDLE_SOCKET)
-    width = Vector(STROLLER_HANDLE_WIDTH)
-    for s, chassis_x in ((socket, -1.628), (socket + width, -2.02)):
-        paths.append(([(chassis_x, s.y - 0.075, 0.22), s], 0.011))
-    tubes("West_StrollerChassis", paths, metal, col, zone, sides=14)
-    xa, xb, ya, yb = x0 + 0.05, x1 - 0.05, y0 + 0.14, y1 - 0.03
-    body = [((xa, ya, 0.26), (xb, yb, 0.385)),
-            ((xa, ya + 0.09, 0.385), (xa + 0.046, yb, 0.575)),
-            ((xb - 0.046, ya + 0.09, 0.385), (xb, yb, 0.575)),
-            ((x0 + 0.09, ya + 0.02, 0.385), (x1 - 0.09, y0 + 0.26, 0.78))]
-    rounded_boxes("West_StrollerBody", body, navy, col, zone, 0.038)
-    rounded_boxes("West_StrollerLiner", [((xa + 0.033, y1 - 0.20, 0.385),
-                                          (xb - 0.033, y1 - 0.05, 0.62))],
-                  blue, col, zone, 0.056)
-    seam_paths = []
-    stitches = []
-    for x, inward in ((xa + 0.011, 1), (xb - 0.011, -1)):
-        path = [Vector((x, ya + 0.115, 0.566)), Vector((x, yb - 0.031, 0.566)),
-                Vector((x + inward * 0.017, yb - 0.012, 0.551))]
-        seam_paths.append((path, 0.0021))
-        for j in range(30):
-            a = path[0].lerp(path[1], j / 30)
-            b = path[0].lerp(path[1], (j + 0.56) / 30)
-            stitches.append(([a + Vector((0, 0, 0.0019)), b + Vector((0, 0, 0.0019))], 0.00042))
-    tubes("West_StrollerPiping", seam_paths, navy, col, zone, sides=8)
-    tubes("West_StrollerStitches", stitches, rim, col, zone, sides=6)
-    _stroller_canopy(canopy, rim, metal, col, zone)
+    spec = Path(__file__).resolve().parents[1] / "work/stroller_body_refit.json"
+    layout = json.loads(spec.read_text(encoding="utf8"))
+    marks = layout['landmarks']
+    near_pivot = Vector(marks['axle_link_pivot']['point_room_local_m'])
+    seat_pivot = Vector(marks['seat_pivot']['point_room_local_m'])
+    front_link = Vector(marks['front_link']['point_room_local_m'])
+    offset = Vector(STROLLER_HANDLE_WIDTH)
+    paths, forks, pivots = [], [], []
+    for side in (Vector((0,0,0)), offset):
+        k = near_pivot + side
+        f = front_link + side
+        h = seat_pivot + side
+        socket = Vector(STROLLER_HANDLE_SOCKET) + side
+        rear = Vector((-1.609,-.630,.15)) + side
+        front = Vector((-1.671,-.046,.09)) + side
+        paths.extend([([rear, k], .019), ([k, f], .019), ([socket, k], .014),
+                      ([f, (front.x,front.y-.016,.181), front], .011)])
+        forks.extend([([rear+Vector((-.022,0,0)),rear+Vector((.045,0,0))],.021),
+                      ([front, (front.x,front.y-.015,.179),f],.013), ([k, h],.021)])
+        outward = .012 if side.length == 0 else -.012
+        pivots.extend([([h + Vector((-outward,0,0)), h + Vector((outward,0,0))], .031),
+                       ([k + Vector((-outward,0,0)), k + Vector((outward,0,0))], .029)])
+    forks.extend([([(-2.021,-.651,.155),(-1.615,-.636,.155)],.019),
+                  ([(-2.016,-.10,.233),(-1.670,-.077,.233)], .016)])
+    tubes("West_StrollerChassis", paths, metal, col, zone, sides=16)
+    tubes("West_StrollerForks", forks, rubber, col, zone, sides=12)
+    tubes("West_StrollerSeatPivots", pivots, rubber, col, zone, sides=20)
+    center = seat_pivot + Vector((.013,0,0))
+    tubes("West_StrollerPivotCap", [([center, center + Vector((.005,0,0))], .024)],
+          metal, col, zone, sides=24)
     _stroller_handle(metal, rubber, col, zone)
+    build_stroller_seat(layout, navy, blue, canopy, col, zone)
     return zone

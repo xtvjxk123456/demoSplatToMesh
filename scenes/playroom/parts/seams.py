@@ -57,6 +57,12 @@ EAST_DOOR_CASING_Y = (0.44, 1.60)  # 南端 ref_overview_nw，北端 ref_north_d
 EAST_STORAGE_DOOR_Y = (SOUTH_WALL_Y, -0.97)  # 南端固定墙角；北端正视与 NW 内缘局部平面读数
 EAST_STORAGE_DOOR_TOP_Z = 2.045             # ref_east_window / ref_overview_nw 外沿，局部 x=1.71
 EAST_STORAGE_CASING_Y = -0.925              # ref_east_window 北柱外侧，局部 x=1.71
+EAST_ART_CENTER_X = 1.635  # Round 60: conservative plaster fit with clearance at the foam tiles.
+EAST_ART_WALL_PROFILE = (
+    (EAST_STORAGE_DOOR_Y[1], EAST_WALL_X), (-.84, EAST_WALL_X),
+    (-.70, EAST_ART_CENTER_X), (.26, EAST_ART_CENTER_X),
+    (.44, EAST_WALL_X), (EAST_DOOR_Y[0], EAST_WALL_X),
+)
 
 # 南半边跌级吊顶：实测 z≈2.45、前缘 y≈-0.76（494 点沿 x 贯通，投到 ref_overview_nw 落在
 # 门上方白带底边）。进深方向到 y=-1.40 靠楼梯口边界推定，点云没稳定重建吊顶面本身。

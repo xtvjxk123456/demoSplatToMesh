@@ -1,0 +1,336 @@
+{
+  "method": "Triangulate the visible short return using three or four corresponding native pixels. Estimate the south wall from the visible lower edge projected to the 0.06 m level suggested by the reconstructed short return foot. The model sits on the existing floor datum.",
+  "pose_files": [
+    "work/poses.json",
+    "work/poses_west_passage.json"
+  ],
+  "evidence_dir": "renders/p3_review/west_passage_evidence",
+  "lower_wall_edge_samples": {
+    "meas_west_passage_side": {
+      "reference_uv": [
+        [
+          402,
+          1045
+        ],
+        [
+          480,
+          985
+        ],
+        [
+          556,
+          926
+        ]
+      ],
+      "room_local_m": [
+        [
+          -2.4284927630736974,
+          -2.32607054261797,
+          0.06000000000000005
+        ],
+        [
+          -2.8283416216109707,
+          -2.3370725320915806,
+          0.06000000000000005
+        ],
+        [
+          -3.3269472220444696,
+          -2.353031406030352,
+          0.06000000000000005
+        ]
+      ],
+      "median_y_m": -2.3370725320915806
+    },
+    "meas_west_passage_oblique": {
+      "reference_uv": [
+        [
+          350,
+          1119
+        ],
+        [
+          430,
+          1048
+        ],
+        [
+          553,
+          930
+        ]
+      ],
+      "room_local_m": [
+        [
+          -2.5067639883925517,
+          -2.3379069756428392,
+          0.06000000000000005
+        ],
+        [
+          -2.774655979845428,
+          -2.336224085966335,
+          0.06000000000000005
+        ],
+        [
+          -3.3611565202514306,
+          -2.356808954046058,
+          0.06000000000000005
+        ]
+      ],
+      "median_y_m": -2.3379069756428392
+    },
+    "ref_west_corner": {
+      "reference_uv": [
+        [
+          280,
+          553
+        ],
+        [
+          300,
+          536
+        ],
+        [
+          312,
+          528
+        ]
+      ],
+      "room_local_m": [
+        [
+          -2.8800683757634005,
+          -2.3388429662417107,
+          0.05999999999999983
+        ],
+        [
+          -3.1894553530933565,
+          -2.3670017157023575,
+          0.06000000000000005
+        ],
+        [
+          -3.3546272033675186,
+          -2.3654764443551914,
+          0.060000000000000275
+        ]
+      ],
+      "median_y_m": -2.3654764443551914
+    }
+  },
+  "landmarks": {
+    "return_top_south": {
+      "reference_uv": {
+        "ref_west_corner": [
+          310,
+          393
+        ],
+        "meas_west_passage_oblique": [
+          551,
+          623
+        ],
+        "meas_west_passage_side": [
+          557,
+          681
+        ],
+        "meas_west_passage_front": [
+          285,
+          682
+        ]
+      },
+      "world_m": [
+        -3.3666433046900828,
+        -2.261520749710312,
+        0.9472219386074103
+      ],
+      "room_local_m": [
+        -3.3185432270637056,
+        -2.3315304185222328,
+        0.9472219386074103
+      ],
+      "max_ray_gap_m": 0.008016942168580378,
+      "max_ray_angle_deg": 11.40345313892723,
+      "reference_error_px": {
+        "ref_west_corner": 1.3110522984410613,
+        "meas_west_passage_oblique": 1.9398541226721193,
+        "meas_west_passage_side": 2.3119272081640747,
+        "meas_west_passage_front": 1.6765567806897341
+      },
+      "new_world_m": [
+        -3.3813579082489014,
+        -2.2736849784851074,
+        0.9449999928474426
+      ],
+      "model_reprojection_error_px": {
+        "ref_west_corner": 2.071761971283362,
+        "meas_west_passage_oblique": 3.3553141694699535,
+        "meas_west_passage_side": 1.2971350477955237,
+        "meas_west_passage_front": 1.7046012470362497
+      }
+    },
+    "return_top_north": {
+      "reference_uv": {
+        "ref_west_corner": [
+          337,
+          395
+        ],
+        "meas_west_passage_oblique": [
+          615,
+          629
+        ],
+        "meas_west_passage_side": [
+          606,
+          685
+        ],
+        "meas_west_passage_front": [
+          360,
+          682
+        ]
+      },
+      "world_m": [
+        -3.3881785278972107,
+        -2.0869732899396487,
+        0.9425947516329272
+      ],
+      "room_local_m": [
+        -3.3437291734326022,
+        -2.1574722395806063,
+        0.9425947516329272
+      ],
+      "max_ray_gap_m": 0.00662244987407367,
+      "max_ray_angle_deg": 12.539952648216683,
+      "reference_error_px": {
+        "ref_west_corner": 0.8514809105812503,
+        "meas_west_passage_oblique": 0.5690983002947047,
+        "meas_west_passage_side": 1.9468585841015538,
+        "meas_west_passage_front": 0.46862502277830137
+      },
+      "new_world_m": [
+        -3.3773789405822754,
+        -2.083726406097412,
+        0.9449999928474426
+      ],
+      "model_reprojection_error_px": {
+        "ref_west_corner": 1.1005106358007624,
+        "meas_west_passage_oblique": 0.7785030608443857,
+        "meas_west_passage_side": 1.7190378571404954,
+        "meas_west_passage_front": 0.5373787238633618
+      }
+    },
+    "return_base_north": {
+      "reference_uv": {
+        "ref_west_corner": [
+          339,
+          528
+        ],
+        "meas_west_passage_oblique": [
+          609,
+          946
+        ],
+        "meas_west_passage_side": [
+          605,
+          931
+        ]
+      },
+      "world_m": [
+        -3.354537328760699,
+        -2.082257887939642,
+        0.09186431819128038
+      ],
+      "room_local_m": [
+        -3.3101941042955905,
+        -2.1520533436284848,
+        0.09186431819128038
+      ],
+      "max_ray_gap_m": 0.005744182808425386,
+      "max_ray_angle_deg": 11.913923878783239,
+      "reference_error_px": {
+        "ref_west_corner": 0.44550421241181176,
+        "meas_west_passage_oblique": 1.2062724293547216,
+        "meas_west_passage_side": 1.6710707826310127
+      },
+      "new_world_m": [
+        -3.3773789405822754,
+        -2.083726406097412,
+        0.0
+      ],
+      "model_reprojection_error_px": {
+        "ref_west_corner": 13.009429583863652,
+        "meas_west_passage_oblique": 27.847006944206104,
+        "meas_west_passage_side": 22.024773144734
+      }
+    },
+    "return_base_south": {
+      "reference_uv": {
+        "ref_west_corner": [
+          313,
+          527
+        ],
+        "meas_west_passage_oblique": [
+          558,
+          930
+        ],
+        "meas_west_passage_side": [
+          561,
+          924
+        ]
+      },
+      "world_m": [
+        -3.411355834067562,
+        -2.281535532113392,
+        0.06011715997374423
+      ],
+      "room_local_m": [
+        -3.362826792267652,
+        -2.3524771999170544,
+        0.06011715997374423
+      ],
+      "max_ray_gap_m": 0.010269310209150747,
+      "max_ray_angle_deg": 11.531042199325316,
+      "reference_error_px": {
+        "ref_west_corner": 1.5914809832210468,
+        "meas_west_passage_oblique": 3.344744538939663,
+        "meas_west_passage_side": 1.661164210975992
+      },
+      "new_world_m": [
+        -3.3813579082489014,
+        -2.2736849784851074,
+        0.0
+      ],
+      "model_reprojection_error_px": {
+        "ref_west_corner": 11.196615032764173,
+        "meas_west_passage_oblique": 26.38182336151824,
+        "meas_west_passage_side": 18.072800489247896
+      }
+    },
+    "head_south_end": {
+      "reference_uv": {
+        "ref_west_corner": [
+          228,
+          65
+        ],
+        "meas_west_passage_side": [
+          418,
+          101
+        ]
+      },
+      "world_m": [
+        -2.48490229772442,
+        -2.1715221222203143,
+        2.5826587399928953
+      ],
+      "room_local_m": [
+        -2.438880389517599,
+        -2.223085738822236,
+        2.5826587399928953
+      ],
+      "max_ray_gap_m": 0.004683780809036328,
+      "max_ray_angle_deg": 7.715619489461701,
+      "reference_error_px": {
+        "ref_west_corner": 1.0495068910495715,
+        "meas_west_passage_side": 1.9244898292712262
+      }
+    }
+  },
+  "room_local_m": {
+    "south_wall_y": -2.344,
+    "visible_return_x": -3.333,
+    "return_north_y": -2.154,
+    "return_height": 0.945,
+    "approximate_head_z": 2.575,
+    "approximate_rear_x": -4.05
+  },
+  "limitations": "The return foot and lower edge are soft. Floor is modeled flush with the rest of the room. Far passage geometry and the head away from the visible end use a shallow rectilinear closure.",
+  "region_metrics": "renders/p3_review/round41/west_passage_roi_metrics.json"
+}

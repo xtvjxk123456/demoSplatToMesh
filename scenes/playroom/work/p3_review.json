@@ -1,0 +1,1695 @@
+{
+  "scope": "Playroom P3, metrics and evidence for the currently assembled scene.",
+  "status": "in_progress",
+  "scene_sha256": "de6dc7091b5f53341535f531bca10ee97320549704701f2b38ddf34d5504d32f",
+  "render": {
+    "engine": "Cycles",
+    "samples": 32,
+    "exposure": -1.5,
+    "reference_dir": "renders/ref",
+    "model_dir": "renders/p3_review/round60",
+    "command": "blender -b scenes/playroom/scene.blend --python tools/blender_cam_render.py -- --cameras scenes/playroom/work/poses.json --out-dir <DIR> --engine cycles --samples 32 --no-light"
+  },
+  "goal": {
+    "scene_similarity_percent": 92,
+    "component_similarity_min_percent": 92,
+    "status": "unverified"
+  },
+  "appearance_diagnostics": {
+    "poses_sha256": "10f54d05c4fa64c123586f4217b55440a62005644b2ad53be0e6fc3504f72121",
+    "scope": "Full-frame appearance diagnostics. Object criteria require separate evidence.",
+    "views": {
+      "ref_north_stairs": {
+        "Baseline": {
+          "luminance_ssim": 0.7198798656463623,
+          "rgb_mae_255": 23.518939971923828
+        },
+        "Blender": {
+          "luminance_ssim": 0.719855546951294,
+          "rgb_mae_255": 23.49041175842285
+        }
+      },
+      "ref_north_door": {
+        "Baseline": {
+          "luminance_ssim": 0.7497469782829285,
+          "rgb_mae_255": 23.37238311767578
+        },
+        "Blender": {
+          "luminance_ssim": 0.7499143481254578,
+          "rgb_mae_255": 23.2592830657959
+        }
+      },
+      "ref_south_desk": {
+        "Baseline": {
+          "luminance_ssim": 0.82420414686203,
+          "rgb_mae_255": 15.284894943237305
+        },
+        "Blender": {
+          "luminance_ssim": 0.8240505456924438,
+          "rgb_mae_255": 15.252729415893555
+        }
+      },
+      "ref_south_shelves": {
+        "Baseline": {
+          "luminance_ssim": 0.879291832447052,
+          "rgb_mae_255": 20.75723648071289
+        },
+        "Blender": {
+          "luminance_ssim": 0.8792294859886169,
+          "rgb_mae_255": 20.741912841796875
+        }
+      },
+      "ref_west_corner": {
+        "Baseline": {
+          "luminance_ssim": 0.7759560942649841,
+          "rgb_mae_255": 22.4615478515625
+        },
+        "Blender": {
+          "luminance_ssim": 0.7759571075439453,
+          "rgb_mae_255": 22.44797706604004
+        }
+      },
+      "ref_east_window": {
+        "Baseline": {
+          "luminance_ssim": 0.9101418852806091,
+          "rgb_mae_255": 16.213438034057617
+        },
+        "Blender": {
+          "luminance_ssim": 0.9111968278884888,
+          "rgb_mae_255": 16.289085388183594
+        }
+      },
+      "ref_overview_se": {
+        "Baseline": {
+          "luminance_ssim": 0.7711093425750732,
+          "rgb_mae_255": 23.043500900268555
+        },
+        "Blender": {
+          "luminance_ssim": 0.7711380124092102,
+          "rgb_mae_255": 23.043128967285156
+        }
+      },
+      "ref_overview_nw": {
+        "Baseline": {
+          "luminance_ssim": 0.7744901180267334,
+          "rgb_mae_255": 23.051589965820312
+        },
+        "Blender": {
+          "luminance_ssim": 0.7741448879241943,
+          "rgb_mae_255": 22.57903289794922
+        }
+      }
+    },
+    "mean": {
+      "Baseline": {
+        "luminance_ssim": 0.8006025329232216,
+        "rgb_mae_255": 20.96294140815735
+      },
+      "Blender": {
+        "luminance_ssim": 0.8006858453154564,
+        "rgb_mae_255": 20.8879451751709
+      }
+    }
+  },
+  "geometry": {
+    "modules_built": 7,
+    "objects": 284,
+    "audited_meshes": 232,
+    "cross_collection_findings": 0
+  },
+  "findings": [
+    {
+      "id": "stairs.rail",
+      "evidence": "renders/p3_review/round54/rail_comparison.jpg",
+      "status": "partial",
+      "summary": "Matched the visible sloped rail, added a separate profiled newel at the four-view axis and shaped its foot around the existing trim. All 15 modeled spindles in the visible guard run are supported by their treads. Tread nosing offsets, exact spindle positions and the continuation by the upper landing remain open.",
+      "previous_evidence": "renders/p3_review/round02/stairs_ref_south_desk.jpg",
+      "measurement": "work/stairs_rail.json",
+      "geometry": "renders/p3_review/round54/rail_readback.json",
+      "region_diagnostics": {
+        "stair_front": {
+          "roi_xyxy": [
+            285,
+            150,
+            1050,
+            952
+          ],
+          "baseline": {
+            "newel_silhouette_iou": 0.0,
+            "rail_region": {
+              "luminance_ssim": 0.7774258255958557,
+              "rgb_mae_255": 22.115537643432617
+            },
+            "tip_error_px": 103.21487417701714,
+            "rail_line_rms_px": 59.20802178801299
+          },
+          "candidate": {
+            "newel_silhouette_iou": 0.8264157101670021,
+            "rail_region": {
+              "luminance_ssim": 0.806122362613678,
+              "rgb_mae_255": 19.721569061279297
+            },
+            "tip_error_px": 0.8101222459595975,
+            "rail_line_rms_px": 0.5961154166394298
+          }
+        },
+        "stair_east": {
+          "roi_xyxy": [
+            320,
+            140,
+            915,
+            950
+          ],
+          "baseline": {
+            "newel_silhouette_iou": 0.06297593241064976,
+            "rail_region": {
+              "luminance_ssim": 0.751105010509491,
+              "rgb_mae_255": 22.110441207885742
+            },
+            "tip_error_px": 34.49428369937709,
+            "rail_line_rms_px": 21.310232776994344
+          },
+          "candidate": {
+            "newel_silhouette_iou": 0.6615173565549326,
+            "rail_region": {
+              "luminance_ssim": 0.7845943570137024,
+              "rgb_mae_255": 19.844263076782227
+            },
+            "tip_error_px": 2.571144913489139,
+            "rail_line_rms_px": 3.498874909544945
+          }
+        },
+        "stair_west": {
+          "roi_xyxy": [
+            371,
+            185,
+            969,
+            956
+          ],
+          "baseline": {
+            "newel_silhouette_iou": 0.0,
+            "rail_region": {
+              "luminance_ssim": 0.7230197787284851,
+              "rgb_mae_255": 23.343549728393555
+            },
+            "tip_error_px": 224.56288303066182,
+            "rail_line_rms_px": 85.71818551769874
+          },
+          "candidate": {
+            "newel_silhouette_iou": 0.7387313330593231,
+            "rail_region": {
+              "luminance_ssim": 0.758280873298645,
+              "rgb_mae_255": 20.964643478393555
+            },
+            "tip_error_px": 5.079511604767928,
+            "rail_line_rms_px": 1.5804184494204445
+          }
+        },
+        "stair_low": {
+          "roi_xyxy": [
+            266,
+            62,
+            991,
+            958
+          ],
+          "baseline": {
+            "newel_silhouette_iou": 0.0,
+            "rail_region": {
+              "luminance_ssim": 0.7528039216995239,
+              "rgb_mae_255": 23.722257614135742
+            },
+            "tip_error_px": 92.83760981469307,
+            "rail_line_rms_px": 47.0833536771367
+          },
+          "candidate": {
+            "newel_silhouette_iou": 0.7314321044903006,
+            "rail_region": {
+              "luminance_ssim": 0.7825015783309937,
+              "rgb_mae_255": 20.941238403320312
+            },
+            "tip_error_px": 1.8908410744998447,
+            "rail_line_rms_px": 0.9081987125179154
+          }
+        }
+      }
+    },
+    {
+      "id": "north.bookcase",
+      "evidence": "work/main_bookcase.json",
+      "status": "partial",
+      "summary": "Corrected the measured bookcase opening and rebuilt 108 visible book, binder, game-box and paper volumes or groups in five tiers. Atlas, three close-view comparisons and same-tier clearance checks are recorded. Hidden counts and depth remain approximate.",
+      "region_diagnostics": {
+        "meas_bookcase_front": {
+          "roi_xyxy": [
+            210,
+            53,
+            1040,
+            1230
+          ],
+          "before": {
+            "luminance_ssim": 0.45482394099235535,
+            "rgb_mae_255": 52.94027328491211
+          },
+          "after": {
+            "luminance_ssim": 0.6785669922828674,
+            "rgb_mae_255": 28.19706916809082
+          }
+        },
+        "meas_bookcase_east": {
+          "roi_xyxy": [
+            400,
+            42,
+            970,
+            1240
+          ],
+          "before": {
+            "luminance_ssim": 0.4929642379283905,
+            "rgb_mae_255": 46.11608123779297
+          },
+          "after": {
+            "luminance_ssim": 0.5606945157051086,
+            "rgb_mae_255": 32.435848236083984
+          }
+        },
+        "meas_bookcase_west": {
+          "roi_xyxy": [
+            457,
+            40,
+            1070,
+            1255
+          ],
+          "before": {
+            "luminance_ssim": 0.6873903870582581,
+            "rgb_mae_255": 47.971492767333984
+          },
+          "after": {
+            "luminance_ssim": 0.7286006808280945,
+            "rgb_mae_255": 39.54816818237305
+          }
+        }
+      }
+    },
+    {
+      "id": "north.desk",
+      "evidence": "work/desk_top_refit.json",
+      "status": "partial",
+      "summary": "Repositioned the monitor from three corner views, calibrated the wood finish and added the handprint, folders and paper stacks. The card is constrained to the current wall and paper and package details are approximate.",
+      "region_diagnostics": {
+        "meas_desk_top_front": {
+          "roi_xyxy": [
+            204,
+            263,
+            1106,
+            796
+          ],
+          "before": {
+            "luminance_ssim": 0.7425358295440674,
+            "rgb_mae_255": 32.59635925292969
+          },
+          "after": {
+            "luminance_ssim": 0.7870171070098877,
+            "rgb_mae_255": 18.117197036743164
+          }
+        },
+        "meas_desk_top_east": {
+          "roi_xyxy": [
+            183,
+            252,
+            1210,
+            971
+          ],
+          "before": {
+            "luminance_ssim": 0.7180577516555786,
+            "rgb_mae_255": 42.59110641479492
+          },
+          "after": {
+            "luminance_ssim": 0.7740216255187988,
+            "rgb_mae_255": 20.920011520385742
+          }
+        },
+        "meas_desk_top_west": {
+          "roi_xyxy": [
+            219,
+            252,
+            1120,
+            908
+          ],
+          "before": {
+            "luminance_ssim": 0.6436405181884766,
+            "rgb_mae_255": 45.09104537963867
+          },
+          "after": {
+            "luminance_ssim": 0.694454550743103,
+            "rgb_mae_255": 25.127010345458984
+          }
+        }
+      }
+    },
+    {
+      "id": "east.picture_wall",
+      "evidence": "work/east_lower_picture.json",
+      "status": "partial",
+      "summary": "Two frames are visible in the available references. The upper frame is retained from Round 58. The lower frame now follows the corrected wall and improves corner registration and local color agreement.",
+      "region_diagnostics": {
+        "ref_east_window": {
+          "before": {
+            "luminance_ssim": 0.11940743029117584,
+            "rgb_mae_255": 146.68783569335938
+          },
+          "after": {
+            "luminance_ssim": 0.4012663662433624,
+            "rgb_mae_255": 26.954137802124023
+          },
+          "region_pixels": 17560
+        },
+        "ref_overview_nw": {
+          "before": {
+            "luminance_ssim": 0.12583070993423462,
+            "rgb_mae_255": 134.27708435058594
+          },
+          "after": {
+            "luminance_ssim": 0.41251614689826965,
+            "rgb_mae_255": 28.47695541381836
+          },
+          "region_pixels": 4658
+        }
+      },
+      "round58": {
+        "evidence": "renders/p3_review/round58/frame_comparison.jpg",
+        "measurement": "work/east_picture_alignment.json",
+        "geometry_readback": "renders/p3_review/round58/frame_readback.json",
+        "local_metrics": "renders/p3_review/round58/frame_metrics.json",
+        "lower_trial": "renders/p3_review/round58/both_trial_metrics.json",
+        "uncertainty": "The upper frame improves on three of five color comparisons, but remains misaligned in some views. Its far-separated depth centers exceed the 5 cm threshold by about 4 mm. A floor or wall plane shift is not inferred from the artwork fit."
+      },
+      "round60": {
+        "evidence": "renders/p3_review/round60/east_detail_comparison.jpg",
+        "mean_corner_reprojection_px": {
+          "baseline": 10.676277300283084,
+          "candidate": 2.171615040048907
+        },
+        "metrics": "renders/p3_review/round60/east_detail_metrics.json"
+      }
+    },
+    {
+      "id": "shell.floor",
+      "evidence": "work/floor_grain.json",
+      "status": "partial",
+      "summary": "Retained recurring wood grain in depth-checked visible patches. Plank material remains procedural in uncovered areas.",
+      "region_diagnostics": {
+        "ref_south_desk": {
+          "before": {
+            "luminance_ssim": 0.7067710161209106,
+            "rgb_mae_255": 21.65900421142578
+          },
+          "after": {
+            "luminance_ssim": 0.7373893857002258,
+            "rgb_mae_255": 20.920406341552734
+          },
+          "floor_mask_pixels": 61247
+        },
+        "ref_west_corner": {
+          "before": {
+            "luminance_ssim": 0.701790452003479,
+            "rgb_mae_255": 21.068931579589844
+          },
+          "after": {
+            "luminance_ssim": 0.7301387786865234,
+            "rgb_mae_255": 18.0146484375
+          },
+          "floor_mask_pixels": 116183
+        },
+        "ref_overview_nw": {
+          "before": {
+            "luminance_ssim": 0.5804777145385742,
+            "rgb_mae_255": 26.829978942871094
+          },
+          "after": {
+            "luminance_ssim": 0.6492722630500793,
+            "rgb_mae_255": 19.78774070739746
+          },
+          "floor_mask_pixels": 115362
+        },
+        "ref_overview_se": {
+          "before": {
+            "luminance_ssim": 0.5982459783554077,
+            "rgb_mae_255": 23.06960678100586
+          },
+          "after": {
+            "luminance_ssim": 0.619975745677948,
+            "rgb_mae_255": 20.299861907958984
+          },
+          "floor_mask_pixels": 65531
+        }
+      }
+    },
+    {
+      "id": "walls.decals",
+      "evidence": "work/wall_decals.json",
+      "status": "partial",
+      "summary": "Added four matching west-wall ornaments alongside the earlier north and east decals. Some small motifs and wall controls are unresolved.",
+      "north_round57": {
+        "status": "partial",
+        "evidence": "renders/p3_review/round57/north_decals_comparison.jpg",
+        "metrics": "renders/p3_review/round57/north_decals_metrics.json",
+        "summary": "Three previously missing motifs now appear on the existing wall. The spacecraft and planet lower RGB error from both views; the tiny red motif is present but its localized RGB error increases. The source decal plane is from two-view registration and does not establish the actual structural wall plane."
+      },
+      "east_round59": {
+        "status": "trial_not_adopted",
+        "evidence": "renders/p3_review/round59/rocket_comparison.jpg",
+        "metrics": "renders/p3_review/round59/rocket_metrics.json",
+        "summary": "Five splat views confirm the missing rocket. The three local depth renders agree on the visible motif center within 1.1 cm; legacy frozen-view depth files are not corroboration. Registration at room x=1.585 m leaves a 12.5 cm discrepancy from the modeled wall. Mapping to the current wall worsened three of five local comparisons. Keep the Round 58 scene and atlas; measure adjacent bare plaster independently before changing the wall or its neighbors."
+      },
+      "east_round60": {
+        "status": "partial",
+        "summary": "Added the confirmed rocket to the corrected center bay without moving the doors. Three rocket views still have higher crop RGB MAE than Round 58; the five-view mean improves.",
+        "evidence": "renders/p3_review/round60/east_detail_comparison.jpg",
+        "metrics": "renders/p3_review/round60/east_detail_metrics.json"
+      }
+    },
+    {
+      "id": "east.curtain",
+      "evidence": "renders/p3_review/round08/compare_ref_north_door.jpg",
+      "status": "partial",
+      "summary": "Pleated fabric and verified build. Spatial clearance and exact pleat count need additional reference evidence."
+    },
+    {
+      "id": "shell.lighting",
+      "evidence": "renders/p3_review/round52/lighting_fit.json",
+      "status": "partial",
+      "summary": "Rebalanced the ceiling fill and added broad indirect lights aimed at the ceiling and east, north and west walls. One stair-facing probe was fitted to zero. The fit used six reference poses. Both held-out views and all eight full-resolution renders improved on RGB MAE and luminance SSIM. Local shadow and material differences remain. The lights approximate the captured illumination. The room?s physical light sources remain unverified.",
+      "previous_evidence": "renders/p3_review/surface_evidence/paint_trials.json",
+      "comparison": "renders/p3_review/round52/compare_ref_overview_nw.jpg",
+      "mesh_identity": "renders/p3_review/round52/mesh_identity.json",
+      "held_out_views": {
+        "ref_east_window": {
+          "Baseline": {
+            "luminance_ssim": 0.902694821357727,
+            "rgb_mae_255": 16.92168426513672
+          },
+          "Blender": {
+            "luminance_ssim": 0.9044795036315918,
+            "rgb_mae_255": 16.524019241333008
+          }
+        },
+        "ref_overview_nw": {
+          "Baseline": {
+            "luminance_ssim": 0.752824068069458,
+            "rgb_mae_255": 28.53071403503418
+          },
+          "Blender": {
+            "luminance_ssim": 0.7601372003555298,
+            "rgb_mae_255": 24.797513961791992
+          }
+        }
+      }
+    },
+    {
+      "id": "floor_items.beanbag_silhouettes",
+      "evidence": "renders/p3_review/bag_evidence/silhouette_metrics.json",
+      "status": "partial",
+      "summary": "Fixed non-target FONT contamination in visible masks. Marked upper contours have median residuals of 3.0 px (yellow) and 2.8 px (red). Source close-up segmentation is inconclusive."
+    },
+    {
+      "id": "floor_items.kids_table",
+      "status": "partial",
+      "summary": "Calibrated tabletop, two wood chairs and three tabletop props. Close-view tabletop fit and model readback available. The toy dial, board bottom and some chair coordinates remain approximate.",
+      "evidence": "renders/p3_review/round19/kids_reprojection.json",
+      "region_diagnostics": {
+        "ref_overview_nw": {
+          "roi_xyxy": [
+            173,
+            539,
+            312,
+            650
+          ],
+          "previous_assembly": {
+            "luminance_ssim": 0.3848561644554138,
+            "rgb_mae_255": 46.594356536865234
+          },
+          "new_assembly": {
+            "luminance_ssim": 0.5389699935913086,
+            "rgb_mae_255": 28.929590225219727
+          }
+        },
+        "ref_east_window": {
+          "roi_xyxy": [
+            102,
+            752,
+            300,
+            900
+          ],
+          "previous_assembly": {
+            "luminance_ssim": 0.6319989562034607,
+            "rgb_mae_255": 43.5255241394043
+          },
+          "new_assembly": {
+            "luminance_ssim": 0.618716299533844,
+            "rgb_mae_255": 25.30563735961914
+          }
+        }
+      }
+    },
+    {
+      "id": "floor_items.foam_puzzle",
+      "status": "partial",
+      "summary": "Eight rows of three interlocking tiles and one separate rotated tile. Visible letters and symbols placed. Hidden cells and softened surfaces still approximate.",
+      "evidence": "work/foam_tile_layout.json",
+      "region_diagnostics": {
+        "meas_floor_wide": {
+          "before": {
+            "luminance_ssim": 0.5111181139945984,
+            "rgb_mae_255": 54.34852600097656
+          },
+          "after": {
+            "luminance_ssim": 0.5255312323570251,
+            "rgb_mae_255": 30.70134735107422
+          },
+          "region_pixels": 99978
+        },
+        "meas_mats": {
+          "before": {
+            "luminance_ssim": 0.6464927196502686,
+            "rgb_mae_255": 38.65328598022461
+          },
+          "after": {
+            "luminance_ssim": 0.6227418780326843,
+            "rgb_mae_255": 26.65138816833496
+          },
+          "region_pixels": 160162
+        }
+      }
+    },
+    {
+      "id": "south_door_and_stair_trim",
+      "status": "partial",
+      "summary": "The verified build now includes door hinges, lever, stair stringer trim and an access panel outline. Panel lower edge remains inferred.",
+      "evidence": "renders/p3_review/round19/compare_ref_south_desk.jpg"
+    },
+    {
+      "id": "floor_items.cushions",
+      "status": "partial",
+      "evidence": "renders/p3_review/round25/cushion_masks.json",
+      "summary": "Modeled lion and sun cushions with cloth surfaces. Side silhouette, back and floor contact retain uncertainty. The oblique image reveals the impact of neighboring desk occlusion."
+    },
+    {
+      "id": "north.desk_support",
+      "status": "partial",
+      "evidence": "work/desk_support_landmarks.json",
+      "summary": "Three views locate the crossbar and rear-mounted uprights. Rebuilt telescoping legs, feet, crossbar and dark panel. Rear foot details and cable paths still have unresolved evidence."
+    },
+    {
+      "id": "north.kid_shelf",
+      "status": "partial",
+      "evidence": "work/kid_shelf.json",
+      "summary": "Four shelf beds and guard rails, with 21 individual closed book volumes. Front artwork extracted from the reference. Hidden back stacking and book thickness are approximate.",
+      "region_diagnostics": {
+        "meas_kid_shelf_front": {
+          "roi_xyxy": [
+            345,
+            101,
+            964,
+            1030
+          ],
+          "baseline": {
+            "luminance_ssim": 0.38534682989120483,
+            "rgb_mae_255": 52.47675704956055
+          },
+          "new": {
+            "luminance_ssim": 0.6450285315513611,
+            "rgb_mae_255": 30.384897232055664
+          },
+          "rail_line_residual_px": [
+            [
+              -1.7882266677751204,
+              -6.838973874674878
+            ],
+            [
+              3.6092140052440413,
+              1.5864335653217267
+            ],
+            [
+              4.07514171543869,
+              0.5846842364996974
+            ],
+            [
+              1.4384928051367751,
+              -2.2198777389370434
+            ]
+          ]
+        },
+        "meas_kid_shelf_west": {
+          "roi_xyxy": [
+            315,
+            98,
+            830,
+            1075
+          ],
+          "baseline": {
+            "luminance_ssim": 0.45524486899375916,
+            "rgb_mae_255": 49.738826751708984
+          },
+          "new": {
+            "luminance_ssim": 0.5018271207809448,
+            "rgb_mae_255": 38.452518463134766
+          },
+          "rail_line_residual_px": [
+            [
+              -4.191788341421784,
+              -6.981786549619528
+            ],
+            [
+              5.392393630934407,
+              3.011380541152903
+            ],
+            [
+              11.107448776401043,
+              0.7967560056736147
+            ],
+            [
+              5.338005753071798,
+              1.3889953193388465
+            ]
+          ]
+        },
+        "meas_kid_shelf_east": {
+          "roi_xyxy": [
+            293,
+            0,
+            1068,
+            1160
+          ],
+          "baseline": {
+            "luminance_ssim": 0.47424691915512085,
+            "rgb_mae_255": 52.2340202331543
+          },
+          "new": {
+            "luminance_ssim": 0.5409372448921204,
+            "rgb_mae_255": 37.12456130981445
+          },
+          "rail_line_residual_px": [
+            [
+              -5.883878895061969,
+              -12.386090921268533
+            ],
+            [
+              4.759159639526729,
+              5.6343555292278324
+            ],
+            [
+              5.795288960544212,
+              12.023596214193844
+            ],
+            [
+              5.780852515876973,
+              13.363871653354522
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "floor_items.desk_props",
+      "status": "partial",
+      "evidence": "work/desk_floor_props.json",
+      "summary": "Cloud cushion, hollow paper roll and tissue box with a folded tissue reconstructed from native masks and point clouds. Rear paper rim and narrow occluded contours are approximate.",
+      "region_diagnostics": {
+        "meas_desk_support_front": {
+          "roi_xyxy": [
+            251,
+            690,
+            701,
+            890
+          ],
+          "appearance_metrics": {
+            "luminance_ssim": 0.6442958116531372,
+            "rgb_mae_255": 27.449369430541992
+          }
+        },
+        "meas_desk_support_west": {
+          "roi_xyxy": [
+            300,
+            760,
+            720,
+            1024
+          ],
+          "appearance_metrics": {
+            "luminance_ssim": 0.6038774251937866,
+            "rgb_mae_255": 34.028709411621094
+          }
+        },
+        "meas_desk_support_east": {
+          "roi_xyxy": [
+            248,
+            695,
+            680,
+            868
+          ],
+          "appearance_metrics": {
+            "luminance_ssim": 0.6382026672363281,
+            "rgb_mae_255": 28.098878860473633
+          }
+        }
+      }
+    },
+    {
+      "id": "floor_items.pendant_surface",
+      "status": "partial",
+      "evidence": "renders/p3_review/round28/pendant_region_metrics.json",
+      "summary": "Ivory shade and rim finish calibrated against two frozen views. Internal shade construction and some occluded lamp angles remain uncertain.",
+      "region_diagnostics": {
+        "ref_south_desk": {
+          "previous": {
+            "luminance_ssim": 0.6008296012878418,
+            "rgb_mae_255": 36.593910217285156
+          },
+          "current": {
+            "luminance_ssim": 0.654202401638031,
+            "rgb_mae_255": 19.476337432861328
+          },
+          "model_geometry_mask_pixels": 8114
+        },
+        "ref_overview_nw": {
+          "previous": {
+            "luminance_ssim": 0.5178345441818237,
+            "rgb_mae_255": 36.170753479003906
+          },
+          "current": {
+            "luminance_ssim": 0.5665894150733948,
+            "rgb_mae_255": 20.042768478393555
+          },
+          "model_geometry_mask_pixels": 5339
+        }
+      }
+    },
+    {
+      "id": "north.desk_cables",
+      "status": "partial",
+      "evidence": "work/desk_cables.json",
+      "summary": "Four loose leads and one coiled lead. Wall clearance and desk geometry checked. Depth near the back wall and concealed terminations are approximations.",
+      "region_diagnostics": {
+        "meas_desk_support_front": {
+          "cables": {
+            "region_kind": "model_mask",
+            "before": {
+              "luminance_ssim": 0.2484966665506363,
+              "rgb_mae_255": 46.1993293762207
+            },
+            "after": {
+              "luminance_ssim": 0.2747480571269989,
+              "rgb_mae_255": 23.10334587097168
+            },
+            "trace_median_distance_px": 0.0
+          }
+        },
+        "meas_desk_support_west": {
+          "cables": {
+            "region_kind": "model_mask",
+            "before": {
+              "luminance_ssim": 0.4817526340484619,
+              "rgb_mae_255": 42.25664138793945
+            },
+            "after": {
+              "luminance_ssim": 0.028206704184412956,
+              "rgb_mae_255": 34.648460388183594
+            }
+          }
+        },
+        "meas_desk_support_east": {
+          "cables": {
+            "region_kind": "model_mask",
+            "before": {
+              "luminance_ssim": 0.6082706451416016,
+              "rgb_mae_255": 37.343017578125
+            },
+            "after": {
+              "luminance_ssim": 0.07192792743444443,
+              "rgb_mae_255": 33.04172134399414
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "floor_items.rug_toys",
+      "status": "partial",
+      "evidence": "work/rug_toys.json",
+      "summary": "Five nested cups and a red-blue toy vehicle reconstructed from three-view masks. The vehicle tilt and scale were fitted against the observed silhouette. The front detail and wheel count remain approximate.",
+      "region_diagnostics": {
+        "meas_rug_toys_front": {
+          "cups": {
+            "region_kind": "reference_and_model_union",
+            "before": {
+              "luminance_ssim": 0.5152928829193115,
+              "rgb_mae_255": 46.809974670410156
+            },
+            "after": {
+              "luminance_ssim": 0.4512075185775757,
+              "rgb_mae_255": 31.553058624267578
+            },
+            "silhouette_iou": 0.9131983084798575
+          },
+          "vehicle": {
+            "region_kind": "reference_and_model_union",
+            "before": {
+              "luminance_ssim": 0.37551090121269226,
+              "rgb_mae_255": 62.24076843261719
+            },
+            "after": {
+              "luminance_ssim": 0.3834138512611389,
+              "rgb_mae_255": 42.519081115722656
+            },
+            "silhouette_iou": 0.8625287356321839
+          }
+        },
+        "meas_rug_toys_side": {
+          "cups": {
+            "region_kind": "reference_and_model_union",
+            "before": {
+              "luminance_ssim": 0.4736950099468231,
+              "rgb_mae_255": 65.00503540039062
+            },
+            "after": {
+              "luminance_ssim": 0.44022494554519653,
+              "rgb_mae_255": 34.42686080932617
+            },
+            "silhouette_iou": 0.886360199606835
+          },
+          "vehicle": {
+            "region_kind": "reference_and_model_union",
+            "before": {
+              "luminance_ssim": 0.32384172081947327,
+              "rgb_mae_255": 84.40422821044922
+            },
+            "after": {
+              "luminance_ssim": 0.35548892617225647,
+              "rgb_mae_255": 47.774654388427734
+            },
+            "silhouette_iou": 0.8806451612903226
+          }
+        },
+        "meas_rug_toys_near": {
+          "cups": {
+            "region_kind": "reference_and_model_union",
+            "before": {
+              "luminance_ssim": 0.5138780474662781,
+              "rgb_mae_255": 60.727783203125
+            },
+            "after": {
+              "luminance_ssim": 0.484356164932251,
+              "rgb_mae_255": 33.81633377075195
+            },
+            "silhouette_iou": 0.9079449961802903
+          },
+          "vehicle": {
+            "region_kind": "reference_and_model_union",
+            "before": {
+              "luminance_ssim": 0.41684490442276,
+              "rgb_mae_255": 73.53164672851562
+            },
+            "after": {
+              "luminance_ssim": 0.42153245210647583,
+              "rgb_mae_255": 47.27472686767578
+            },
+            "silhouette_iou": 0.8907692307692308
+          }
+        }
+      },
+      "silhouette_refit": {
+        "meas_rug_toys_front": {
+          "round31": 0.6669190007570023,
+          "round32": 0.8625287356321839
+        },
+        "meas_rug_toys_side": {
+          "round31": 0.6425841674249317,
+          "round32": 0.8806451612903226
+        },
+        "meas_rug_toys_near": {
+          "round31": 0.7444507683551508,
+          "round32": 0.8907692307692308
+        }
+      }
+    },
+    {
+      "id": "floor_items.striped_rug",
+      "status": "partial",
+      "evidence": "work/rug_footprint_refit.json",
+      "summary": "Corrected the rug perimeter and ten band colors from two overhead views. Added individual alphabet blocks and a box-lid print. Letter contours are approximated.",
+      "region_diagnostics": {
+        "meas_floor_wide": {
+          "before": {
+            "luminance_ssim": 0.5954943299293518,
+            "rgb_mae_255": 46.45167541503906
+          },
+          "after": {
+            "luminance_ssim": 0.77964186668396,
+            "rgb_mae_255": 16.463769912719727
+          },
+          "reference_polygon_pixels": 106981
+        },
+        "meas_mats": {
+          "before": {
+            "luminance_ssim": 0.7310515642166138,
+            "rgb_mae_255": 38.80535125732422
+          },
+          "after": {
+            "luminance_ssim": 0.7897819876670837,
+            "rgb_mae_255": 33.41398239135742
+          },
+          "reference_polygon_pixels": 177228
+        }
+      }
+    },
+    {
+      "id": "shell.west_passage",
+      "status": "partial",
+      "evidence": "work/west_passage.json",
+      "summary": "Connected the stair recess and west corridor. The visible return is modeled using native-image triangulation and the new wall follows the three-view skirting trace. Far passage, floor level and most of the overhead profile remain approximate.",
+      "region_diagnostics": {
+        "ref_west_corner": {
+          "roi_xyxy": [
+            80,
+            20,
+            385,
+            660
+          ],
+          "after": {
+            "luminance_ssim": 0.7109463810920715,
+            "rgb_mae_255": 22.204011917114258
+          },
+          "before": {
+            "luminance_ssim": 0.2533895671367645,
+            "rgb_mae_255": 56.58702850341797
+          },
+          "near_black_pixels_rgb_max_le_3": {
+            "reference": 0,
+            "round39": 88137,
+            "round41": 0
+          }
+        },
+        "meas_west_passage_side": {
+          "roi_xyxy": [
+            275,
+            20,
+            700,
+            1155
+          ],
+          "after": {
+            "luminance_ssim": 0.8622346520423889,
+            "rgb_mae_255": 18.595766067504883
+          }
+        },
+        "meas_west_passage_oblique": {
+          "roi_xyxy": [
+            150,
+            30,
+            771,
+            1172
+          ],
+          "after": {
+            "luminance_ssim": 0.9169517755508423,
+            "rgb_mae_255": 13.895180702209473
+          }
+        }
+      }
+    },
+    {
+      "id": "west.stroller_body",
+      "status": "partial",
+      "evidence": "work/stroller_body_refit.json",
+      "summary": "Rebuilt the reclined seat, folded canopy, storage basket and exposed frame from three calibrated views. The partly hidden construction and fabric folds are approximate. The annotated side silhouettes retain substantial differences.",
+      "region_diagnostics": {
+        "stroller_a": {
+          "roi_xyxy": [
+            195,
+            200,
+            945,
+            1055
+          ],
+          "before": {
+            "luminance_ssim": 0.6803495287895203,
+            "rgb_mae_255": 31.901517868041992
+          },
+          "after": {
+            "luminance_ssim": 0.7196832895278931,
+            "rgb_mae_255": 25.79131317138672
+          },
+          "manual_silhouette_iou": {
+            "hood": 0.6339184305627259,
+            "seat": 0.3238730653300369
+          }
+        },
+        "stroller_b": {
+          "roi_xyxy": [
+            275,
+            205,
+            925,
+            1046
+          ],
+          "before": {
+            "luminance_ssim": 0.6519714593887329,
+            "rgb_mae_255": 39.86319351196289
+          },
+          "after": {
+            "luminance_ssim": 0.6820975542068481,
+            "rgb_mae_255": 29.573516845703125
+          },
+          "manual_silhouette_iou": {
+            "hood": 0.4823252913808816,
+            "seat": 0.754085500357287
+          }
+        },
+        "meas_stroller_detail_side": {
+          "roi_xyxy": [
+            243,
+            235,
+            875,
+            938
+          ],
+          "before": {
+            "luminance_ssim": 0.6471196413040161,
+            "rgb_mae_255": 31.562007904052734
+          },
+          "after": {
+            "luminance_ssim": 0.6884327530860901,
+            "rgb_mae_255": 24.825090408325195
+          },
+          "manual_silhouette_iou": {
+            "hood": 0.5770875205554541,
+            "seat": 0.4274404829707256
+          }
+        }
+      },
+      "canopy_refinement": {
+        "status": "partial",
+        "evidence": "renders/p3_review/round53/canopy_comparison.jpg",
+        "geometry": "renders/p3_review/round53/canopy_mesh_audit.json",
+        "scope": "Asymmetric folded hood and tucked upper liner. Canopy and liner intersections were cleared in the evaluated scene. The two sides of the hood retain silhouette residuals. Hidden fabric depth, surface folds and material remain approximate.",
+        "close_view_metrics": {
+          "stroller_a": {
+            "roi_xyxy": [
+              190,
+              185,
+              955,
+              1060
+            ],
+            "hood_box_xyxy": [
+              369,
+              186,
+              714,
+              559
+            ],
+            "baseline": {
+              "hood_silhouette_iou": 0.6339184305627259,
+              "hood_region": {
+                "luminance_ssim": 0.6613755822181702,
+                "rgb_mae_255": 26.87596893310547
+              },
+              "whole_stroller_region": {
+                "luminance_ssim": 0.729797899723053,
+                "rgb_mae_255": 24.29984474182129
+              }
+            },
+            "candidate": {
+              "hood_silhouette_iou": 0.740160746694322,
+              "hood_region": {
+                "luminance_ssim": 0.6758511066436768,
+                "rgb_mae_255": 27.22897720336914
+              },
+              "whole_stroller_region": {
+                "luminance_ssim": 0.7322025895118713,
+                "rgb_mae_255": 24.6473388671875
+              }
+            }
+          },
+          "stroller_b": {
+            "roi_xyxy": [
+              270,
+              195,
+              935,
+              1055
+            ],
+            "hood_box_xyxy": [
+              358,
+              208,
+              689,
+              562
+            ],
+            "baseline": {
+              "hood_silhouette_iou": 0.4823252913808816,
+              "hood_region": {
+                "luminance_ssim": 0.5527536273002625,
+                "rgb_mae_255": 41.65848159790039
+              },
+              "whole_stroller_region": {
+                "luminance_ssim": 0.6943239569664001,
+                "rgb_mae_255": 27.686410903930664
+              }
+            },
+            "candidate": {
+              "hood_silhouette_iou": 0.7993114998139189,
+              "hood_region": {
+                "luminance_ssim": 0.5701917409896851,
+                "rgb_mae_255": 38.45792007446289
+              },
+              "whole_stroller_region": {
+                "luminance_ssim": 0.6983233690261841,
+                "rgb_mae_255": 26.89382553100586
+              }
+            }
+          },
+          "meas_stroller_detail_side": {
+            "roi_xyxy": [
+              240,
+              230,
+              885,
+              945
+            ],
+            "hood_box_xyxy": [
+              360,
+              222,
+              625,
+              538
+            ],
+            "baseline": {
+              "hood_silhouette_iou": 0.5770875205554541,
+              "hood_region": {
+                "luminance_ssim": 0.5807312726974487,
+                "rgb_mae_255": 28.227128982543945
+              },
+              "whole_stroller_region": {
+                "luminance_ssim": 0.6985408663749695,
+                "rgb_mae_255": 22.98935890197754
+              }
+            },
+            "candidate": {
+              "hood_silhouette_iou": 0.7390541627074044,
+              "hood_region": {
+                "luminance_ssim": 0.5953887701034546,
+                "rgb_mae_255": 28.527128219604492
+              },
+              "whole_stroller_region": {
+                "luminance_ssim": 0.7012627124786377,
+                "rgb_mae_255": 23.167278289794922
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "floor_items.south_toys",
+      "status": "partial",
+      "evidence": "work/south_toys.json",
+      "summary": "Four toys modeled and fitted from four silhouette views. Their separate inclined geometries and floor clearance were checked. Shape details and wheel proportions remain approximate.",
+      "region_diagnostics": {
+        "meas_south_toys_front": {
+          "loader": {
+            "visible_mask_iou": 0.7683954619124798,
+            "region_mae_before": 53.8046989440918,
+            "region_mae_after": 50.34614181518555
+          },
+          "tractor": {
+            "visible_mask_iou": 0.8090994863193207,
+            "region_mae_before": 64.38365173339844,
+            "region_mae_after": 38.00876998901367
+          },
+          "trailer": {
+            "visible_mask_iou": 0.8571701538167574,
+            "region_mae_before": 39.342987060546875,
+            "region_mae_after": 33.0855712890625
+          },
+          "truck": {
+            "visible_mask_iou": 0.8117398202009519,
+            "region_mae_before": 33.18656921386719,
+            "region_mae_after": 39.076995849609375
+          },
+          "all_toys": {
+            "before": {
+              "luminance_ssim": 0.3718425929546356,
+              "rgb_mae_255": 46.9173698425293
+            },
+            "after": {
+              "luminance_ssim": 0.3216009736061096,
+              "rgb_mae_255": 38.98237609863281
+            }
+          }
+        },
+        "meas_south_toys_east": {
+          "loader": {
+            "visible_mask_iou": 0.6746003552397869,
+            "region_mae_before": 43.625160217285156,
+            "region_mae_after": 43.77104949951172
+          },
+          "tractor": {
+            "visible_mask_iou": 0.7806978304629837,
+            "region_mae_before": 63.28927230834961,
+            "region_mae_after": 34.583648681640625
+          },
+          "trailer": {
+            "visible_mask_iou": 0.8598667585573168,
+            "region_mae_before": 45.16862106323242,
+            "region_mae_after": 34.621829986572266
+          },
+          "truck": {
+            "visible_mask_iou": 0.7821182368915813,
+            "region_mae_before": 36.13125228881836,
+            "region_mae_after": 34.45808029174805
+          },
+          "all_toys": {
+            "before": {
+              "luminance_ssim": 0.39295557141304016,
+              "rgb_mae_255": 47.20263671875
+            },
+            "after": {
+              "luminance_ssim": 0.35652464628219604,
+              "rgb_mae_255": 36.13166427612305
+            }
+          }
+        },
+        "meas_south_toys_west": {
+          "loader": {
+            "visible_mask_iou": 0.7987616099071208,
+            "region_mae_before": 50.392051696777344,
+            "region_mae_after": 47.350311279296875
+          },
+          "tractor": {
+            "visible_mask_iou": 0.7660277594183741,
+            "region_mae_before": 62.1342658996582,
+            "region_mae_after": 31.684324264526367
+          },
+          "trailer": {
+            "visible_mask_iou": 0.8130339272638516,
+            "region_mae_before": 33.771270751953125,
+            "region_mae_after": 30.738126754760742
+          },
+          "truck": {
+            "visible_mask_iou": 0.7446373365041618,
+            "region_mae_before": 37.965126037597656,
+            "region_mae_after": 37.269615173339844
+          },
+          "all_toys": {
+            "before": {
+              "luminance_ssim": 0.4623189866542816,
+              "rgb_mae_255": 43.61777114868164
+            },
+            "after": {
+              "luminance_ssim": 0.42506223917007446,
+              "rgb_mae_255": 35.79422378540039
+            }
+          }
+        },
+        "meas_south_toys_overhead": {
+          "loader": {
+            "visible_mask_iou": 0.6034122562674095,
+            "region_mae_before": 19.918909072875977,
+            "region_mae_after": 35.10859680175781
+          },
+          "tractor": {
+            "visible_mask_iou": 0.8185299259135936,
+            "region_mae_before": 37.90840530395508,
+            "region_mae_after": 25.207748413085938
+          },
+          "trailer": {
+            "visible_mask_iou": 0.8825192398303754,
+            "region_mae_before": 32.58803176879883,
+            "region_mae_after": 27.924116134643555
+          },
+          "truck": {
+            "visible_mask_iou": 0.842936854317441,
+            "region_mae_before": 26.829605102539062,
+            "region_mae_after": 30.823562622070312
+          },
+          "all_toys": {
+            "before": {
+              "luminance_ssim": 0.6850309371948242,
+              "rgb_mae_255": 29.68353843688965
+            },
+            "after": {
+              "luminance_ssim": 0.5217383503913879,
+              "rgb_mae_255": 29.512657165527344
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "west.wall_controls",
+      "status": "partial",
+      "evidence": "work/west_controls.json",
+      "summary": "Triangulated and added a two-toggle plate and thermostat with screen and dial. The screen graphics and fine lever details remain unresolved.",
+      "region_diagnostics": {
+        "ref_west_corner": {
+          "after": {
+            "luminance_ssim": 0.6337209939956665,
+            "rgb_mae_255": 21.032991409301758
+          },
+          "before": {
+            "luminance_ssim": 0.27317896485328674,
+            "rgb_mae_255": 46.23466873168945
+          }
+        },
+        "meas_west_decor_face": {
+          "after": {
+            "luminance_ssim": 0.5058473944664001,
+            "rgb_mae_255": 25.52831268310547
+          }
+        },
+        "meas_west_passage_side": {
+          "after": {
+            "luminance_ssim": 0.6104462146759033,
+            "rgb_mae_255": 19.562780380249023
+          }
+        }
+      }
+    },
+    {
+      "id": "west.wardrobe_top_stack",
+      "status": "partial",
+      "evidence": "renders/p3_review/round51/wardrobe_compare.jpg",
+      "measurement": "work/wardrobe_top.json",
+      "geometry_validation": "renders/p3_review/round51/wardrobe_mesh_validation.json",
+      "summary": "Added the missing red folds, dark support and cream accents using three calibrated reference silhouettes. The hidden depth and object identity remain uncertain. The original wardrobe and adjacent meshes are clear of the new assembly.",
+      "region_diagnostics": {
+        "views": {
+          "ref_overview_se": {
+            "crop_xyxy": [
+              355,
+              155,
+              490,
+              210
+            ],
+            "baseline": {
+              "luminance_ssim": 0.43753576278686523,
+              "rgb_mae_255": 47.36404037475586
+            },
+            "candidate": {
+              "luminance_ssim": 0.47142091393470764,
+              "rgb_mae_255": 36.178897857666016
+            },
+            "red_silhouette_envelope_IoU": 0.6954689146469969,
+            "baseline_red_silhouette_envelope_IoU": 0
+          },
+          "meas_wardrobe_top_low": {
+            "crop_xyxy": [
+              368,
+              305,
+              690,
+              418
+            ],
+            "baseline": {
+              "luminance_ssim": 0.5418295860290527,
+              "rgb_mae_255": 51.436256408691406
+            },
+            "candidate": {
+              "luminance_ssim": 0.5601671934127808,
+              "rgb_mae_255": 38.77695083618164
+            },
+            "red_silhouette_envelope_IoU": 0.639609169485156,
+            "baseline_red_silhouette_envelope_IoU": 0
+          },
+          "meas_wardrobe_top_south_low": {
+            "crop_xyxy": [
+              435,
+              312,
+              831,
+              442
+            ],
+            "baseline": {
+              "luminance_ssim": 0.5793600082397461,
+              "rgb_mae_255": 51.71091842651367
+            },
+            "candidate": {
+              "luminance_ssim": 0.5835056900978088,
+              "rgb_mae_255": 41.41309356689453
+            },
+            "red_silhouette_envelope_IoU": 0.697289708216335,
+            "baseline_red_silhouette_envelope_IoU": 0
+          },
+          "meas_wardrobe_top_front_low": {
+            "crop_xyxy": [
+              440,
+              272,
+              826,
+              435
+            ],
+            "baseline": {
+              "luminance_ssim": 0.6631596684455872,
+              "rgb_mae_255": 53.89434051513672
+            },
+            "candidate": {
+              "luminance_ssim": 0.654376208782196,
+              "rgb_mae_255": 43.244873046875
+            }
+          }
+        },
+        "max_readback_reprojection_error_px": 6.611577464817891,
+        "local_topology": "Manifold base meshes, five meshes below the 50,000 evaluated vertex limit.",
+        "evaluated_overlaps": "Internal contacts between stitched fold pieces, backing and inserts. No overlap with pre-existing meshes."
+      }
+    },
+    {
+      "id": "stairs.treads",
+      "status": "partial",
+      "summary": "Repositioned the tread noses, added the visible cap overhang, and seated the fifteen spindles on their corresponding boards. The pitch is based on steps 3 through 10. The end treads, wood section profile and upper landing remain approximate. The stair opening still exposes a dark region in reference-matched renders.",
+      "evidence": "renders/p3_review/round55/tread_comparison.jpg",
+      "measurement": "work/stairs_treads.json",
+      "geometry": "renders/p3_review/round55/tread_readback.json",
+      "region_diagnostics": {
+        "stair_front": {
+          "baseline": {
+            "crop_rgb": {
+              "luminance_ssim": 0.7902403473854065,
+              "rgb_mae_255": 22.327484130859375
+            },
+            "reprojection_px": {
+              "3": 41.0287190480954,
+              "4": 44.02990324875307,
+              "5": 46.56165219845347,
+              "6": 51.13949441161556,
+              "7": 51.706572777496284,
+              "8": 56.20205850760351,
+              "9": 57.4709695528086,
+              "10": 61.662225472547256
+            },
+            "median_reprojection_px": 51.42303359455592
+          },
+          "candidate": {
+            "crop_rgb": {
+              "luminance_ssim": 0.7980625629425049,
+              "rgb_mae_255": 16.90734100341797
+            },
+            "reprojection_px": {
+              "3": 5.484660257744471,
+              "4": 7.445462606318682,
+              "5": 5.384538694276475,
+              "6": 2.3074735570969045,
+              "7": 4.4454205429076925,
+              "8": 3.8422215136954088,
+              "9": 4.111118479204632,
+              "10": 2.6409573169146925
+            },
+            "median_reprojection_px": 4.278269511056163
+          }
+        },
+        "stair_east": {
+          "baseline": {
+            "crop_rgb": {
+              "luminance_ssim": 0.7880207300186157,
+              "rgb_mae_255": 22.34967613220215
+            },
+            "reprojection_px": {
+              "3": 18.332138958894607,
+              "4": 26.895390508879114,
+              "5": 25.018685937089227,
+              "6": 28.45435785058399,
+              "7": 38.21757504750908,
+              "8": 50.34896642768154,
+              "9": 60.81795830648634,
+              "10": 72.00202361573602
+            },
+            "median_reprojection_px": 33.33596644904654
+          },
+          "candidate": {
+            "crop_rgb": {
+              "luminance_ssim": 0.7514929175376892,
+              "rgb_mae_255": 19.32052230834961
+            },
+            "reprojection_px": {
+              "3": 4.174735118062056,
+              "4": 5.434253445748975,
+              "5": 1.5203960965594272,
+              "6": 3.970625398171639,
+              "7": 1.7204092841532093,
+              "8": 4.4374234887248765,
+              "9": 2.7232208531170166,
+              "10": 5.042466295829188
+            },
+            "median_reprojection_px": 4.072680258116847
+          }
+        },
+        "stair_west": {
+          "baseline": {
+            "crop_rgb": {
+              "luminance_ssim": 0.7492812871932983,
+              "rgb_mae_255": 22.075515747070312
+            },
+            "reprojection_px": {},
+            "median_reprojection_px": null
+          },
+          "candidate": {
+            "crop_rgb": {
+              "luminance_ssim": 0.7738170623779297,
+              "rgb_mae_255": 16.59792137145996
+            },
+            "reprojection_px": {},
+            "median_reprojection_px": null
+          }
+        },
+        "stair_low": {
+          "baseline": {
+            "crop_rgb": {
+              "luminance_ssim": 0.7868903279304504,
+              "rgb_mae_255": 23.375263214111328
+            },
+            "reprojection_px": {
+              "3": 46.978742448315344,
+              "4": 47.77430516072717,
+              "5": 54.96054677082933,
+              "6": 56.52987879197317,
+              "7": 64.78966356330946,
+              "8": 66.24102623400952,
+              "9": 73.69607273397011,
+              "10": 75.69138321035321
+            },
+            "median_reprojection_px": 60.65977117764132
+          },
+          "candidate": {
+            "crop_rgb": {
+              "luminance_ssim": 0.7853332161903381,
+              "rgb_mae_255": 18.39667510986328
+            },
+            "reprojection_px": {
+              "3": 6.412958135215955,
+              "4": 3.2570781679373364,
+              "5": 5.432288304101012,
+              "6": 2.7445145178792254,
+              "7": 6.674879396176722,
+              "8": 3.6115192185375533,
+              "9": 7.614904883785397,
+              "10": 4.403756875207825
+            },
+            "median_reprojection_px": 4.918022589654418
+          }
+        }
+      }
+    },
+    {
+      "id": "shell.stairwell_upper",
+      "status": "partial",
+      "summary": "Continued the existing rear and side walls above the room ceiling without closing the opening. The upper landing geometry and the remaining two near-black patches are unresolved.",
+      "measurement": "work/stairwell_upper.json",
+      "evidence": "renders/p3_review/round56/opening_comparison.jpg",
+      "region_diagnostics": {
+        "stair_front": {
+          "previous_opening_pixels": 37217,
+          "remaining_near_black_pixels": 0,
+          "opening_rgb_mae_255_before": 77.37660217285156,
+          "opening_rgb_mae_255_after": 16.909889221191406,
+          "full_frame_baseline": {
+            "luminance_ssim": 0.8077965974807739,
+            "rgb_mae_255": 19.680463790893555
+          },
+          "full_frame_candidate": {
+            "luminance_ssim": 0.8394032120704651,
+            "rgb_mae_255": 17.684494018554688
+          }
+        },
+        "stair_east": {
+          "previous_opening_pixels": 21158,
+          "remaining_near_black_pixels": 6863,
+          "opening_rgb_mae_255_before": 83.41328430175781,
+          "opening_rgb_mae_255_after": 46.24200439453125,
+          "full_frame_baseline": {
+            "luminance_ssim": 0.7770643830299377,
+            "rgb_mae_255": 22.39875030517578
+          },
+          "full_frame_candidate": {
+            "luminance_ssim": 0.7885510921478271,
+            "rgb_mae_255": 21.69329071044922
+          }
+        },
+        "stair_west": {
+          "previous_opening_pixels": 65525,
+          "remaining_near_black_pixels": 0,
+          "opening_rgb_mae_255_before": 69.21306610107422,
+          "opening_rgb_mae_255_after": 12.082828521728516,
+          "full_frame_baseline": {
+            "luminance_ssim": 0.8051728010177612,
+            "rgb_mae_255": 18.407806396484375
+          },
+          "full_frame_candidate": {
+            "luminance_ssim": 0.8611164689064026,
+            "rgb_mae_255": 15.074722290039062
+          }
+        },
+        "stair_low": {
+          "previous_opening_pixels": 50024,
+          "remaining_near_black_pixels": 1152,
+          "opening_rgb_mae_255_before": 76.75389099121094,
+          "opening_rgb_mae_255_after": 23.763959884643555,
+          "full_frame_baseline": {
+            "luminance_ssim": 0.8039094805717468,
+            "rgb_mae_255": 18.834735870361328
+          },
+          "full_frame_candidate": {
+            "luminance_ssim": 0.8441242575645447,
+            "rgb_mae_255": 16.511011123657227
+          }
+        },
+        "stair_landing": {
+          "previous_opening_pixels": 81549,
+          "remaining_near_black_pixels": 0,
+          "opening_rgb_mae_255_before": 66.38895416259766,
+          "opening_rgb_mae_255_after": 5.987745761871338,
+          "full_frame_baseline": {
+            "luminance_ssim": 0.7707380056381226,
+            "rgb_mae_255": 26.365177154541016
+          },
+          "full_frame_candidate": {
+            "luminance_ssim": 0.8413482308387756,
+            "rgb_mae_255": 22.01287841796875
+          }
+        }
+      }
+    },
+    {
+      "id": "shell.east_art_wall",
+      "status": "partial",
+      "summary": "Inferred a conservative central wall offset from independent bare-plaster samples and preserved both door assemblies. Skirting and cornice follow the inferred profile. The unobserved transition is not claimed as measured.",
+      "measurement": "work/east_art_wall.json",
+      "evidence": "renders/p3_review/round60/bare_plaster.jpg"
+    }
+  ],
+  "poses_sha256": "10f54d05c4fa64c123586f4217b55440a62005644b2ad53be0e6fc3504f72121",
+  "reference_reproduction": {
+    "up_vector": [
+      -0.009154,
+      -0.91586,
+      -0.401393
+    ],
+    "unit_scale": 0.3384,
+    "floor_units": -3.9811,
+    "rgb_mae_255_by_view": {
+      "ref_north_stairs": 0.0013917700853198767,
+      "ref_north_door": 0.00115679029840976,
+      "ref_south_desk": 0.0004740740405395627,
+      "ref_south_shelves": 0.0003069958183914423,
+      "ref_west_corner": 0.0005806584376841784,
+      "ref_east_window": 0.0005757201579399407,
+      "ref_overview_se": 0.0009325104765594006,
+      "ref_overview_nw": 0.000726337602827698
+    },
+    "evidence": "renders/p3_review/round19/splat_recheck"
+  }
+}

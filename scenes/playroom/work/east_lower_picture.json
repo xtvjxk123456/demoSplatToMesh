@@ -1,0 +1,144 @@
+{
+  "method": "Native-image vehicle frame corners from two calibrated poses. Fit the finished face on the existing east wall with a shallow black frame.",
+  "views": {
+    "ref_east_window": {
+      "fit_projected_uv": [
+        [
+          152.97341172023238,
+          551.9379754362639
+        ],
+        [
+          328.69390970066183,
+          552.7166749952951
+        ],
+        [
+          329.9820125765743,
+          650.3021273422055
+        ],
+        [
+          156.11415362528055,
+          649.1210993379898
+        ]
+      ],
+      "corner_error_px": [
+        6.067086924825494,
+        5.700954370768282,
+        3.4314968408747424,
+        4.522889314377648
+      ],
+      "model_readback_error_px": [
+        6.067076619557496,
+        5.700949913782674,
+        3.431480240245987,
+        4.522871624106418
+      ]
+    },
+    "ref_overview_nw": {
+      "fit_projected_uv": [
+        [
+          146.40615859548876,
+          459.47246854528873
+        ],
+        [
+          238.8104878957606,
+          449.68240249499496
+        ],
+        [
+          241.3172003712153,
+          497.6817000292218
+        ],
+        [
+          150.37788892532137,
+          512.2485120464349
+        ]
+      ],
+      "corner_error_px": [
+        7.735282211641275,
+        8.360537462427228,
+        9.86454887753308,
+        8.910477305232245
+      ],
+      "model_readback_error_px": [
+        7.735276943969016,
+        8.36052309629863,
+        9.864540410717613,
+        8.9104743648991
+      ]
+    }
+  },
+  "source_view": "ref_east_window",
+  "reference_uv": {
+    "ref_east_window": [
+      [
+        147,
+        553
+      ],
+      [
+        323,
+        553
+      ],
+      [
+        327,
+        652
+      ],
+      [
+        152,
+        651
+      ]
+    ],
+    "ref_overview_nw": [
+      [
+        154,
+        458
+      ],
+      [
+        247,
+        448
+      ],
+      [
+        250,
+        493
+      ],
+      [
+        159,
+        510
+      ]
+    ]
+  },
+  "triangulated_world_m": [
+    [
+      1.6207967133106944,
+      0.11936512698524937,
+      1.1672284837368172
+    ],
+    [
+      1.590501803614238,
+      -0.30302545505238027,
+      1.1726655261507963
+    ],
+    [
+      1.5904787995402694,
+      -0.3086169759770951,
+      0.9414424731216873
+    ],
+    [
+      1.6194146120944728,
+      0.11465069986154008,
+      0.9290960340029455
+    ]
+  ],
+  "triangulation_max_ray_gap_mm": [
+    0.7824447335629097,
+    0.26077012402730004,
+    5.929084819568774,
+    0.9929418491503702
+  ],
+  "wall_mount_face_local_x_m": 1.688,
+  "wall_mount_bounds_local_yz_m": [
+    -0.268,
+    0.165,
+    0.909,
+    1.154
+  ],
+  "uncertainty": "The unconstrained reconstruction puts the dark reference plane 9-11 cm forward of the room wall. The shallow wall-mounted approximation gives higher but measured corner residuals. The wall datum is unchanged."
+}

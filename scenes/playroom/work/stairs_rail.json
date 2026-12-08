@@ -1,0 +1,950 @@
+{
+  "method": "Finial and collar marks triangulated from native images in three to four poses. The sloped rail line fits visible top-edge pixels jointly over four poses. The two spindles visible per tread use a turned profile. The post thickness is derived from the annotated silhouette, while its lower back is scribed to the existing tread to avoid hidden overlap.",
+  "camera_file": "work/poses_stairs_rail.json",
+  "evidence": "renders/p3_review/round54/grid",
+  "landmarks": {
+    "finial_apex": {
+      "reference_uv": {
+        "stair_front": [
+          942,
+          578
+        ],
+        "stair_east": [
+          802,
+          506
+        ],
+        "stair_west": [
+          861,
+          555
+        ],
+        "stair_low": [
+          865,
+          462
+        ]
+      },
+      "world_m": [
+        -1.4746602794280301,
+        -1.590436249435398,
+        1.33188673676234
+      ],
+      "room_m": [
+        -1.4410292730166452,
+        -1.620970389886271,
+        1.33188673676234
+      ],
+      "ray_distances_m": [
+        0.0030176458720129235,
+        0.0071586803591354746,
+        0.0037545472193404377,
+        0.0029807969586901004
+      ],
+      "max_ray_angle_deg": 77.59440506553831,
+      "reprojection_px": {
+        "stair_front": 1.3873323196462095,
+        "stair_east": 2.335833037234307,
+        "stair_west": 2.3447324126360822,
+        "stair_low": 1.2020321348924916
+      }
+    },
+    "finial_collar": {
+      "reference_uv": {
+        "stair_front": [
+          944,
+          620
+        ],
+        "stair_east": [
+          802,
+          540
+        ],
+        "stair_west": [
+          861,
+          625
+        ],
+        "stair_low": [
+          867,
+          502
+        ]
+      },
+      "world_m": [
+        -1.4738546284192309,
+        -1.5877514928097423,
+        1.228258673510275
+      ],
+      "room_m": [
+        -1.4402800240040774,
+        -1.6182693497996388,
+        1.228258673510275
+      ],
+      "ray_distances_m": [
+        0.005848059160171422,
+        0.007658538401818097,
+        0.004743438379699705,
+        0.00654600122502459
+      ],
+      "max_ray_angle_deg": 77.5055543481673,
+      "reprojection_px": {
+        "stair_front": 2.5079926185431725,
+        "stair_east": 2.4970592943597087,
+        "stair_west": 3.0573680289959477,
+        "stair_low": 2.665029531651401
+      }
+    },
+    "post_block_bottom": {
+      "reference_uv": {
+        "stair_front": [
+          941,
+          692
+        ],
+        "stair_east": [
+          801,
+          590
+        ],
+        "stair_west": [
+          863,
+          722
+        ],
+        "stair_low": [
+          869,
+          566
+        ]
+      },
+      "world_m": [
+        -1.469579527228197,
+        -1.589542094210518,
+        1.0703828048952229
+      ],
+      "room_m": [
+        -1.4359683609016491,
+        -1.6199700275210303,
+        1.0703828048952229
+      ],
+      "ray_distances_m": [
+        0.007168844275730814,
+        0.0029524738574517023,
+        0.0028985566224754332,
+        0.008135614514950585
+      ],
+      "max_ray_angle_deg": 76.72397961099041,
+      "reprojection_px": {
+        "stair_front": 3.040531651767601,
+        "stair_east": 0.9700798040229491,
+        "stair_west": 1.886473608144705,
+        "stair_low": 3.3415723052634907
+      }
+    },
+    "upper_shaft_ring": {
+      "reference_uv": {
+        "stair_front": [
+          941,
+          712
+        ],
+        "stair_east": [
+          800,
+          605
+        ],
+        "stair_west": [
+          863,
+          755
+        ],
+        "stair_low": [
+          870,
+          587
+        ]
+      },
+      "world_m": [
+        -1.4690513550221076,
+        -1.5909874390367118,
+        1.021565868347765
+      ],
+      "room_m": [
+        -1.4354100355158927,
+        -1.6214039941500242,
+        1.021565868347765
+      ],
+      "ray_distances_m": [
+        0.005613735379571873,
+        0.001528885558549119,
+        0.0021356954109671843,
+        0.006994051873679993
+      ],
+      "max_ray_angle_deg": 76.38658214299434,
+      "reprojection_px": {
+        "stair_front": 2.3877968459777685,
+        "stair_east": 0.5083941155085929,
+        "stair_west": 1.5256327133346086,
+        "stair_low": 2.885501840240889
+      }
+    },
+    "shaft_bulge": {
+      "reference_uv": {
+        "stair_front": [
+          944,
+          838
+        ],
+        "stair_east": [
+          799,
+          700
+        ],
+        "stair_low": [
+          871,
+          711
+        ]
+      },
+      "world_m": [
+        -1.4652689265495304,
+        -1.592971397310508,
+        0.7300511939270606
+      ],
+      "room_m": [
+        -1.4315868877180962,
+        -1.6233083040963991,
+        0.7300511939270606
+      ],
+      "ray_distances_m": [
+        0.006395288452773847,
+        0.0018789783073011347,
+        0.004787745562665602
+      ],
+      "max_ray_angle_deg": 34.93777030416434,
+      "reprojection_px": {
+        "stair_front": 3.1434415489312313,
+        "stair_east": 0.643383991357729,
+        "stair_low": 2.1632106335342414
+      }
+    },
+    "lower_shaft_collar": {
+      "reference_uv": {
+        "stair_front": [
+          943,
+          863
+        ],
+        "stair_east": [
+          799,
+          716
+        ],
+        "stair_low": [
+          871,
+          738
+        ]
+      },
+      "world_m": [
+        -1.4617501476354127,
+        -1.5909866618559798,
+        0.674450810846496
+      ],
+      "room_m": [
+        -1.4281104457060474,
+        -1.6212503121881443,
+        0.674450810846496
+      ],
+      "ray_distances_m": [
+        0.007395094979990769,
+        0.008600303043516517,
+        0.0031557289940994148
+      ],
+      "max_ray_angle_deg": 34.892745419754874,
+      "reprojection_px": {
+        "stair_front": 3.6353117321790878,
+        "stair_east": 2.931568263730073,
+        "stair_low": 1.3368064609796082
+      }
+    },
+    "base_start": {
+      "reference_uv": {
+        "stair_front": [
+          944,
+          908
+        ],
+        "stair_east": [
+          800,
+          751
+        ],
+        "stair_low": [
+          872,
+          783
+        ]
+      },
+      "world_m": [
+        -1.4591857763256169,
+        -1.5868846368489855,
+        0.571691165703041
+      ],
+      "room_m": [
+        -1.425632543144714,
+        -1.617095482696269,
+        0.571691165703041
+      ],
+      "ray_distances_m": [
+        0.007038318547448697,
+        0.0060647704536471525,
+        0.004467455726895476
+      ],
+      "max_ray_angle_deg": 34.56663161309624,
+      "reprojection_px": {
+        "stair_front": 3.6261849727647717,
+        "stair_east": 2.0926120882492145,
+        "stair_low": 1.975552228125938
+      }
+    }
+  },
+  "rail_top_edge": {
+    "datum_x_m": -1.4,
+    "room_y_m": -1.62993,
+    "room_z_at_datum_m": 1.20601,
+    "rise_per_run": 0.99092,
+    "reference_uv": {
+      "stair_front": [
+        [
+          492,
+          207
+        ],
+        [
+          542,
+          257
+        ],
+        [
+          592,
+          307
+        ],
+        [
+          642,
+          355
+        ],
+        [
+          692,
+          404
+        ],
+        [
+          742,
+          453
+        ],
+        [
+          792,
+          501
+        ],
+        [
+          842,
+          551
+        ],
+        [
+          892,
+          601
+        ]
+      ],
+      "stair_low": [
+        [
+          438,
+          89
+        ],
+        [
+          488,
+          141
+        ],
+        [
+          538,
+          193
+        ],
+        [
+          588,
+          243
+        ],
+        [
+          638,
+          295
+        ],
+        [
+          688,
+          347
+        ],
+        [
+          738,
+          398
+        ],
+        [
+          788,
+          450
+        ],
+        [
+          838,
+          502
+        ]
+      ],
+      "stair_east": [
+        [
+          659,
+          320
+        ],
+        [
+          689,
+          371
+        ],
+        [
+          719,
+          419
+        ],
+        [
+          749,
+          470
+        ],
+        [
+          779,
+          520
+        ]
+      ],
+      "stair_west": [
+        [
+          487,
+          249
+        ],
+        [
+          527,
+          295
+        ],
+        [
+          567,
+          338
+        ],
+        [
+          607,
+          378
+        ],
+        [
+          647,
+          421
+        ],
+        [
+          687,
+          464
+        ],
+        [
+          727,
+          512
+        ],
+        [
+          767,
+          557
+        ],
+        [
+          807,
+          599
+        ]
+      ]
+    },
+    "signed_residual_px": {
+      "stair_front": [
+        -0.156,
+        0.605,
+        1.366,
+        0.697,
+        0.744,
+        0.79,
+        0.122,
+        0.882,
+        1.643
+      ],
+      "stair_low": [
+        0.405,
+        0.672,
+        0.939,
+        -0.186,
+        0.081,
+        0.348,
+        -0.081,
+        0.186,
+        0.453
+      ],
+      "stair_east": [
+        -1.233,
+        -0.945,
+        -2.19,
+        -1.901,
+        -2.124
+      ],
+      "stair_west": [
+        -1.842,
+        -0.041,
+        -0.274,
+        -2.542,
+        -2.776,
+        -3.009,
+        0.148,
+        1.271,
+        0.36
+      ]
+    }
+  },
+  "newel": {
+    "room_axis_xy_m": [
+      -1.436,
+      -1.62
+    ],
+    "profile_columns": [
+      "z_m",
+      "x_radius_m",
+      "y_radius_m",
+      "square"
+    ],
+    "profile": [
+      [
+        0.001,
+        0.062,
+        0.055,
+        true
+      ],
+      [
+        0.4015,
+        0.062,
+        0.055,
+        true
+      ],
+      [
+        0.4075,
+        0.062,
+        0.055,
+        true
+      ],
+      [
+        0.532,
+        0.053,
+        0.05,
+        true
+      ],
+      [
+        0.552,
+        0.049,
+        0.048,
+        true
+      ],
+      [
+        0.568,
+        0.044,
+        0.043,
+        false
+      ],
+      [
+        0.586,
+        0.039,
+        0.041,
+        false
+      ],
+      [
+        0.601,
+        0.045,
+        0.046,
+        false
+      ],
+      [
+        0.635,
+        0.045,
+        0.044,
+        false
+      ],
+      [
+        0.655,
+        0.037,
+        0.038,
+        false
+      ],
+      [
+        0.669,
+        0.033,
+        0.034,
+        false
+      ],
+      [
+        0.681,
+        0.035,
+        0.035,
+        false
+      ],
+      [
+        0.702,
+        0.046,
+        0.041,
+        false
+      ],
+      [
+        0.737,
+        0.052,
+        0.045,
+        false
+      ],
+      [
+        0.8,
+        0.049,
+        0.044,
+        false
+      ],
+      [
+        0.877,
+        0.039,
+        0.039,
+        false
+      ],
+      [
+        0.973,
+        0.031,
+        0.033,
+        false
+      ],
+      [
+        1.005,
+        0.031,
+        0.033,
+        false
+      ],
+      [
+        1.025,
+        0.045,
+        0.045,
+        false
+      ],
+      [
+        1.042,
+        0.044,
+        0.042,
+        false
+      ],
+      [
+        1.055,
+        0.036,
+        0.035,
+        false
+      ],
+      [
+        1.072,
+        0.052,
+        0.047,
+        true
+      ],
+      [
+        1.091,
+        0.061,
+        0.055,
+        true
+      ],
+      [
+        1.202,
+        0.061,
+        0.055,
+        true
+      ],
+      [
+        1.221,
+        0.05,
+        0.047,
+        true
+      ],
+      [
+        1.235,
+        0.027,
+        0.029,
+        false
+      ],
+      [
+        1.244,
+        0.034,
+        0.035,
+        false
+      ],
+      [
+        1.261,
+        0.046,
+        0.045,
+        false
+      ],
+      [
+        1.279,
+        0.041,
+        0.04,
+        false
+      ],
+      [
+        1.291,
+        0.035,
+        0.035,
+        false
+      ],
+      [
+        1.317,
+        0.028,
+        0.028,
+        false
+      ],
+      [
+        1.326,
+        0.016,
+        0.016,
+        false
+      ],
+      [
+        1.3319,
+        0.004,
+        0.004,
+        false
+      ]
+    ]
+  },
+  "limitations": "The upper stairs are partly occluded by the soffit and pendants. In the fixed scene the existing tread and ceiling joinery bounds limit the visible guard run. Tread corner measurements and upper landing construction remain a separate alignment problem.",
+  "tread_diagnostic": {
+    "status": "partial",
+    "feature": "Room-side front nosing corners on steps 3?10, triangulated from the three view grid images. Rounded edges introduce pixel-picking uncertainty. Deeper tread and landing extents remain unverified.",
+    "rows": [
+      {
+        "step": 3,
+        "reference_uv": {
+          "stair_front": [
+            868,
+            886
+          ],
+          "stair_east": [
+            767,
+            758
+          ],
+          "stair_low": [
+            795,
+            770
+          ]
+        },
+        "room_m": [
+          -1.2442405291213556,
+          -1.6184657792593067,
+          0.6047664430559054
+        ],
+        "max_ray_gap_m": 0.013449863525589606,
+        "ray_angle_deg": 36.71644403371705,
+        "reprojection_px": {
+          "stair_front": 5.742142684984069,
+          "stair_east": 4.110734033810366,
+          "stair_low": 5.554174657430309
+        },
+        "displacement_from_model_x_m": 0.11303219815137155
+      },
+      {
+        "step": 4,
+        "reference_uv": {
+          "stair_front": [
+            781,
+            797
+          ],
+          "stair_east": [
+            718,
+            702
+          ],
+          "stair_low": [
+            713,
+            684
+          ]
+        },
+        "room_m": [
+          -1.0526720007766595,
+          -1.6459800504248525,
+          0.7978250951491197
+        ],
+        "max_ray_gap_m": 0.01451329459660834,
+        "ray_angle_deg": 39.68371416737149,
+        "reprojection_px": {
+          "stair_front": 5.005451713204666,
+          "stair_east": 5.391641478854007,
+          "stair_low": 3.335406530117156
+        },
+        "displacement_from_model_x_m": 0.10823709013243143
+      },
+      {
+        "step": 5,
+        "reference_uv": {
+          "stair_front": [
+            695,
+            714
+          ],
+          "stair_east": [
+            674,
+            632
+          ],
+          "stair_low": [
+            624,
+            599
+          ]
+        },
+        "room_m": [
+          -0.8427378820338076,
+          -1.6268152936139066,
+          1.003696665187272
+        ],
+        "max_ray_gap_m": 0.012748245634620441,
+        "ray_angle_deg": 43.32105469546226,
+        "reprojection_px": {
+          "stair_front": 4.539204512458753,
+          "stair_east": 1.3681748798143412,
+          "stair_low": 5.529007776733941
+        },
+        "displacement_from_model_x_m": 0.12180757251164687
+      },
+      {
+        "step": 6,
+        "reference_uv": {
+          "stair_front": [
+            608,
+            632
+          ],
+          "stair_east": [
+            622,
+            563
+          ],
+          "stair_low": [
+            540,
+            512
+          ]
+        },
+        "room_m": [
+          -0.6400781723632949,
+          -1.6178051576727979,
+          1.1982409526788782
+        ],
+        "max_ray_gap_m": 0.007370187395887437,
+        "ray_angle_deg": 46.53017420210004,
+        "reprojection_px": {
+          "stair_front": 3.114984371999953,
+          "stair_east": 1.6921829140361502,
+          "stair_low": 2.9199546364235935
+        },
+        "displacement_from_model_x_m": 0.12810364581852318
+      },
+      {
+        "step": 7,
+        "reference_uv": {
+          "stair_front": [
+            526,
+            550
+          ],
+          "stair_east": [
+            557,
+            480
+          ],
+          "stair_low": [
+            449,
+            419
+          ]
+        },
+        "room_m": [
+          -0.4358929496004517,
+          -1.6251041217256885,
+          1.400166532799384
+        ],
+        "max_ray_gap_m": 0.013467538136676031,
+        "ray_angle_deg": 48.42149393716563,
+        "reprojection_px": {
+          "stair_front": 5.105178689645353,
+          "stair_east": 1.7685061293572186,
+          "stair_low": 6.013568427495383
+        },
+        "displacement_from_model_x_m": 0.13592523221773006
+      },
+      {
+        "step": 8,
+        "reference_uv": {
+          "stair_front": [
+            441,
+            469
+          ],
+          "stair_east": [
+            483,
+            386
+          ],
+          "stair_low": [
+            364,
+            330
+          ]
+        },
+        "room_m": [
+          -0.23296243825782442,
+          -1.6342986126201322,
+          1.5993329065223711
+        ],
+        "max_ray_gap_m": 0.009992670657226319,
+        "ray_angle_deg": 49.48233502675987,
+        "reprojection_px": {
+          "stair_front": 3.4701324094915,
+          "stair_east": 1.6628019324651815,
+          "stair_low": 4.554888070181724
+        },
+        "displacement_from_model_x_m": 0.14249210719672084
+      },
+      {
+        "step": 9,
+        "reference_uv": {
+          "stair_front": [
+            360,
+            385
+          ],
+          "stair_east": [
+            403,
+            275
+          ],
+          "stair_low": [
+            273,
+            236
+          ]
+        },
+        "room_m": [
+          -0.030356022610600754,
+          -1.6294652916758623,
+          1.8046014574465148
+        ],
+        "max_ray_gap_m": 0.013080530433292105,
+        "ray_angle_deg": 49.288659364295924,
+        "reprojection_px": {
+          "stair_front": 4.790600380300231,
+          "stair_east": 2.1894318240279937,
+          "stair_low": 6.389885963855774
+        },
+        "displacement_from_model_x_m": 0.14873488648030822
+      },
+      {
+        "step": 10,
+        "reference_uv": {
+          "stair_front": [
+            277,
+            304
+          ],
+          "stair_east": [
+            311,
+            153
+          ],
+          "stair_low": [
+            186,
+            147
+          ]
+        },
+        "room_m": [
+          0.1686189521410131,
+          -1.6241878475570362,
+          1.9986286458335618
+        ],
+        "max_ray_gap_m": 0.009705244546514433,
+        "ray_angle_deg": 48.05172952654036,
+        "reprojection_px": {
+          "stair_front": 1.9091653567346678,
+          "stair_east": 4.406415257407614,
+          "stair_low": 4.913220211706394
+        },
+        "displacement_from_model_x_m": 0.15134622486828578
+      }
+    ]
+  },
+  "validation": {
+    "render_dir": "renders/p3_review/round54",
+    "near_end_tip_error_px": {
+      "stair_front": 0.8101222459595975,
+      "stair_east": 2.571144913489139,
+      "stair_west": 5.079511604767928,
+      "stair_low": 1.8908410744998447
+    },
+    "newel_silhouette_iou": {
+      "stair_front": 0.8264157101670021,
+      "stair_east": 0.6615173565549326,
+      "stair_west": 0.7387313330593231,
+      "stair_low": 0.7314321044903006
+    }
+  }
+}

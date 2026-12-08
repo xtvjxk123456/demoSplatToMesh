@@ -1,0 +1,22 @@
+{
+  "status": "partial",
+  "camera_file": "work/poses_east_pictures.json",
+  "source_depth": "renders/p3_review/round58/reference",
+  "plaster_samples": "renders/p3_review/round60/plaster_samples.json",
+  "plane_evidence": "renders/p3_review/round60/bare_plaster.jpg",
+  "mesh_readback": "renders/p3_review/round60/wall_readback.json",
+  "projected_frame_corners": "renders/p3_review/round60/frame_reprojection.json",
+  "sample_median_room_x_m": {
+    "art_front": 1.6147260883777614,
+    "art_north": 1.604421565557047,
+    "art_south": 1.6179897666574923
+  },
+  "validation": {
+    "wall_room_x_m": 1.6350001096725464,
+    "skirting_front_room_x_m": 1.6200000047683716,
+    "foam_tile_clearance_m": 0.006448860168457138,
+    "lower_frame_back_room_x_m": 1.6349999904632568,
+    "packed_east_atlas_sha256": "83a9040d5d3377015167b2412e245afd1ca940c66f663360fee17c3c6612b4c0"
+  },
+  "uncertainty": "Depth varies across bare plaster and does not resolve returns. The wall profile is a conservative approximation between unchanged door jambs. The final plane is set back from the rocket source plane; residual color and registration are not verified as matching."
+}

@@ -1,0 +1,30 @@
+{
+  "source": "work/stairs_rail.json#tread_diagnostic",
+  "camera_file": "work/poses_stairs_rail.json",
+  "measurement_method": "Three-view native nosing landmarks on steps 3 to 10 fit a common run. Extension to steps 1, 2 and 11 is inferred. Retain floor and upper side-wall bounds. The dark wood top edge is the sampled landmark.",
+  "fit_rmse_x_m": 0.0031428364561920776,
+  "run_m": 0.2028,
+  "nosing_x_room_m": [
+    -1.65418,
+    -1.45139,
+    -1.24859,
+    -1.04579,
+    -0.84299,
+    -0.64019,
+    -0.43739,
+    -0.23459,
+    -0.03179,
+    0.17101,
+    0.3738
+  ],
+  "room_edge_y_m": -1.62596,
+  "board_thickness_m": 0.021,
+  "nosing_projection_x_m": 0.016,
+  "notes": "Wood thickness and overhang approximate the visible shadow lip. The first two room-side edges are trimmed by the measured newel. The last board terminates against the existing stairwell side wall. Continuation beyond the measured flight is unverified.",
+  "evidence": "renders/p3_review/round55/measurement",
+  "validation": {
+    "readback": "renders/p3_review/round55/tread_readback.json",
+    "metrics": "renders/p3_review/round55/tread_metrics.json",
+    "supported_spindles": 15
+  }
+}

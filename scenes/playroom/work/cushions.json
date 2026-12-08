@@ -1,0 +1,111 @@
+{
+  "method": "Fit a padded ellipsoid to silhouette support functions and robust expected-depth residuals from three calibrated views, clipping the pad at the foam floor datum. Report center spread from leave-one-view-out fits.",
+  "parts": {
+    "lion": {
+      "center_local_m": [
+        1.605120780940181,
+        1.269652348698193,
+        0.18412904289165188
+      ],
+      "radii_m": [
+        0.1965866540629765,
+        0.19043707356552803,
+        0.054850527514400595
+      ],
+      "yaw_rad": 0.10799302857992697,
+      "tilt_rad": 0.4693800827101567,
+      "views": {
+        "meas_cushions_front": {
+          "depth_sample_center_local_m": [
+            1.6075173485277356,
+            1.2701550135150246,
+            0.1837985504239925
+          ],
+          "points_count": 1018,
+          "fit_silhouette_support_mae_px": 2.254479453027694
+        },
+        "meas_cushions_south": {
+          "depth_sample_center_local_m": [
+            1.5963983501071837,
+            1.2052778402354574,
+            0.21785899186284285
+          ],
+          "points_count": 501,
+          "fit_silhouette_support_mae_px": 7.425214637466769
+        },
+        "meas_cushions_oblique": {
+          "depth_sample_center_local_m": [
+            1.5544459384551854,
+            1.2863594394141433,
+            0.2217571629253694
+          ],
+          "points_count": 1245,
+          "fit_silhouette_support_mae_px": 2.9557583524233353
+        }
+      },
+      "leave_one_view_out_center_delta_m": 0.030485242113817878,
+      "texture_view": "meas_cushions_front",
+      "mask_and_pointcloud_dir": "renders/p3_review/cushion_evidence",
+      "uncertainty": "The unseen back is a fitted approximation. Orientation and thickness inferred from visible silhouettes, biased expected depth and floor contact.",
+      "back_srgb": [
+        0.79,
+        0.36,
+        0.055
+      ],
+      "back_limit_local_x_m": 1.673
+    },
+    "sun": {
+      "center_local_m": [
+        1.6180806293914627,
+        0.7679805663919945,
+        0.17706340982976587
+      ],
+      "radii_m": [
+        0.18608130899764866,
+        0.18723338944891746,
+        0.06190487505938171
+      ],
+      "yaw_rad": -0.07818546139371144,
+      "tilt_rad": 0.40143352629833434,
+      "views": {
+        "meas_cushions_front": {
+          "depth_sample_center_local_m": [
+            1.5975914251899967,
+            0.7678567100898901,
+            0.19442657061793972
+          ],
+          "points_count": 910,
+          "fit_silhouette_support_mae_px": 1.7458761479525795
+        },
+        "meas_cushions_south": {
+          "depth_sample_center_local_m": [
+            1.596219256739189,
+            0.7230799946496823,
+            0.2143526182793576
+          ],
+          "points_count": 714,
+          "fit_silhouette_support_mae_px": 3.0829379806199335
+        },
+        "meas_cushions_oblique": {
+          "depth_sample_center_local_m": [
+            1.5526555777979294,
+            0.8040666872465219,
+            0.22696456932561176
+          ],
+          "points_count": 858,
+          "fit_silhouette_support_mae_px": 3.0862116792301
+        }
+      },
+      "leave_one_view_out_center_delta_m": 0.04349580142982134,
+      "texture_view": "meas_cushions_front",
+      "mask_and_pointcloud_dir": "renders/p3_review/cushion_evidence",
+      "uncertainty": "The unseen back is a fitted approximation. Orientation and thickness inferred from visible silhouettes, biased expected depth and floor contact.",
+      "back_srgb": [
+        0.91,
+        0.67,
+        0.055
+      ],
+      "back_limit_local_x_m": 1.673
+    }
+  }
+}

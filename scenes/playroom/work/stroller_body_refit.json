@@ -1,0 +1,469 @@
+{
+  "method": "Three calibrated views with native-pixel silhouette annotations and expected-depth point clouds. Hinges were triangulated from corresponding physical landmarks. Surface width, drape and rear structure are fitted approximations.",
+  "pose_file": "work/poses_stroller_refit.json",
+  "evidence_dir": "renders/p3_review/stroller_refit",
+  "landmarks": {
+    "seat_pivot": {
+      "pixels_by_view": {
+        "stroller_a": [
+          681,
+          590
+        ],
+        "stroller_b": [
+          514,
+          601
+        ],
+        "meas_stroller_detail_side": [
+          588,
+          562
+        ]
+      },
+      "point_room_local_m": [
+        -1.598086494303795,
+        -0.3897945929363905,
+        0.5914979369696785
+      ],
+      "max_ray_gap_m": 0.001394984332529409,
+      "ray_angle_deg": 62.10286833230136,
+      "triangulation_error_px": {
+        "stroller_a": 0.2301073340008211,
+        "stroller_b": 1.0207635475033494,
+        "meas_stroller_detail_side": 0.9786830277529579
+      },
+      "model_world_m": [
+        -1.6058990955352783,
+        -0.35624128580093384,
+        0.591498076915741
+      ],
+      "model_reprojection_error_px": {
+        "stroller_a": 0.23001391804758645,
+        "stroller_b": 1.0208300120541502,
+        "meas_stroller_detail_side": 0.9786390287285022
+      }
+    },
+    "axle_link_pivot": {
+      "pixels_by_view": {
+        "stroller_a": [
+          681,
+          736
+        ],
+        "stroller_b": [
+          499,
+          729
+        ],
+        "meas_stroller_detail_side": [
+          585,
+          696
+        ]
+      },
+      "point_room_local_m": [
+        -1.5670881578110722,
+        -0.3957757683189768,
+        0.40239882842443225
+      ],
+      "max_ray_gap_m": 0.004560184854290076,
+      "ray_angle_deg": 59.044837928906865,
+      "triangulation_error_px": {
+        "stroller_a": 3.6728725435956147,
+        "stroller_b": 1.2510077643645086,
+        "meas_stroller_detail_side": 2.2407421531230765
+      }
+    },
+    "hood_near_tip": {
+      "pixels_by_view": {
+        "stroller_a": [
+          669,
+          531
+        ],
+        "stroller_b": [
+          497,
+          542
+        ],
+        "meas_stroller_detail_side": [
+          573,
+          506
+        ]
+      },
+      "point_room_local_m": [
+        -1.5915469076956255,
+        -0.41038032272511815,
+        0.6729439422561139
+      ],
+      "max_ray_gap_m": 0.002130450003564333,
+      "ray_angle_deg": 63.71405632776289,
+      "triangulation_error_px": {
+        "stroller_a": 1.055517622446881,
+        "stroller_b": 0.7941575673220977,
+        "meas_stroller_detail_side": 1.53599979606831
+      }
+    },
+    "front_link": {
+      "pixels_by_view": {
+        "stroller_a": [
+          798,
+          783
+        ],
+        "stroller_b": [
+          636,
+          848
+        ],
+        "meas_stroller_detail_side": [
+          718,
+          771
+        ]
+      },
+      "point_room_local_m": [
+        -1.6188599732417888,
+        -0.19274126164127006,
+        0.26174752260848566
+      ],
+      "max_ray_gap_m": 0.00792592560724409,
+      "ray_angle_deg": 55.24016436549711,
+      "triangulation_error_px": {
+        "stroller_a": 3.728847242598041,
+        "stroller_b": 2.5217985424023674,
+        "meas_stroller_detail_side": 5.222636425361359
+      }
+    }
+  },
+  "surface_samples": {
+    "stroller_a": {
+      "hood": {
+        "pixels": 36499,
+        "point_count": 3953,
+        "room_local_percentiles_m": [
+          [
+            -1.792737150933363,
+            -0.6413910858447034,
+            0.7230589781762663
+          ],
+          [
+            -1.6195323169394886,
+            -0.5615908304359113,
+            0.8786464527888147
+          ],
+          [
+            -1.569868339307443,
+            -0.45274466838046845,
+            0.9786491744108713
+          ]
+        ]
+      },
+      "seat": {
+        "pixels": 21531,
+        "point_count": 1920,
+        "room_local_percentiles_m": [
+          [
+            -1.634181345902063,
+            -0.5503983905052597,
+            0.39630413507211537
+          ],
+          [
+            -1.6118211352221752,
+            -0.2833416030988408,
+            0.5749616506597133
+          ],
+          [
+            -1.5773759075799043,
+            -0.06799151306283015,
+            0.8143512953695655
+          ]
+        ]
+      },
+      "basket": {
+        "pixels": 46814,
+        "point_count": 5216,
+        "room_local_percentiles_m": [
+          [
+            -1.9065017632016459,
+            -0.5797696328678368,
+            0.1634273990486497
+          ],
+          [
+            -1.663312807878118,
+            -0.4614548952879161,
+            0.28105125769502437
+          ],
+          [
+            -1.5716875242997572,
+            -0.26285004021737796,
+            0.35144334438410013
+          ]
+        ]
+      }
+    },
+    "stroller_b": {
+      "hood": {
+        "pixels": 39754,
+        "point_count": 4255,
+        "room_local_percentiles_m": [
+          [
+            -1.932284905621449,
+            -0.5612305227122595,
+            0.739648610323426
+          ],
+          [
+            -1.669233051947338,
+            -0.5066037539367511,
+            0.9130335444808135
+          ],
+          [
+            -1.5763774790699099,
+            -0.43569935494083667,
+            0.9963376307154156
+          ]
+        ]
+      },
+      "seat": {
+        "pixels": 113189,
+        "point_count": 13216,
+        "room_local_percentiles_m": [
+          [
+            -1.9554506798486209,
+            -0.5049423092974614,
+            0.34812186815719065
+          ],
+          [
+            -1.8407650439558274,
+            -0.2652539130728587,
+            0.546941091284001
+          ],
+          [
+            -1.6184156049171108,
+            -0.0033903815510447554,
+            0.8170790867114733
+          ]
+        ]
+      },
+      "basket": {
+        "pixels": 26098,
+        "point_count": 2776,
+        "room_local_percentiles_m": [
+          [
+            -1.7378463612146071,
+            -0.5016872783199534,
+            0.0898029836073938
+          ],
+          [
+            -1.6494809840440356,
+            -0.3602036707337809,
+            0.24983268103651324
+          ],
+          [
+            -1.5860929528065906,
+            -0.17487004750401583,
+            0.4001856523692596
+          ]
+        ]
+      }
+    },
+    "meas_stroller_detail_side": {
+      "hood": {
+        "pixels": 25694,
+        "point_count": 2758,
+        "room_local_percentiles_m": [
+          [
+            -1.9061649606503406,
+            -0.6053324125326127,
+            0.71684632456019
+          ],
+          [
+            -1.601555804079384,
+            -0.502039436398684,
+            0.8589212177998694
+          ],
+          [
+            -1.5713468759009255,
+            -0.41348216890755213,
+            0.972346937599411
+          ]
+        ]
+      },
+      "seat": {
+        "pixels": 26261,
+        "point_count": 2548,
+        "room_local_percentiles_m": [
+          [
+            -1.933721290328903,
+            -0.47370243476676466,
+            0.38293041084158963
+          ],
+          [
+            -1.635967620365588,
+            -0.28640636163803934,
+            0.5996865441144406
+          ],
+          [
+            -1.5818991613155657,
+            -0.028512071351976642,
+            0.8523317043409017
+          ]
+        ]
+      },
+      "basket": {
+        "pixels": 34883,
+        "point_count": 3786,
+        "room_local_percentiles_m": [
+          [
+            -1.8739911245080643,
+            -0.5544594247928358,
+            0.07939726012142553
+          ],
+          [
+            -1.6640663292592146,
+            -0.3917696218493717,
+            0.2658701771386492
+          ],
+          [
+            -1.5908429050740658,
+            -0.21909119060786164,
+            0.3514566248932246
+          ]
+        ]
+      }
+    }
+  },
+  "liner_section_columns": [
+    "center_y_m",
+    "edge_z_m",
+    "near_x_m",
+    "far_x_m",
+    "crosswise_hollow_m"
+  ],
+  "liner_sections": [
+    [
+      -0.538,
+      0.921,
+      -1.623,
+      -2.0,
+      0.043
+    ],
+    [
+      -0.513,
+      0.893,
+      -1.606,
+      -2.008,
+      0.053
+    ],
+    [
+      -0.469,
+      0.796,
+      -1.596,
+      -2.012,
+      0.06
+    ],
+    [
+      -0.41,
+      0.673,
+      -1.59,
+      -2.013,
+      0.062
+    ],
+    [
+      -0.338,
+      0.584,
+      -1.581,
+      -2.01,
+      0.063
+    ],
+    [
+      -0.262,
+      0.514,
+      -1.589,
+      -1.997,
+      0.062
+    ],
+    [
+      -0.176,
+      0.452,
+      -1.596,
+      -1.984,
+      0.042
+    ],
+    [
+      -0.09,
+      0.408,
+      -1.61,
+      -1.973,
+      0.029
+    ],
+    [
+      -0.019,
+      0.371,
+      -1.639,
+      -1.945,
+      0.027
+    ],
+    [
+      0.012,
+      0.359,
+      -1.68,
+      -1.915,
+      0.021
+    ],
+    [
+      0.028,
+      0.354,
+      -1.751,
+      -1.854,
+      0.014
+    ]
+  ],
+  "limitations": "Continuous body sections follow the three annotated outlines and depth samples. Hidden stitching, exact hood folds and rear underside are approximate.",
+  "validation": {
+    "region_metrics": "renders/p3_review/round45/stroller_roi_metrics.json",
+    "mesh_audit": "renders/p3_review/round45/stroller_mesh_audit.json"
+  },
+  "canopy_fit": {
+    "method": "Fit the folded canopy control surface to three existing native-pixel masks while retaining the triangulated visible attachment within 5 mm per axis. Compare the rendered mesh with the same silhouettes. The hidden hem is inferred from its projections.",
+    "near_hem_offset_m": [
+      0.002582,
+      0.00433,
+      0.001161
+    ],
+    "far_hem_offset_m": [
+      -0.10681,
+      -0.013492,
+      0.050932
+    ],
+    "crown_yz_offset_m": [
+      -0.004057,
+      0.011573
+    ],
+    "front_arch_offset": 0.553606,
+    "rear_arch_offset": -0.441375,
+    "rear_travel_offset_m": -0.010217,
+    "crown_x_offset_m": 0.038192,
+    "crown_pitch_offset_m": -0.003115,
+    "cross_canopy_y_skew_m": -0.024554,
+    "liner_insets_m": {
+      "near": [
+        0.06,
+        0.056,
+        0.043,
+        0.016
+      ],
+      "far": [
+        0.028,
+        0.025,
+        0.012,
+        0.0
+      ]
+    },
+    "liner_inset_method": "Use the evaluated canopy-to-liner contact locations to tuck the headrest piping inboard under the upper hood. The seat centre and lower cushion retain their measured profile.",
+    "validation": {
+      "render_dir": "renders/p3_review/round53",
+      "near_attachment_delta_m": 0.005173425525192003,
+      "near_attachment_reprojection_px": {
+        "stroller_a": 4.412596795299959,
+        "stroller_b": 0.5491409184046439,
+        "meas_stroller_detail_side": 3.655966944819737
+      },
+      "visible_hood_iou": {
+        "stroller_a": 0.740160746694322,
+        "stroller_b": 0.7993114998139189,
+        "meas_stroller_detail_side": 0.7390541627074044
+      }
+    }
+  }
+}

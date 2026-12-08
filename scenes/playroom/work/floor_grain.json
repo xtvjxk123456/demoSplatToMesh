@@ -1,0 +1,35 @@
+{
+  "method": "Project independently depth-checked floor samples to the room floor and retain repeated luminance detail. Procedural planks supply the unseen areas.",
+  "bounds_local_m": [
+    -2.19,
+    -2.47,
+    1.74,
+    1.74
+  ],
+  "atlas_resolution": 1024,
+  "sources": [
+    {
+      "poses": "work/poses.json",
+      "directory": "renders/p3_review/round19/splat_recheck",
+      "views": [
+        "ref_north_stairs",
+        "ref_north_door",
+        "ref_south_desk",
+        "ref_south_shelves",
+        "ref_west_corner",
+        "ref_east_window",
+        "ref_overview_se",
+        "ref_overview_nw"
+      ]
+    },
+    {
+      "poses": "work/poses_measure.json",
+      "directory": "renders/p3_review/foam_evidence/reference",
+      "views": [
+        "meas_floor_wide"
+      ]
+    }
+  ],
+  "confidence_evidence": "renders/p3_review/surface_round33/floor_grain_stats.json",
+  "accepted_texels": 200261
+}

@@ -1,0 +1,452 @@
+{
+  "method": "Three calibrated close-ups with native-image corner annotations. The monitor is fit to a rectangular panel. The art card has a supported bottom and adjusts to the existing wall plane. Paper grouping depths use visible camera-z samples. Occluded sheets and box details are approximated.",
+  "pose_file": "work/poses_desk_top.json",
+  "evidence_dir": "renders/p3_review/desk_top_evidence",
+  "landmarks": {
+    "monitor_tl": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          423,
+          311
+        ],
+        "meas_desk_top_east": [
+          511,
+          282
+        ],
+        "meas_desk_top_west": [
+          356,
+          263
+        ]
+      },
+      "world_m": [
+        -0.08597493037246952,
+        1.614427641514084,
+        1.6820313870324326
+      ],
+      "room_local_m": [
+        -0.11976609618937546,
+        1.6122730477623308,
+        1.6820313870324326
+      ],
+      "max_ray_gap_m": 0.0017399459665670674,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 1.148631773976316,
+        "meas_desk_top_east": 1.0075023492438149,
+        "meas_desk_top_west": 1.2697387233917385
+      },
+      "model_world_m": [
+        -0.08677220344543457,
+        1.616220474243164,
+        1.6790121793746948
+      ],
+      "model_error_px": {
+        "meas_desk_top_front": 2.648889267104083,
+        "meas_desk_top_east": 3.1529224103521636,
+        "meas_desk_top_west": 1.8295491848184338
+      }
+    },
+    "monitor_tr": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          623,
+          310
+        ],
+        "meas_desk_top_east": [
+          723,
+          275
+        ],
+        "meas_desk_top_west": [
+          550,
+          270
+        ]
+      },
+      "world_m": [
+        0.22312213765030947,
+        1.6688297258256148,
+        1.6858282986232134
+      ],
+      "room_local_m": [
+        0.18812387044632747,
+        1.6731364413810172,
+        1.6858282986232134
+      ],
+      "max_ray_gap_m": 0.001226030601916828,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 0.7816633679506263,
+        "meas_desk_top_east": 0.7288268499160938,
+        "meas_desk_top_west": 0.7975759925992996
+      },
+      "model_world_m": [
+        0.21807889640331268,
+        1.6677961349487305,
+        1.6864683628082275
+      ],
+      "model_error_px": {
+        "meas_desk_top_front": 2.5001429451852317,
+        "meas_desk_top_east": 4.406336961145289,
+        "meas_desk_top_west": 3.2236695215845703
+      }
+    },
+    "monitor_br": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          635,
+          644
+        ],
+        "meas_desk_top_east": [
+          700,
+          676
+        ],
+        "meas_desk_top_west": [
+          591,
+          654
+        ]
+      },
+      "world_m": [
+        0.2391264950766099,
+        1.5998541241922006,
+        1.1661407471513856
+      ],
+      "room_local_m": [
+        0.20556923386368395,
+        1.6045111372100584,
+        1.1661407471513856
+      ],
+      "max_ray_gap_m": 0.0036598244365129463,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 1.4175976238605832,
+        "meas_desk_top_east": 1.118552357512991,
+        "meas_desk_top_west": 2.643314283109563
+      },
+      "model_world_m": [
+        0.24187372624874115,
+        1.6025102138519287,
+        1.1651928424835205
+      ],
+      "model_error_px": {
+        "meas_desk_top_front": 1.8146397377554242,
+        "meas_desk_top_east": 3.2799509322824516,
+        "meas_desk_top_west": 2.824542345675774
+      }
+    },
+    "monitor_bl": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          441,
+          655
+        ],
+        "meas_desk_top_east": [
+          500,
+          663
+        ],
+        "meas_desk_top_west": [
+          413,
+          707
+        ]
+      },
+      "world_m": [
+        -0.06542143051229331,
+        1.5504378879589644,
+        1.1549288927750567
+      ],
+      "room_local_m": [
+        -0.09787700376418448,
+        1.548727768241751,
+        1.1549288927750567
+      ],
+      "max_ray_gap_m": 0.004185755210321175,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 2.451546447283303,
+        "meas_desk_top_east": 2.926908666120342,
+        "meas_desk_top_west": 0.8491315259363859
+      },
+      "model_world_m": [
+        -0.0629773661494255,
+        1.5509346723556519,
+        1.1577366590499878
+      ],
+      "model_error_px": {
+        "meas_desk_top_front": 0.9852484030704911,
+        "meas_desk_top_east": 5.110306864549115,
+        "meas_desk_top_west": 3.288767063157104
+      }
+    },
+    "card_tl": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          699,
+          549
+        ],
+        "meas_desk_top_east": [
+          837,
+          574
+        ],
+        "meas_desk_top_west": [
+          584,
+          545
+        ]
+      },
+      "world_m": [
+        0.3522579417231466,
+        1.7714229401941477,
+        1.2911267586595274
+      ],
+      "room_local_m": [
+        0.31508280273085326,
+        1.7784115715931386,
+        1.2911267586595274
+      ],
+      "max_ray_gap_m": 0.0018578505827069858,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 0.8620674869275019,
+        "meas_desk_top_east": 1.3664321907289363,
+        "meas_desk_top_west": 0.9868093145518335
+      },
+      "model_world_m": [
+        0.3507035970687866,
+        1.7080299854278564,
+        1.2990695238113403
+      ],
+      "model_error_px": {
+        "meas_desk_top_front": 1.5965271201798517,
+        "meas_desk_top_east": 21.14791254751137,
+        "meas_desk_top_west": 24.871719598180213
+      }
+    },
+    "card_tr": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          786,
+          550
+        ],
+        "meas_desk_top_east": [
+          940,
+          584
+        ],
+        "meas_desk_top_west": [
+          663,
+          539
+        ]
+      },
+      "world_m": [
+        0.501377469259897,
+        1.7658687752279991,
+        1.290309675213626
+      ],
+      "room_local_m": [
+        0.4642859435458141,
+        1.775981548505633,
+        1.290309675213626
+      ],
+      "max_ray_gap_m": 0.0011136849227599821,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 0.33485315797180565,
+        "meas_desk_top_east": 0.8549804157485011,
+        "meas_desk_top_west": 0.626451081946783
+      },
+      "model_world_m": [
+        0.49496597051620483,
+        1.7050080299377441,
+        1.2990695238113403
+      ],
+      "model_error_px": {
+        "meas_desk_top_front": 1.098629092083388,
+        "meas_desk_top_east": 22.494956621002114,
+        "meas_desk_top_west": 21.944534481004975
+      }
+    },
+    "card_br": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          784,
+          661
+        ],
+        "meas_desk_top_east": [
+          923,
+          709
+        ],
+        "meas_desk_top_west": [
+          677,
+          666
+        ]
+      },
+      "world_m": [
+        0.49781223942279734,
+        1.7297552057736276,
+        1.1082392917327388
+      ],
+      "room_local_m": [
+        0.4614778011575339,
+        1.7398012348135958,
+        1.1082392917327388
+      ],
+      "max_ray_gap_m": 0.021750134334027022,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 2.3228282990624254,
+        "meas_desk_top_east": 16.60393157925406,
+        "meas_desk_top_west": 11.219137888021146
+      },
+      "model_world_m": [
+        0.4947565495967865,
+        1.6950103044509888,
+        1.093000054359436
+      ],
+      "model_error_px": {
+        "meas_desk_top_front": 11.211680665682781,
+        "meas_desk_top_east": 37.097549655484194,
+        "meas_desk_top_west": 11.010967243664282
+      }
+    },
+    "card_bl": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          699,
+          660
+        ],
+        "meas_desk_top_east": [
+          820,
+          719
+        ],
+        "meas_desk_top_west": [
+          598,
+          672
+        ]
+      },
+      "world_m": [
+        0.3516944038446186,
+        1.7352234948795369,
+        1.0995421201356697
+      ],
+      "room_local_m": [
+        0.31527749242881775,
+        1.7422082635682143,
+        1.0995421201356697
+      ],
+      "max_ray_gap_m": 0.007450574755137099,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 3.4135026943634954,
+        "meas_desk_top_east": 5.414824090268728,
+        "meas_desk_top_west": 1.4310322132855593
+      },
+      "model_world_m": [
+        0.3504941761493683,
+        1.698032259941101,
+        1.093000054359436
+      ],
+      "model_error_px": {
+        "meas_desk_top_front": 12.189635784426747,
+        "meas_desk_top_east": 13.226828497001753,
+        "meas_desk_top_west": 18.11658647798252
+      }
+    },
+    "left_front_right": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          465,
+          757
+        ],
+        "meas_desk_top_east": [
+          377,
+          767
+        ],
+        "meas_desk_top_west": [
+          637,
+          819
+        ]
+      },
+      "world_m": [
+        0.011582434477951927,
+        1.2164341827297425,
+        1.0953142967605736
+      ],
+      "room_local_m": [
+        -0.013895181156525034,
+        1.2164099628178158,
+        1.0953142967605736
+      ],
+      "max_ray_gap_m": 0.007662042281924818,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 5.827020990643178,
+        "meas_desk_top_east": 5.535306084953122,
+        "meas_desk_top_west": 6.599505816139318
+      }
+    },
+    "case_front_right": {
+      "reference_uv": {
+        "meas_desk_top_front": [
+          1041,
+          725
+        ],
+        "meas_desk_top_east": [
+          1094,
+          858
+        ],
+        "meas_desk_top_west": [
+          988,
+          682
+        ]
+      },
+      "world_m": [
+        0.8198318014572005,
+        1.3737295053013412,
+        1.0966519372160153
+      ],
+      "room_local_m": [
+        0.7908827786891168,
+        1.390597485539582,
+        1.0966519372160153
+      ],
+      "max_ray_gap_m": 0.01646255513670309,
+      "reference_reprojection_px": {
+        "meas_desk_top_front": 4.244678443941994,
+        "meas_desk_top_east": 17.334677677709767,
+        "meas_desk_top_west": 7.073689561055756
+      }
+    }
+  },
+  "monitor": {
+    "front_center_m": [
+      0.04401250108911287,
+      1.6096620986487893,
+      1.422232331395522
+    ],
+    "frame_right": [
+      0.9819934203423639,
+      0.18737047236168633,
+      0.024108680827948665
+    ],
+    "frame_up": [
+      -0.0478370319887928,
+      0.12316964737115474,
+      0.9912319891614518
+    ],
+    "width_m": 0.3112730653788057,
+    "height_m": 0.527886413535547
+  },
+  "card_front_corners_m": [
+    [
+      0.3148563990973324,
+      1.715,
+      1.299069571481475
+    ],
+    [
+      0.4591504378045677,
+      1.715,
+      1.299069571481475
+    ],
+    [
+      0.4591504378045677,
+      1.705,
+      1.093
+    ],
+    [
+      0.3148563990973324,
+      1.705,
+      1.093
+    ]
+  ],
+  "validation": {
+    "region_metrics": "renders/p3_review/round47/desk_roi_metrics.json",
+    "mesh_readback": "renders/p3_review/round47/desk_mesh_readback.json"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "method": "Orthorectify the two calibrated splat views onto the measured planar wall, then keep the agreed local color contrast in visually identified sticker regions. Region coordinates are atlas pixels counted from top left.",
+  "pixels_per_m": 300,
+  "wall_linear_rgb": [
+    0.85,
+    0.77,
+    0.6
+  ],
+  "walls": {
+    "north": {
+      "fixed_axis": 1,
+      "plane_m": 1.72,
+      "atlas_rect_m": [
+        -0.4,
+        1.7,
+        1.25,
+        2.54
+      ],
+      "views": [
+        "ref_north_stairs",
+        "ref_north_door"
+      ],
+      "source_plane_m": 1.777,
+      "aligned_regions": [
+        {"id": "rocket_left", "source_rect_px": [273, 84, 63, 31], "offset_px": [-4, 4]},
+        {"id": "ringed_planet", "source_rect_px": [410, 158, 61, 43], "offset_px": [-8, 2]},
+        {"id": "small_red_motif", "source_rect_px": [510, 240, 20, 19], "offset_px": [-10, 1]}
+      ],
+      "regions_px": [
+        [
+          475,
+          43,
+          56,
+          47
+        ],
+        [
+          156,
+          120,
+          32,
+          42
+        ],
+        [
+          290,
+          224,
+          39,
+          47
+        ]
+      ]
+    },
+    "east": {
+      "fixed_axis": 0,
+      "plane_m": 1.71,
+      "atlas_rect_m": [
+        -1.68,
+        1.7,
+        0.9,
+        2.54
+      ],
+      "views": [
+        "ref_east_window",
+        "ref_overview_nw"
+      ],
+      "source_plane_m": 1.585,
+      "aligned_regions": [
+        {"id": "east_rocket", "source_rect_px": [359, 200, 44, 64], "offset_px": [0, -1]}
+      ],
+      "regions_px": [
+        [
+          510,
+          73,
+          34,
+          33
+        ]
+      ]
+    },
+    "west": {
+      "fixed_axis": 0,
+      "plane_m": -2.177,
+      "normal_sign": 1,
+      "atlas_rect_m": [
+        -1.16,
+        0.43,
+        0.23,
+        2.48
+      ],
+      "views": [
+        "ref_west_corner",
+        "meas_west_decor_face"
+      ],
+      "supplemental_view": {
+        "id": "meas_west_decor_face",
+        "pose_file": "work/poses_west_decor.json",
+        "image": "renders/p3_review/west_passage_evidence/reference/meas_west_decor_face.png"
+      },
+      "regions_px": [
+        [
+          193,
+          74,
+          67,
+          55
+        ],
+        [
+          94,
+          194,
+          55,
+          47
+        ],
+        [
+          282,
+          264,
+          55,
+          70
+        ],
+        [
+          210,
+          366,
+          51,
+          66
+        ]
+      ]
+    }
+  },
+  "unverified": "The three added motifs align across both reference views at source y=1.777 m. The Blender wall remains at y=1.72 m; per-motif offsets balance registration in the two cameras. The tiny red mark's exact shape and framed east-wall decor remain uncertain."
+}

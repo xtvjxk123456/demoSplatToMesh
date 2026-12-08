@@ -1,0 +1,653 @@
+{
+  "method": "Native-pixel corresponding visible landmarks. Triangulated against frozen and calibrated close views. Rounded front corners and low-contrast objects have pixel marking uncertainty.",
+  "pose_files": [
+    "work/poses.json",
+    "work/poses_kids_table.json"
+  ],
+  "landmarks": {
+    "table_near_y_plus": {
+      "reference_uv": {
+        "meas_kids_table_front": [
+          319,
+          728
+        ],
+        "meas_kids_table_side": [
+          414,
+          603
+        ],
+        "meas_kids_table_oblique": [
+          526,
+          813
+        ]
+      },
+      "world_m": [
+        1.1103589375060998,
+        0.15757320900812333,
+        0.4756057293987895
+      ],
+      "max_ray_gap_mm": 4.045810496862336,
+      "max_ray_angle_deg": 89.1812206945409,
+      "reference_reprojection_px": {
+        "meas_kids_table_front": 4.286827397532115,
+        "meas_kids_table_side": 0.6130219570583535,
+        "meas_kids_table_oblique": 4.1697847026201
+      },
+      "new_world_m": [
+        1.1041022539138794,
+        0.15850552916526794,
+        0.4852500259876251
+      ],
+      "model_delta_mm": 11.533766390126223,
+      "model_reprojection_px": {
+        "meas_kids_table_front": 9.821031281296134,
+        "meas_kids_table_side": 8.95061327983825,
+        "meas_kids_table_oblique": 4.999843435319229
+      }
+    },
+    "table_near_y_minus": {
+      "reference_uv": {
+        "meas_kids_table_front": [
+          1037,
+          816
+        ],
+        "meas_kids_table_side": [
+          552,
+          889
+        ],
+        "meas_kids_table_oblique": [
+          946,
+          572
+        ]
+      },
+      "world_m": [
+        1.0564466428268766,
+        -0.45183031180249733,
+        0.4949780481413294
+      ],
+      "max_ray_gap_mm": 12.119041994006016,
+      "max_ray_angle_deg": 82.53001883112853,
+      "reference_reprojection_px": {
+        "meas_kids_table_front": 8.513561000840793,
+        "meas_kids_table_side": 11.252291398006431,
+        "meas_kids_table_oblique": 10.395001627061022
+      },
+      "new_world_m": [
+        1.066062092781067,
+        -0.45481595396995544,
+        0.4852500259876251
+      ],
+      "model_delta_mm": 14.000191141430998,
+      "model_reprojection_px": {
+        "meas_kids_table_front": 10.747968331658551,
+        "meas_kids_table_side": 12.7338778164992,
+        "meas_kids_table_oblique": 15.685742671101133
+      }
+    },
+    "table_wall_y_plus": {
+      "reference_uv": {
+        "meas_kids_table_side": [
+          793,
+          550
+        ],
+        "meas_kids_table_oblique": [
+          277,
+          596
+        ]
+      },
+      "world_m": [
+        1.5786881881010626,
+        0.12967611875804358,
+        0.4829034048821123
+      ],
+      "max_ray_gap_mm": 3.038804056791679,
+      "max_ray_angle_deg": 77.30575438753146,
+      "reference_reprojection_px": {
+        "meas_kids_table_side": 2.4832306223744447,
+        "meas_kids_table_oblique": 2.606085361181146
+      },
+      "new_world_m": [
+        1.5717037916183472,
+        0.12950339913368225,
+        0.4852500259876251
+      ],
+      "model_delta_mm": 7.370092055683248,
+      "model_reprojection_px": {
+        "meas_kids_table_side": 6.472248748680474,
+        "meas_kids_table_oblique": 2.5186755304985566
+      }
+    },
+    "table_wall_y_minus": {
+      "reference_uv": {
+        "meas_kids_table_front": [
+          1030,
+          550
+        ],
+        "meas_kids_table_side": [
+          1080,
+          798
+        ]
+      },
+      "world_m": [
+        1.526827530649432,
+        -0.4819042576341478,
+        0.4891826157308404
+      ],
+      "max_ray_gap_mm": 1.9378689710668442,
+      "max_ray_angle_deg": 49.52864869777573,
+      "reference_reprojection_px": {
+        "meas_kids_table_front": 1.830203680093684,
+        "meas_kids_table_side": 2.2892889019746563
+      },
+      "new_world_m": [
+        1.5336636304855347,
+        -0.48381808400154114,
+        0.4852500259876251
+      ],
+      "model_delta_mm": 8.11543310132819,
+      "model_reprojection_px": {
+        "meas_kids_table_front": 1.4958377468434862,
+        "meas_kids_table_side": 8.76225161497033
+      }
+    },
+    "toy_handle_crown": {
+      "reference_uv": {
+        "ref_overview_nw": [
+          221,
+          566
+        ],
+        "ref_east_window": [
+          150,
+          804
+        ],
+        "meas_kids_mid": [
+          565,
+          497
+        ],
+        "meas_kids_east_shift": [
+          548,
+          630
+        ]
+      },
+      "world_m": [
+        1.2608199659368964,
+        0.003253099875501153,
+        0.7315562811293517
+      ],
+      "max_ray_gap_mm": 8.651048091056506,
+      "max_ray_angle_deg": 40.147777284297426,
+      "reference_reprojection_px": {
+        "ref_overview_nw": 1.3815670773735256,
+        "ref_east_window": 0.8045709097165135,
+        "meas_kids_mid": 3.717515768419216,
+        "meas_kids_east_shift": 1.2089417338016404
+      },
+      "new_world_m": [
+        1.2591947317123413,
+        0.0011295164003968239,
+        0.7337303161621094
+      ],
+      "model_delta_mm": 3.4463635014401914,
+      "model_reprojection_px": {
+        "ref_overview_nw": 1.0041868575656716,
+        "ref_east_window": 0.26740264069642683,
+        "meas_kids_mid": 4.657044375702378,
+        "meas_kids_east_shift": 1.201989360896652
+      }
+    },
+    "toy_bell_left": {
+      "reference_uv": {
+        "ref_overview_nw": [
+          192,
+          591
+        ],
+        "ref_east_window": [
+          120,
+          839
+        ],
+        "meas_kids_mid": [
+          526,
+          533
+        ],
+        "meas_kids_east_shift": [
+          502,
+          662
+        ]
+      },
+      "world_m": [
+        1.3359567881017955,
+        0.0965913630248838,
+        0.62127210552505
+      ],
+      "max_ray_gap_mm": 5.198374599028138,
+      "max_ray_angle_deg": 39.05436806085032,
+      "reference_reprojection_px": {
+        "ref_overview_nw": 0.5072006636535812,
+        "ref_east_window": 2.5344432706852524,
+        "meas_kids_mid": 0.9365365842456859,
+        "meas_kids_east_shift": 2.263759493247215
+      },
+      "new_world_m": [
+        1.335944652557373,
+        0.09341355413198471,
+        0.627488911151886
+      ],
+      "model_delta_mm": 6.981925868489795,
+      "model_reprojection_px": {
+        "ref_overview_nw": 1.4750813758967605,
+        "ref_east_window": 5.154504266665342,
+        "meas_kids_mid": 2.348921840939137,
+        "meas_kids_east_shift": 3.871291252466212
+      }
+    },
+    "toy_bell_right": {
+      "reference_uv": {
+        "ref_overview_nw": [
+          251,
+          585
+        ],
+        "ref_east_window": [
+          204,
+          871
+        ],
+        "meas_kids_mid": [
+          623,
+          543
+        ],
+        "meas_kids_east_shift": [
+          601,
+          690
+        ]
+      },
+      "world_m": [
+        1.2142822194508993,
+        -0.1117409004218573,
+        0.6260332812437985
+      ],
+      "max_ray_gap_mm": 9.676189799397022,
+      "max_ray_angle_deg": 39.0446110269859,
+      "reference_reprojection_px": {
+        "ref_overview_nw": 0.5780570350406344,
+        "ref_east_window": 4.2238321383473165,
+        "meas_kids_mid": 1.9667874972257353,
+        "meas_kids_east_shift": 5.045100278369246
+      },
+      "new_world_m": [
+        1.220809817314148,
+        -0.1125960424542427,
+        0.627488911151886
+      ],
+      "model_delta_mm": 6.742377932833421,
+      "model_reprojection_px": {
+        "ref_overview_nw": 0.36205942664297874,
+        "ref_east_window": 6.038962959104398,
+        "meas_kids_mid": 2.4082805042011066,
+        "meas_kids_east_shift": 5.407082511641925
+      }
+    },
+    "toy_dial_knob": {
+      "reference_uv": {
+        "ref_overview_nw": [
+          230,
+          603
+        ],
+        "ref_east_window": [
+          151,
+          892
+        ],
+        "meas_kids_mid": [
+          577,
+          565
+        ],
+        "meas_kids_east_shift": [
+          547,
+          713
+        ]
+      },
+      "world_m": [
+        1.2109514994296755,
+        -0.006698396141559648,
+        0.5797868919386063
+      ],
+      "max_ray_gap_mm": 8.776222550113172,
+      "max_ray_angle_deg": 39.848059278635,
+      "reference_reprojection_px": {
+        "ref_overview_nw": 1.2425160369770838,
+        "ref_east_window": 3.10155890444566,
+        "meas_kids_mid": 1.6401021772011655,
+        "meas_kids_east_shift": 4.546756842250996
+      },
+      "new_world_m": [
+        1.1868356466293335,
+        0.014075739309191704,
+        0.5699999928474426
+      ],
+      "model_delta_mm": 33.300487291247684,
+      "model_reprojection_px": {
+        "ref_overview_nw": 5.5962600994308085,
+        "ref_east_window": 21.123397801379642,
+        "meas_kids_mid": 12.535271118503525,
+        "meas_kids_east_shift": 14.237158385606165
+      }
+    },
+    "board_upper_left": {
+      "reference_uv": {
+        "ref_overview_nw": [
+          246,
+          548
+        ],
+        "ref_east_window": [
+          280,
+          766
+        ],
+        "meas_kids_mid": [
+          640,
+          472
+        ],
+        "meas_kids_east_shift": [
+          652,
+          593
+        ]
+      },
+      "world_m": [
+        1.468449890755111,
+        -0.21648923643421025,
+        0.7132089411297029
+      ],
+      "max_ray_gap_mm": 6.896007552492305,
+      "max_ray_angle_deg": 34.954637203933906,
+      "reference_reprojection_px": {
+        "ref_overview_nw": 0.38226685903420454,
+        "ref_east_window": 0.6686960557957433,
+        "meas_kids_mid": 2.6891385764458615,
+        "meas_kids_east_shift": 2.999660264110977
+      },
+      "new_world_m": [
+        1.466226577758789,
+        -0.22721686959266663,
+        0.7175288200378418
+      ],
+      "model_delta_mm": 11.776526977127405,
+      "model_reprojection_px": {
+        "ref_overview_nw": 2.8433244689515806,
+        "ref_east_window": 4.16089514092296,
+        "meas_kids_mid": 3.867697824693108,
+        "meas_kids_east_shift": 7.5391745324885475
+      }
+    },
+    "board_upper_right": {
+      "reference_uv": {
+        "ref_overview_nw": [
+          296,
+          545
+        ],
+        "meas_kids_mid": [
+          724,
+          481
+        ],
+        "meas_kids_east_shift": [
+          748,
+          619
+        ]
+      },
+      "world_m": [
+        1.3249929439252262,
+        -0.3984797877853463,
+        0.7221124586393098
+      ],
+      "max_ray_gap_mm": 2.280973208836938,
+      "max_ray_angle_deg": 20.80175632662029,
+      "reference_reprojection_px": {
+        "ref_overview_nw": 0.06509795336623743,
+        "meas_kids_mid": 0.8046913953744953,
+        "meas_kids_east_shift": 1.1763666214811106
+      },
+      "new_world_m": [
+        1.3165717124938965,
+        -0.41739422082901,
+        0.7175288200378418
+      ],
+      "model_delta_mm": 21.20572231762266,
+      "model_reprojection_px": {
+        "ref_overview_nw": 4.439052009849851,
+        "meas_kids_mid": 8.156348058762314,
+        "meas_kids_east_shift": 11.572780808182218
+      }
+    },
+    "board_lower_left": {
+      "reference_uv": {
+        "ref_overview_nw": [
+          249,
+          600
+        ],
+        "ref_east_window": [
+          261,
+          885
+        ],
+        "meas_kids_mid": [
+          629,
+          565
+        ],
+        "meas_kids_east_shift": [
+          633,
+          707
+        ]
+      },
+      "world_m": [
+        1.3972728711904367,
+        -0.17911257517478021,
+        0.48385430034057086
+      ],
+      "max_ray_gap_mm": 10.211660003692819,
+      "max_ray_angle_deg": 35.302859124333914,
+      "reference_reprojection_px": {
+        "ref_overview_nw": 0.9604614169485527,
+        "ref_east_window": 4.749011966001315,
+        "meas_kids_mid": 0.9933249145368959,
+        "meas_kids_east_shift": 4.85718412745998
+      },
+      "new_world_m": [
+        1.4041895866394043,
+        -0.17839853465557098,
+        0.47747933864593506
+      ],
+      "model_delta_mm": 9.433501103680051,
+      "model_reprojection_px": {
+        "ref_overview_nw": 2.1153821171762655,
+        "ref_east_window": 3.806101217189112,
+        "meas_kids_mid": 1.819015526288935,
+        "meas_kids_east_shift": 5.027194422646052
+      }
+    },
+    "board_lower_right": {
+      "reference_uv": {
+        "ref_overview_nw": [
+          301,
+          594
+        ],
+        "meas_kids_mid": [
+          718,
+          575
+        ],
+        "meas_kids_east_shift": [
+          736,
+          734
+        ]
+      },
+      "world_m": [
+        1.2543008505906672,
+        -0.370083878360454,
+        0.506196965424666
+      ],
+      "max_ray_gap_mm": 5.325561941247475,
+      "max_ray_angle_deg": 21.48345171284569,
+      "reference_reprojection_px": {
+        "ref_overview_nw": 1.0600191101306664,
+        "meas_kids_mid": 1.8660528140303831,
+        "meas_kids_east_shift": 2.8347915592736577
+      },
+      "new_world_m": [
+        1.2545347213745117,
+        -0.3685758709907532,
+        0.47747933864593506
+      ],
+      "model_delta_mm": 28.758144404204707,
+      "model_reprojection_px": {
+        "ref_overview_nw": 5.541894208094657,
+        "meas_kids_mid": 9.833051801474907,
+        "meas_kids_east_shift": 15.904139775275807
+      }
+    },
+    "disc_center": {
+      "reference_uv": {
+        "meas_kids_table_front": [
+          864,
+          744
+        ],
+        "meas_kids_table_side": [
+          614,
+          801
+        ],
+        "meas_kids_table_oblique": [
+          790,
+          588
+        ]
+      },
+      "world_m": [
+        1.1685049032632655,
+        -0.31636100872905,
+        0.47264044700739977
+      ],
+      "max_ray_gap_mm": 1.8758959592869748,
+      "max_ray_angle_deg": 86.54836387179594,
+      "reference_reprojection_px": {
+        "meas_kids_table_front": 2.1752623003497176,
+        "meas_kids_table_side": 0.7991713635609194,
+        "meas_kids_table_oblique": 1.572488298406861
+      },
+      "new_world_m": [
+        1.1686270236968994,
+        -0.3165432810783386,
+        0.4844829738140106
+      ],
+      "model_delta_mm": 11.844558994530898,
+      "model_reprojection_px": {
+        "meas_kids_table_front": 12.810594681248359,
+        "meas_kids_table_side": 12.406120678316668,
+        "meas_kids_table_oblique": 6.607321429808769
+      }
+    },
+    "chair_plus_post_in": {
+      "reference_uv": {
+        "meas_kids_table_front": [
+          444,
+          452
+        ],
+        "meas_kids_table_side": [
+          777,
+          518
+        ],
+        "meas_kids_table_oblique": [
+          229,
+          577
+        ]
+      },
+      "world_m": [
+        1.5877355599483316,
+        0.1754664995127465,
+        0.5189280555331703
+      ],
+      "max_ray_gap_mm": 10.115932348561998,
+      "max_ray_angle_deg": 77.27488841191281,
+      "reference_reprojection_px": {
+        "meas_kids_table_front": 2.9556648529556404,
+        "meas_kids_table_side": 8.14855416872978,
+        "meas_kids_table_oblique": 6.604576161612568
+      }
+    },
+    "chair_plus_post_out": {
+      "reference_uv": {
+        "meas_kids_table_front": [
+          236,
+          437
+        ],
+        "meas_kids_table_side": [
+          700,
+          453
+        ],
+        "meas_kids_table_oblique": [
+          20,
+          721
+        ]
+      },
+      "world_m": [
+        1.5914550404802221,
+        0.440738376458499,
+        0.5059687413646224
+      ],
+      "max_ray_gap_mm": 25.697371146762247,
+      "max_ray_angle_deg": 72.1079198743381,
+      "reference_reprojection_px": {
+        "meas_kids_table_front": 13.190351573883694,
+        "meas_kids_table_side": 8.303800245897017,
+        "meas_kids_table_oblique": 24.60324386448253
+      }
+    },
+    "chair_room_post_y_plus": {
+      "reference_uv": {
+        "meas_kids_table_front": [
+          667,
+          774
+        ],
+        "meas_kids_table_side": [
+          410,
+          701
+        ],
+        "meas_kids_table_oblique": [
+          788,
+          664
+        ]
+      },
+      "world_m": [
+        1.0366583671810305,
+        -0.15736616298242623,
+        0.5204963503846988
+      ],
+      "max_ray_gap_mm": 9.539145531990957,
+      "max_ray_angle_deg": 80.17967167007774,
+      "reference_reprojection_px": {
+        "meas_kids_table_front": 3.698273412399509,
+        "meas_kids_table_side": 8.26515607534473,
+        "meas_kids_table_oblique": 9.134598290310006
+      }
+    },
+    "chair_room_post_y_minus": {
+      "reference_uv": {
+        "meas_kids_table_front": [
+          1026,
+          828
+        ],
+        "meas_kids_table_oblique": [
+          960,
+          583
+        ]
+      },
+      "world_m": [
+        1.0140243682002896,
+        -0.4300130890035141,
+        0.5125067486879181
+      ],
+      "max_ray_gap_mm": 6.495888256359215,
+      "max_ray_angle_deg": 40.60932808665847,
+      "reference_reprojection_px": {
+        "meas_kids_table_front": 8.688942513890698,
+        "meas_kids_table_oblique": 5.624937607569386
+      }
+    }
+  },
+  "mask_evidence": {
+    "meas_kids_table_front": "renders/p3_review/kids_table_evidence/mask_toy_red_meas_kids_table_front.png",
+    "meas_kids_table_side": "renders/p3_review/kids_table_evidence/mask_toy_red_meas_kids_table_side.png",
+    "meas_kids_table_oblique": "renders/p3_review/kids_table_evidence/mask_toy_red_meas_kids_table_oblique.png"
+  },
+  "limitations": "The masks cover the high-chroma red shell, excluding the toy handle opening and non-red accessories. Some chair corners are obscured. Model points are mesh surface readback. One chair was shifted about 4 cm from the initial estimate to clear a table leg."
+}

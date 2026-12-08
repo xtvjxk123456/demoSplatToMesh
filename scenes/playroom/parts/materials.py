@@ -11,6 +11,10 @@
 MATERIALS = {
     # 建筑面
     "paint.wall_matte": dict(color=(0.85, 0.77, 0.60), roughness=0.88, specular=0.30),
+    # 同机位墙面掩膜与参考色差校准。各值均为 Blender 线性 RGB。
+    "paint.wall_north_east": dict(color=(0.85, 0.83, 0.69), roughness=0.88, specular=0.30),
+    "paint.wall_south": dict(color=(0.78, 0.63, 0.25), roughness=0.88, specular=0.30),
+    "paint.wall_west": dict(color=(0.995, 0.94, 0.91), roughness=0.88, specular=0.30),
     # 天花是刷白的（参考图为白色带檐口）；"ceiling_wood" 只留给真正的木饰面天花
     "paint.ceiling_white": dict(color=(0.86, 0.85, 0.82), roughness=0.90, specular=0.25),
     "paint.ceiling_wood": dict(color=(0.52, 0.36, 0.18), roughness=0.62, specular=0.35),
@@ -21,8 +25,10 @@ MATERIALS = {
     "paint.joinery_eggshell": dict(color=(0.90, 0.89, 0.86), roughness=0.62, specular=0.35),
     # 木作
     "wood.stair_tread": dict(color=(0.46, 0.31, 0.16), roughness=0.48, specular=0.45),
-    "wood.baluster": dict(color=(0.50, 0.34, 0.18), roughness=0.45, specular=0.50),
-    "wood.handrail": dict(color=(0.42, 0.28, 0.14), roughness=0.40, specular=0.55),
+    "wood.baluster": dict(color=(0.31, 0.164, 0.056), roughness=0.48, specular=0.42),
+    "wood.handrail": dict(color=(0.29, 0.149, 0.046), roughness=0.43, specular=0.48),
+    "wood.kids_table": dict(color=(0.68, 0.39, 0.10), roughness=0.49, specular=0.40),
+    "wood.north_desk": dict(color=(0.53, 0.224, 0.021), roughness=0.42, specular=0.50),
     "wood.desk_top": dict(color=(0.40, 0.27, 0.14), roughness=0.42, specular=0.50),
     # 软装
     "fabric.curtain_beige": dict(color=(0.50, 0.40, 0.26), roughness=0.92, specular=0.18),
@@ -43,15 +49,15 @@ MATERIALS = {
     # 条纹地毯（10 条竖条纹）。颜色来源：2026-12-04 meas_floor_wide v=280 一行采样，
     # 见 docs/TASKS.md §L；采样值是渲染后的观感，已按同一曝光下略微提亮。
     "rug.edge": dict(color=(0.72, 0.55, 0.15), roughness=0.75, specular=0.22),
-    "rug.red": dict(color=(0.82, 0.14, 0.03), roughness=0.78, specular=0.20),
-    "rug.grey": dict(color=(0.45, 0.47, 0.45), roughness=0.78, specular=0.20),
-    "rug.black": dict(color=(0.05, 0.04, 0.035), roughness=0.78, specular=0.18),
-    "rug.salmon": dict(color=(0.88, 0.60, 0.42), roughness=0.78, specular=0.20),
-    "rug.tan": dict(color=(0.72, 0.50, 0.33), roughness=0.78, specular=0.20),
+    "rug.red": dict(color=(0.58, 0.07, 0.013), roughness=0.78, specular=0.20),
+    "rug.grey": dict(color=(0.16, 0.3, 0.46), roughness=0.78, specular=0.20),
+    "rug.black": dict(color=(0.011, 0.008, 0.008), roughness=0.78, specular=0.18),
+    "rug.salmon": dict(color=(0.57, 0.41, 0.38), roughness=0.78, specular=0.20),
+    "rug.tan": dict(color=(0.42, 0.39, 0.29), roughness=0.78, specular=0.20),
     "rug.olive": dict(color=(0.53, 0.46, 0.23), roughness=0.78, specular=0.20),
-    "rug.green": dict(color=(0.19, 0.34, 0.02), roughness=0.78, specular=0.20),
-    "rug.orange": dict(color=(0.90, 0.40, 0.00), roughness=0.78, specular=0.20),
-    "rug.yellow": dict(color=(0.85, 0.64, 0.00), roughness=0.78, specular=0.20),
+    "rug.green": dict(color=(0.042, 0.19, 0.003), roughness=0.78, specular=0.20),
+    "rug.orange": dict(color=(0.68, 0.27, 0.002), roughness=0.78, specular=0.20),
+    "rug.yellow": dict(color=(0.62, 0.58, 0.003), roughness=0.78, specular=0.20),
     # 字母泡沫垫（粉/淡紫/浅蓝/蜜桃/米白）
     "mat.pink": dict(color=(0.83, 0.52, 0.62), roughness=0.80, specular=0.18),
     "mat.lavender": dict(color=(0.70, 0.60, 0.80), roughness=0.80, specular=0.18),
@@ -61,6 +67,7 @@ MATERIALS = {
     # 婴儿车（navy 布面 + 浅蓝内衬 + 米白遮阳篷）；参考 ref_west_corner
     "fabric.stroller_navy": dict(color=(0.09, 0.13, 0.22), roughness=0.88, specular=0.20),
     "fabric.stroller_blue": dict(color=(0.42, 0.60, 0.70), roughness=0.88, specular=0.20),
+    "fabric.wardrobe_top_red": dict(color=(0.61, 0.011, 0.006), roughness=0.80, specular=0.23),
     "fabric.stroller_canopy": dict(color=(0.82, 0.80, 0.72), roughness=0.85, specular=0.20),
 }
 

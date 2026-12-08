@@ -1,0 +1,76 @@
+{
+  "method": "Closed silhouette support fits in three calibrated splat views, checked against the depth point clouds. The emitted base height is set by the carpet contact. Vehicle has soft silhouettes and a partially hidden axle.",
+  "pose_file": "work/poses_rug_toys.json",
+  "mask_and_pointcloud_dir": "renders/p3_review/floor_toy_evidence",
+  "objects": {
+    "cups": {
+      "fit_local_m_rad": [
+        -0.21776329750463874,
+        0.9910597936821083,
+        0.05223037296317096,
+        0.04964846451600362,
+        0.10533403332582728,
+        -0.009999999999817875,
+        0.012599999999999998
+      ],
+      "parameters": [
+        "center_x",
+        "center_y",
+        "radius_or_half_length",
+        "radius_or_half_width",
+        "height",
+        "yaw_rad",
+        "base_z"
+      ],
+      "leave_one_view_out_center_delta_m": 0.004661697048859516,
+      "mean_contour_support_error_per_view_px": [
+        2.8267853893464943,
+        2.9537352243615063,
+        1.9523022360281446
+      ]
+    },
+    "vehicle": {
+      "fit_local_m_rad": [
+        -0.0863422008040916,
+        1.1352027291434637,
+        0.04867943883168762,
+        0.033661951239904606,
+        0.047031200113605,
+        1.0719058067001213,
+        0.02095575489680807
+      ],
+      "parameters": [
+        "center_x",
+        "center_y",
+        "radius_or_half_length",
+        "radius_or_half_width",
+        "height",
+        "yaw_rad",
+        "base_z"
+      ],
+      "leave_one_view_out_center_delta_m": 0.002788671336385838,
+      "mean_contour_support_error_per_view_px": [
+        1.6218807684971004,
+        1.9683509764094353,
+        2.085449334729608
+      ],
+      "mesh_refit": {
+        "position_xy_m": [
+          -0.0948182533803576,
+          1.136929848054806
+        ],
+        "yaw_rad": 1.0517076201179432,
+        "scale": [
+          0.845463418528924,
+          0.914515617369316,
+          1.0378186348477196
+        ],
+        "pitch_rad": 0.016486646833580997,
+        "roll_rad": 0.4422651334798794,
+        "base_offset_m": 0.0135942198993136,
+        "projected_contour_support_mae_px_before": 7.278478059204135,
+        "projected_contour_support_mae_px_after": 1.551881340232574
+      }
+    }
+  }
+}

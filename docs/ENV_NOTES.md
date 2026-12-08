@@ -137,7 +137,7 @@ cd /d <gsplat-1.5.3 源码目录>
     --ply scenes/playroom/data/splat.ply \
     --cameras scenes/playroom/work/poses.json \
     --out-dir <dir> --depth \
-    --up-vector 0.009154,0.915860,0.401393 \
+    --up-vector=-0.009154,-0.915860,-0.401393 \
     --unit-scale 0.3384 --floor-units -3.9811
 ```
 
@@ -180,8 +180,8 @@ cd /d <gsplat-1.5.3 源码目录>
 | SH 颜色换算 | `0.28209479177387814 * dc + 0.5` | 整体偏暗/偏亮 |
 
 **上轴必须显式声明**，不能给默认值蒙。该 playroom 样本**不是轴对齐**（地面法向与 Y 轴差 22.9°），
-必须用任意上方向 `--up-vector`：实测 `--up-vector=0.009154,0.915860,0.401393`
-（= `cand_00` 旋转矩阵第三行取反）能渲出正常室内视图，`--ply-up Y` 会歪。
+必须用任意上方向 `--up-vector`：实测 `--up-vector=-0.009154,-0.915860,-0.401393`
+（= `calibration.json` 中 `up.rotation` 的第三行）能复现 8 个冻结参考机位。2026-12-07 重渲验证，和原 PNG 比较的单图最大 RGB MAE 为 0.00140（满量程 255）。
 
 ---
 

@@ -13,39 +13,41 @@
 下面 QUAD 常量已经换成**部件本地系**（世界 → 本地 = Rz(+1.2°)，见 `room_yaw_deg`）。
 参考图里地毯是 10 条竖条纹（红/灰/黑/鲑/棕/绿/橙/黄/灰/黑），带金色包边。
 """
-from math import atan2, cos, radians, sin, tau
+from math import atan2, cos, exp, radians, sin, tau
+from pathlib import Path
 
+import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import scene_helpers
 from _detail import add_rings, bevel, face_uv, pbr, rounded_boxes, subdiv, tubes
 from _geom import mesh_from
+from _kids_toys import build_toys
+from _foam_tiles import build_foam_tiles
+from _cushions import build_cushions
+from _desk_props import build_desk_props
+from _rug_toys import build_rug_toys
+from _south_toys import build_south_toys
 
 import materials
-from seams import EAST_WALL_X, NORTH_WALL_Y, SOFFIT_Z
-from shell import SKIRT_T
+from seams import SOFFIT_Z
 
-# 2026-12-06 重测（`tools/footprint_z0.py`，meas_floor_wide + meas_mats 两视图）
-# 世界 → 本地 = Rz(-1.2°) 转换
-# 缩小避免与墙/踢脚线穿模（贴面接触在 BVH 审计中算穿模）
-# 地毯: 1.358 × 1.738 m, angle 86.2°, center (-0.389, 0.524)
-RUG_QUAD = ((0.411, -0.173), (0.498, 1.155), (-1.202, 1.266), (-1.289, -0.063))
-# 泡沫垫: 2.609 × 1.083 m, angle 87.8°, center (1.127, 0.627)
-# 缩小到 y <= 1.70（房间 Y1=1.72，踢脚线在 Y1-0.015=1.705，泡沫垫留 5mm 缝）
-MAT_QUAD = ((1.608, -0.785), (1.704, 1.659), (0.691, 1.700), (0.594, -0.745))
+# 两个校准俯视机位的外边与十条色带拟合。详见 work/rug_footprint_refit.json。
+RUG_QUAD = ((0.6074, -0.1789), (0.6670, 1.1163), (-1.2435, 1.2043), (-1.3031, -0.0909))
 
 # 条纹颜色（东 → 西）。来源：meas_floor_wide v=280 一行采样，见 TASKS §L
 RUG_BANDS = ["rug.black", "rug.grey", "rug.yellow", "rug.orange", "rug.green",
              "rug.tan", "rug.salmon", "rug.black", "rug.grey", "rug.red"]
 
-MAT_TILES = ["mat.pink", "mat.lavender", "mat.blue", "mat.peach", "mat.cream"]
-MAT_TILE_N = (8, 4)        # 沿长边 8 格、短边 4 格（实测 2.57 x 1.14 m，约 0.31 m 一格）
-
-TAB = (0.97, 1.52, -0.30, 0.15)       # 儿童桌 x0,x1,y0,y1
-TAB_TOP = 0.50
-CHAIR_A = (1.05, 1.35, -0.65, -0.35)
-CHAIR_B = (1.05, 1.35, 0.22, 0.52)
+# 儿童桌：三个近景的原图角点三角化，见 work/kids_table_landmarks.json。
+TAB = (-0.235, 0.235, -0.308, 0.308)  # 桌面本地 x0,x1,y0,y1
+TAB_CENTER = (1.322, -0.135)
+TAB_YAW = -0.041
+TAB_TOP = 0.486
+# 三个近景中的椅背端点和座板。面向桌子：A 从西侧入座，B 从东侧入座。
+CHAIR_A = (1.165, -0.233, radians(-87), 0.305)
+CHAIR_B = (1.440, 0.330, radians(90), 0.279)
 # 黄袋横截面 (x, 中心 y, 中心 z, y 半径, z 半径)，世界系 m。
 # 黄袋：西角、南桌、西北总览与俯视的 SAM2 轮廓及深度拟合。
 # 红袋：东南/西北总览、北楼梯、北门与俯视的红色轮廓及深度拟合。
@@ -127,30 +129,44 @@ def _lerp(a, b, t):
 
 
 def _striped_rug(col, zone):
-    # Tuck the north edge around the left standing-desk foot (x=-0.245..-0.195,
-    # y>=1.180 in north_wall.py). The rest of the measured perimeter is retained.
-    def footprint(t0, t1, v0, v1, clearance):
+    # 双视图轮廓位于修订后的桌脚前方，地毯边沿可以连续铺设。
+    def footprint(t0, t1, v0, v1):
         def at(t, v):
             return _lerp(_lerp(RUG_QUAD[0], RUG_QUAD[3], t),
                          _lerp(RUG_QUAD[1], RUG_QUAD[2], t), v)
 
-        left, right = -0.245 - clearance, -0.195 + clearance
-        start_x, _ = at(0.0, v1)
-        end_x, _ = at(1.0, v1)
-        breaks = [(x - start_x) / (end_x - start_x) for x in (right, left)]
-        ts = [t0] + [t for t in breaks if t0 < t < t1] + [t1]
-        top = []
-        for a, b in zip(ts, ts[1:]):
-            recessed = breaks[0] <= (a + b) / 2 <= breaks[1]
-            for t in (a, b):
-                x, y = at(t, v1)
-                point = (x, min(y, 1.180 - clearance) if recessed else y)
-                if not top or top[-1] != point:
-                    top.append(point)
-        return [at(t0, v0), at(t1, v0), *reversed(top)]
+        return [at(t0, v0), at(t1, v0), at(t1, v1), at(t0, v1)]
 
-    edge = _quad_plate("Floor_RugEdge", footprint(0, 1, 0, 1, 0.003), 0.0, 0.011,
-                       pbr("rug.edge", "cloth", 0.28), col, zone)
+    origin = Vector(RUG_QUAD[0])
+    across = (origin - Vector(RUG_QUAD[3])).normalized()
+    along = Vector((-across.y, across.x))
+
+    def panel(name, quad, z0, z1, key):
+        # 顶面沿地毯长短轴共用米制坐标。底面和周边各自使用独立 UV 岛。
+        obj = _quad_plate(name, quad, z0, z1, pbr(key, "cloth", 0.28), col, zone)
+        mesh = obj.data
+        uv = mesh.uv_layers.active.data
+        perimeter = [0.0]
+        n = len(quad)
+        for i, point in enumerate(quad):
+            perimeter.append(perimeter[-1] + (Vector(quad[(i + 1) % n]) - Vector(point)).length)
+        for face in mesh.polygons:
+            if abs(face.normal.z) > 0.5:
+                for loop in face.loop_indices:
+                    co = mesh.vertices[mesh.loops[loop].vertex_index].co.xy - origin
+                    u, v = co.dot(across), co.dot(along)
+                    uv[loop].uv = (u, v) if face.normal.z > 0 else (-u, v - 3.0)
+                continue
+            start, end = sorted({i % n for i in face.vertices})
+            if end - start != 1:
+                start = end
+            for loop in face.loop_indices:
+                vertex = mesh.vertices[mesh.loops[loop].vertex_index]
+                u = perimeter[start + (vertex.index % n != start)]
+                uv[loop].uv = (u, -0.1 + vertex.co.z - z0)
+        return obj
+
+    edge = panel("Floor_RugEdge", footprint(0, 1, 0, 1), 0.0, 0.011, "rug.edge")
     bevel(edge, 0.0009)
     indices = {}
     n = len(RUG_BANDS)
@@ -159,135 +175,222 @@ def _striped_rug(col, zone):
         index = indices.get(color, 0)
         indices[color] = index + 1
         q = footprint(0.007 + 0.986 * k / n, 0.007 + 0.986 * (k + 1) / n,
-                      0.009, 0.991, 0.013)
-        _quad_plate(f"Floor_Rug_{color}_{index}", q, 0.011, 0.0125,
-                    pbr(key, "cloth", 0.28), col, zone)
+                      0.009, 0.991)
+        band = panel(f"Floor_Rug_{color}_{index}", q, 0.011, 0.0125, key)
+        # 三角化保留桌脚凹口，再细分条纹网格。PBR 贴图提供织物微纹理。
+        bm = bmesh.new()
+        bm.from_mesh(band.data)
+        caps = [face for face in bm.faces if abs(face.normal.z) > 0.5]
+        bmesh.ops.triangulate(bm, faces=caps)
+        edges = [edge for edge in bm.edges if abs(edge.verts[0].co.z - edge.verts[1].co.z) < 1e-6]
+        bmesh.ops.subdivide_edges(bm, edges=edges, cuts=5, use_grid_fill=True)
+        bm.to_mesh(band.data)
+        bm.free()
+        band.data.update()
 
 
-def _foam_mat(col, zone):
-    # Clip only the corners that run into the skirting. Keep the measured tile grid.
-    a, b, c, d = [(min(x, EAST_WALL_X - SKIRT_T - 0.002),
-                   min(y, NORTH_WALL_Y - SKIRT_T - 0.002)) for x, y in MAT_QUAD]
-    nu, nv = MAT_TILE_N
-    _quad_plate("Floor_FoamMatBase", (a, b, c, d), 0.0, 0.009,
-                materials.get("mat.cream"), col, zone)
+def _rug_puzzle_and_box(col, zone):
+    # 标定俯视的四行字母积木顺序与颜色。保留分件，轮廓用圆润粗体近似。
+    plywood = pbr("wood.desk_top", "wood", 0.86)
+    board = _quad_plate("Floor_LetterPuzzle", PUZZLE_QUAD, .0125, .023, plywood, col, zone)
+    bevel(board, .0015)
+    shades = {name: scene_helpers.make_pbr_material("puzzle." + name, rgb, .55)
+              for name, rgb in {
+                  "r": (.59, .070, .047), "p": (.72, .133, .252), "g": (.27, .52, .084),
+                  "b": (.17, .31, .56), "y": (.90, .68, .031), "o": (.88, .39, .071),
+              }.items()}
+    p0, p1, p2, p3 = map(Vector, PUZZLE_QUAD)
+    to_right = (p0-p3).normalized()
+    angle = atan2(to_right.y, to_right.x)
+    for row, (letters, colors) in enumerate((("ABCDEFG", "rgbypor"), ("HIJKLMN", "gpyrobg"),
+                                            ("OPQRSTU", "orpbygp"), ("VWXYZ", "bygro"))):
+        v = (row + .5) / 4
+        for col_idx, (letter, shade) in enumerate(zip(letters, colors)):
+            u = (col_idx + .5) / 5 if row == 3 else (col_idx + .5) / 7
+            pt = p3.lerp(p2, v).lerp(p0.lerp(p1, v), u)
+            glyph = bpy.data.curves.new(f"PuzzleLetter{letter}", "FONT")
+            glyph.body = letter
+            glyph.align_x = "CENTER"
+            glyph.align_y = "CENTER"
+            glyph.size = .052
+            glyph.offset = .0034
+            glyph.extrude = .0024
+            glyph.bevel_depth = .00045
+            glyph.materials.append(shades[shade])
+            obj = bpy.data.objects.new(f"Floor_PuzzleLetter_{letter}", glyph)
+            col.objects.link(obj)
+            obj.parent = zone
+            obj.location = (*pt, .0255)
+            obj.rotation_euler.z = angle
 
-    def p(u, v):
-        return _lerp(_lerp(a, b, u), _lerp(d, c, u), v)
-
-    # The reference resolves a few glyphs only. The complete layout is an approximation.
-    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEF"
-    for i in range(nu):
-        for j in range(nv):
-            u0, u1 = (i + 0.005) / nu, (i + 0.995) / nu
-            v0, v1 = (j + 0.005) / nv, (j + 0.995) / nv
-            q = (p(u0, v0), p(u1, v0), p(u1, v1), p(u0, v1))
-            index = (i * 3 + j) % len(MAT_TILES)
-            tile = _quad_plate(f"Floor_FoamMat_{i}_{j}", q, 0.009, 0.0125,
-                               materials.get(MAT_TILES[index]), col, zone)
-            bevel(tile, 0.00065)
-            glyph = bpy.data.curves.new(f"MatGlyph_{i}_{j}", "FONT")
-            glyph.body = letters[i * nv + j]
-            glyph.align_x, glyph.align_y = "CENTER", "CENTER"
-            glyph.size = 0.225
-            glyph.extrude = 0.00015
-            glyph.resolution_u = 4
-            symbol = bpy.data.objects.new(f"Floor_FoamLetter_{i}_{j}", glyph)
-            col.objects.link(symbol)
-            symbol.parent = zone
-            symbol.location = (*p((u0 + u1) / 2, (v0 + v1) / 2), 0.01265)
-            symbol.rotation_euler.z = atan2(q[1][1] - q[0][1], q[1][0] - q[0][0])
-            glyph.materials.append(materials.get(MAT_TILES[(index + 2) % len(MAT_TILES)]))
+    # 盒盖的可见图案来自同机位俯视，盒身上的字样没有清晰可读的证据。
+    body = materials.get("mat.cream")
+    box = _quad_plate("Floor_BlockBox", BLOCK_BOX_QUAD, .0125, .068, body, col, zone)
+    cover = scene_helpers.make_pbr_material("paper.playroom.block_box", (.83, .72, .58), .63)
+    tree = cover.node_tree
+    texture = tree.nodes.new("ShaderNodeTexImage")
+    path = Path(__file__).resolve().parents[1] / "data/detail_decals/rug_block_box.png"
+    texture.image = bpy.data.images.load(str(path), check_existing=True)
+    tree.links.new(texture.outputs["Color"], tree.nodes["Principled BSDF"].inputs["Base Color"])
+    box.data.materials.append(cover)
+    uv = box.data.uv_layers.active.data
+    for face in box.data.polygons:
+        if face.normal.z > .99:
+            face.material_index = 1
+            for loop in face.loop_indices:
+                vertex = box.data.loops[loop].vertex_index % 4
+                uv[loop].uv = ((0, 1), (1, 1), (1, 0), (0, 0))[vertex]
+    bevel(box, .0015)
 
 
 def _table(col, zone):
     x0, x1, y0, y1 = TAB
-    mat = pbr("wood.desk_top", "wood", 0.86)
-    rounded_boxes("Floor_KidsTable", [((x0, y0, TAB_TOP), (x1, y1, TAB_TOP + 0.035))],
-                  mat, col, zone, 0.020, grain=0)
+    mat = pbr("wood.kids_table", "wood", 0.24)
+    pose = Matrix.Translation((*TAB_CENTER, 0.0)) @ Matrix.Rotation(TAB_YAW, 4, "Z")
+    inset, h = 0.012, 0.036
+    trim = [((x0, y0, TAB_TOP - h), (x0 + inset, y1, TAB_TOP)),
+            ((x1 - inset, y0, TAB_TOP - h), (x1, y1, TAB_TOP)),
+            ((x0 + inset, y0, TAB_TOP - h), (x1 - inset, y0 + inset, TAB_TOP)),
+            ((x0 + inset, y1 - inset, TAB_TOP - h), (x1 - inset, y1, TAB_TOP))]
+    top = rounded_boxes("Floor_KidsTable", trim, mat, col, zone, 0.003, grain=1)
+    top.matrix_basis = pose
+    surface = rounded_boxes("Floor_KidsTableInset", [
+        ((x0 + inset, y0 + inset, TAB_TOP - 0.021), (x1 - inset, y1 - inset, TAB_TOP - 0.010)),
+    ], materials.get("paint.joinery_satin"), col, zone, 0.002)
+    surface.matrix_basis = pose
     legs = []
-    for lx in (x0 + 0.03, x1 - 0.06):
-        for ly in (y0 + 0.03, y1 - 0.06):
-            legs.append(((lx, ly, 0.0125), (lx + 0.03, ly + 0.03, TAB_TOP)))
-    rounded_boxes("Floor_KidsTableLegs", legs, mat, col, zone, 0.004, grain=2)
+    for lx in (x0 + 0.014, x1 - 0.049):
+        for ly in (y0 + 0.014, y1 - 0.049):
+            legs.append(((lx, ly, 0.0125), (lx + 0.035, ly + 0.035, TAB_TOP - 0.024)))
+    legs = rounded_boxes("Floor_KidsTableLegs", legs, mat, col, zone, 0.004, grain=2)
+    legs.matrix_basis = pose
+    build_toys(col, zone, TAB_TOP - 0.010)
 
 
-def _chair(box, name, col, zone):
-    x0, x1, y0, y1 = box
-    seat_z = 0.26
-    cloth = pbr("fabric.curtain_beige", "cloth", 0.30, color=(0.65, 0.47, 0.28))
-    metal = pbr("metal.hardware_satin", "metal", 0.50)
-    rounded_boxes(name + "Frame", [
-        ((x0, y0, seat_z), (x1, y1, seat_z + 0.03)),
-        ((x0, y1 - 0.03, seat_z + 0.03), (x1, y1, seat_z + 0.30)),
-    ], cloth, col, zone, 0.019)
-    paths = []
-    for x in (x0 + 0.035, x1 - 0.035):
-        paths.append(([(x, y0 + 0.035, 0.0125), (x, y0 + 0.035, seat_z + 0.008)], 0.015))
-        # Continuous rear posts carry the upholstered back through the seat.
-        paths.append(([(x, y1 - 0.035, 0.0125), (x, y1 - 0.035, seat_z - 0.025),
-                       (x, y1 - 0.016, seat_z + 0.047), (x, y1 - 0.016, seat_z + 0.26)], 0.011))
-        paths.append(([(x, y0 + 0.035, seat_z - 0.006),
-                       (x, y1 - 0.035, seat_z - 0.006)], 0.010))
-    tubes(name + "Legs", paths, metal, col, zone, sides=16)
+def _chair(spec, name, col, zone):
+    cx, cy, yaw, seat = spec
+    pose = Matrix.Translation((cx, cy, 0)) @ Matrix.Rotation(yaw, 4, "Z")
+    half_w, half_d = .134, .137
+    rail, back = .027, .517
+    wood = pbr("wood.kids_table", "wood", .24)
+    frame = [((-half_w, -half_d + rail, seat - .041), (-half_w + rail, half_d - rail, seat)),
+             ((half_w - rail, -half_d + rail, seat - .041), (half_w, half_d - rail, seat)),
+             ((-half_w + rail, -half_d, seat - .041), (half_w - rail, -half_d + rail, seat)),
+             ((-half_w + rail, half_d - rail, seat - .041), (half_w - rail, half_d, seat)),
+             ((-half_w + rail, -half_d, back - .050), (half_w - rail, -half_d + .019, back - .008))]
+    obj = rounded_boxes(name + "Frame", frame, wood, col, zone, .004, grain=0)
+    obj.matrix_basis = pose
+    legs = []
+    for x in (-half_w, half_w - rail):
+        legs.append(((x, -half_d, .0125), (x + rail, -half_d + rail, back)))
+        legs.append(((x, half_d - rail, .0125), (x + rail, half_d, seat)))
+    obj = rounded_boxes(name + "Legs", legs, wood, col, zone, .004, grain=2)
+    obj.matrix_basis = pose
+    obj = rounded_boxes(name + "Seat", [((-half_w + rail, -half_d + rail, seat - .014),
+                        (half_w - rail, half_d - rail, seat - .002))],
+                        materials.get("paint.joinery_satin"), col, zone, .003)
+    obj.matrix_basis = pose
+
+
+def _bag_surface(name, verts, faces, count, sections, mat, col, zone):
+    obj = mesh_from(name, verts, faces, mat, col, zone)
+    mesh = obj.data
+    uv = mesh.uv_layers.new(name="UVMap").data
+    station = [section[0] - sections[0][0] for section in sections]
+    width = tau * max((a + b) / 2 for _, _, _, a, b in sections)
+    pointed = sections[0][-1] == 0.0
+    rows = station[1:-1] if pointed else station
+    ring_size = len(rows) * count
+    # 侧面按角度展开，在首列切缝。黄袋两端并入同一 UV 岛，红袋端面单独投影。
+    for face in mesh.polygons:
+        if len(face.vertices) == count:
+            offset = -2.0 if face.vertices[0] < count else -4.0
+            for i in face.loop_indices:
+                co = mesh.vertices[mesh.loops[i].vertex_index].co
+                uv[i].uv = (co.x, co.y + offset)
+            continue
+        columns = [v % count for v in face.vertices if v < ring_size]
+        wraps = 0 in columns and count - 1 in columns
+        if wraps:
+            columns = [count if column == 0 else column for column in columns]
+        for i in face.loop_indices:
+            vertex = mesh.loops[i].vertex_index
+            if vertex >= ring_size:
+                column = sum(columns) / len(columns)
+                v = station[0] if vertex == ring_size else station[-1]
+            else:
+                row, column = divmod(vertex, count)
+                if wraps and column == 0:
+                    column = count
+                v = rows[row]
+            uv[i].uv = (width * column / count, v)
+    return subdiv(obj)
+
+
+def _crease(angle, along, phase, center, spread, slope):
+    # 斜褶沿布面逐渐变浅。落点参考大轮廓，细节为建模近似。
+    distance = (along - center) / spread
+    across = sin((angle - phase - slope * distance) / 2) / 0.15
+    return exp(-across ** 2 - distance ** 2)
 
 
 def _yellow_bag(col, zone):
-    # 相机世界系转到 room 局部系，装配时 SCENE_ROOT 旋回 -1.2°。
+    # 世界系转为 room 本地系，装配时 SCENE_ROOT 旋回 -1.2°。
     c, s = cos(radians(1.2)), sin(radians(1.2))
-    count = 32
+    count = 40
     angles = [tau * i / count for i in range(count)]
     rings = []
     for x, y, z, ry, rz in BAG_Y[1:-1]:
         ring = []
         for angle in angles:
             ease = min(1.0, ry / 0.08)
-            fold = 1.0 - ease * (0.028 * (1 + cos(7 * angle + 19 * x)) ** 2
-                                 + 0.016 * (1 + sin(12 * angle - 31 * x)))
+            fold = 1.0 - ease * (0.024 + 0.051 * _crease(angle, x, 0.85, -0.66, 0.12, 0.42)
+                                 + 0.060 * _crease(angle, x, 2.42, -0.51, 0.12, -0.50)
+                                 + 0.044 * _crease(angle, x, -0.30, -0.43, 0.14, 0.28))
             yy = y + ry * fold * cos(angle)
             zz = z + rz * fold * sin(angle)
-            # Bring only the underside to the floor. The depth-derived side/top stay anchored.
+            # 底部压平贴地，顶面和侧面沿用深度拟合截面。
             if sin(angle) < -0.5:
                 zz = max(0.0, zz - 0.070 * ease * (max(0.0, -sin(angle) - 0.5) * 2) ** 2)
             ring.append((c * x - s * yy, s * x + c * yy, zz))
         rings.append(ring)
 
     verts, faces = [], []
-    add_rings(verts, faces, rings)
-    faces = faces[:-2]
+    add_rings(verts, faces, rings, caps=False)
     for (x, y, z, _, _), start in ((BAG_Y[0], 0), (BAG_Y[-1], len(verts) - count)):
         tip = len(verts)
         verts.append((c * x - s * y, s * x + c * y, z))
         faces.extend((tip, start + i, start + (i + 1) % count) for i in range(count))
-    subdiv(face_uv(mesh_from("Floor_BeanbagYellow", verts, faces,
-                             pbr("toy.yellow", "cloth", 0.33), col, zone)))
+    _bag_surface("Floor_BeanbagYellow", verts, faces, count, BAG_Y,
+                 pbr("toy.yellow", "cloth", 0.33), col, zone)
 
 
 def _red_bag(col, zone):
-    # z=0.014 m 平底依据地毯和字母垫的 0.0125 m 装配顶面留缝。
+    # 袋底沿用泡沫垫装配顶面高度。
     yaw = radians(1.2)
     c, s = cos(yaw), sin(yaw)
     ca, sa = cos(BAG_R_ANGLE + yaw), sin(BAG_R_ANGLE + yaw)
-    angles = [tau * i / 32 for i in range(32)]
+    count = 40
+    angles = [tau * i / count for i in range(count)]
     rings = []
     for z, x, y, rx, ry in BAG_R:
         cx, cy = c * x - s * y, s * x + c * y
         ring = []
         for a in angles:
             ease = min(1.0, (z - BAG_R[0][0]) / 0.075)
-            fold = 1.0 - ease * (0.025 * (1 + cos(9 * a - 20 * z)) ** 2
-                                 + 0.012 * (1 + sin(14 * a + 18 * z)))
+            fold = 1.0 - ease * (0.029 + 0.038 * _crease(a, z, -1.42, 0.27, 0.10, 0.38)
+                                 + 0.035 * _crease(a, z, -2.15, 0.22, 0.095, -0.35)
+                                 + 0.032 * _crease(a, z, 0.45, 0.16, 0.085, -0.43))
             xx = cx + fold * (ca * rx * cos(a) - sa * ry * sin(a))
             yy = cy + fold * (sa * rx * cos(a) + ca * ry * sin(a))
-            # North_DeskFrame 前腿在局部 x=0.505..0.555、y≥1.180。
-            # 袋面在该处内凹，向两侧平滑过渡。
+            # 与 North_DeskFrame 前腿保持原有避让，局部 x=0.505..0.555、y≥1.180。
             leg_clearance = 1.176 + 24 * max(0.0, abs(xx - 0.53) - 0.064) ** 2
             ring.append((xx, min(yy, leg_clearance), 0.0125 if z == BAG_R[0][0] else z))
         rings.append(ring)
     verts, faces = [], []
     add_rings(verts, faces, rings)
-    subdiv(face_uv(mesh_from("Floor_BeanbagRed", verts, faces,
-                             pbr("toy.red", "cloth", 0.32), col, zone)))
+    _bag_surface("Floor_BeanbagRed", verts, faces, count, BAG_R,
+                 pbr("toy.red", "cloth", 0.32), col, zone)
 
 
 def _circle(center, radius, count):
@@ -327,13 +430,14 @@ def _pendants(col, zone):
         _circle((ax, ay, mount_z - 0.002), 0.022, 24),
         _circle((ax, ay, mount_z), 0.022, 24),
     ])
-    glass = scene_helpers.make_pbr_material("detail.glass.frosted", (0.96, 0.94, 0.89), 0.31)
+    glass = scene_helpers.make_pbr_material("detail.glass.frosted", (0.96, 0.88, 0.74), 0.49)
+    rim_mat = scene_helpers.make_pbr_material("detail.pendant.ivory_trim", (0.88, 0.81, 0.68), 0.50)
     shader = glass.node_tree.nodes.get("Principled BSDF")
-    shader.inputs["Transmission Weight"].default_value = 0.62
+    shader.inputs["Transmission Weight"].default_value = 0.08
     shader.inputs["IOR"].default_value = 1.46
     for name, verts, faces, mat in (
         ("Floor_PendantLights", glass_verts, glass_faces, glass),
-        ("Floor_PendantFrames", frame_verts, frame_faces, pbr("metal.hardware_satin", "metal", 0.50)),
+        ("Floor_PendantFrames", frame_verts, frame_faces, rim_mat),
     ):
         obj = face_uv(mesh_from(name, verts, faces, mat, col, zone))
         for face in obj.data.polygons:
@@ -346,7 +450,11 @@ def build(root, cfg):
     zone = scene_helpers.make_zone_root("floor_items", col, cfg, "room", parent=root)
 
     _striped_rug(col, zone)
-    _foam_mat(col, zone)
+    build_foam_tiles(col, zone)
+    build_cushions(col, zone)
+    build_desk_props(col, zone, cfg)
+    build_rug_toys(col, zone)
+    build_south_toys(col, zone)
     _table(col, zone)
     _chair(CHAIR_A, "Floor_ChairA", col, zone)
     _chair(CHAIR_B, "Floor_ChairB", col, zone)
@@ -355,10 +463,6 @@ def build(root, cfg):
 
     _pendants(col, zone)
 
-    # 俯视图只定平面轮廓。厚度按可见薄拼板 / 浅盒近似，底面落在条纹顶面。
-    _quad_plate("Floor_LetterPuzzle", PUZZLE_QUAD, 0.0125, 0.027,
-                pbr("wood.desk_top", "wood", 0.86), col, zone)
-    _quad_plate("Floor_BlockBox", BLOCK_BOX_QUAD, 0.0125, 0.068,
-                materials.get("mat.cream"), col, zone)
+    _rug_puzzle_and_box(col, zone)
 
     return zone

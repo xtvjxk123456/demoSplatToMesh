@@ -109,9 +109,11 @@ def main():
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     targets = expand(a.objects.split(","), [o.name for o in meshes])
     tag = a.tag or targets[0].replace("*", "star")
-    for o in meshes:
-        o.color = (1.0, 1.0, 1.0, 1.0) if o.name in targets else (0.0, 0.0, 0.0, 1.0)
-        o.hide_render = False
+    # FONT 等非网格物体也参与遮挡，必须用黑色，避免混入目标掩膜。
+    for obj in scene.objects:
+        obj.color = (1.0, 1.0, 1.0, 1.0) if obj.name in targets else (0.0, 0.0, 0.0, 1.0)
+    for obj in meshes:
+        obj.hide_render = False
     os.makedirs(a.out_dir, exist_ok=True)
 
     for spec in cams:
